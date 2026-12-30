@@ -5,7 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Attention** | [**[]AgencyOverviewReportAttentionInnerAttentionItem**](AgencyOverviewReportAttentionInnerAttentionItem.md) |  |
+**AutopilotName** | Pointer to **string** |  | [optional]
+**CampaignsLive** | Pointer to **bool** |  | [optional]
 **Id** | **string** |  |
+**MayStop** | **bool** |  |
 **Name** | **string** |  |
 **PauseReason** | **NullableString** |  |
 **Status** | **string** |  |
@@ -15,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewProjectBoardProject
 
-`func NewProjectBoardProject(attention []AgencyOverviewReportAttentionInnerAttentionItem, id string, name string, pauseReason NullableString, status string, stopState string, ) *ProjectBoardProject`
+`func NewProjectBoardProject(attention []AgencyOverviewReportAttentionInnerAttentionItem, id string, mayStop bool, name string, pauseReason NullableString, status string, stopState string, ) *ProjectBoardProject`
 
 NewProjectBoardProject instantiates a new ProjectBoardProject object
 This constructor sets required properties and applies declared defaults.
@@ -48,6 +51,56 @@ and a boolean to check if the value has been set.
 SetAttention sets Attention field to given value.
 
 
+### GetAutopilotName
+
+`func (o *ProjectBoardProject) GetAutopilotName() string`
+
+GetAutopilotName returns the AutopilotName field if non-nil, zero value otherwise.
+
+### GetAutopilotNameOk
+
+`func (o *ProjectBoardProject) GetAutopilotNameOk() (*string, bool)`
+
+GetAutopilotNameOk returns a tuple with the AutopilotName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutopilotName
+
+`func (o *ProjectBoardProject) SetAutopilotName(v string)`
+
+SetAutopilotName sets AutopilotName field to given value.
+
+### HasAutopilotName
+
+`func (o *ProjectBoardProject) HasAutopilotName() bool`
+
+HasAutopilotName returns a boolean if a field has been set.
+
+### GetCampaignsLive
+
+`func (o *ProjectBoardProject) GetCampaignsLive() bool`
+
+GetCampaignsLive returns the CampaignsLive field if non-nil, zero value otherwise.
+
+### GetCampaignsLiveOk
+
+`func (o *ProjectBoardProject) GetCampaignsLiveOk() (*bool, bool)`
+
+GetCampaignsLiveOk returns a tuple with the CampaignsLive field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCampaignsLive
+
+`func (o *ProjectBoardProject) SetCampaignsLive(v bool)`
+
+SetCampaignsLive sets CampaignsLive field to given value.
+
+### HasCampaignsLive
+
+`func (o *ProjectBoardProject) HasCampaignsLive() bool`
+
+HasCampaignsLive returns a boolean if a field has been set.
+
 ### GetId
 
 `func (o *ProjectBoardProject) GetId() string`
@@ -66,6 +119,26 @@ and a boolean to check if the value has been set.
 `func (o *ProjectBoardProject) SetId(v string)`
 
 SetId sets Id field to given value.
+
+
+### GetMayStop
+
+`func (o *ProjectBoardProject) GetMayStop() bool`
+
+GetMayStop returns the MayStop field if non-nil, zero value otherwise.
+
+### GetMayStopOk
+
+`func (o *ProjectBoardProject) GetMayStopOk() (*bool, bool)`
+
+GetMayStopOk returns a tuple with the MayStop field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMayStop
+
+`func (o *ProjectBoardProject) SetMayStop(v bool)`
+
+SetMayStop sets MayStop field to given value.
 
 
 ### GetName

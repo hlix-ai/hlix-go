@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,11 +23,14 @@ type WorkspaceUsage struct {
 	ByDay []WorkspaceUsageByDayInner `json:"byDay"`
 	ByModel []WorkspaceUsageByModelInner `json:"byModel"`
 	ByProject []WorkspaceUsageByProjectInner `json:"byProject"`
+	Credit NullableOrgBillingStateCredit `json:"credit"`
 	Entitlement OrgBillingStateEntitlement `json:"entitlement"`
-	// The price in micros of machine time and environment storage in the window (cost plus markup). In metered billing it is what the workspace is charged and what the meter is sent; in task billing the workspace pays per accepted task, so it is the price equivalent of the usage, not a charge.
-	EnvironmentRuntimeCostMicros NullableInt64 `json:"environmentRuntimeCostMicros"`
 	Runs []WorkspaceUsageRunsInner `json:"runs"`
+	Since string `json:"since"`
 	Totals WorkspaceUsageTotals `json:"totals"`
+	Vectors WorkspaceUsageVectors `json:"vectors"`
+	// The code the billing guard would refuse a cloud start with now, from the same rule: `card_required` (no card), `prepaid_credit_used` (no credit left) or `usage_limit` (the workspace's own monthly cap is reached). Null when it would take the work, and for an internal workspace or an entitlement that could not be read.
+	WalletRefusal NullableString `json:"walletRefusal"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,15 +40,18 @@ type _WorkspaceUsage WorkspaceUsage
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkspaceUsage(byDay []WorkspaceUsageByDayInner, byModel []WorkspaceUsageByModelInner, byProject []WorkspaceUsageByProjectInner, entitlement OrgBillingStateEntitlement, environmentRuntimeCostMicros NullableInt64, runs []WorkspaceUsageRunsInner, totals WorkspaceUsageTotals) *WorkspaceUsage {
+func NewWorkspaceUsage(byDay []WorkspaceUsageByDayInner, byModel []WorkspaceUsageByModelInner, byProject []WorkspaceUsageByProjectInner, credit NullableOrgBillingStateCredit, entitlement OrgBillingStateEntitlement, runs []WorkspaceUsageRunsInner, since string, totals WorkspaceUsageTotals, vectors WorkspaceUsageVectors, walletRefusal NullableString) *WorkspaceUsage {
 	this := WorkspaceUsage{}
 	this.ByDay = byDay
 	this.ByModel = byModel
 	this.ByProject = byProject
+	this.Credit = credit
 	this.Entitlement = entitlement
-	this.EnvironmentRuntimeCostMicros = environmentRuntimeCostMicros
 	this.Runs = runs
+	this.Since = since
 	this.Totals = totals
+	this.Vectors = vectors
+	this.WalletRefusal = walletRefusal
 	return &this
 }
 
@@ -129,6 +135,32 @@ func (o *WorkspaceUsage) SetByProject(v []WorkspaceUsageByProjectInner) {
 	o.ByProject = v
 }
 
+// GetCredit returns the Credit field value
+// If the value is explicit nil, the zero value for OrgBillingStateCredit will be returned
+func (o *WorkspaceUsage) GetCredit() OrgBillingStateCredit {
+	if o == nil || o.Credit.Get() == nil {
+		var ret OrgBillingStateCredit
+		return ret
+	}
+
+	return *o.Credit.Get()
+}
+
+// GetCreditOk returns a tuple with the Credit field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkspaceUsage) GetCreditOk() (*OrgBillingStateCredit, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Credit.Get(), o.Credit.IsSet()
+}
+
+// SetCredit sets field value
+func (o *WorkspaceUsage) SetCredit(v OrgBillingStateCredit) {
+	o.Credit.Set(&v)
+}
+
 // GetEntitlement returns the Entitlement field value
 func (o *WorkspaceUsage) GetEntitlement() OrgBillingStateEntitlement {
 	if o == nil {
@@ -151,32 +183,6 @@ func (o *WorkspaceUsage) GetEntitlementOk() (*OrgBillingStateEntitlement, bool) 
 // SetEntitlement sets field value
 func (o *WorkspaceUsage) SetEntitlement(v OrgBillingStateEntitlement) {
 	o.Entitlement = v
-}
-
-// GetEnvironmentRuntimeCostMicros returns the EnvironmentRuntimeCostMicros field value
-// If the value is explicit nil, the zero value for int64 will be returned
-func (o *WorkspaceUsage) GetEnvironmentRuntimeCostMicros() int64 {
-	if o == nil || o.EnvironmentRuntimeCostMicros.Get() == nil {
-		var ret int64
-		return ret
-	}
-
-	return *o.EnvironmentRuntimeCostMicros.Get()
-}
-
-// GetEnvironmentRuntimeCostMicrosOk returns a tuple with the EnvironmentRuntimeCostMicros field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WorkspaceUsage) GetEnvironmentRuntimeCostMicrosOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.EnvironmentRuntimeCostMicros.Get(), o.EnvironmentRuntimeCostMicros.IsSet()
-}
-
-// SetEnvironmentRuntimeCostMicros sets field value
-func (o *WorkspaceUsage) SetEnvironmentRuntimeCostMicros(v int64) {
-	o.EnvironmentRuntimeCostMicros.Set(&v)
 }
 
 // GetRuns returns the Runs field value
@@ -203,6 +209,30 @@ func (o *WorkspaceUsage) SetRuns(v []WorkspaceUsageRunsInner) {
 	o.Runs = v
 }
 
+// GetSince returns the Since field value
+func (o *WorkspaceUsage) GetSince() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Since
+}
+
+// GetSinceOk returns a tuple with the Since field value
+// and a boolean to check if the value has been set.
+func (o *WorkspaceUsage) GetSinceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Since, true
+}
+
+// SetSince sets field value
+func (o *WorkspaceUsage) SetSince(v string) {
+	o.Since = v
+}
+
 // GetTotals returns the Totals field value
 func (o *WorkspaceUsage) GetTotals() WorkspaceUsageTotals {
 	if o == nil {
@@ -227,6 +257,56 @@ func (o *WorkspaceUsage) SetTotals(v WorkspaceUsageTotals) {
 	o.Totals = v
 }
 
+// GetVectors returns the Vectors field value
+func (o *WorkspaceUsage) GetVectors() WorkspaceUsageVectors {
+	if o == nil {
+		var ret WorkspaceUsageVectors
+		return ret
+	}
+
+	return o.Vectors
+}
+
+// GetVectorsOk returns a tuple with the Vectors field value
+// and a boolean to check if the value has been set.
+func (o *WorkspaceUsage) GetVectorsOk() (*WorkspaceUsageVectors, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Vectors, true
+}
+
+// SetVectors sets field value
+func (o *WorkspaceUsage) SetVectors(v WorkspaceUsageVectors) {
+	o.Vectors = v
+}
+
+// GetWalletRefusal returns the WalletRefusal field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *WorkspaceUsage) GetWalletRefusal() string {
+	if o == nil || o.WalletRefusal.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.WalletRefusal.Get()
+}
+
+// GetWalletRefusalOk returns a tuple with the WalletRefusal field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkspaceUsage) GetWalletRefusalOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WalletRefusal.Get(), o.WalletRefusal.IsSet()
+}
+
+// SetWalletRefusal sets field value
+func (o *WorkspaceUsage) SetWalletRefusal(v string) {
+	o.WalletRefusal.Set(&v)
+}
+
 func (o WorkspaceUsage) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -240,10 +320,13 @@ func (o WorkspaceUsage) ToMap() (map[string]interface{}, error) {
 	toSerialize["byDay"] = o.ByDay
 	toSerialize["byModel"] = o.ByModel
 	toSerialize["byProject"] = o.ByProject
+	toSerialize["credit"] = o.Credit.Get()
 	toSerialize["entitlement"] = o.Entitlement
-	toSerialize["environmentRuntimeCostMicros"] = o.EnvironmentRuntimeCostMicros.Get()
 	toSerialize["runs"] = o.Runs
+	toSerialize["since"] = o.Since
 	toSerialize["totals"] = o.Totals
+	toSerialize["vectors"] = o.Vectors
+	toSerialize["walletRefusal"] = o.WalletRefusal.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -260,10 +343,13 @@ func (o *WorkspaceUsage) UnmarshalJSON(data []byte) (err error) {
 		"byDay",
 		"byModel",
 		"byProject",
+		"credit",
 		"entitlement",
-		"environmentRuntimeCostMicros",
 		"runs",
+		"since",
 		"totals",
+		"vectors",
+		"walletRefusal",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -296,10 +382,13 @@ func (o *WorkspaceUsage) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "byDay")
 		delete(additionalProperties, "byModel")
 		delete(additionalProperties, "byProject")
+		delete(additionalProperties, "credit")
 		delete(additionalProperties, "entitlement")
-		delete(additionalProperties, "environmentRuntimeCostMicros")
 		delete(additionalProperties, "runs")
+		delete(additionalProperties, "since")
 		delete(additionalProperties, "totals")
+		delete(additionalProperties, "vectors")
+		delete(additionalProperties, "walletRefusal")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,9 +23,12 @@ var _ MappedNullable = &ClientRequestDetailCurrentPlanPlan{}
 type ClientRequestDetailCurrentPlanPlan struct {
 	AcceptanceCriteria []string `json:"acceptanceCriteria"`
 	Assumptions []string `json:"assumptions"`
+	Design *ClientRequestDetailCurrentPlanPlanDesign `json:"design,omitempty"`
 	Scope []string `json:"scope"`
+	Steps []ClientRequestDetailCurrentPlanPlanStepsInner `json:"steps,omitempty"`
 	Summary string `json:"summary"`
 	Title string `json:"title"`
+	Walkthrough []ClientRequestDetailCurrentPlanPlanWalkthroughInner `json:"walkthrough,omitempty"`
 }
 
 type _ClientRequestDetailCurrentPlanPlan ClientRequestDetailCurrentPlanPlan
@@ -100,6 +103,38 @@ func (o *ClientRequestDetailCurrentPlanPlan) SetAssumptions(v []string) {
 	o.Assumptions = v
 }
 
+// GetDesign returns the Design field value if set, zero value otherwise.
+func (o *ClientRequestDetailCurrentPlanPlan) GetDesign() ClientRequestDetailCurrentPlanPlanDesign {
+	if o == nil || IsNil(o.Design) {
+		var ret ClientRequestDetailCurrentPlanPlanDesign
+		return ret
+	}
+	return *o.Design
+}
+
+// GetDesignOk returns a tuple with the Design field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientRequestDetailCurrentPlanPlan) GetDesignOk() (*ClientRequestDetailCurrentPlanPlanDesign, bool) {
+	if o == nil || IsNil(o.Design) {
+		return nil, false
+	}
+	return o.Design, true
+}
+
+// HasDesign returns a boolean if a field has been set.
+func (o *ClientRequestDetailCurrentPlanPlan) HasDesign() bool {
+	if o != nil && !IsNil(o.Design) {
+		return true
+	}
+
+	return false
+}
+
+// SetDesign gets a reference to the given ClientRequestDetailCurrentPlanPlanDesign and assigns it to the Design field.
+func (o *ClientRequestDetailCurrentPlanPlan) SetDesign(v ClientRequestDetailCurrentPlanPlanDesign) {
+	o.Design = &v
+}
+
 // GetScope returns the Scope field value
 func (o *ClientRequestDetailCurrentPlanPlan) GetScope() []string {
 	if o == nil {
@@ -122,6 +157,38 @@ func (o *ClientRequestDetailCurrentPlanPlan) GetScopeOk() ([]string, bool) {
 // SetScope sets field value
 func (o *ClientRequestDetailCurrentPlanPlan) SetScope(v []string) {
 	o.Scope = v
+}
+
+// GetSteps returns the Steps field value if set, zero value otherwise.
+func (o *ClientRequestDetailCurrentPlanPlan) GetSteps() []ClientRequestDetailCurrentPlanPlanStepsInner {
+	if o == nil || IsNil(o.Steps) {
+		var ret []ClientRequestDetailCurrentPlanPlanStepsInner
+		return ret
+	}
+	return o.Steps
+}
+
+// GetStepsOk returns a tuple with the Steps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientRequestDetailCurrentPlanPlan) GetStepsOk() ([]ClientRequestDetailCurrentPlanPlanStepsInner, bool) {
+	if o == nil || IsNil(o.Steps) {
+		return nil, false
+	}
+	return o.Steps, true
+}
+
+// HasSteps returns a boolean if a field has been set.
+func (o *ClientRequestDetailCurrentPlanPlan) HasSteps() bool {
+	if o != nil && !IsNil(o.Steps) {
+		return true
+	}
+
+	return false
+}
+
+// SetSteps gets a reference to the given []ClientRequestDetailCurrentPlanPlanStepsInner and assigns it to the Steps field.
+func (o *ClientRequestDetailCurrentPlanPlan) SetSteps(v []ClientRequestDetailCurrentPlanPlanStepsInner) {
+	o.Steps = v
 }
 
 // GetSummary returns the Summary field value
@@ -172,6 +239,38 @@ func (o *ClientRequestDetailCurrentPlanPlan) SetTitle(v string) {
 	o.Title = v
 }
 
+// GetWalkthrough returns the Walkthrough field value if set, zero value otherwise.
+func (o *ClientRequestDetailCurrentPlanPlan) GetWalkthrough() []ClientRequestDetailCurrentPlanPlanWalkthroughInner {
+	if o == nil || IsNil(o.Walkthrough) {
+		var ret []ClientRequestDetailCurrentPlanPlanWalkthroughInner
+		return ret
+	}
+	return o.Walkthrough
+}
+
+// GetWalkthroughOk returns a tuple with the Walkthrough field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientRequestDetailCurrentPlanPlan) GetWalkthroughOk() ([]ClientRequestDetailCurrentPlanPlanWalkthroughInner, bool) {
+	if o == nil || IsNil(o.Walkthrough) {
+		return nil, false
+	}
+	return o.Walkthrough, true
+}
+
+// HasWalkthrough returns a boolean if a field has been set.
+func (o *ClientRequestDetailCurrentPlanPlan) HasWalkthrough() bool {
+	if o != nil && !IsNil(o.Walkthrough) {
+		return true
+	}
+
+	return false
+}
+
+// SetWalkthrough gets a reference to the given []ClientRequestDetailCurrentPlanPlanWalkthroughInner and assigns it to the Walkthrough field.
+func (o *ClientRequestDetailCurrentPlanPlan) SetWalkthrough(v []ClientRequestDetailCurrentPlanPlanWalkthroughInner) {
+	o.Walkthrough = v
+}
+
 func (o ClientRequestDetailCurrentPlanPlan) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -184,9 +283,18 @@ func (o ClientRequestDetailCurrentPlanPlan) ToMap() (map[string]interface{}, err
 	toSerialize := map[string]interface{}{}
 	toSerialize["acceptanceCriteria"] = o.AcceptanceCriteria
 	toSerialize["assumptions"] = o.Assumptions
+	if !IsNil(o.Design) {
+		toSerialize["design"] = o.Design
+	}
 	toSerialize["scope"] = o.Scope
+	if !IsNil(o.Steps) {
+		toSerialize["steps"] = o.Steps
+	}
 	toSerialize["summary"] = o.Summary
 	toSerialize["title"] = o.Title
+	if !IsNil(o.Walkthrough) {
+		toSerialize["walkthrough"] = o.Walkthrough
+	}
 	return toSerialize, nil
 }
 

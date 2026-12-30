@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Error** | [**NullableToolCallError**](ToolCallError.md) |  |
 **Funding** | **string** |  |
 **Id** | **string** |  |
+**MediaCost** | [**NullableToolCallMediaCost**](ToolCallMediaCost.md) |  |
 **ProjectId** | **NullableString** |  |
 **ProviderCostMicros** | **NullableInt64** |  |
 **ReservedMicros** | **int64** |  |
@@ -24,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewToolCallListCallsInner
 
-`func NewToolCallListCallsInner(accountingOwner string, billedMicros NullableInt64, costStatus string, createdAt string, error_ NullableToolCallError, funding string, id string, projectId NullableString, providerCostMicros NullableInt64, reservedMicros int64, result interface{}, status string, toolId string, updatedAt string, ) *ToolCallListCallsInner`
+`func NewToolCallListCallsInner(accountingOwner string, billedMicros NullableInt64, costStatus string, createdAt string, error_ NullableToolCallError, funding string, id string, mediaCost NullableToolCallMediaCost, projectId NullableString, providerCostMicros NullableInt64, reservedMicros int64, result interface{}, status string, toolId string, updatedAt string, ) *ToolCallListCallsInner`
 
 NewToolCallListCallsInner instantiates a new ToolCallListCallsInner object
 This constructor sets required properties and applies declared defaults.
@@ -197,6 +198,36 @@ and a boolean to check if the value has been set.
 SetId sets Id field to given value.
 
 
+### GetMediaCost
+
+`func (o *ToolCallListCallsInner) GetMediaCost() ToolCallMediaCost`
+
+GetMediaCost returns the MediaCost field if non-nil, zero value otherwise.
+
+### GetMediaCostOk
+
+`func (o *ToolCallListCallsInner) GetMediaCostOk() (*ToolCallMediaCost, bool)`
+
+GetMediaCostOk returns a tuple with the MediaCost field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMediaCost
+
+`func (o *ToolCallListCallsInner) SetMediaCost(v ToolCallMediaCost)`
+
+SetMediaCost sets MediaCost field to given value.
+
+
+### SetMediaCostNil
+
+`func (o *ToolCallListCallsInner) SetMediaCostNil(b bool)`
+
+ SetMediaCostNil sets the value for MediaCost to be an explicit nil
+
+### UnsetMediaCost
+`func (o *ToolCallListCallsInner) UnsetMediaCost()`
+
+UnsetMediaCost ensures that no value is present for MediaCost, not even an explicit nil
 ### GetProjectId
 
 `func (o *ToolCallListCallsInner) GetProjectId() string`

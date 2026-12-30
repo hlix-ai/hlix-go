@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,9 +21,15 @@ var _ MappedNullable = &ProjectBoardCyclesInner{}
 // ProjectBoardCyclesInner struct for ProjectBoardCyclesInner
 type ProjectBoardCyclesInner struct {
 	ActiveRun NullableProjectBoardCyclesInnerActiveRun `json:"activeRun"`
+	Coder NullableString `json:"coder,omitempty"`
 	DependsOn []string `json:"dependsOn"`
+	DeviceId NullableString `json:"deviceId,omitempty"`
+	DeviceName NullableString `json:"deviceName,omitempty"`
 	Id string `json:"id"`
 	Kind *string `json:"kind,omitempty"`
+	LiveRun NullableProjectBoardCyclesInnerLiveRun `json:"liveRun,omitempty"`
+	LocalActivity NullableString `json:"localActivity,omitempty"`
+	LocalActivityAt NullableString `json:"localActivityAt,omitempty"`
 	Role NullableString `json:"role"`
 	Stage string `json:"stage"`
 	Status string `json:"status"`
@@ -83,6 +89,48 @@ func (o *ProjectBoardCyclesInner) SetActiveRun(v ProjectBoardCyclesInnerActiveRu
 	o.ActiveRun.Set(&v)
 }
 
+// GetCoder returns the Coder field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ProjectBoardCyclesInner) GetCoder() string {
+	if o == nil || IsNil(o.Coder.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Coder.Get()
+}
+
+// GetCoderOk returns a tuple with the Coder field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProjectBoardCyclesInner) GetCoderOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Coder.Get(), o.Coder.IsSet()
+}
+
+// HasCoder returns a boolean if a field has been set.
+func (o *ProjectBoardCyclesInner) HasCoder() bool {
+	if o != nil && o.Coder.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCoder gets a reference to the given NullableString and assigns it to the Coder field.
+func (o *ProjectBoardCyclesInner) SetCoder(v string) {
+	o.Coder.Set(&v)
+}
+// SetCoderNil sets the value for Coder to be an explicit nil
+func (o *ProjectBoardCyclesInner) SetCoderNil() {
+	o.Coder.Set(nil)
+}
+
+// UnsetCoder ensures that no value is present for Coder, not even an explicit nil
+func (o *ProjectBoardCyclesInner) UnsetCoder() {
+	o.Coder.Unset()
+}
+
 // GetDependsOn returns the DependsOn field value
 func (o *ProjectBoardCyclesInner) GetDependsOn() []string {
 	if o == nil {
@@ -105,6 +153,90 @@ func (o *ProjectBoardCyclesInner) GetDependsOnOk() ([]string, bool) {
 // SetDependsOn sets field value
 func (o *ProjectBoardCyclesInner) SetDependsOn(v []string) {
 	o.DependsOn = v
+}
+
+// GetDeviceId returns the DeviceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ProjectBoardCyclesInner) GetDeviceId() string {
+	if o == nil || IsNil(o.DeviceId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DeviceId.Get()
+}
+
+// GetDeviceIdOk returns a tuple with the DeviceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProjectBoardCyclesInner) GetDeviceIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DeviceId.Get(), o.DeviceId.IsSet()
+}
+
+// HasDeviceId returns a boolean if a field has been set.
+func (o *ProjectBoardCyclesInner) HasDeviceId() bool {
+	if o != nil && o.DeviceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceId gets a reference to the given NullableString and assigns it to the DeviceId field.
+func (o *ProjectBoardCyclesInner) SetDeviceId(v string) {
+	o.DeviceId.Set(&v)
+}
+// SetDeviceIdNil sets the value for DeviceId to be an explicit nil
+func (o *ProjectBoardCyclesInner) SetDeviceIdNil() {
+	o.DeviceId.Set(nil)
+}
+
+// UnsetDeviceId ensures that no value is present for DeviceId, not even an explicit nil
+func (o *ProjectBoardCyclesInner) UnsetDeviceId() {
+	o.DeviceId.Unset()
+}
+
+// GetDeviceName returns the DeviceName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ProjectBoardCyclesInner) GetDeviceName() string {
+	if o == nil || IsNil(o.DeviceName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DeviceName.Get()
+}
+
+// GetDeviceNameOk returns a tuple with the DeviceName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProjectBoardCyclesInner) GetDeviceNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DeviceName.Get(), o.DeviceName.IsSet()
+}
+
+// HasDeviceName returns a boolean if a field has been set.
+func (o *ProjectBoardCyclesInner) HasDeviceName() bool {
+	if o != nil && o.DeviceName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceName gets a reference to the given NullableString and assigns it to the DeviceName field.
+func (o *ProjectBoardCyclesInner) SetDeviceName(v string) {
+	o.DeviceName.Set(&v)
+}
+// SetDeviceNameNil sets the value for DeviceName to be an explicit nil
+func (o *ProjectBoardCyclesInner) SetDeviceNameNil() {
+	o.DeviceName.Set(nil)
+}
+
+// UnsetDeviceName ensures that no value is present for DeviceName, not even an explicit nil
+func (o *ProjectBoardCyclesInner) UnsetDeviceName() {
+	o.DeviceName.Unset()
 }
 
 // GetId returns the Id field value
@@ -161,6 +293,132 @@ func (o *ProjectBoardCyclesInner) HasKind() bool {
 // SetKind gets a reference to the given string and assigns it to the Kind field.
 func (o *ProjectBoardCyclesInner) SetKind(v string) {
 	o.Kind = &v
+}
+
+// GetLiveRun returns the LiveRun field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ProjectBoardCyclesInner) GetLiveRun() ProjectBoardCyclesInnerLiveRun {
+	if o == nil || IsNil(o.LiveRun.Get()) {
+		var ret ProjectBoardCyclesInnerLiveRun
+		return ret
+	}
+	return *o.LiveRun.Get()
+}
+
+// GetLiveRunOk returns a tuple with the LiveRun field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProjectBoardCyclesInner) GetLiveRunOk() (*ProjectBoardCyclesInnerLiveRun, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LiveRun.Get(), o.LiveRun.IsSet()
+}
+
+// HasLiveRun returns a boolean if a field has been set.
+func (o *ProjectBoardCyclesInner) HasLiveRun() bool {
+	if o != nil && o.LiveRun.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLiveRun gets a reference to the given NullableProjectBoardCyclesInnerLiveRun and assigns it to the LiveRun field.
+func (o *ProjectBoardCyclesInner) SetLiveRun(v ProjectBoardCyclesInnerLiveRun) {
+	o.LiveRun.Set(&v)
+}
+// SetLiveRunNil sets the value for LiveRun to be an explicit nil
+func (o *ProjectBoardCyclesInner) SetLiveRunNil() {
+	o.LiveRun.Set(nil)
+}
+
+// UnsetLiveRun ensures that no value is present for LiveRun, not even an explicit nil
+func (o *ProjectBoardCyclesInner) UnsetLiveRun() {
+	o.LiveRun.Unset()
+}
+
+// GetLocalActivity returns the LocalActivity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ProjectBoardCyclesInner) GetLocalActivity() string {
+	if o == nil || IsNil(o.LocalActivity.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LocalActivity.Get()
+}
+
+// GetLocalActivityOk returns a tuple with the LocalActivity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProjectBoardCyclesInner) GetLocalActivityOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocalActivity.Get(), o.LocalActivity.IsSet()
+}
+
+// HasLocalActivity returns a boolean if a field has been set.
+func (o *ProjectBoardCyclesInner) HasLocalActivity() bool {
+	if o != nil && o.LocalActivity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocalActivity gets a reference to the given NullableString and assigns it to the LocalActivity field.
+func (o *ProjectBoardCyclesInner) SetLocalActivity(v string) {
+	o.LocalActivity.Set(&v)
+}
+// SetLocalActivityNil sets the value for LocalActivity to be an explicit nil
+func (o *ProjectBoardCyclesInner) SetLocalActivityNil() {
+	o.LocalActivity.Set(nil)
+}
+
+// UnsetLocalActivity ensures that no value is present for LocalActivity, not even an explicit nil
+func (o *ProjectBoardCyclesInner) UnsetLocalActivity() {
+	o.LocalActivity.Unset()
+}
+
+// GetLocalActivityAt returns the LocalActivityAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ProjectBoardCyclesInner) GetLocalActivityAt() string {
+	if o == nil || IsNil(o.LocalActivityAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LocalActivityAt.Get()
+}
+
+// GetLocalActivityAtOk returns a tuple with the LocalActivityAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProjectBoardCyclesInner) GetLocalActivityAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocalActivityAt.Get(), o.LocalActivityAt.IsSet()
+}
+
+// HasLocalActivityAt returns a boolean if a field has been set.
+func (o *ProjectBoardCyclesInner) HasLocalActivityAt() bool {
+	if o != nil && o.LocalActivityAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLocalActivityAt gets a reference to the given NullableString and assigns it to the LocalActivityAt field.
+func (o *ProjectBoardCyclesInner) SetLocalActivityAt(v string) {
+	o.LocalActivityAt.Set(&v)
+}
+// SetLocalActivityAtNil sets the value for LocalActivityAt to be an explicit nil
+func (o *ProjectBoardCyclesInner) SetLocalActivityAtNil() {
+	o.LocalActivityAt.Set(nil)
+}
+
+// UnsetLocalActivityAt ensures that no value is present for LocalActivityAt, not even an explicit nil
+func (o *ProjectBoardCyclesInner) UnsetLocalActivityAt() {
+	o.LocalActivityAt.Unset()
 }
 
 // GetRole returns the Role field value
@@ -272,10 +530,28 @@ func (o ProjectBoardCyclesInner) MarshalJSON() ([]byte, error) {
 func (o ProjectBoardCyclesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["activeRun"] = o.ActiveRun.Get()
+	if o.Coder.IsSet() {
+		toSerialize["coder"] = o.Coder.Get()
+	}
 	toSerialize["dependsOn"] = o.DependsOn
+	if o.DeviceId.IsSet() {
+		toSerialize["deviceId"] = o.DeviceId.Get()
+	}
+	if o.DeviceName.IsSet() {
+		toSerialize["deviceName"] = o.DeviceName.Get()
+	}
 	toSerialize["id"] = o.Id
 	if !IsNil(o.Kind) {
 		toSerialize["kind"] = o.Kind
+	}
+	if o.LiveRun.IsSet() {
+		toSerialize["liveRun"] = o.LiveRun.Get()
+	}
+	if o.LocalActivity.IsSet() {
+		toSerialize["localActivity"] = o.LocalActivity.Get()
+	}
+	if o.LocalActivityAt.IsSet() {
+		toSerialize["localActivityAt"] = o.LocalActivityAt.Get()
 	}
 	toSerialize["role"] = o.Role.Get()
 	toSerialize["stage"] = o.Stage
@@ -331,9 +607,15 @@ func (o *ProjectBoardCyclesInner) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "activeRun")
+		delete(additionalProperties, "coder")
 		delete(additionalProperties, "dependsOn")
+		delete(additionalProperties, "deviceId")
+		delete(additionalProperties, "deviceName")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "kind")
+		delete(additionalProperties, "liveRun")
+		delete(additionalProperties, "localActivity")
+		delete(additionalProperties, "localActivityAt")
 		delete(additionalProperties, "role")
 		delete(additionalProperties, "stage")
 		delete(additionalProperties, "status")

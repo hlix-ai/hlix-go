@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BookingUrl** | **NullableString** |  |
-**CountrySendingOverrides** | [**map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue**](CreateGrowthPlaySendingScheduleCountryOverridesValue.md) |  |
+**CountrySendingOverrides** | [**map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue**](ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue.md) |  |
 **FollowUpDays** | **[]int32** |  |
 **MailboxDailyMax** | **NullableInt32** |  |
 **MonthlyCapMicros** | **NullableInt64** |  |
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewGrowthSettingsStateSettings
 
-`func NewGrowthSettingsStateSettings(bookingUrl NullableString, countrySendingOverrides map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue, followUpDays []int32, mailboxDailyMax NullableInt32, monthlyCapMicros NullableInt64, sendDays []int32, sendEndHour int32, sendStartHour int32, stopOnReply bool, timeZone NullableString, ) *GrowthSettingsStateSettings`
+`func NewGrowthSettingsStateSettings(bookingUrl NullableString, countrySendingOverrides map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue, followUpDays []int32, mailboxDailyMax NullableInt32, monthlyCapMicros NullableInt64, sendDays []int32, sendEndHour int32, sendStartHour int32, stopOnReply bool, timeZone NullableString, ) *GrowthSettingsStateSettings`
 
 NewGrowthSettingsStateSettings instantiates a new GrowthSettingsStateSettings object
 This constructor sets required properties and applies declared defaults.
@@ -64,20 +64,20 @@ SetBookingUrl sets BookingUrl field to given value.
 UnsetBookingUrl ensures that no value is present for BookingUrl, not even an explicit nil
 ### GetCountrySendingOverrides
 
-`func (o *GrowthSettingsStateSettings) GetCountrySendingOverrides() map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue`
+`func (o *GrowthSettingsStateSettings) GetCountrySendingOverrides() map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue`
 
 GetCountrySendingOverrides returns the CountrySendingOverrides field if non-nil, zero value otherwise.
 
 ### GetCountrySendingOverridesOk
 
-`func (o *GrowthSettingsStateSettings) GetCountrySendingOverridesOk() (*map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue, bool)`
+`func (o *GrowthSettingsStateSettings) GetCountrySendingOverridesOk() (*map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue, bool)`
 
 GetCountrySendingOverridesOk returns a tuple with the CountrySendingOverrides field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCountrySendingOverrides
 
-`func (o *GrowthSettingsStateSettings) SetCountrySendingOverrides(v map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue)`
+`func (o *GrowthSettingsStateSettings) SetCountrySendingOverrides(v map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue)`
 
 SetCountrySendingOverrides sets CountrySendingOverrides field to given value.
 

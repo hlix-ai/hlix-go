@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -25,6 +25,8 @@ type GenerateImages struct {
 	ProjectId *string `json:"projectId,omitempty"`
 	Prompt string `json:"prompt"`
 	Resolution *string `json:"resolution,omitempty"`
+	// A short plain label for what this is, a few words, for example \"Athan audio\". Pass the same `topic` on every call that makes another version of the same thing (another voice, another model, another wording): they are kept together as versions of one request. Omit it for a one-off.
+	Topic *string `json:"topic,omitempty"`
 	UseWorkspaceBrand *bool `json:"useWorkspaceBrand,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -201,6 +203,38 @@ func (o *GenerateImages) SetResolution(v string) {
 	o.Resolution = &v
 }
 
+// GetTopic returns the Topic field value if set, zero value otherwise.
+func (o *GenerateImages) GetTopic() string {
+	if o == nil || IsNil(o.Topic) {
+		var ret string
+		return ret
+	}
+	return *o.Topic
+}
+
+// GetTopicOk returns a tuple with the Topic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateImages) GetTopicOk() (*string, bool) {
+	if o == nil || IsNil(o.Topic) {
+		return nil, false
+	}
+	return o.Topic, true
+}
+
+// HasTopic returns a boolean if a field has been set.
+func (o *GenerateImages) HasTopic() bool {
+	if o != nil && !IsNil(o.Topic) {
+		return true
+	}
+
+	return false
+}
+
+// SetTopic gets a reference to the given string and assigns it to the Topic field.
+func (o *GenerateImages) SetTopic(v string) {
+	o.Topic = &v
+}
+
 // GetUseWorkspaceBrand returns the UseWorkspaceBrand field value if set, zero value otherwise.
 func (o *GenerateImages) GetUseWorkspaceBrand() bool {
 	if o == nil || IsNil(o.UseWorkspaceBrand) {
@@ -256,6 +290,9 @@ func (o GenerateImages) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Resolution) {
 		toSerialize["resolution"] = o.Resolution
 	}
+	if !IsNil(o.Topic) {
+		toSerialize["topic"] = o.Topic
+	}
 	if !IsNil(o.UseWorkspaceBrand) {
 		toSerialize["useWorkspaceBrand"] = o.UseWorkspaceBrand
 	}
@@ -307,6 +344,7 @@ func (o *GenerateImages) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "prompt")
 		delete(additionalProperties, "resolution")
+		delete(additionalProperties, "topic")
 		delete(additionalProperties, "useWorkspaceBrand")
 		o.AdditionalProperties = additionalProperties
 	}

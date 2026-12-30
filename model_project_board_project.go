@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,7 +21,10 @@ var _ MappedNullable = &ProjectBoardProject{}
 // ProjectBoardProject struct for ProjectBoardProject
 type ProjectBoardProject struct {
 	Attention []AgencyOverviewReportAttentionInnerAttentionItem `json:"attention"`
+	AutopilotName *string `json:"autopilotName,omitempty"`
+	CampaignsLive *bool `json:"campaignsLive,omitempty"`
 	Id string `json:"id"`
+	MayStop bool `json:"mayStop"`
 	Name string `json:"name"`
 	PauseReason NullableString `json:"pauseReason"`
 	Status string `json:"status"`
@@ -35,10 +38,11 @@ type _ProjectBoardProject ProjectBoardProject
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewProjectBoardProject(attention []AgencyOverviewReportAttentionInnerAttentionItem, id string, name string, pauseReason NullableString, status string, stopState string) *ProjectBoardProject {
+func NewProjectBoardProject(attention []AgencyOverviewReportAttentionInnerAttentionItem, id string, mayStop bool, name string, pauseReason NullableString, status string, stopState string) *ProjectBoardProject {
 	this := ProjectBoardProject{}
 	this.Attention = attention
 	this.Id = id
+	this.MayStop = mayStop
 	this.Name = name
 	this.PauseReason = pauseReason
 	this.Status = status
@@ -78,6 +82,70 @@ func (o *ProjectBoardProject) SetAttention(v []AgencyOverviewReportAttentionInne
 	o.Attention = v
 }
 
+// GetAutopilotName returns the AutopilotName field value if set, zero value otherwise.
+func (o *ProjectBoardProject) GetAutopilotName() string {
+	if o == nil || IsNil(o.AutopilotName) {
+		var ret string
+		return ret
+	}
+	return *o.AutopilotName
+}
+
+// GetAutopilotNameOk returns a tuple with the AutopilotName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProjectBoardProject) GetAutopilotNameOk() (*string, bool) {
+	if o == nil || IsNil(o.AutopilotName) {
+		return nil, false
+	}
+	return o.AutopilotName, true
+}
+
+// HasAutopilotName returns a boolean if a field has been set.
+func (o *ProjectBoardProject) HasAutopilotName() bool {
+	if o != nil && !IsNil(o.AutopilotName) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutopilotName gets a reference to the given string and assigns it to the AutopilotName field.
+func (o *ProjectBoardProject) SetAutopilotName(v string) {
+	o.AutopilotName = &v
+}
+
+// GetCampaignsLive returns the CampaignsLive field value if set, zero value otherwise.
+func (o *ProjectBoardProject) GetCampaignsLive() bool {
+	if o == nil || IsNil(o.CampaignsLive) {
+		var ret bool
+		return ret
+	}
+	return *o.CampaignsLive
+}
+
+// GetCampaignsLiveOk returns a tuple with the CampaignsLive field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProjectBoardProject) GetCampaignsLiveOk() (*bool, bool) {
+	if o == nil || IsNil(o.CampaignsLive) {
+		return nil, false
+	}
+	return o.CampaignsLive, true
+}
+
+// HasCampaignsLive returns a boolean if a field has been set.
+func (o *ProjectBoardProject) HasCampaignsLive() bool {
+	if o != nil && !IsNil(o.CampaignsLive) {
+		return true
+	}
+
+	return false
+}
+
+// SetCampaignsLive gets a reference to the given bool and assigns it to the CampaignsLive field.
+func (o *ProjectBoardProject) SetCampaignsLive(v bool) {
+	o.CampaignsLive = &v
+}
+
 // GetId returns the Id field value
 func (o *ProjectBoardProject) GetId() string {
 	if o == nil {
@@ -100,6 +168,30 @@ func (o *ProjectBoardProject) GetIdOk() (*string, bool) {
 // SetId sets field value
 func (o *ProjectBoardProject) SetId(v string) {
 	o.Id = v
+}
+
+// GetMayStop returns the MayStop field value
+func (o *ProjectBoardProject) GetMayStop() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.MayStop
+}
+
+// GetMayStopOk returns a tuple with the MayStop field value
+// and a boolean to check if the value has been set.
+func (o *ProjectBoardProject) GetMayStopOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.MayStop, true
+}
+
+// SetMayStop sets field value
+func (o *ProjectBoardProject) SetMayStop(v bool) {
+	o.MayStop = v
 }
 
 // GetName returns the Name field value
@@ -211,7 +303,14 @@ func (o ProjectBoardProject) MarshalJSON() ([]byte, error) {
 func (o ProjectBoardProject) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["attention"] = o.Attention
+	if !IsNil(o.AutopilotName) {
+		toSerialize["autopilotName"] = o.AutopilotName
+	}
+	if !IsNil(o.CampaignsLive) {
+		toSerialize["campaignsLive"] = o.CampaignsLive
+	}
 	toSerialize["id"] = o.Id
+	toSerialize["mayStop"] = o.MayStop
 	toSerialize["name"] = o.Name
 	toSerialize["pauseReason"] = o.PauseReason.Get()
 	toSerialize["status"] = o.Status
@@ -231,6 +330,7 @@ func (o *ProjectBoardProject) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"attention",
 		"id",
+		"mayStop",
 		"name",
 		"pauseReason",
 		"status",
@@ -265,7 +365,10 @@ func (o *ProjectBoardProject) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "attention")
+		delete(additionalProperties, "autopilotName")
+		delete(additionalProperties, "campaignsLive")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "mayStop")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "pauseReason")
 		delete(additionalProperties, "status")

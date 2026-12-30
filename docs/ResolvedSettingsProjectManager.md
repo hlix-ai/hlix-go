@@ -6,13 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Effort** | **NullableString** |  |
 **Model** | **NullableString** |  |
+**ModelUnavailable** | **bool** |  |
 **Source** | [**ResolvedSettingsProjectManagerSource**](ResolvedSettingsProjectManagerSource.md) |  |
 
 ## Methods
 
 ### NewResolvedSettingsProjectManager
 
-`func NewResolvedSettingsProjectManager(effort NullableString, model NullableString, source ResolvedSettingsProjectManagerSource, ) *ResolvedSettingsProjectManager`
+`func NewResolvedSettingsProjectManager(effort NullableString, model NullableString, modelUnavailable bool, source ResolvedSettingsProjectManagerSource, ) *ResolvedSettingsProjectManager`
 
 NewResolvedSettingsProjectManager instantiates a new ResolvedSettingsProjectManager object
 This constructor sets required properties and applies declared defaults.
@@ -85,6 +86,26 @@ SetModel sets Model field to given value.
 `func (o *ResolvedSettingsProjectManager) UnsetModel()`
 
 UnsetModel ensures that no value is present for Model, not even an explicit nil
+### GetModelUnavailable
+
+`func (o *ResolvedSettingsProjectManager) GetModelUnavailable() bool`
+
+GetModelUnavailable returns the ModelUnavailable field if non-nil, zero value otherwise.
+
+### GetModelUnavailableOk
+
+`func (o *ResolvedSettingsProjectManager) GetModelUnavailableOk() (*bool, bool)`
+
+GetModelUnavailableOk returns a tuple with the ModelUnavailable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModelUnavailable
+
+`func (o *ResolvedSettingsProjectManager) SetModelUnavailable(v bool)`
+
+SetModelUnavailable sets ModelUnavailable field to given value.
+
+
 ### GetSource
 
 `func (o *ResolvedSettingsProjectManager) GetSource() ResolvedSettingsProjectManagerSource`

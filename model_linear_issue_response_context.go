@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -28,7 +28,7 @@ type LinearIssueResponseContext struct {
 	Description string `json:"description"`
 	Id string `json:"id"`
 	Identifier string `json:"identifier"`
-	Labels []HlixCodeModelsModelsInner `json:"labels"`
+	Labels []ClockifyWorkspacesResponseWorkspacesInner `json:"labels"`
 	Parent NullableLinearIssueResponseContextParent `json:"parent"`
 	Priority string `json:"priority"`
 	Project NullableLinearIssueResponseContextProject `json:"project"`
@@ -46,7 +46,7 @@ type _LinearIssueResponseContext LinearIssueResponseContext
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLinearIssueResponseContext(archived bool, assignee NullableString, attachments []LinearIssueResponseContextAttachmentsInner, children []LinearIssueResponseContextChildrenInner, comments []LinearIssueResponseContextCommentsInner, description string, id string, identifier string, labels []HlixCodeModelsModelsInner, parent NullableLinearIssueResponseContextParent, priority string, project NullableLinearIssueResponseContextProject, state LinearIssueResponseContextState, team LinearCatalogResponseTeamsInner, title string, updatedAt string, url string) *LinearIssueResponseContext {
+func NewLinearIssueResponseContext(archived bool, assignee NullableString, attachments []LinearIssueResponseContextAttachmentsInner, children []LinearIssueResponseContextChildrenInner, comments []LinearIssueResponseContextCommentsInner, description string, id string, identifier string, labels []ClockifyWorkspacesResponseWorkspacesInner, parent NullableLinearIssueResponseContextParent, priority string, project NullableLinearIssueResponseContextProject, state LinearIssueResponseContextState, team LinearCatalogResponseTeamsInner, title string, updatedAt string, url string) *LinearIssueResponseContext {
 	this := LinearIssueResponseContext{}
 	this.Archived = archived
 	this.Assignee = assignee
@@ -271,9 +271,9 @@ func (o *LinearIssueResponseContext) SetIdentifier(v string) {
 }
 
 // GetLabels returns the Labels field value
-func (o *LinearIssueResponseContext) GetLabels() []HlixCodeModelsModelsInner {
+func (o *LinearIssueResponseContext) GetLabels() []ClockifyWorkspacesResponseWorkspacesInner {
 	if o == nil {
-		var ret []HlixCodeModelsModelsInner
+		var ret []ClockifyWorkspacesResponseWorkspacesInner
 		return ret
 	}
 
@@ -282,7 +282,7 @@ func (o *LinearIssueResponseContext) GetLabels() []HlixCodeModelsModelsInner {
 
 // GetLabelsOk returns a tuple with the Labels field value
 // and a boolean to check if the value has been set.
-func (o *LinearIssueResponseContext) GetLabelsOk() ([]HlixCodeModelsModelsInner, bool) {
+func (o *LinearIssueResponseContext) GetLabelsOk() ([]ClockifyWorkspacesResponseWorkspacesInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -290,7 +290,7 @@ func (o *LinearIssueResponseContext) GetLabelsOk() ([]HlixCodeModelsModelsInner,
 }
 
 // SetLabels sets field value
-func (o *LinearIssueResponseContext) SetLabels(v []HlixCodeModelsModelsInner) {
+func (o *LinearIssueResponseContext) SetLabels(v []ClockifyWorkspacesResponseWorkspacesInner) {
 	o.Labels = v
 }
 

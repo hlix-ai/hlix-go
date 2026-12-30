@@ -5,16 +5,18 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Attachments** | Pointer to [**[]AnalyzeMediaSourceAnyOf1**](AnalyzeMediaSourceAnyOf1.md) |  | [optional]
+**ClusterId** | Pointer to **string** | The cluster this work runs under: a &#x60;clusterId&#x60; of the project&#39;s clusters that delivers cycles. Without it hlix picks one. | [optional]
 **Description** | **string** |  |
-**ProjectId** | **string** |  |
+**ProjectId** | Pointer to **string** |  | [optional]
 **TargetBranch** | Pointer to **string** |  | [optional]
+**TaskConfig** | Pointer to [**CreateCycleTaskConfig**](CreateCycleTaskConfig.md) |  | [optional]
 **Title** | **string** |  |
 
 ## Methods
 
 ### NewCreateCycle
 
-`func NewCreateCycle(description string, projectId string, title string, ) *CreateCycle`
+`func NewCreateCycle(description string, title string, ) *CreateCycle`
 
 NewCreateCycle instantiates a new CreateCycle object
 This constructor sets required properties and applies declared defaults.
@@ -51,6 +53,31 @@ SetAttachments sets Attachments field to given value.
 `func (o *CreateCycle) HasAttachments() bool`
 
 HasAttachments returns a boolean if a field has been set.
+
+### GetClusterId
+
+`func (o *CreateCycle) GetClusterId() string`
+
+GetClusterId returns the ClusterId field if non-nil, zero value otherwise.
+
+### GetClusterIdOk
+
+`func (o *CreateCycle) GetClusterIdOk() (*string, bool)`
+
+GetClusterIdOk returns a tuple with the ClusterId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterId
+
+`func (o *CreateCycle) SetClusterId(v string)`
+
+SetClusterId sets ClusterId field to given value.
+
+### HasClusterId
+
+`func (o *CreateCycle) HasClusterId() bool`
+
+HasClusterId returns a boolean if a field has been set.
 
 ### GetDescription
 
@@ -91,6 +118,11 @@ and a boolean to check if the value has been set.
 
 SetProjectId sets ProjectId field to given value.
 
+### HasProjectId
+
+`func (o *CreateCycle) HasProjectId() bool`
+
+HasProjectId returns a boolean if a field has been set.
 
 ### GetTargetBranch
 
@@ -116,6 +148,31 @@ SetTargetBranch sets TargetBranch field to given value.
 `func (o *CreateCycle) HasTargetBranch() bool`
 
 HasTargetBranch returns a boolean if a field has been set.
+
+### GetTaskConfig
+
+`func (o *CreateCycle) GetTaskConfig() CreateCycleTaskConfig`
+
+GetTaskConfig returns the TaskConfig field if non-nil, zero value otherwise.
+
+### GetTaskConfigOk
+
+`func (o *CreateCycle) GetTaskConfigOk() (*CreateCycleTaskConfig, bool)`
+
+GetTaskConfigOk returns a tuple with the TaskConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTaskConfig
+
+`func (o *CreateCycle) SetTaskConfig(v CreateCycleTaskConfig)`
+
+SetTaskConfig sets TaskConfig field to given value.
+
+### HasTaskConfig
+
+`func (o *CreateCycle) HasTaskConfig() bool`
+
+HasTaskConfig returns a boolean if a field has been set.
 
 ### GetTitle
 

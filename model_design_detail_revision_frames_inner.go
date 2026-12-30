@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,6 +20,7 @@ var _ MappedNullable = &DesignDetailRevisionFramesInner{}
 
 // DesignDetailRevisionFramesInner struct for DesignDetailRevisionFramesInner
 type DesignDetailRevisionFramesInner struct {
+	Direction *string `json:"direction,omitempty"`
 	Height int32 `json:"height"`
 	Id string `json:"id" validate:"regexp=^[\\\\w-]+$"`
 	Name string `json:"name"`
@@ -51,6 +52,38 @@ func NewDesignDetailRevisionFramesInner(height int32, id string, name string, ro
 func NewDesignDetailRevisionFramesInnerWithDefaults() *DesignDetailRevisionFramesInner {
 	this := DesignDetailRevisionFramesInner{}
 	return &this
+}
+
+// GetDirection returns the Direction field value if set, zero value otherwise.
+func (o *DesignDetailRevisionFramesInner) GetDirection() string {
+	if o == nil || IsNil(o.Direction) {
+		var ret string
+		return ret
+	}
+	return *o.Direction
+}
+
+// GetDirectionOk returns a tuple with the Direction field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DesignDetailRevisionFramesInner) GetDirectionOk() (*string, bool) {
+	if o == nil || IsNil(o.Direction) {
+		return nil, false
+	}
+	return o.Direction, true
+}
+
+// HasDirection returns a boolean if a field has been set.
+func (o *DesignDetailRevisionFramesInner) HasDirection() bool {
+	if o != nil && !IsNil(o.Direction) {
+		return true
+	}
+
+	return false
+}
+
+// SetDirection gets a reference to the given string and assigns it to the Direction field.
+func (o *DesignDetailRevisionFramesInner) SetDirection(v string) {
+	o.Direction = &v
 }
 
 // GetHeight returns the Height field value
@@ -215,6 +248,9 @@ func (o DesignDetailRevisionFramesInner) MarshalJSON() ([]byte, error) {
 
 func (o DesignDetailRevisionFramesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Direction) {
+		toSerialize["direction"] = o.Direction
+	}
 	toSerialize["height"] = o.Height
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
@@ -270,6 +306,7 @@ func (o *DesignDetailRevisionFramesInner) UnmarshalJSON(data []byte) (err error)
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "direction")
 		delete(additionalProperties, "height")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "name")

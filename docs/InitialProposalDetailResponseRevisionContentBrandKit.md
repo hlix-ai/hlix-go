@@ -4,7 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ClientReports** | Pointer to [**InitialProposalDetailResponseRevisionContentBrandKitClientReports**](InitialProposalDetailResponseRevisionContentBrandKitClientReports.md) |  | [optional]
 **Colors** | [**InitialProposalDetailResponseRevisionContentBrandKitColors**](InitialProposalDetailResponseRevisionContentBrandKitColors.md) |  |
+**Dark** | Pointer to [**InitialProposalDetailResponseRevisionContentBrandKitDark**](InitialProposalDetailResponseRevisionContentBrandKitDark.md) |  | [optional]
 **Description** | **NullableString** |  |
 **ExtractedAt** | **NullableTime** |  |
 **HeaderMode** | Pointer to **string** |  | [optional]
@@ -37,6 +39,31 @@ Its arguments change when the model's required properties change.
 NewInitialProposalDetailResponseRevisionContentBrandKitWithDefaults instantiates a new InitialProposalDetailResponseRevisionContentBrandKit object
 This constructor applies declared defaults. It does not ensure required properties are set.
 
+### GetClientReports
+
+`func (o *InitialProposalDetailResponseRevisionContentBrandKit) GetClientReports() InitialProposalDetailResponseRevisionContentBrandKitClientReports`
+
+GetClientReports returns the ClientReports field if non-nil, zero value otherwise.
+
+### GetClientReportsOk
+
+`func (o *InitialProposalDetailResponseRevisionContentBrandKit) GetClientReportsOk() (*InitialProposalDetailResponseRevisionContentBrandKitClientReports, bool)`
+
+GetClientReportsOk returns a tuple with the ClientReports field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClientReports
+
+`func (o *InitialProposalDetailResponseRevisionContentBrandKit) SetClientReports(v InitialProposalDetailResponseRevisionContentBrandKitClientReports)`
+
+SetClientReports sets ClientReports field to given value.
+
+### HasClientReports
+
+`func (o *InitialProposalDetailResponseRevisionContentBrandKit) HasClientReports() bool`
+
+HasClientReports returns a boolean if a field has been set.
+
 ### GetColors
 
 `func (o *InitialProposalDetailResponseRevisionContentBrandKit) GetColors() InitialProposalDetailResponseRevisionContentBrandKitColors`
@@ -56,6 +83,31 @@ and a boolean to check if the value has been set.
 
 SetColors sets Colors field to given value.
 
+
+### GetDark
+
+`func (o *InitialProposalDetailResponseRevisionContentBrandKit) GetDark() InitialProposalDetailResponseRevisionContentBrandKitDark`
+
+GetDark returns the Dark field if non-nil, zero value otherwise.
+
+### GetDarkOk
+
+`func (o *InitialProposalDetailResponseRevisionContentBrandKit) GetDarkOk() (*InitialProposalDetailResponseRevisionContentBrandKitDark, bool)`
+
+GetDarkOk returns a tuple with the Dark field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDark
+
+`func (o *InitialProposalDetailResponseRevisionContentBrandKit) SetDark(v InitialProposalDetailResponseRevisionContentBrandKitDark)`
+
+SetDark sets Dark field to given value.
+
+### HasDark
+
+`func (o *InitialProposalDetailResponseRevisionContentBrandKit) HasDark() bool`
+
+HasDark returns a boolean if a field has been set.
 
 ### GetDescription
 

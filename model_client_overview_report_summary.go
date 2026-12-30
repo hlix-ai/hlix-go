@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,8 +23,10 @@ type ClientOverviewReportSummary struct {
 	AwaitingYourDecision int32 `json:"awaitingYourDecision"`
 	OutstandingInvoices int32 `json:"outstandingInvoices"`
 	OverdueInvoices int32 `json:"overdueInvoices"`
+	PlansApproved int32 `json:"plansApproved"`
 	ProjectCount int32 `json:"projectCount"`
 	PublishedDeliverables int32 `json:"publishedDeliverables"`
+	Requests int32 `json:"requests"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -34,13 +36,15 @@ type _ClientOverviewReportSummary ClientOverviewReportSummary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewClientOverviewReportSummary(awaitingYourDecision int32, outstandingInvoices int32, overdueInvoices int32, projectCount int32, publishedDeliverables int32) *ClientOverviewReportSummary {
+func NewClientOverviewReportSummary(awaitingYourDecision int32, outstandingInvoices int32, overdueInvoices int32, plansApproved int32, projectCount int32, publishedDeliverables int32, requests int32) *ClientOverviewReportSummary {
 	this := ClientOverviewReportSummary{}
 	this.AwaitingYourDecision = awaitingYourDecision
 	this.OutstandingInvoices = outstandingInvoices
 	this.OverdueInvoices = overdueInvoices
+	this.PlansApproved = plansApproved
 	this.ProjectCount = projectCount
 	this.PublishedDeliverables = publishedDeliverables
+	this.Requests = requests
 	return &this
 }
 
@@ -124,6 +128,30 @@ func (o *ClientOverviewReportSummary) SetOverdueInvoices(v int32) {
 	o.OverdueInvoices = v
 }
 
+// GetPlansApproved returns the PlansApproved field value
+func (o *ClientOverviewReportSummary) GetPlansApproved() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.PlansApproved
+}
+
+// GetPlansApprovedOk returns a tuple with the PlansApproved field value
+// and a boolean to check if the value has been set.
+func (o *ClientOverviewReportSummary) GetPlansApprovedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.PlansApproved, true
+}
+
+// SetPlansApproved sets field value
+func (o *ClientOverviewReportSummary) SetPlansApproved(v int32) {
+	o.PlansApproved = v
+}
+
 // GetProjectCount returns the ProjectCount field value
 func (o *ClientOverviewReportSummary) GetProjectCount() int32 {
 	if o == nil {
@@ -172,6 +200,30 @@ func (o *ClientOverviewReportSummary) SetPublishedDeliverables(v int32) {
 	o.PublishedDeliverables = v
 }
 
+// GetRequests returns the Requests field value
+func (o *ClientOverviewReportSummary) GetRequests() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Requests
+}
+
+// GetRequestsOk returns a tuple with the Requests field value
+// and a boolean to check if the value has been set.
+func (o *ClientOverviewReportSummary) GetRequestsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Requests, true
+}
+
+// SetRequests sets field value
+func (o *ClientOverviewReportSummary) SetRequests(v int32) {
+	o.Requests = v
+}
+
 func (o ClientOverviewReportSummary) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -185,8 +237,10 @@ func (o ClientOverviewReportSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize["awaitingYourDecision"] = o.AwaitingYourDecision
 	toSerialize["outstandingInvoices"] = o.OutstandingInvoices
 	toSerialize["overdueInvoices"] = o.OverdueInvoices
+	toSerialize["plansApproved"] = o.PlansApproved
 	toSerialize["projectCount"] = o.ProjectCount
 	toSerialize["publishedDeliverables"] = o.PublishedDeliverables
+	toSerialize["requests"] = o.Requests
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -203,8 +257,10 @@ func (o *ClientOverviewReportSummary) UnmarshalJSON(data []byte) (err error) {
 		"awaitingYourDecision",
 		"outstandingInvoices",
 		"overdueInvoices",
+		"plansApproved",
 		"projectCount",
 		"publishedDeliverables",
+		"requests",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -237,8 +293,10 @@ func (o *ClientOverviewReportSummary) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "awaitingYourDecision")
 		delete(additionalProperties, "outstandingInvoices")
 		delete(additionalProperties, "overdueInvoices")
+		delete(additionalProperties, "plansApproved")
 		delete(additionalProperties, "projectCount")
 		delete(additionalProperties, "publishedDeliverables")
+		delete(additionalProperties, "requests")
 		o.AdditionalProperties = additionalProperties
 	}
 

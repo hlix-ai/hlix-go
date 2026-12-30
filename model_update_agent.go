@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -19,19 +19,30 @@ var _ MappedNullable = &UpdateAgent{}
 
 // UpdateAgent struct for UpdateAgent
 type UpdateAgent struct {
+	AvatarColor NullableString `json:"avatarColor,omitempty"`
 	AvatarImageKey NullableString `json:"avatarImageKey,omitempty"`
 	AvatarKey NullableString `json:"avatarKey,omitempty"`
 	AvatarUrl NullableString `json:"avatarUrl,omitempty"`
+	BasedOnRole NullableString `json:"basedOnRole,omitempty"`
+	Capabilities *AgentCapabilities `json:"capabilities,omitempty"`
 	Coder NullableString `json:"coder,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	Duty *string `json:"duty,omitempty"`
 	Instructions NullableString `json:"instructions,omitempty"`
 	ModelOverride NullableString `json:"modelOverride,omitempty"`
 	Name *string `json:"name,omitempty"`
+	PackNames []string `json:"packNames,omitempty"`
 	ProjectId NullableString `json:"projectId,omitempty"`
 	ReviewSet *string `json:"reviewSet,omitempty"`
+	RouteAccountId NullableString `json:"routeAccountId,omitempty"`
+	RouteMode NullableString `json:"routeMode,omitempty"`
+	RouteProviderId NullableString `json:"routeProviderId,omitempty"`
 	RuntimeVersion NullableString `json:"runtimeVersion,omitempty"`
+	SkillIds []string `json:"skillIds,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UpdateAgent UpdateAgent
 
 // NewUpdateAgent instantiates a new UpdateAgent object
 // This constructor will assign default values to properties that have it defined,
@@ -48,6 +59,48 @@ func NewUpdateAgent() *UpdateAgent {
 func NewUpdateAgentWithDefaults() *UpdateAgent {
 	this := UpdateAgent{}
 	return &this
+}
+
+// GetAvatarColor returns the AvatarColor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateAgent) GetAvatarColor() string {
+	if o == nil || IsNil(o.AvatarColor.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AvatarColor.Get()
+}
+
+// GetAvatarColorOk returns a tuple with the AvatarColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateAgent) GetAvatarColorOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AvatarColor.Get(), o.AvatarColor.IsSet()
+}
+
+// HasAvatarColor returns a boolean if a field has been set.
+func (o *UpdateAgent) HasAvatarColor() bool {
+	if o != nil && o.AvatarColor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAvatarColor gets a reference to the given NullableString and assigns it to the AvatarColor field.
+func (o *UpdateAgent) SetAvatarColor(v string) {
+	o.AvatarColor.Set(&v)
+}
+// SetAvatarColorNil sets the value for AvatarColor to be an explicit nil
+func (o *UpdateAgent) SetAvatarColorNil() {
+	o.AvatarColor.Set(nil)
+}
+
+// UnsetAvatarColor ensures that no value is present for AvatarColor, not even an explicit nil
+func (o *UpdateAgent) UnsetAvatarColor() {
+	o.AvatarColor.Unset()
 }
 
 // GetAvatarImageKey returns the AvatarImageKey field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -174,6 +227,80 @@ func (o *UpdateAgent) SetAvatarUrlNil() {
 // UnsetAvatarUrl ensures that no value is present for AvatarUrl, not even an explicit nil
 func (o *UpdateAgent) UnsetAvatarUrl() {
 	o.AvatarUrl.Unset()
+}
+
+// GetBasedOnRole returns the BasedOnRole field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateAgent) GetBasedOnRole() string {
+	if o == nil || IsNil(o.BasedOnRole.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.BasedOnRole.Get()
+}
+
+// GetBasedOnRoleOk returns a tuple with the BasedOnRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateAgent) GetBasedOnRoleOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BasedOnRole.Get(), o.BasedOnRole.IsSet()
+}
+
+// HasBasedOnRole returns a boolean if a field has been set.
+func (o *UpdateAgent) HasBasedOnRole() bool {
+	if o != nil && o.BasedOnRole.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBasedOnRole gets a reference to the given NullableString and assigns it to the BasedOnRole field.
+func (o *UpdateAgent) SetBasedOnRole(v string) {
+	o.BasedOnRole.Set(&v)
+}
+// SetBasedOnRoleNil sets the value for BasedOnRole to be an explicit nil
+func (o *UpdateAgent) SetBasedOnRoleNil() {
+	o.BasedOnRole.Set(nil)
+}
+
+// UnsetBasedOnRole ensures that no value is present for BasedOnRole, not even an explicit nil
+func (o *UpdateAgent) UnsetBasedOnRole() {
+	o.BasedOnRole.Unset()
+}
+
+// GetCapabilities returns the Capabilities field value if set, zero value otherwise.
+func (o *UpdateAgent) GetCapabilities() AgentCapabilities {
+	if o == nil || IsNil(o.Capabilities) {
+		var ret AgentCapabilities
+		return ret
+	}
+	return *o.Capabilities
+}
+
+// GetCapabilitiesOk returns a tuple with the Capabilities field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateAgent) GetCapabilitiesOk() (*AgentCapabilities, bool) {
+	if o == nil || IsNil(o.Capabilities) {
+		return nil, false
+	}
+	return o.Capabilities, true
+}
+
+// HasCapabilities returns a boolean if a field has been set.
+func (o *UpdateAgent) HasCapabilities() bool {
+	if o != nil && !IsNil(o.Capabilities) {
+		return true
+	}
+
+	return false
+}
+
+// SetCapabilities gets a reference to the given AgentCapabilities and assigns it to the Capabilities field.
+func (o *UpdateAgent) SetCapabilities(v AgentCapabilities) {
+	o.Capabilities = &v
 }
 
 // GetCoder returns the Coder field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -408,6 +535,39 @@ func (o *UpdateAgent) SetName(v string) {
 	o.Name = &v
 }
 
+// GetPackNames returns the PackNames field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateAgent) GetPackNames() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.PackNames
+}
+
+// GetPackNamesOk returns a tuple with the PackNames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateAgent) GetPackNamesOk() ([]string, bool) {
+	if o == nil || IsNil(o.PackNames) {
+		return nil, false
+	}
+	return o.PackNames, true
+}
+
+// HasPackNames returns a boolean if a field has been set.
+func (o *UpdateAgent) HasPackNames() bool {
+	if o != nil && !IsNil(o.PackNames) {
+		return true
+	}
+
+	return false
+}
+
+// SetPackNames gets a reference to the given []string and assigns it to the PackNames field.
+func (o *UpdateAgent) SetPackNames(v []string) {
+	o.PackNames = v
+}
+
 // GetProjectId returns the ProjectId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *UpdateAgent) GetProjectId() string {
 	if o == nil || IsNil(o.ProjectId.Get()) {
@@ -482,6 +642,132 @@ func (o *UpdateAgent) SetReviewSet(v string) {
 	o.ReviewSet = &v
 }
 
+// GetRouteAccountId returns the RouteAccountId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateAgent) GetRouteAccountId() string {
+	if o == nil || IsNil(o.RouteAccountId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.RouteAccountId.Get()
+}
+
+// GetRouteAccountIdOk returns a tuple with the RouteAccountId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateAgent) GetRouteAccountIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RouteAccountId.Get(), o.RouteAccountId.IsSet()
+}
+
+// HasRouteAccountId returns a boolean if a field has been set.
+func (o *UpdateAgent) HasRouteAccountId() bool {
+	if o != nil && o.RouteAccountId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRouteAccountId gets a reference to the given NullableString and assigns it to the RouteAccountId field.
+func (o *UpdateAgent) SetRouteAccountId(v string) {
+	o.RouteAccountId.Set(&v)
+}
+// SetRouteAccountIdNil sets the value for RouteAccountId to be an explicit nil
+func (o *UpdateAgent) SetRouteAccountIdNil() {
+	o.RouteAccountId.Set(nil)
+}
+
+// UnsetRouteAccountId ensures that no value is present for RouteAccountId, not even an explicit nil
+func (o *UpdateAgent) UnsetRouteAccountId() {
+	o.RouteAccountId.Unset()
+}
+
+// GetRouteMode returns the RouteMode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateAgent) GetRouteMode() string {
+	if o == nil || IsNil(o.RouteMode.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.RouteMode.Get()
+}
+
+// GetRouteModeOk returns a tuple with the RouteMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateAgent) GetRouteModeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RouteMode.Get(), o.RouteMode.IsSet()
+}
+
+// HasRouteMode returns a boolean if a field has been set.
+func (o *UpdateAgent) HasRouteMode() bool {
+	if o != nil && o.RouteMode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRouteMode gets a reference to the given NullableString and assigns it to the RouteMode field.
+func (o *UpdateAgent) SetRouteMode(v string) {
+	o.RouteMode.Set(&v)
+}
+// SetRouteModeNil sets the value for RouteMode to be an explicit nil
+func (o *UpdateAgent) SetRouteModeNil() {
+	o.RouteMode.Set(nil)
+}
+
+// UnsetRouteMode ensures that no value is present for RouteMode, not even an explicit nil
+func (o *UpdateAgent) UnsetRouteMode() {
+	o.RouteMode.Unset()
+}
+
+// GetRouteProviderId returns the RouteProviderId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateAgent) GetRouteProviderId() string {
+	if o == nil || IsNil(o.RouteProviderId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.RouteProviderId.Get()
+}
+
+// GetRouteProviderIdOk returns a tuple with the RouteProviderId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateAgent) GetRouteProviderIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RouteProviderId.Get(), o.RouteProviderId.IsSet()
+}
+
+// HasRouteProviderId returns a boolean if a field has been set.
+func (o *UpdateAgent) HasRouteProviderId() bool {
+	if o != nil && o.RouteProviderId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRouteProviderId gets a reference to the given NullableString and assigns it to the RouteProviderId field.
+func (o *UpdateAgent) SetRouteProviderId(v string) {
+	o.RouteProviderId.Set(&v)
+}
+// SetRouteProviderIdNil sets the value for RouteProviderId to be an explicit nil
+func (o *UpdateAgent) SetRouteProviderIdNil() {
+	o.RouteProviderId.Set(nil)
+}
+
+// UnsetRouteProviderId ensures that no value is present for RouteProviderId, not even an explicit nil
+func (o *UpdateAgent) UnsetRouteProviderId() {
+	o.RouteProviderId.Unset()
+}
+
 // GetRuntimeVersion returns the RuntimeVersion field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *UpdateAgent) GetRuntimeVersion() string {
 	if o == nil || IsNil(o.RuntimeVersion.Get()) {
@@ -524,6 +810,39 @@ func (o *UpdateAgent) UnsetRuntimeVersion() {
 	o.RuntimeVersion.Unset()
 }
 
+// GetSkillIds returns the SkillIds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateAgent) GetSkillIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.SkillIds
+}
+
+// GetSkillIdsOk returns a tuple with the SkillIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateAgent) GetSkillIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.SkillIds) {
+		return nil, false
+	}
+	return o.SkillIds, true
+}
+
+// HasSkillIds returns a boolean if a field has been set.
+func (o *UpdateAgent) HasSkillIds() bool {
+	if o != nil && !IsNil(o.SkillIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetSkillIds gets a reference to the given []string and assigns it to the SkillIds field.
+func (o *UpdateAgent) SetSkillIds(v []string) {
+	o.SkillIds = v
+}
+
 func (o UpdateAgent) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -534,6 +853,9 @@ func (o UpdateAgent) MarshalJSON() ([]byte, error) {
 
 func (o UpdateAgent) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.AvatarColor.IsSet() {
+		toSerialize["avatarColor"] = o.AvatarColor.Get()
+	}
 	if o.AvatarImageKey.IsSet() {
 		toSerialize["avatarImageKey"] = o.AvatarImageKey.Get()
 	}
@@ -542,6 +864,12 @@ func (o UpdateAgent) ToMap() (map[string]interface{}, error) {
 	}
 	if o.AvatarUrl.IsSet() {
 		toSerialize["avatarUrl"] = o.AvatarUrl.Get()
+	}
+	if o.BasedOnRole.IsSet() {
+		toSerialize["basedOnRole"] = o.BasedOnRole.Get()
+	}
+	if !IsNil(o.Capabilities) {
+		toSerialize["capabilities"] = o.Capabilities
 	}
 	if o.Coder.IsSet() {
 		toSerialize["coder"] = o.Coder.Get()
@@ -561,16 +889,76 @@ func (o UpdateAgent) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+	if o.PackNames != nil {
+		toSerialize["packNames"] = o.PackNames
+	}
 	if o.ProjectId.IsSet() {
 		toSerialize["projectId"] = o.ProjectId.Get()
 	}
 	if !IsNil(o.ReviewSet) {
 		toSerialize["reviewSet"] = o.ReviewSet
 	}
+	if o.RouteAccountId.IsSet() {
+		toSerialize["routeAccountId"] = o.RouteAccountId.Get()
+	}
+	if o.RouteMode.IsSet() {
+		toSerialize["routeMode"] = o.RouteMode.Get()
+	}
+	if o.RouteProviderId.IsSet() {
+		toSerialize["routeProviderId"] = o.RouteProviderId.Get()
+	}
 	if o.RuntimeVersion.IsSet() {
 		toSerialize["runtimeVersion"] = o.RuntimeVersion.Get()
 	}
+	if o.SkillIds != nil {
+		toSerialize["skillIds"] = o.SkillIds
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UpdateAgent) UnmarshalJSON(data []byte) (err error) {
+	varUpdateAgent := _UpdateAgent{}
+
+	err = json.Unmarshal(data, &varUpdateAgent)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UpdateAgent(varUpdateAgent)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "avatarColor")
+		delete(additionalProperties, "avatarImageKey")
+		delete(additionalProperties, "avatarKey")
+		delete(additionalProperties, "avatarUrl")
+		delete(additionalProperties, "basedOnRole")
+		delete(additionalProperties, "capabilities")
+		delete(additionalProperties, "coder")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "duty")
+		delete(additionalProperties, "instructions")
+		delete(additionalProperties, "modelOverride")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "packNames")
+		delete(additionalProperties, "projectId")
+		delete(additionalProperties, "reviewSet")
+		delete(additionalProperties, "routeAccountId")
+		delete(additionalProperties, "routeMode")
+		delete(additionalProperties, "routeProviderId")
+		delete(additionalProperties, "runtimeVersion")
+		delete(additionalProperties, "skillIds")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUpdateAgent struct {

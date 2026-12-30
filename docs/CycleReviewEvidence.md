@@ -19,7 +19,9 @@ Name | Type | Description | Notes
 **HeadSha** | **NullableString** |  |
 **ObservedAt** | **string** |  |
 **RepoId** | **NullableString** |  |
+**ReviewRequest** | Pointer to [**CycleReviewEvidenceReviewRequest**](CycleReviewEvidenceReviewRequest.md) |  | [optional]
 **Source** | **string** |  |
+**TestProof** | Pointer to [**CycleReviewEvidenceTestProof**](CycleReviewEvidenceTestProof.md) |  | [optional]
 
 ## Methods
 
@@ -438,6 +440,31 @@ SetRepoId sets RepoId field to given value.
 `func (o *CycleReviewEvidence) UnsetRepoId()`
 
 UnsetRepoId ensures that no value is present for RepoId, not even an explicit nil
+### GetReviewRequest
+
+`func (o *CycleReviewEvidence) GetReviewRequest() CycleReviewEvidenceReviewRequest`
+
+GetReviewRequest returns the ReviewRequest field if non-nil, zero value otherwise.
+
+### GetReviewRequestOk
+
+`func (o *CycleReviewEvidence) GetReviewRequestOk() (*CycleReviewEvidenceReviewRequest, bool)`
+
+GetReviewRequestOk returns a tuple with the ReviewRequest field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReviewRequest
+
+`func (o *CycleReviewEvidence) SetReviewRequest(v CycleReviewEvidenceReviewRequest)`
+
+SetReviewRequest sets ReviewRequest field to given value.
+
+### HasReviewRequest
+
+`func (o *CycleReviewEvidence) HasReviewRequest() bool`
+
+HasReviewRequest returns a boolean if a field has been set.
+
 ### GetSource
 
 `func (o *CycleReviewEvidence) GetSource() string`
@@ -457,6 +484,31 @@ and a boolean to check if the value has been set.
 
 SetSource sets Source field to given value.
 
+
+### GetTestProof
+
+`func (o *CycleReviewEvidence) GetTestProof() CycleReviewEvidenceTestProof`
+
+GetTestProof returns the TestProof field if non-nil, zero value otherwise.
+
+### GetTestProofOk
+
+`func (o *CycleReviewEvidence) GetTestProofOk() (*CycleReviewEvidenceTestProof, bool)`
+
+GetTestProofOk returns a tuple with the TestProof field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTestProof
+
+`func (o *CycleReviewEvidence) SetTestProof(v CycleReviewEvidenceTestProof)`
+
+SetTestProof sets TestProof field to given value.
+
+### HasTestProof
+
+`func (o *CycleReviewEvidence) HasTestProof() bool`
+
+HasTestProof returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

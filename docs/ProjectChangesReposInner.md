@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **Additions** | **float32** |  |
 **Base** | [**FileContentRef**](FileContentRef.md) |  |
 **Commits** | [**[]ProjectChangesReposInnerCommitsInner**](ProjectChangesReposInnerCommitsInner.md) |  |
+**CommitsAhead** | **int32** |  |
+**CommitsTruncated** | **bool** |  |
 **Deletions** | **float32** |  |
 **Files** | [**[]ProjectChangesInFlightInnerFilesInner**](ProjectChangesInFlightInnerFilesInner.md) |  |
 **FilesChanged** | **float32** |  |
@@ -21,7 +23,7 @@ Name | Type | Description | Notes
 
 ### NewProjectChangesReposInner
 
-`func NewProjectChangesReposInner(additions float32, base FileContentRef, commits []ProjectChangesReposInnerCommitsInner, deletions float32, files []ProjectChangesInFlightInnerFilesInner, filesChanged float32, filesTruncated bool, head FileContentRef, label string, repoKey string, unavailable NullableString, ) *ProjectChangesReposInner`
+`func NewProjectChangesReposInner(additions float32, base FileContentRef, commits []ProjectChangesReposInnerCommitsInner, commitsAhead int32, commitsTruncated bool, deletions float32, files []ProjectChangesInFlightInnerFilesInner, filesChanged float32, filesTruncated bool, head FileContentRef, label string, repoKey string, unavailable NullableString, ) *ProjectChangesReposInner`
 
 NewProjectChangesReposInner instantiates a new ProjectChangesReposInner object
 This constructor sets required properties and applies declared defaults.
@@ -92,6 +94,46 @@ and a boolean to check if the value has been set.
 `func (o *ProjectChangesReposInner) SetCommits(v []ProjectChangesReposInnerCommitsInner)`
 
 SetCommits sets Commits field to given value.
+
+
+### GetCommitsAhead
+
+`func (o *ProjectChangesReposInner) GetCommitsAhead() int32`
+
+GetCommitsAhead returns the CommitsAhead field if non-nil, zero value otherwise.
+
+### GetCommitsAheadOk
+
+`func (o *ProjectChangesReposInner) GetCommitsAheadOk() (*int32, bool)`
+
+GetCommitsAheadOk returns a tuple with the CommitsAhead field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommitsAhead
+
+`func (o *ProjectChangesReposInner) SetCommitsAhead(v int32)`
+
+SetCommitsAhead sets CommitsAhead field to given value.
+
+
+### GetCommitsTruncated
+
+`func (o *ProjectChangesReposInner) GetCommitsTruncated() bool`
+
+GetCommitsTruncated returns the CommitsTruncated field if non-nil, zero value otherwise.
+
+### GetCommitsTruncatedOk
+
+`func (o *ProjectChangesReposInner) GetCommitsTruncatedOk() (*bool, bool)`
+
+GetCommitsTruncatedOk returns a tuple with the CommitsTruncated field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommitsTruncated
+
+`func (o *ProjectChangesReposInner) SetCommitsTruncated(v bool)`
+
+SetCommitsTruncated sets CommitsTruncated field to given value.
 
 
 ### GetDeletions

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,7 +20,6 @@ var _ MappedNullable = &CoderAccountProbe{}
 
 // CoderAccountProbe struct for CoderAccountProbe
 type CoderAccountProbe struct {
-	Detail *string `json:"detail,omitempty"`
 	Ok bool `json:"ok"`
 	Status float32 `json:"status"`
 	AdditionalProperties map[string]interface{}
@@ -45,38 +44,6 @@ func NewCoderAccountProbe(ok bool, status float32) *CoderAccountProbe {
 func NewCoderAccountProbeWithDefaults() *CoderAccountProbe {
 	this := CoderAccountProbe{}
 	return &this
-}
-
-// GetDetail returns the Detail field value if set, zero value otherwise.
-func (o *CoderAccountProbe) GetDetail() string {
-	if o == nil || IsNil(o.Detail) {
-		var ret string
-		return ret
-	}
-	return *o.Detail
-}
-
-// GetDetailOk returns a tuple with the Detail field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CoderAccountProbe) GetDetailOk() (*string, bool) {
-	if o == nil || IsNil(o.Detail) {
-		return nil, false
-	}
-	return o.Detail, true
-}
-
-// HasDetail returns a boolean if a field has been set.
-func (o *CoderAccountProbe) HasDetail() bool {
-	if o != nil && !IsNil(o.Detail) {
-		return true
-	}
-
-	return false
-}
-
-// SetDetail gets a reference to the given string and assigns it to the Detail field.
-func (o *CoderAccountProbe) SetDetail(v string) {
-	o.Detail = &v
 }
 
 // GetOk returns the Ok field value
@@ -137,9 +104,6 @@ func (o CoderAccountProbe) MarshalJSON() ([]byte, error) {
 
 func (o CoderAccountProbe) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Detail) {
-		toSerialize["detail"] = o.Detail
-	}
 	toSerialize["ok"] = o.Ok
 	toSerialize["status"] = o.Status
 
@@ -186,7 +150,6 @@ func (o *CoderAccountProbe) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "detail")
 		delete(additionalProperties, "ok")
 		delete(additionalProperties, "status")
 		o.AdditionalProperties = additionalProperties

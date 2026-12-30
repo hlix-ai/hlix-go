@@ -9,7 +9,6 @@ Name | Type | Description | Notes
 **CreatedAt** | **time.Time** |  |
 **Id** | **string** |  |
 **IssueCode** | **NullableString** |  |
-**ProviderCostMicros** | **NullableInt64** |  |
 **Quote** | [**ManagedMailboxOrderQuote**](ManagedMailboxOrderQuote.md) |  |
 **ReservedMicros** | **int64** |  |
 **Resources** | [**[]ManagedMailboxOrderResourcesInner**](ManagedMailboxOrderResourcesInner.md) |  |
@@ -21,7 +20,7 @@ Name | Type | Description | Notes
 
 ### NewManagedMailboxOrder
 
-`func NewManagedMailboxOrder(billedMicros NullableInt64, costStatus string, createdAt time.Time, id string, issueCode NullableString, providerCostMicros NullableInt64, quote ManagedMailboxOrderQuote, reservedMicros int64, resources []ManagedMailboxOrderResourcesInner, status string, updatedAt time.Time, ) *ManagedMailboxOrder`
+`func NewManagedMailboxOrder(billedMicros NullableInt64, costStatus string, createdAt time.Time, id string, issueCode NullableString, quote ManagedMailboxOrderQuote, reservedMicros int64, resources []ManagedMailboxOrderResourcesInner, status string, updatedAt time.Time, ) *ManagedMailboxOrder`
 
 NewManagedMailboxOrder instantiates a new ManagedMailboxOrder object
 This constructor sets required properties and applies declared defaults.
@@ -154,36 +153,6 @@ SetIssueCode sets IssueCode field to given value.
 `func (o *ManagedMailboxOrder) UnsetIssueCode()`
 
 UnsetIssueCode ensures that no value is present for IssueCode, not even an explicit nil
-### GetProviderCostMicros
-
-`func (o *ManagedMailboxOrder) GetProviderCostMicros() int64`
-
-GetProviderCostMicros returns the ProviderCostMicros field if non-nil, zero value otherwise.
-
-### GetProviderCostMicrosOk
-
-`func (o *ManagedMailboxOrder) GetProviderCostMicrosOk() (*int64, bool)`
-
-GetProviderCostMicrosOk returns a tuple with the ProviderCostMicros field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetProviderCostMicros
-
-`func (o *ManagedMailboxOrder) SetProviderCostMicros(v int64)`
-
-SetProviderCostMicros sets ProviderCostMicros field to given value.
-
-
-### SetProviderCostMicrosNil
-
-`func (o *ManagedMailboxOrder) SetProviderCostMicrosNil(b bool)`
-
- SetProviderCostMicrosNil sets the value for ProviderCostMicros to be an explicit nil
-
-### UnsetProviderCostMicros
-`func (o *ManagedMailboxOrder) UnsetProviderCostMicros()`
-
-UnsetProviderCostMicros ensures that no value is present for ProviderCostMicros, not even an explicit nil
 ### GetQuote
 
 `func (o *ManagedMailboxOrder) GetQuote() ManagedMailboxOrderQuote`

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **ClientAccountIds** | **[]string** |  |
 **Email** | **string** |  |
 **Image** | **NullableString** |  |
+**JoinedAt** | **string** |  |
 **Name** | **string** |  |
 **ProjectGrants** | [**[]CustomerAccessRemovedGrantsInner**](CustomerAccessRemovedGrantsInner.md) |  |
 **Role** | **string** |  |
@@ -18,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewWorkspacePortalClient
 
-`func NewWorkspacePortalClient(canCreateProjects bool, canCreateProjectsOverride NullableBool, clientAccountIds []string, email string, image NullableString, name string, projectGrants []CustomerAccessRemovedGrantsInner, role string, userId string, ) *WorkspacePortalClient`
+`func NewWorkspacePortalClient(canCreateProjects bool, canCreateProjectsOverride NullableBool, clientAccountIds []string, email string, image NullableString, joinedAt string, name string, projectGrants []CustomerAccessRemovedGrantsInner, role string, userId string, ) *WorkspacePortalClient`
 
 NewWorkspacePortalClient instantiates a new WorkspacePortalClient object
 This constructor sets required properties and applies declared defaults.
@@ -151,6 +152,26 @@ SetImage sets Image field to given value.
 `func (o *WorkspacePortalClient) UnsetImage()`
 
 UnsetImage ensures that no value is present for Image, not even an explicit nil
+### GetJoinedAt
+
+`func (o *WorkspacePortalClient) GetJoinedAt() string`
+
+GetJoinedAt returns the JoinedAt field if non-nil, zero value otherwise.
+
+### GetJoinedAtOk
+
+`func (o *WorkspacePortalClient) GetJoinedAtOk() (*string, bool)`
+
+GetJoinedAtOk returns a tuple with the JoinedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetJoinedAt
+
+`func (o *WorkspacePortalClient) SetJoinedAt(v string)`
+
+SetJoinedAt sets JoinedAt field to given value.
+
+
 ### GetName
 
 `func (o *WorkspacePortalClient) GetName() string`

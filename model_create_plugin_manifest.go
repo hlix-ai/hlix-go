@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -12,379 +12,124 @@ package hlix
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
+	"gopkg.in/validator.v2"
 )
 
-// checks if the CreatePluginManifest type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &CreatePluginManifest{}
-
-// CreatePluginManifest struct for CreatePluginManifest
+// CreatePluginManifest - struct for CreatePluginManifest
 type CreatePluginManifest struct {
-	Description string `json:"description"`
-	Id string `json:"id" validate:"regexp=^[a-z0-9]+(?:-[a-z0-9]+)*$"`
-	Inputs []CreatePluginManifestInputsInner `json:"inputs"`
-	McpServers []CreatePluginManifestMcpServersInner `json:"mcpServers"`
-	Name string `json:"name"`
-	SchemaVersion float32 `json:"schemaVersion"`
-	Setup *string `json:"setup,omitempty"`
-	Skills []CreatePluginManifestSkillsInner `json:"skills"`
-	Source *CreatePluginManifestSource `json:"source,omitempty"`
-	Version string `json:"version"`
+	CreatePluginManifestOneOf *CreatePluginManifestOneOf
+	CreatePluginManifestOneOf1 *CreatePluginManifestOneOf1
 }
 
-type _CreatePluginManifest CreatePluginManifest
-
-// NewCreatePluginManifest instantiates a new CreatePluginManifest object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewCreatePluginManifest(description string, id string, inputs []CreatePluginManifestInputsInner, mcpServers []CreatePluginManifestMcpServersInner, name string, schemaVersion float32, skills []CreatePluginManifestSkillsInner, version string) *CreatePluginManifest {
-	this := CreatePluginManifest{}
-	this.Description = description
-	this.Id = id
-	this.Inputs = inputs
-	this.McpServers = mcpServers
-	this.Name = name
-	this.SchemaVersion = schemaVersion
-	this.Skills = skills
-	this.Version = version
-	return &this
-}
-
-// NewCreatePluginManifestWithDefaults instantiates a new CreatePluginManifest object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewCreatePluginManifestWithDefaults() *CreatePluginManifest {
-	this := CreatePluginManifest{}
-	return &this
-}
-
-// GetDescription returns the Description field value
-func (o *CreatePluginManifest) GetDescription() string {
-	if o == nil {
-		var ret string
-		return ret
+// CreatePluginManifestOneOfAsCreatePluginManifest is a convenience function that returns CreatePluginManifestOneOf wrapped in CreatePluginManifest
+func CreatePluginManifestOneOfAsCreatePluginManifest(v *CreatePluginManifestOneOf) CreatePluginManifest {
+	return CreatePluginManifest{
+		CreatePluginManifestOneOf: v,
 	}
-
-	return o.Description
 }
 
-// GetDescriptionOk returns a tuple with the Description field value
-// and a boolean to check if the value has been set.
-func (o *CreatePluginManifest) GetDescriptionOk() (*string, bool) {
-	if o == nil {
-		return nil, false
+// CreatePluginManifestOneOf1AsCreatePluginManifest is a convenience function that returns CreatePluginManifestOneOf1 wrapped in CreatePluginManifest
+func CreatePluginManifestOneOf1AsCreatePluginManifest(v *CreatePluginManifestOneOf1) CreatePluginManifest {
+	return CreatePluginManifest{
+		CreatePluginManifestOneOf1: v,
 	}
-	return &o.Description, true
 }
 
-// SetDescription sets field value
-func (o *CreatePluginManifest) SetDescription(v string) {
-	o.Description = v
-}
 
-// GetId returns the Id field value
-func (o *CreatePluginManifest) GetId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value
-// and a boolean to check if the value has been set.
-func (o *CreatePluginManifest) GetIdOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Id, true
-}
-
-// SetId sets field value
-func (o *CreatePluginManifest) SetId(v string) {
-	o.Id = v
-}
-
-// GetInputs returns the Inputs field value
-func (o *CreatePluginManifest) GetInputs() []CreatePluginManifestInputsInner {
-	if o == nil {
-		var ret []CreatePluginManifestInputsInner
-		return ret
-	}
-
-	return o.Inputs
-}
-
-// GetInputsOk returns a tuple with the Inputs field value
-// and a boolean to check if the value has been set.
-func (o *CreatePluginManifest) GetInputsOk() ([]CreatePluginManifestInputsInner, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Inputs, true
-}
-
-// SetInputs sets field value
-func (o *CreatePluginManifest) SetInputs(v []CreatePluginManifestInputsInner) {
-	o.Inputs = v
-}
-
-// GetMcpServers returns the McpServers field value
-func (o *CreatePluginManifest) GetMcpServers() []CreatePluginManifestMcpServersInner {
-	if o == nil {
-		var ret []CreatePluginManifestMcpServersInner
-		return ret
-	}
-
-	return o.McpServers
-}
-
-// GetMcpServersOk returns a tuple with the McpServers field value
-// and a boolean to check if the value has been set.
-func (o *CreatePluginManifest) GetMcpServersOk() ([]CreatePluginManifestMcpServersInner, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.McpServers, true
-}
-
-// SetMcpServers sets field value
-func (o *CreatePluginManifest) SetMcpServers(v []CreatePluginManifestMcpServersInner) {
-	o.McpServers = v
-}
-
-// GetName returns the Name field value
-func (o *CreatePluginManifest) GetName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value
-// and a boolean to check if the value has been set.
-func (o *CreatePluginManifest) GetNameOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Name, true
-}
-
-// SetName sets field value
-func (o *CreatePluginManifest) SetName(v string) {
-	o.Name = v
-}
-
-// GetSchemaVersion returns the SchemaVersion field value
-func (o *CreatePluginManifest) GetSchemaVersion() float32 {
-	if o == nil {
-		var ret float32
-		return ret
-	}
-
-	return o.SchemaVersion
-}
-
-// GetSchemaVersionOk returns a tuple with the SchemaVersion field value
-// and a boolean to check if the value has been set.
-func (o *CreatePluginManifest) GetSchemaVersionOk() (*float32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.SchemaVersion, true
-}
-
-// SetSchemaVersion sets field value
-func (o *CreatePluginManifest) SetSchemaVersion(v float32) {
-	o.SchemaVersion = v
-}
-
-// GetSetup returns the Setup field value if set, zero value otherwise.
-func (o *CreatePluginManifest) GetSetup() string {
-	if o == nil || IsNil(o.Setup) {
-		var ret string
-		return ret
-	}
-	return *o.Setup
-}
-
-// GetSetupOk returns a tuple with the Setup field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreatePluginManifest) GetSetupOk() (*string, bool) {
-	if o == nil || IsNil(o.Setup) {
-		return nil, false
-	}
-	return o.Setup, true
-}
-
-// HasSetup returns a boolean if a field has been set.
-func (o *CreatePluginManifest) HasSetup() bool {
-	if o != nil && !IsNil(o.Setup) {
-		return true
-	}
-
-	return false
-}
-
-// SetSetup gets a reference to the given string and assigns it to the Setup field.
-func (o *CreatePluginManifest) SetSetup(v string) {
-	o.Setup = &v
-}
-
-// GetSkills returns the Skills field value
-func (o *CreatePluginManifest) GetSkills() []CreatePluginManifestSkillsInner {
-	if o == nil {
-		var ret []CreatePluginManifestSkillsInner
-		return ret
-	}
-
-	return o.Skills
-}
-
-// GetSkillsOk returns a tuple with the Skills field value
-// and a boolean to check if the value has been set.
-func (o *CreatePluginManifest) GetSkillsOk() ([]CreatePluginManifestSkillsInner, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Skills, true
-}
-
-// SetSkills sets field value
-func (o *CreatePluginManifest) SetSkills(v []CreatePluginManifestSkillsInner) {
-	o.Skills = v
-}
-
-// GetSource returns the Source field value if set, zero value otherwise.
-func (o *CreatePluginManifest) GetSource() CreatePluginManifestSource {
-	if o == nil || IsNil(o.Source) {
-		var ret CreatePluginManifestSource
-		return ret
-	}
-	return *o.Source
-}
-
-// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreatePluginManifest) GetSourceOk() (*CreatePluginManifestSource, bool) {
-	if o == nil || IsNil(o.Source) {
-		return nil, false
-	}
-	return o.Source, true
-}
-
-// HasSource returns a boolean if a field has been set.
-func (o *CreatePluginManifest) HasSource() bool {
-	if o != nil && !IsNil(o.Source) {
-		return true
-	}
-
-	return false
-}
-
-// SetSource gets a reference to the given CreatePluginManifestSource and assigns it to the Source field.
-func (o *CreatePluginManifest) SetSource(v CreatePluginManifestSource) {
-	o.Source = &v
-}
-
-// GetVersion returns the Version field value
-func (o *CreatePluginManifest) GetVersion() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Version
-}
-
-// GetVersionOk returns a tuple with the Version field value
-// and a boolean to check if the value has been set.
-func (o *CreatePluginManifest) GetVersionOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Version, true
-}
-
-// SetVersion sets field value
-func (o *CreatePluginManifest) SetVersion(v string) {
-	o.Version = v
-}
-
-func (o CreatePluginManifest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
-	if err != nil {
-		return []byte{}, err
-	}
-	return json.Marshal(toSerialize)
-}
-
-func (o CreatePluginManifest) ToMap() (map[string]interface{}, error) {
-	toSerialize := map[string]interface{}{}
-	toSerialize["description"] = o.Description
-	toSerialize["id"] = o.Id
-	toSerialize["inputs"] = o.Inputs
-	toSerialize["mcpServers"] = o.McpServers
-	toSerialize["name"] = o.Name
-	toSerialize["schemaVersion"] = o.SchemaVersion
-	if !IsNil(o.Setup) {
-		toSerialize["setup"] = o.Setup
-	}
-	toSerialize["skills"] = o.Skills
-	if !IsNil(o.Source) {
-		toSerialize["source"] = o.Source
-	}
-	toSerialize["version"] = o.Version
-	return toSerialize, nil
-}
-
-func (o *CreatePluginManifest) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"description",
-		"id",
-		"inputs",
-		"mcpServers",
-		"name",
-		"schemaVersion",
-		"skills",
-		"version",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
+// Unmarshal JSON data into one of the pointers in the struct
+func (dst *CreatePluginManifest) UnmarshalJSON(data []byte) error {
+	var err error
+	match := 0
+	// try to unmarshal data into CreatePluginManifestOneOf
+	err = newStrictDecoder(data).Decode(&dst.CreatePluginManifestOneOf)
+	if err == nil {
+		jsonCreatePluginManifestOneOf, _ := json.Marshal(dst.CreatePluginManifestOneOf)
+		if string(jsonCreatePluginManifestOneOf) == "{}" { // empty struct
+			dst.CreatePluginManifestOneOf = nil
+		} else {
+			if err = validator.Validate(dst.CreatePluginManifestOneOf); err != nil {
+				dst.CreatePluginManifestOneOf = nil
+			} else {
+				match++
+			}
 		}
+	} else {
+		dst.CreatePluginManifestOneOf = nil
 	}
 
-	varCreatePluginManifest := _CreatePluginManifest{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreatePluginManifest)
-
-	if err != nil {
-		return err
+	// try to unmarshal data into CreatePluginManifestOneOf1
+	err = newStrictDecoder(data).Decode(&dst.CreatePluginManifestOneOf1)
+	if err == nil {
+		jsonCreatePluginManifestOneOf1, _ := json.Marshal(dst.CreatePluginManifestOneOf1)
+		if string(jsonCreatePluginManifestOneOf1) == "{}" { // empty struct
+			dst.CreatePluginManifestOneOf1 = nil
+		} else {
+			if err = validator.Validate(dst.CreatePluginManifestOneOf1); err != nil {
+				dst.CreatePluginManifestOneOf1 = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.CreatePluginManifestOneOf1 = nil
 	}
 
-	*o = CreatePluginManifest(varCreatePluginManifest)
+	if match > 1 { // more than 1 match
+		// reset to nil
+		dst.CreatePluginManifestOneOf = nil
+		dst.CreatePluginManifestOneOf1 = nil
 
-	return err
+		return fmt.Errorf("data matches more than one schema in oneOf(CreatePluginManifest)")
+	} else if match == 1 {
+		return nil // exactly one match
+	} else { // no match
+		return fmt.Errorf("data failed to match schemas in oneOf(CreatePluginManifest)")
+	}
+}
+
+// Marshal data from the first non-nil pointers in the struct to JSON
+func (src CreatePluginManifest) MarshalJSON() ([]byte, error) {
+	if src.CreatePluginManifestOneOf != nil {
+		return json.Marshal(&src.CreatePluginManifestOneOf)
+	}
+
+	if src.CreatePluginManifestOneOf1 != nil {
+		return json.Marshal(&src.CreatePluginManifestOneOf1)
+	}
+
+	return nil, nil // no data in oneOf schemas
+}
+
+// Get the actual instance
+func (obj *CreatePluginManifest) GetActualInstance() (interface{}) {
+	if obj == nil {
+		return nil
+	}
+	if obj.CreatePluginManifestOneOf != nil {
+		return obj.CreatePluginManifestOneOf
+	}
+
+	if obj.CreatePluginManifestOneOf1 != nil {
+		return obj.CreatePluginManifestOneOf1
+	}
+
+	// all schemas are nil
+	return nil
+}
+
+// Get the actual instance value
+func (obj CreatePluginManifest) GetActualInstanceValue() (interface{}) {
+	if obj.CreatePluginManifestOneOf != nil {
+		return *obj.CreatePluginManifestOneOf
+	}
+
+	if obj.CreatePluginManifestOneOf1 != nil {
+		return *obj.CreatePluginManifestOneOf1
+	}
+
+	// all schemas are nil
+	return nil
 }
 
 type NullableCreatePluginManifest struct {

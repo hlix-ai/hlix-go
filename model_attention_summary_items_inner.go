@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -26,6 +26,7 @@ type AttentionSummaryItemsInner struct {
 	Kind string `json:"kind"`
 	LeadId *string `json:"leadId,omitempty"`
 	OccurredAt string `json:"occurredAt"`
+	ProjectAttention *AgencyOverviewReportAttentionInnerAttentionItem `json:"projectAttention,omitempty"`
 	ProjectId NullableString `json:"projectId"`
 	ProjectName NullableString `json:"projectName"`
 	Source AttentionSummaryItemsInnerSource `json:"source"`
@@ -222,6 +223,38 @@ func (o *AttentionSummaryItemsInner) GetOccurredAtOk() (*string, bool) {
 // SetOccurredAt sets field value
 func (o *AttentionSummaryItemsInner) SetOccurredAt(v string) {
 	o.OccurredAt = v
+}
+
+// GetProjectAttention returns the ProjectAttention field value if set, zero value otherwise.
+func (o *AttentionSummaryItemsInner) GetProjectAttention() AgencyOverviewReportAttentionInnerAttentionItem {
+	if o == nil || IsNil(o.ProjectAttention) {
+		var ret AgencyOverviewReportAttentionInnerAttentionItem
+		return ret
+	}
+	return *o.ProjectAttention
+}
+
+// GetProjectAttentionOk returns a tuple with the ProjectAttention field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AttentionSummaryItemsInner) GetProjectAttentionOk() (*AgencyOverviewReportAttentionInnerAttentionItem, bool) {
+	if o == nil || IsNil(o.ProjectAttention) {
+		return nil, false
+	}
+	return o.ProjectAttention, true
+}
+
+// HasProjectAttention returns a boolean if a field has been set.
+func (o *AttentionSummaryItemsInner) HasProjectAttention() bool {
+	if o != nil && !IsNil(o.ProjectAttention) {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectAttention gets a reference to the given AgencyOverviewReportAttentionInnerAttentionItem and assigns it to the ProjectAttention field.
+func (o *AttentionSummaryItemsInner) SetProjectAttention(v AgencyOverviewReportAttentionInnerAttentionItem) {
+	o.ProjectAttention = &v
 }
 
 // GetProjectId returns the ProjectId field value
@@ -452,6 +485,9 @@ func (o AttentionSummaryItemsInner) ToMap() (map[string]interface{}, error) {
 		toSerialize["leadId"] = o.LeadId
 	}
 	toSerialize["occurredAt"] = o.OccurredAt
+	if !IsNil(o.ProjectAttention) {
+		toSerialize["projectAttention"] = o.ProjectAttention
+	}
 	toSerialize["projectId"] = o.ProjectId.Get()
 	toSerialize["projectName"] = o.ProjectName.Get()
 	toSerialize["source"] = o.Source
@@ -522,6 +558,7 @@ func (o *AttentionSummaryItemsInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "kind")
 		delete(additionalProperties, "leadId")
 		delete(additionalProperties, "occurredAt")
+		delete(additionalProperties, "projectAttention")
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "projectName")
 		delete(additionalProperties, "source")

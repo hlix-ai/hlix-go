@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,7 +20,7 @@ var _ MappedNullable = &SaveBrandKit{}
 
 // SaveBrandKit struct for SaveBrandKit
 type SaveBrandKit struct {
-	Draft PublishBrandKitDraft `json:"draft"`
+	Draft SaveBrandKitDraft `json:"draft"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -30,7 +30,7 @@ type _SaveBrandKit SaveBrandKit
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSaveBrandKit(draft PublishBrandKitDraft) *SaveBrandKit {
+func NewSaveBrandKit(draft SaveBrandKitDraft) *SaveBrandKit {
 	this := SaveBrandKit{}
 	this.Draft = draft
 	return &this
@@ -45,9 +45,9 @@ func NewSaveBrandKitWithDefaults() *SaveBrandKit {
 }
 
 // GetDraft returns the Draft field value
-func (o *SaveBrandKit) GetDraft() PublishBrandKitDraft {
+func (o *SaveBrandKit) GetDraft() SaveBrandKitDraft {
 	if o == nil {
-		var ret PublishBrandKitDraft
+		var ret SaveBrandKitDraft
 		return ret
 	}
 
@@ -56,7 +56,7 @@ func (o *SaveBrandKit) GetDraft() PublishBrandKitDraft {
 
 // GetDraftOk returns a tuple with the Draft field value
 // and a boolean to check if the value has been set.
-func (o *SaveBrandKit) GetDraftOk() (*PublishBrandKitDraft, bool) {
+func (o *SaveBrandKit) GetDraftOk() (*SaveBrandKitDraft, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -64,7 +64,7 @@ func (o *SaveBrandKit) GetDraftOk() (*PublishBrandKitDraft, bool) {
 }
 
 // SetDraft sets field value
-func (o *SaveBrandKit) SetDraft(v PublishBrandKitDraft) {
+func (o *SaveBrandKit) SetDraft(v SaveBrandKitDraft) {
 	o.Draft = v
 }
 

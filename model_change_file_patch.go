@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,6 +21,7 @@ var _ MappedNullable = &ChangeFilePatch{}
 // ChangeFilePatch struct for ChangeFilePatch
 type ChangeFilePatch struct {
 	Binary bool `json:"binary"`
+	HeadSha NullableString `json:"headSha,omitempty"`
 	Patch NullableString `json:"patch"`
 	PatchTruncated bool `json:"patchTruncated"`
 	Path string `json:"path"`
@@ -74,6 +75,48 @@ func (o *ChangeFilePatch) GetBinaryOk() (*bool, bool) {
 // SetBinary sets field value
 func (o *ChangeFilePatch) SetBinary(v bool) {
 	o.Binary = v
+}
+
+// GetHeadSha returns the HeadSha field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ChangeFilePatch) GetHeadSha() string {
+	if o == nil || IsNil(o.HeadSha.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.HeadSha.Get()
+}
+
+// GetHeadShaOk returns a tuple with the HeadSha field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ChangeFilePatch) GetHeadShaOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.HeadSha.Get(), o.HeadSha.IsSet()
+}
+
+// HasHeadSha returns a boolean if a field has been set.
+func (o *ChangeFilePatch) HasHeadSha() bool {
+	if o != nil && o.HeadSha.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHeadSha gets a reference to the given NullableString and assigns it to the HeadSha field.
+func (o *ChangeFilePatch) SetHeadSha(v string) {
+	o.HeadSha.Set(&v)
+}
+// SetHeadShaNil sets the value for HeadSha to be an explicit nil
+func (o *ChangeFilePatch) SetHeadShaNil() {
+	o.HeadSha.Set(nil)
+}
+
+// UnsetHeadSha ensures that no value is present for HeadSha, not even an explicit nil
+func (o *ChangeFilePatch) UnsetHeadSha() {
+	o.HeadSha.Unset()
 }
 
 // GetPatch returns the Patch field value
@@ -185,6 +228,9 @@ func (o ChangeFilePatch) MarshalJSON() ([]byte, error) {
 func (o ChangeFilePatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["binary"] = o.Binary
+	if o.HeadSha.IsSet() {
+		toSerialize["headSha"] = o.HeadSha.Get()
+	}
 	toSerialize["patch"] = o.Patch.Get()
 	toSerialize["patchTruncated"] = o.PatchTruncated
 	toSerialize["path"] = o.Path
@@ -237,6 +283,7 @@ func (o *ChangeFilePatch) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "binary")
+		delete(additionalProperties, "headSha")
 		delete(additionalProperties, "patch")
 		delete(additionalProperties, "patchTruncated")
 		delete(additionalProperties, "path")

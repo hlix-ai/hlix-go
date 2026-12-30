@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,6 +20,7 @@ var _ MappedNullable = &DesignDetailRevision{}
 
 // DesignDetailRevision struct for DesignDetailRevision
 type DesignDetailRevision struct {
+	ApprovedDirection NullableString `json:"approvedDirection,omitempty"`
 	BuildRequestedAt NullableString `json:"buildRequestedAt"`
 	ContentHash string `json:"contentHash"`
 	Context DesignDetailRevisionContext `json:"context"`
@@ -74,6 +75,48 @@ func NewDesignDetailRevision(buildRequestedAt NullableString, contentHash string
 func NewDesignDetailRevisionWithDefaults() *DesignDetailRevision {
 	this := DesignDetailRevision{}
 	return &this
+}
+
+// GetApprovedDirection returns the ApprovedDirection field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DesignDetailRevision) GetApprovedDirection() string {
+	if o == nil || IsNil(o.ApprovedDirection.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ApprovedDirection.Get()
+}
+
+// GetApprovedDirectionOk returns a tuple with the ApprovedDirection field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DesignDetailRevision) GetApprovedDirectionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ApprovedDirection.Get(), o.ApprovedDirection.IsSet()
+}
+
+// HasApprovedDirection returns a boolean if a field has been set.
+func (o *DesignDetailRevision) HasApprovedDirection() bool {
+	if o != nil && o.ApprovedDirection.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetApprovedDirection gets a reference to the given NullableString and assigns it to the ApprovedDirection field.
+func (o *DesignDetailRevision) SetApprovedDirection(v string) {
+	o.ApprovedDirection.Set(&v)
+}
+// SetApprovedDirectionNil sets the value for ApprovedDirection to be an explicit nil
+func (o *DesignDetailRevision) SetApprovedDirectionNil() {
+	o.ApprovedDirection.Set(nil)
+}
+
+// UnsetApprovedDirection ensures that no value is present for ApprovedDirection, not even an explicit nil
+func (o *DesignDetailRevision) UnsetApprovedDirection() {
+	o.ApprovedDirection.Unset()
 }
 
 // GetBuildRequestedAt returns the BuildRequestedAt field value
@@ -506,6 +549,9 @@ func (o DesignDetailRevision) MarshalJSON() ([]byte, error) {
 
 func (o DesignDetailRevision) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.ApprovedDirection.IsSet() {
+		toSerialize["approvedDirection"] = o.ApprovedDirection.Get()
+	}
 	toSerialize["buildRequestedAt"] = o.BuildRequestedAt.Get()
 	toSerialize["contentHash"] = o.ContentHash
 	toSerialize["context"] = o.Context
@@ -582,6 +628,7 @@ func (o *DesignDetailRevision) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "approvedDirection")
 		delete(additionalProperties, "buildRequestedAt")
 		delete(additionalProperties, "contentHash")
 		delete(additionalProperties, "context")

@@ -1202,7 +1202,7 @@ func main() {
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
 	var submitBatch openapiclient.SubmitBatch
-	if err := json.Unmarshal([]byte("{\"endpoint\":\"/v1/chat/completions\",\"idempotencyKey\":\"text\",\"items\":[{\"body\":{\"key\":\"value\"},\"customId\":\"text\"}],\"kind\":\"backfill\",\"model\":\"claude-fable-5-1\",\"policy\":{\"sensitiveDataApproved\":true}}"), &submitBatch); err != nil {
+	if err := json.Unmarshal([]byte("{\"endpoint\":\"/v1/chat/completions\",\"idempotencyKey\":\"text\",\"items\":[{\"body\":{\"key\":\"value\"},\"customId\":\"text\"}],\"kind\":\"backfill\",\"model\":\"claude-opus-5-6\",\"policy\":{\"sensitiveDataApproved\":true}}"), &submitBatch); err != nil {
 		panic(err)
 	}
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
@@ -1277,7 +1277,7 @@ func main() {
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
 	var synthesizeSpeech openapiclient.SynthesizeSpeech
-	if err := json.Unmarshal([]byte("{\"text\":\"text\",\"voice\":\"text\"}"), &synthesizeSpeech); err != nil {
+	if err := json.Unmarshal([]byte("{\"text\":\"text\"}"), &synthesizeSpeech); err != nil {
 		panic(err)
 	}
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)

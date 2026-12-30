@@ -10,11 +10,14 @@ Name | Type | Description | Notes
 **Confidence** | **NullableFloat32** |  |
 **CreatedAt** | **string** |  |
 **Currency** | **string** |  |
+**CycleId** | **NullableString** |  |
 **DailyBudgetMicros** | **int64** |  |
+**EmailInstructions** | **NullableString** |  |
+**EmailVariants** | [**[]ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner**](ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner.md) |  |
 **ExampleClients** | **[]string** |  |
 **ExcludeDe** | **bool** |  |
 **ExcludeEu** | **bool** |  |
-**FirstEmail** | [**NullableGrowthPlayFirstEmail**](GrowthPlayFirstEmail.md) |  |
+**FirstEmail** | [**NullableClusterGrowthCampaignsCampaignsInnerFirstEmail**](ClusterGrowthCampaignsCampaignsInnerFirstEmail.md) |  |
 **FitLabel** | **NullableString** |  |
 **GdprAckAt** | **NullableString** |  |
 **GdprAckByUserId** | **NullableString** |  |
@@ -28,18 +31,18 @@ Name | Type | Description | Notes
 **PositiveCriteria** | **[]string** |  |
 **ProjectId** | **string** |  |
 **ReviewFirstN** | **int32** |  |
-**SendingSchedule** | [**NullableCreateGrowthPlaySendingSchedule**](CreateGrowthPlaySendingSchedule.md) |  |
-**Sequence** | [**NullableCreateGrowthPlaySequence**](CreateGrowthPlaySequence.md) |  |
+**SendingSchedule** | [**NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule**](ClusterGrowthCampaignsCampaignsInnerSendingSchedule.md) |  |
+**Sequence** | [**NullableClusterGrowthCampaignsCampaignsInnerSequence**](ClusterGrowthCampaignsCampaignsInnerSequence.md) |  |
 **Status** | **string** |  |
 **UpdatedAt** | **string** |  |
 **Who** | **map[string]interface{}** |  |
-**WhyNow** | [**NullableGrowthPlayWhyNow**](GrowthPlayWhyNow.md) |  |
+**WhyNow** | [**NullableClusterGrowthCampaignsCampaignsInnerWhyNow**](ClusterGrowthCampaignsCampaignsInnerWhyNow.md) |  |
 
 ## Methods
 
 ### NewGrowthStateCampaignsInner
 
-`func NewGrowthStateCampaignsInner(angle NullableString, autoSendReplies bool, budgetPinned bool, confidence NullableFloat32, createdAt string, currency string, dailyBudgetMicros int64, exampleClients []string, excludeDe bool, excludeEu bool, firstEmail NullableGrowthPlayFirstEmail, fitLabel NullableString, gdprAckAt NullableString, gdprAckByUserId NullableString, id string, keywords []string, language string, lastLeadPassAt NullableString, name string, negativeCriteria []string, organizationId string, positiveCriteria []string, projectId string, reviewFirstN int32, sendingSchedule NullableCreateGrowthPlaySendingSchedule, sequence NullableCreateGrowthPlaySequence, status string, updatedAt string, who map[string]interface{}, whyNow NullableGrowthPlayWhyNow, ) *GrowthStateCampaignsInner`
+`func NewGrowthStateCampaignsInner(angle NullableString, autoSendReplies bool, budgetPinned bool, confidence NullableFloat32, createdAt string, currency string, cycleId NullableString, dailyBudgetMicros int64, emailInstructions NullableString, emailVariants []ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner, exampleClients []string, excludeDe bool, excludeEu bool, firstEmail NullableClusterGrowthCampaignsCampaignsInnerFirstEmail, fitLabel NullableString, gdprAckAt NullableString, gdprAckByUserId NullableString, id string, keywords []string, language string, lastLeadPassAt NullableString, name string, negativeCriteria []string, organizationId string, positiveCriteria []string, projectId string, reviewFirstN int32, sendingSchedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule, sequence NullableClusterGrowthCampaignsCampaignsInnerSequence, status string, updatedAt string, who map[string]interface{}, whyNow NullableClusterGrowthCampaignsCampaignsInnerWhyNow, ) *GrowthStateCampaignsInner`
 
 NewGrowthStateCampaignsInner instantiates a new GrowthStateCampaignsInner object
 This constructor sets required properties and applies declared defaults.
@@ -192,6 +195,36 @@ and a boolean to check if the value has been set.
 SetCurrency sets Currency field to given value.
 
 
+### GetCycleId
+
+`func (o *GrowthStateCampaignsInner) GetCycleId() string`
+
+GetCycleId returns the CycleId field if non-nil, zero value otherwise.
+
+### GetCycleIdOk
+
+`func (o *GrowthStateCampaignsInner) GetCycleIdOk() (*string, bool)`
+
+GetCycleIdOk returns a tuple with the CycleId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCycleId
+
+`func (o *GrowthStateCampaignsInner) SetCycleId(v string)`
+
+SetCycleId sets CycleId field to given value.
+
+
+### SetCycleIdNil
+
+`func (o *GrowthStateCampaignsInner) SetCycleIdNil(b bool)`
+
+ SetCycleIdNil sets the value for CycleId to be an explicit nil
+
+### UnsetCycleId
+`func (o *GrowthStateCampaignsInner) UnsetCycleId()`
+
+UnsetCycleId ensures that no value is present for CycleId, not even an explicit nil
 ### GetDailyBudgetMicros
 
 `func (o *GrowthStateCampaignsInner) GetDailyBudgetMicros() int64`
@@ -212,6 +245,66 @@ and a boolean to check if the value has been set.
 SetDailyBudgetMicros sets DailyBudgetMicros field to given value.
 
 
+### GetEmailInstructions
+
+`func (o *GrowthStateCampaignsInner) GetEmailInstructions() string`
+
+GetEmailInstructions returns the EmailInstructions field if non-nil, zero value otherwise.
+
+### GetEmailInstructionsOk
+
+`func (o *GrowthStateCampaignsInner) GetEmailInstructionsOk() (*string, bool)`
+
+GetEmailInstructionsOk returns a tuple with the EmailInstructions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmailInstructions
+
+`func (o *GrowthStateCampaignsInner) SetEmailInstructions(v string)`
+
+SetEmailInstructions sets EmailInstructions field to given value.
+
+
+### SetEmailInstructionsNil
+
+`func (o *GrowthStateCampaignsInner) SetEmailInstructionsNil(b bool)`
+
+ SetEmailInstructionsNil sets the value for EmailInstructions to be an explicit nil
+
+### UnsetEmailInstructions
+`func (o *GrowthStateCampaignsInner) UnsetEmailInstructions()`
+
+UnsetEmailInstructions ensures that no value is present for EmailInstructions, not even an explicit nil
+### GetEmailVariants
+
+`func (o *GrowthStateCampaignsInner) GetEmailVariants() []ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner`
+
+GetEmailVariants returns the EmailVariants field if non-nil, zero value otherwise.
+
+### GetEmailVariantsOk
+
+`func (o *GrowthStateCampaignsInner) GetEmailVariantsOk() (*[]ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner, bool)`
+
+GetEmailVariantsOk returns a tuple with the EmailVariants field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmailVariants
+
+`func (o *GrowthStateCampaignsInner) SetEmailVariants(v []ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner)`
+
+SetEmailVariants sets EmailVariants field to given value.
+
+
+### SetEmailVariantsNil
+
+`func (o *GrowthStateCampaignsInner) SetEmailVariantsNil(b bool)`
+
+ SetEmailVariantsNil sets the value for EmailVariants to be an explicit nil
+
+### UnsetEmailVariants
+`func (o *GrowthStateCampaignsInner) UnsetEmailVariants()`
+
+UnsetEmailVariants ensures that no value is present for EmailVariants, not even an explicit nil
 ### GetExampleClients
 
 `func (o *GrowthStateCampaignsInner) GetExampleClients() []string`
@@ -274,20 +367,20 @@ SetExcludeEu sets ExcludeEu field to given value.
 
 ### GetFirstEmail
 
-`func (o *GrowthStateCampaignsInner) GetFirstEmail() GrowthPlayFirstEmail`
+`func (o *GrowthStateCampaignsInner) GetFirstEmail() ClusterGrowthCampaignsCampaignsInnerFirstEmail`
 
 GetFirstEmail returns the FirstEmail field if non-nil, zero value otherwise.
 
 ### GetFirstEmailOk
 
-`func (o *GrowthStateCampaignsInner) GetFirstEmailOk() (*GrowthPlayFirstEmail, bool)`
+`func (o *GrowthStateCampaignsInner) GetFirstEmailOk() (*ClusterGrowthCampaignsCampaignsInnerFirstEmail, bool)`
 
 GetFirstEmailOk returns a tuple with the FirstEmail field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFirstEmail
 
-`func (o *GrowthStateCampaignsInner) SetFirstEmail(v GrowthPlayFirstEmail)`
+`func (o *GrowthStateCampaignsInner) SetFirstEmail(v ClusterGrowthCampaignsCampaignsInnerFirstEmail)`
 
 SetFirstEmail sets FirstEmail field to given value.
 
@@ -604,20 +697,20 @@ SetReviewFirstN sets ReviewFirstN field to given value.
 
 ### GetSendingSchedule
 
-`func (o *GrowthStateCampaignsInner) GetSendingSchedule() CreateGrowthPlaySendingSchedule`
+`func (o *GrowthStateCampaignsInner) GetSendingSchedule() ClusterGrowthCampaignsCampaignsInnerSendingSchedule`
 
 GetSendingSchedule returns the SendingSchedule field if non-nil, zero value otherwise.
 
 ### GetSendingScheduleOk
 
-`func (o *GrowthStateCampaignsInner) GetSendingScheduleOk() (*CreateGrowthPlaySendingSchedule, bool)`
+`func (o *GrowthStateCampaignsInner) GetSendingScheduleOk() (*ClusterGrowthCampaignsCampaignsInnerSendingSchedule, bool)`
 
 GetSendingScheduleOk returns a tuple with the SendingSchedule field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSendingSchedule
 
-`func (o *GrowthStateCampaignsInner) SetSendingSchedule(v CreateGrowthPlaySendingSchedule)`
+`func (o *GrowthStateCampaignsInner) SetSendingSchedule(v ClusterGrowthCampaignsCampaignsInnerSendingSchedule)`
 
 SetSendingSchedule sets SendingSchedule field to given value.
 
@@ -634,20 +727,20 @@ SetSendingSchedule sets SendingSchedule field to given value.
 UnsetSendingSchedule ensures that no value is present for SendingSchedule, not even an explicit nil
 ### GetSequence
 
-`func (o *GrowthStateCampaignsInner) GetSequence() CreateGrowthPlaySequence`
+`func (o *GrowthStateCampaignsInner) GetSequence() ClusterGrowthCampaignsCampaignsInnerSequence`
 
 GetSequence returns the Sequence field if non-nil, zero value otherwise.
 
 ### GetSequenceOk
 
-`func (o *GrowthStateCampaignsInner) GetSequenceOk() (*CreateGrowthPlaySequence, bool)`
+`func (o *GrowthStateCampaignsInner) GetSequenceOk() (*ClusterGrowthCampaignsCampaignsInnerSequence, bool)`
 
 GetSequenceOk returns a tuple with the Sequence field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSequence
 
-`func (o *GrowthStateCampaignsInner) SetSequence(v CreateGrowthPlaySequence)`
+`func (o *GrowthStateCampaignsInner) SetSequence(v ClusterGrowthCampaignsCampaignsInnerSequence)`
 
 SetSequence sets Sequence field to given value.
 
@@ -724,20 +817,20 @@ SetWho sets Who field to given value.
 
 ### GetWhyNow
 
-`func (o *GrowthStateCampaignsInner) GetWhyNow() GrowthPlayWhyNow`
+`func (o *GrowthStateCampaignsInner) GetWhyNow() ClusterGrowthCampaignsCampaignsInnerWhyNow`
 
 GetWhyNow returns the WhyNow field if non-nil, zero value otherwise.
 
 ### GetWhyNowOk
 
-`func (o *GrowthStateCampaignsInner) GetWhyNowOk() (*GrowthPlayWhyNow, bool)`
+`func (o *GrowthStateCampaignsInner) GetWhyNowOk() (*ClusterGrowthCampaignsCampaignsInnerWhyNow, bool)`
 
 GetWhyNowOk returns a tuple with the WhyNow field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWhyNow
 
-`func (o *GrowthStateCampaignsInner) SetWhyNow(v GrowthPlayWhyNow)`
+`func (o *GrowthStateCampaignsInner) SetWhyNow(v ClusterGrowthCampaignsCampaignsInnerWhyNow)`
 
 SetWhyNow sets WhyNow field to given value.
 

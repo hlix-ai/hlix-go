@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Company** | [**GrowthThreadLeadCompany**](GrowthThreadLeadCompany.md) |  |
-**Evidence** | [**[]GrowthLeadPageItemsInnerEvidenceInner**](GrowthLeadPageItemsInnerEvidenceInner.md) |  |
+**Evidence** | [**[]ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner**](ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner.md) |  |
 **FitScore** | **NullableInt32** |  |
 **Id** | **string** |  |
 **Person** | [**GrowthThreadLeadPerson**](GrowthThreadLeadPerson.md) |  |
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewGrowthThreadLead
 
-`func NewGrowthThreadLead(company GrowthThreadLeadCompany, evidence []GrowthLeadPageItemsInnerEvidenceInner, fitScore NullableInt32, id string, person GrowthThreadLeadPerson, playId string, projectId string, status string, ) *GrowthThreadLead`
+`func NewGrowthThreadLead(company GrowthThreadLeadCompany, evidence []ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner, fitScore NullableInt32, id string, person GrowthThreadLeadPerson, playId string, projectId string, status string, ) *GrowthThreadLead`
 
 NewGrowthThreadLead instantiates a new GrowthThreadLead object
 This constructor sets required properties and applies declared defaults.
@@ -52,20 +52,20 @@ SetCompany sets Company field to given value.
 
 ### GetEvidence
 
-`func (o *GrowthThreadLead) GetEvidence() []GrowthLeadPageItemsInnerEvidenceInner`
+`func (o *GrowthThreadLead) GetEvidence() []ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner`
 
 GetEvidence returns the Evidence field if non-nil, zero value otherwise.
 
 ### GetEvidenceOk
 
-`func (o *GrowthThreadLead) GetEvidenceOk() (*[]GrowthLeadPageItemsInnerEvidenceInner, bool)`
+`func (o *GrowthThreadLead) GetEvidenceOk() (*[]ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner, bool)`
 
 GetEvidenceOk returns a tuple with the Evidence field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEvidence
 
-`func (o *GrowthThreadLead) SetEvidence(v []GrowthLeadPageItemsInnerEvidenceInner)`
+`func (o *GrowthThreadLead) SetEvidence(v []ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner)`
 
 SetEvidence sets Evidence field to given value.
 

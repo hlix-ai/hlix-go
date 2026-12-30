@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -28,6 +28,7 @@ type GrowthState struct {
 	Project GrowthProjectCreatedProject `json:"project"`
 	Reach map[string]GrowthStateReachValue `json:"reach"`
 	WebsiteUrl NullableString `json:"websiteUrl"`
+	Writing map[string]GrowthStateWritingValue `json:"writing"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +38,7 @@ type _GrowthState GrowthState
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthState(brain NullableGrowthStateBrain, campaigns []GrowthStateCampaignsInner, droppedFacts NullableInt32, lastRun NullableGrowthStateLastRun, leadList GrowthStateLeadList, project GrowthProjectCreatedProject, reach map[string]GrowthStateReachValue, websiteUrl NullableString) *GrowthState {
+func NewGrowthState(brain NullableGrowthStateBrain, campaigns []GrowthStateCampaignsInner, droppedFacts NullableInt32, lastRun NullableGrowthStateLastRun, leadList GrowthStateLeadList, project GrowthProjectCreatedProject, reach map[string]GrowthStateReachValue, websiteUrl NullableString, writing map[string]GrowthStateWritingValue) *GrowthState {
 	this := GrowthState{}
 	this.Brain = brain
 	this.Campaigns = campaigns
@@ -47,6 +48,7 @@ func NewGrowthState(brain NullableGrowthStateBrain, campaigns []GrowthStateCampa
 	this.Project = project
 	this.Reach = reach
 	this.WebsiteUrl = websiteUrl
+	this.Writing = writing
 	return &this
 }
 
@@ -258,6 +260,30 @@ func (o *GrowthState) SetWebsiteUrl(v string) {
 	o.WebsiteUrl.Set(&v)
 }
 
+// GetWriting returns the Writing field value
+func (o *GrowthState) GetWriting() map[string]GrowthStateWritingValue {
+	if o == nil {
+		var ret map[string]GrowthStateWritingValue
+		return ret
+	}
+
+	return o.Writing
+}
+
+// GetWritingOk returns a tuple with the Writing field value
+// and a boolean to check if the value has been set.
+func (o *GrowthState) GetWritingOk() (map[string]GrowthStateWritingValue, bool) {
+	if o == nil {
+		return map[string]GrowthStateWritingValue{}, false
+	}
+	return o.Writing, true
+}
+
+// SetWriting sets field value
+func (o *GrowthState) SetWriting(v map[string]GrowthStateWritingValue) {
+	o.Writing = v
+}
+
 func (o GrowthState) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -276,6 +302,7 @@ func (o GrowthState) ToMap() (map[string]interface{}, error) {
 	toSerialize["project"] = o.Project
 	toSerialize["reach"] = o.Reach
 	toSerialize["websiteUrl"] = o.WebsiteUrl.Get()
+	toSerialize["writing"] = o.Writing
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -297,6 +324,7 @@ func (o *GrowthState) UnmarshalJSON(data []byte) (err error) {
 		"project",
 		"reach",
 		"websiteUrl",
+		"writing",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -334,6 +362,7 @@ func (o *GrowthState) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "project")
 		delete(additionalProperties, "reach")
 		delete(additionalProperties, "websiteUrl")
+		delete(additionalProperties, "writing")
 		o.AdditionalProperties = additionalProperties
 	}
 

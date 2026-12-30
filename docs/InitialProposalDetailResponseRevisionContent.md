@@ -8,15 +8,13 @@ Name | Type | Description | Notes
 **Brand** | [**InitialProposalDetailResponseRevisionContentBrand**](InitialProposalDetailResponseRevisionContentBrand.md) |  |
 **CustomerName** | **NullableString** |  |
 **Cycles** | [**[]InitialProposalDetailResponseRevisionContentCyclesInner**](InitialProposalDetailResponseRevisionContentCyclesInner.md) |  |
-**InitialScopeCredits** | **NullableInt32** |  |
-**QuoteComplete** | **bool** |  |
 **Title** | **string** |  |
 
 ## Methods
 
 ### NewInitialProposalDetailResponseRevisionContent
 
-`func NewInitialProposalDetailResponseRevisionContent(blocks []InitialProposalDetailResponseRevisionContentBlocksInner, brand InitialProposalDetailResponseRevisionContentBrand, customerName NullableString, cycles []InitialProposalDetailResponseRevisionContentCyclesInner, initialScopeCredits NullableInt32, quoteComplete bool, title string, ) *InitialProposalDetailResponseRevisionContent`
+`func NewInitialProposalDetailResponseRevisionContent(blocks []InitialProposalDetailResponseRevisionContentBlocksInner, brand InitialProposalDetailResponseRevisionContentBrand, customerName NullableString, cycles []InitialProposalDetailResponseRevisionContentCyclesInner, title string, ) *InitialProposalDetailResponseRevisionContent`
 
 NewInitialProposalDetailResponseRevisionContent instantiates a new InitialProposalDetailResponseRevisionContent object
 This constructor sets required properties and applies declared defaults.
@@ -117,56 +115,6 @@ and a boolean to check if the value has been set.
 `func (o *InitialProposalDetailResponseRevisionContent) SetCycles(v []InitialProposalDetailResponseRevisionContentCyclesInner)`
 
 SetCycles sets Cycles field to given value.
-
-
-### GetInitialScopeCredits
-
-`func (o *InitialProposalDetailResponseRevisionContent) GetInitialScopeCredits() int32`
-
-GetInitialScopeCredits returns the InitialScopeCredits field if non-nil, zero value otherwise.
-
-### GetInitialScopeCreditsOk
-
-`func (o *InitialProposalDetailResponseRevisionContent) GetInitialScopeCreditsOk() (*int32, bool)`
-
-GetInitialScopeCreditsOk returns a tuple with the InitialScopeCredits field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetInitialScopeCredits
-
-`func (o *InitialProposalDetailResponseRevisionContent) SetInitialScopeCredits(v int32)`
-
-SetInitialScopeCredits sets InitialScopeCredits field to given value.
-
-
-### SetInitialScopeCreditsNil
-
-`func (o *InitialProposalDetailResponseRevisionContent) SetInitialScopeCreditsNil(b bool)`
-
- SetInitialScopeCreditsNil sets the value for InitialScopeCredits to be an explicit nil
-
-### UnsetInitialScopeCredits
-`func (o *InitialProposalDetailResponseRevisionContent) UnsetInitialScopeCredits()`
-
-UnsetInitialScopeCredits ensures that no value is present for InitialScopeCredits, not even an explicit nil
-### GetQuoteComplete
-
-`func (o *InitialProposalDetailResponseRevisionContent) GetQuoteComplete() bool`
-
-GetQuoteComplete returns the QuoteComplete field if non-nil, zero value otherwise.
-
-### GetQuoteCompleteOk
-
-`func (o *InitialProposalDetailResponseRevisionContent) GetQuoteCompleteOk() (*bool, bool)`
-
-GetQuoteCompleteOk returns a tuple with the QuoteComplete field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetQuoteComplete
-
-`func (o *InitialProposalDetailResponseRevisionContent) SetQuoteComplete(v bool)`
-
-SetQuoteComplete sets QuoteComplete field to given value.
 
 
 ### GetTitle

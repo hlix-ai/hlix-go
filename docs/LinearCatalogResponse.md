@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Labels** | [**[]HlixCodeModelsModelsInner**](HlixCodeModelsModelsInner.md) |  |
-**Projects** | [**[]HlixCodeModelsModelsInner**](HlixCodeModelsModelsInner.md) |  |
+**Labels** | [**[]ClockifyWorkspacesResponseWorkspacesInner**](ClockifyWorkspacesResponseWorkspacesInner.md) |  |
+**Projects** | [**[]ClockifyWorkspacesResponseWorkspacesInner**](ClockifyWorkspacesResponseWorkspacesInner.md) |  |
 **Teams** | [**[]LinearCatalogResponseTeamsInner**](LinearCatalogResponseTeamsInner.md) |  |
 
 ## Methods
 
 ### NewLinearCatalogResponse
 
-`func NewLinearCatalogResponse(labels []HlixCodeModelsModelsInner, projects []HlixCodeModelsModelsInner, teams []LinearCatalogResponseTeamsInner, ) *LinearCatalogResponse`
+`func NewLinearCatalogResponse(labels []ClockifyWorkspacesResponseWorkspacesInner, projects []ClockifyWorkspacesResponseWorkspacesInner, teams []LinearCatalogResponseTeamsInner, ) *LinearCatalogResponse`
 
 NewLinearCatalogResponse instantiates a new LinearCatalogResponse object
 This constructor sets required properties and applies declared defaults.
@@ -27,40 +27,40 @@ This constructor applies declared defaults. It does not ensure required properti
 
 ### GetLabels
 
-`func (o *LinearCatalogResponse) GetLabels() []HlixCodeModelsModelsInner`
+`func (o *LinearCatalogResponse) GetLabels() []ClockifyWorkspacesResponseWorkspacesInner`
 
 GetLabels returns the Labels field if non-nil, zero value otherwise.
 
 ### GetLabelsOk
 
-`func (o *LinearCatalogResponse) GetLabelsOk() (*[]HlixCodeModelsModelsInner, bool)`
+`func (o *LinearCatalogResponse) GetLabelsOk() (*[]ClockifyWorkspacesResponseWorkspacesInner, bool)`
 
 GetLabelsOk returns a tuple with the Labels field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLabels
 
-`func (o *LinearCatalogResponse) SetLabels(v []HlixCodeModelsModelsInner)`
+`func (o *LinearCatalogResponse) SetLabels(v []ClockifyWorkspacesResponseWorkspacesInner)`
 
 SetLabels sets Labels field to given value.
 
 
 ### GetProjects
 
-`func (o *LinearCatalogResponse) GetProjects() []HlixCodeModelsModelsInner`
+`func (o *LinearCatalogResponse) GetProjects() []ClockifyWorkspacesResponseWorkspacesInner`
 
 GetProjects returns the Projects field if non-nil, zero value otherwise.
 
 ### GetProjectsOk
 
-`func (o *LinearCatalogResponse) GetProjectsOk() (*[]HlixCodeModelsModelsInner, bool)`
+`func (o *LinearCatalogResponse) GetProjectsOk() (*[]ClockifyWorkspacesResponseWorkspacesInner, bool)`
 
 GetProjectsOk returns a tuple with the Projects field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProjects
 
-`func (o *LinearCatalogResponse) SetProjects(v []HlixCodeModelsModelsInner)`
+`func (o *LinearCatalogResponse) SetProjects(v []ClockifyWorkspacesResponseWorkspacesInner)`
 
 SetProjects sets Projects field to given value.
 

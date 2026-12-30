@@ -5,14 +5,17 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Found** | **int32** |  |
+**Interested** | **int32** |  |
 **Reachable** | **int32** |  |
-**Sample** | [**NullableGrowthStateReachValueSample**](GrowthStateReachValueSample.md) |  |
+**Replied** | **int32** |  |
+**Sample** | [**NullableClusterGrowthCampaignsCampaignsInnerReachSample**](ClusterGrowthCampaignsCampaignsInnerReachSample.md) |  |
+**Sent** | **int32** |  |
 
 ## Methods
 
 ### NewGrowthStateReachValue
 
-`func NewGrowthStateReachValue(found int32, reachable int32, sample NullableGrowthStateReachValueSample, ) *GrowthStateReachValue`
+`func NewGrowthStateReachValue(found int32, interested int32, reachable int32, replied int32, sample NullableClusterGrowthCampaignsCampaignsInnerReachSample, sent int32, ) *GrowthStateReachValue`
 
 NewGrowthStateReachValue instantiates a new GrowthStateReachValue object
 This constructor sets required properties and applies declared defaults.
@@ -45,6 +48,26 @@ and a boolean to check if the value has been set.
 SetFound sets Found field to given value.
 
 
+### GetInterested
+
+`func (o *GrowthStateReachValue) GetInterested() int32`
+
+GetInterested returns the Interested field if non-nil, zero value otherwise.
+
+### GetInterestedOk
+
+`func (o *GrowthStateReachValue) GetInterestedOk() (*int32, bool)`
+
+GetInterestedOk returns a tuple with the Interested field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInterested
+
+`func (o *GrowthStateReachValue) SetInterested(v int32)`
+
+SetInterested sets Interested field to given value.
+
+
 ### GetReachable
 
 `func (o *GrowthStateReachValue) GetReachable() int32`
@@ -65,22 +88,42 @@ and a boolean to check if the value has been set.
 SetReachable sets Reachable field to given value.
 
 
+### GetReplied
+
+`func (o *GrowthStateReachValue) GetReplied() int32`
+
+GetReplied returns the Replied field if non-nil, zero value otherwise.
+
+### GetRepliedOk
+
+`func (o *GrowthStateReachValue) GetRepliedOk() (*int32, bool)`
+
+GetRepliedOk returns a tuple with the Replied field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReplied
+
+`func (o *GrowthStateReachValue) SetReplied(v int32)`
+
+SetReplied sets Replied field to given value.
+
+
 ### GetSample
 
-`func (o *GrowthStateReachValue) GetSample() GrowthStateReachValueSample`
+`func (o *GrowthStateReachValue) GetSample() ClusterGrowthCampaignsCampaignsInnerReachSample`
 
 GetSample returns the Sample field if non-nil, zero value otherwise.
 
 ### GetSampleOk
 
-`func (o *GrowthStateReachValue) GetSampleOk() (*GrowthStateReachValueSample, bool)`
+`func (o *GrowthStateReachValue) GetSampleOk() (*ClusterGrowthCampaignsCampaignsInnerReachSample, bool)`
 
 GetSampleOk returns a tuple with the Sample field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSample
 
-`func (o *GrowthStateReachValue) SetSample(v GrowthStateReachValueSample)`
+`func (o *GrowthStateReachValue) SetSample(v ClusterGrowthCampaignsCampaignsInnerReachSample)`
 
 SetSample sets Sample field to given value.
 
@@ -95,6 +138,26 @@ SetSample sets Sample field to given value.
 `func (o *GrowthStateReachValue) UnsetSample()`
 
 UnsetSample ensures that no value is present for Sample, not even an explicit nil
+### GetSent
+
+`func (o *GrowthStateReachValue) GetSent() int32`
+
+GetSent returns the Sent field if non-nil, zero value otherwise.
+
+### GetSentOk
+
+`func (o *GrowthStateReachValue) GetSentOk() (*int32, bool)`
+
+GetSentOk returns a tuple with the Sent field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSent
+
+`func (o *GrowthStateReachValue) SetSent(v int32)`
+
+SetSent sets Sent field to given value.
+
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **OauthClientId** | Pointer to **NullableString** |  | [optional]
 **OauthClientSecret** | Pointer to **NullableString** |  | [optional]
 **ProjectId** | Pointer to **NullableString** |  | [optional]
+**ServiceAgentId** | Pointer to **string** |  | [optional]
 **Transport** | **string** |  |
 **Url** | Pointer to [**NullableCreateMcpServerUrl**](CreateMcpServerUrl.md) |  | [optional]
 
@@ -349,6 +350,31 @@ HasProjectId returns a boolean if a field has been set.
 `func (o *CreateMcpServer) UnsetProjectId()`
 
 UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
+### GetServiceAgentId
+
+`func (o *CreateMcpServer) GetServiceAgentId() string`
+
+GetServiceAgentId returns the ServiceAgentId field if non-nil, zero value otherwise.
+
+### GetServiceAgentIdOk
+
+`func (o *CreateMcpServer) GetServiceAgentIdOk() (*string, bool)`
+
+GetServiceAgentIdOk returns a tuple with the ServiceAgentId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceAgentId
+
+`func (o *CreateMcpServer) SetServiceAgentId(v string)`
+
+SetServiceAgentId sets ServiceAgentId field to given value.
+
+### HasServiceAgentId
+
+`func (o *CreateMcpServer) HasServiceAgentId() bool`
+
+HasServiceAgentId returns a boolean if a field has been set.
+
 ### GetTransport
 
 `func (o *CreateMcpServer) GetTransport() string`

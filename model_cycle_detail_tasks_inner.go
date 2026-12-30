@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,16 +21,20 @@ var _ MappedNullable = &CycleDetailTasksInner{}
 // CycleDetailTasksInner struct for CycleDetailTasksInner
 type CycleDetailTasksInner struct {
 	AgentId NullableString `json:"agentId"`
-	BillableCostMicros NullableInt64 `json:"billableCostMicros"`
-	CostMicros NullableInt64 `json:"costMicros"`
+	Cost *CycleDetailCost `json:"cost,omitempty"`
 	CreatedAt string `json:"createdAt"`
 	CurrentStage NullableString `json:"currentStage"`
 	CycleId NullableString `json:"cycleId"`
+	CycleKind *string `json:"cycleKind,omitempty"`
 	DeliveryEvidence *CycleDetailTasksInnerDeliveryEvidence `json:"deliveryEvidence,omitempty"`
 	DependsOn []string `json:"dependsOn"`
 	Description string `json:"description"`
 	DoingSince NullableString `json:"doingSince"`
+	DoneAt NullableString `json:"doneAt"`
 	DoneWhen NullableString `json:"doneWhen"`
+	EstimateMicros *int64 `json:"estimateMicros,omitempty"`
+	EstimateSamples *int32 `json:"estimateSamples,omitempty"`
+	EstimateSource *string `json:"estimateSource,omitempty"`
 	HeadSha NullableString `json:"headSha"`
 	Id string `json:"id"`
 	ImplementationPlan NullableString `json:"implementationPlan"`
@@ -44,6 +48,7 @@ type CycleDetailTasksInner struct {
 	RequirementsSummary NullableString `json:"requirementsSummary"`
 	ReviewFeedback NullableString `json:"reviewFeedback"`
 	ReviewRounds int32 `json:"reviewRounds"`
+	Running *CycleDetailTasksInnerRunning `json:"running,omitempty"`
 	SortOrder int32 `json:"sortOrder"`
 	Source string `json:"source"`
 	Status string `json:"status"`
@@ -58,17 +63,16 @@ type _CycleDetailTasksInner CycleDetailTasksInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCycleDetailTasksInner(agentId NullableString, billableCostMicros NullableInt64, costMicros NullableInt64, createdAt string, currentStage NullableString, cycleId NullableString, dependsOn []string, description string, doingSince NullableString, doneWhen NullableString, headSha NullableString, id string, implementationPlan NullableString, iteration int32, metadata interface{}, note NullableString, organizationId string, pipeline interface{}, projectId string, repoId NullableString, requirementsSummary NullableString, reviewFeedback NullableString, reviewRounds int32, sortOrder int32, source string, status string, title NullableString, updatedAt string) *CycleDetailTasksInner {
+func NewCycleDetailTasksInner(agentId NullableString, createdAt string, currentStage NullableString, cycleId NullableString, dependsOn []string, description string, doingSince NullableString, doneAt NullableString, doneWhen NullableString, headSha NullableString, id string, implementationPlan NullableString, iteration int32, metadata interface{}, note NullableString, organizationId string, pipeline interface{}, projectId string, repoId NullableString, requirementsSummary NullableString, reviewFeedback NullableString, reviewRounds int32, sortOrder int32, source string, status string, title NullableString, updatedAt string) *CycleDetailTasksInner {
 	this := CycleDetailTasksInner{}
 	this.AgentId = agentId
-	this.BillableCostMicros = billableCostMicros
-	this.CostMicros = costMicros
 	this.CreatedAt = createdAt
 	this.CurrentStage = currentStage
 	this.CycleId = cycleId
 	this.DependsOn = dependsOn
 	this.Description = description
 	this.DoingSince = doingSince
+	this.DoneAt = doneAt
 	this.DoneWhen = doneWhen
 	this.HeadSha = headSha
 	this.Id = id
@@ -125,56 +129,36 @@ func (o *CycleDetailTasksInner) SetAgentId(v string) {
 	o.AgentId.Set(&v)
 }
 
-// GetBillableCostMicros returns the BillableCostMicros field value
-// If the value is explicit nil, the zero value for int64 will be returned
-func (o *CycleDetailTasksInner) GetBillableCostMicros() int64 {
-	if o == nil || o.BillableCostMicros.Get() == nil {
-		var ret int64
+// GetCost returns the Cost field value if set, zero value otherwise.
+func (o *CycleDetailTasksInner) GetCost() CycleDetailCost {
+	if o == nil || IsNil(o.Cost) {
+		var ret CycleDetailCost
 		return ret
 	}
-
-	return *o.BillableCostMicros.Get()
+	return *o.Cost
 }
 
-// GetBillableCostMicrosOk returns a tuple with the BillableCostMicros field value
+// GetCostOk returns a tuple with the Cost field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CycleDetailTasksInner) GetBillableCostMicrosOk() (*int64, bool) {
-	if o == nil {
+func (o *CycleDetailTasksInner) GetCostOk() (*CycleDetailCost, bool) {
+	if o == nil || IsNil(o.Cost) {
 		return nil, false
 	}
-	return o.BillableCostMicros.Get(), o.BillableCostMicros.IsSet()
+	return o.Cost, true
 }
 
-// SetBillableCostMicros sets field value
-func (o *CycleDetailTasksInner) SetBillableCostMicros(v int64) {
-	o.BillableCostMicros.Set(&v)
-}
-
-// GetCostMicros returns the CostMicros field value
-// If the value is explicit nil, the zero value for int64 will be returned
-func (o *CycleDetailTasksInner) GetCostMicros() int64 {
-	if o == nil || o.CostMicros.Get() == nil {
-		var ret int64
-		return ret
+// HasCost returns a boolean if a field has been set.
+func (o *CycleDetailTasksInner) HasCost() bool {
+	if o != nil && !IsNil(o.Cost) {
+		return true
 	}
 
-	return *o.CostMicros.Get()
+	return false
 }
 
-// GetCostMicrosOk returns a tuple with the CostMicros field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CycleDetailTasksInner) GetCostMicrosOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.CostMicros.Get(), o.CostMicros.IsSet()
-}
-
-// SetCostMicros sets field value
-func (o *CycleDetailTasksInner) SetCostMicros(v int64) {
-	o.CostMicros.Set(&v)
+// SetCost gets a reference to the given CycleDetailCost and assigns it to the Cost field.
+func (o *CycleDetailTasksInner) SetCost(v CycleDetailCost) {
+	o.Cost = &v
 }
 
 // GetCreatedAt returns the CreatedAt field value
@@ -251,6 +235,38 @@ func (o *CycleDetailTasksInner) GetCycleIdOk() (*string, bool) {
 // SetCycleId sets field value
 func (o *CycleDetailTasksInner) SetCycleId(v string) {
 	o.CycleId.Set(&v)
+}
+
+// GetCycleKind returns the CycleKind field value if set, zero value otherwise.
+func (o *CycleDetailTasksInner) GetCycleKind() string {
+	if o == nil || IsNil(o.CycleKind) {
+		var ret string
+		return ret
+	}
+	return *o.CycleKind
+}
+
+// GetCycleKindOk returns a tuple with the CycleKind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CycleDetailTasksInner) GetCycleKindOk() (*string, bool) {
+	if o == nil || IsNil(o.CycleKind) {
+		return nil, false
+	}
+	return o.CycleKind, true
+}
+
+// HasCycleKind returns a boolean if a field has been set.
+func (o *CycleDetailTasksInner) HasCycleKind() bool {
+	if o != nil && !IsNil(o.CycleKind) {
+		return true
+	}
+
+	return false
+}
+
+// SetCycleKind gets a reference to the given string and assigns it to the CycleKind field.
+func (o *CycleDetailTasksInner) SetCycleKind(v string) {
+	o.CycleKind = &v
 }
 
 // GetDeliveryEvidence returns the DeliveryEvidence field value if set, zero value otherwise.
@@ -359,6 +375,32 @@ func (o *CycleDetailTasksInner) SetDoingSince(v string) {
 	o.DoingSince.Set(&v)
 }
 
+// GetDoneAt returns the DoneAt field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *CycleDetailTasksInner) GetDoneAt() string {
+	if o == nil || o.DoneAt.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.DoneAt.Get()
+}
+
+// GetDoneAtOk returns a tuple with the DoneAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CycleDetailTasksInner) GetDoneAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DoneAt.Get(), o.DoneAt.IsSet()
+}
+
+// SetDoneAt sets field value
+func (o *CycleDetailTasksInner) SetDoneAt(v string) {
+	o.DoneAt.Set(&v)
+}
+
 // GetDoneWhen returns the DoneWhen field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *CycleDetailTasksInner) GetDoneWhen() string {
@@ -383,6 +425,102 @@ func (o *CycleDetailTasksInner) GetDoneWhenOk() (*string, bool) {
 // SetDoneWhen sets field value
 func (o *CycleDetailTasksInner) SetDoneWhen(v string) {
 	o.DoneWhen.Set(&v)
+}
+
+// GetEstimateMicros returns the EstimateMicros field value if set, zero value otherwise.
+func (o *CycleDetailTasksInner) GetEstimateMicros() int64 {
+	if o == nil || IsNil(o.EstimateMicros) {
+		var ret int64
+		return ret
+	}
+	return *o.EstimateMicros
+}
+
+// GetEstimateMicrosOk returns a tuple with the EstimateMicros field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CycleDetailTasksInner) GetEstimateMicrosOk() (*int64, bool) {
+	if o == nil || IsNil(o.EstimateMicros) {
+		return nil, false
+	}
+	return o.EstimateMicros, true
+}
+
+// HasEstimateMicros returns a boolean if a field has been set.
+func (o *CycleDetailTasksInner) HasEstimateMicros() bool {
+	if o != nil && !IsNil(o.EstimateMicros) {
+		return true
+	}
+
+	return false
+}
+
+// SetEstimateMicros gets a reference to the given int64 and assigns it to the EstimateMicros field.
+func (o *CycleDetailTasksInner) SetEstimateMicros(v int64) {
+	o.EstimateMicros = &v
+}
+
+// GetEstimateSamples returns the EstimateSamples field value if set, zero value otherwise.
+func (o *CycleDetailTasksInner) GetEstimateSamples() int32 {
+	if o == nil || IsNil(o.EstimateSamples) {
+		var ret int32
+		return ret
+	}
+	return *o.EstimateSamples
+}
+
+// GetEstimateSamplesOk returns a tuple with the EstimateSamples field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CycleDetailTasksInner) GetEstimateSamplesOk() (*int32, bool) {
+	if o == nil || IsNil(o.EstimateSamples) {
+		return nil, false
+	}
+	return o.EstimateSamples, true
+}
+
+// HasEstimateSamples returns a boolean if a field has been set.
+func (o *CycleDetailTasksInner) HasEstimateSamples() bool {
+	if o != nil && !IsNil(o.EstimateSamples) {
+		return true
+	}
+
+	return false
+}
+
+// SetEstimateSamples gets a reference to the given int32 and assigns it to the EstimateSamples field.
+func (o *CycleDetailTasksInner) SetEstimateSamples(v int32) {
+	o.EstimateSamples = &v
+}
+
+// GetEstimateSource returns the EstimateSource field value if set, zero value otherwise.
+func (o *CycleDetailTasksInner) GetEstimateSource() string {
+	if o == nil || IsNil(o.EstimateSource) {
+		var ret string
+		return ret
+	}
+	return *o.EstimateSource
+}
+
+// GetEstimateSourceOk returns a tuple with the EstimateSource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CycleDetailTasksInner) GetEstimateSourceOk() (*string, bool) {
+	if o == nil || IsNil(o.EstimateSource) {
+		return nil, false
+	}
+	return o.EstimateSource, true
+}
+
+// HasEstimateSource returns a boolean if a field has been set.
+func (o *CycleDetailTasksInner) HasEstimateSource() bool {
+	if o != nil && !IsNil(o.EstimateSource) {
+		return true
+	}
+
+	return false
+}
+
+// SetEstimateSource gets a reference to the given string and assigns it to the EstimateSource field.
+func (o *CycleDetailTasksInner) SetEstimateSource(v string) {
+	o.EstimateSource = &v
 }
 
 // GetHeadSha returns the HeadSha field value
@@ -713,6 +851,38 @@ func (o *CycleDetailTasksInner) SetReviewRounds(v int32) {
 	o.ReviewRounds = v
 }
 
+// GetRunning returns the Running field value if set, zero value otherwise.
+func (o *CycleDetailTasksInner) GetRunning() CycleDetailTasksInnerRunning {
+	if o == nil || IsNil(o.Running) {
+		var ret CycleDetailTasksInnerRunning
+		return ret
+	}
+	return *o.Running
+}
+
+// GetRunningOk returns a tuple with the Running field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CycleDetailTasksInner) GetRunningOk() (*CycleDetailTasksInnerRunning, bool) {
+	if o == nil || IsNil(o.Running) {
+		return nil, false
+	}
+	return o.Running, true
+}
+
+// HasRunning returns a boolean if a field has been set.
+func (o *CycleDetailTasksInner) HasRunning() bool {
+	if o != nil && !IsNil(o.Running) {
+		return true
+	}
+
+	return false
+}
+
+// SetRunning gets a reference to the given CycleDetailTasksInnerRunning and assigns it to the Running field.
+func (o *CycleDetailTasksInner) SetRunning(v CycleDetailTasksInnerRunning) {
+	o.Running = &v
+}
+
 // GetSortOrder returns the SortOrder field value
 func (o *CycleDetailTasksInner) GetSortOrder() int32 {
 	if o == nil {
@@ -846,18 +1016,32 @@ func (o CycleDetailTasksInner) MarshalJSON() ([]byte, error) {
 func (o CycleDetailTasksInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["agentId"] = o.AgentId.Get()
-	toSerialize["billableCostMicros"] = o.BillableCostMicros.Get()
-	toSerialize["costMicros"] = o.CostMicros.Get()
+	if !IsNil(o.Cost) {
+		toSerialize["cost"] = o.Cost
+	}
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["currentStage"] = o.CurrentStage.Get()
 	toSerialize["cycleId"] = o.CycleId.Get()
+	if !IsNil(o.CycleKind) {
+		toSerialize["cycleKind"] = o.CycleKind
+	}
 	if !IsNil(o.DeliveryEvidence) {
 		toSerialize["deliveryEvidence"] = o.DeliveryEvidence
 	}
 	toSerialize["dependsOn"] = o.DependsOn
 	toSerialize["description"] = o.Description
 	toSerialize["doingSince"] = o.DoingSince.Get()
+	toSerialize["doneAt"] = o.DoneAt.Get()
 	toSerialize["doneWhen"] = o.DoneWhen.Get()
+	if !IsNil(o.EstimateMicros) {
+		toSerialize["estimateMicros"] = o.EstimateMicros
+	}
+	if !IsNil(o.EstimateSamples) {
+		toSerialize["estimateSamples"] = o.EstimateSamples
+	}
+	if !IsNil(o.EstimateSource) {
+		toSerialize["estimateSource"] = o.EstimateSource
+	}
 	toSerialize["headSha"] = o.HeadSha.Get()
 	toSerialize["id"] = o.Id
 	toSerialize["implementationPlan"] = o.ImplementationPlan.Get()
@@ -875,6 +1059,9 @@ func (o CycleDetailTasksInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["requirementsSummary"] = o.RequirementsSummary.Get()
 	toSerialize["reviewFeedback"] = o.ReviewFeedback.Get()
 	toSerialize["reviewRounds"] = o.ReviewRounds
+	if !IsNil(o.Running) {
+		toSerialize["running"] = o.Running
+	}
 	toSerialize["sortOrder"] = o.SortOrder
 	toSerialize["source"] = o.Source
 	toSerialize["status"] = o.Status
@@ -894,14 +1081,13 @@ func (o *CycleDetailTasksInner) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"agentId",
-		"billableCostMicros",
-		"costMicros",
 		"createdAt",
 		"currentStage",
 		"cycleId",
 		"dependsOn",
 		"description",
 		"doingSince",
+		"doneAt",
 		"doneWhen",
 		"headSha",
 		"id",
@@ -951,16 +1137,20 @@ func (o *CycleDetailTasksInner) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "agentId")
-		delete(additionalProperties, "billableCostMicros")
-		delete(additionalProperties, "costMicros")
+		delete(additionalProperties, "cost")
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "currentStage")
 		delete(additionalProperties, "cycleId")
+		delete(additionalProperties, "cycleKind")
 		delete(additionalProperties, "deliveryEvidence")
 		delete(additionalProperties, "dependsOn")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "doingSince")
+		delete(additionalProperties, "doneAt")
 		delete(additionalProperties, "doneWhen")
+		delete(additionalProperties, "estimateMicros")
+		delete(additionalProperties, "estimateSamples")
+		delete(additionalProperties, "estimateSource")
 		delete(additionalProperties, "headSha")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "implementationPlan")
@@ -974,6 +1164,7 @@ func (o *CycleDetailTasksInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "requirementsSummary")
 		delete(additionalProperties, "reviewFeedback")
 		delete(additionalProperties, "reviewRounds")
+		delete(additionalProperties, "running")
 		delete(additionalProperties, "sortOrder")
 		delete(additionalProperties, "source")
 		delete(additionalProperties, "status")

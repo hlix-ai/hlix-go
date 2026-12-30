@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CampaignName** | **string** |  |
 **Classification** | **NullableString** |  |
 **CompanyName** | **NullableString** |  |
 **Domain** | **string** |  |
@@ -27,7 +28,7 @@ Name | Type | Description | Notes
 
 ### NewGrowthInboxPageItemsInner
 
-`func NewGrowthInboxPageItemsInner(classification NullableString, companyName NullableString, domain string, drafts int32, email NullableString, fullName string, lastActivityAt string, lastInboundAt NullableString, lastInboundId NullableString, lastSentAt NullableString, lastSubject NullableString, leadId string, leadStatus string, needsReply bool, playId string, replySnippet NullableString, snippet string, unknown int32, ) *GrowthInboxPageItemsInner`
+`func NewGrowthInboxPageItemsInner(campaignName string, classification NullableString, companyName NullableString, domain string, drafts int32, email NullableString, fullName string, lastActivityAt string, lastInboundAt NullableString, lastInboundId NullableString, lastSentAt NullableString, lastSubject NullableString, leadId string, leadStatus string, needsReply bool, playId string, replySnippet NullableString, snippet string, unknown int32, ) *GrowthInboxPageItemsInner`
 
 NewGrowthInboxPageItemsInner instantiates a new GrowthInboxPageItemsInner object
 This constructor sets required properties and applies declared defaults.
@@ -39,6 +40,26 @@ Its arguments change when the model's required properties change.
 
 NewGrowthInboxPageItemsInnerWithDefaults instantiates a new GrowthInboxPageItemsInner object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetCampaignName
+
+`func (o *GrowthInboxPageItemsInner) GetCampaignName() string`
+
+GetCampaignName returns the CampaignName field if non-nil, zero value otherwise.
+
+### GetCampaignNameOk
+
+`func (o *GrowthInboxPageItemsInner) GetCampaignNameOk() (*string, bool)`
+
+GetCampaignNameOk returns a tuple with the CampaignName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCampaignName
+
+`func (o *GrowthInboxPageItemsInner) SetCampaignName(v string)`
+
+SetCampaignName sets CampaignName field to given value.
+
 
 ### GetClassification
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -28,6 +28,7 @@ type AgentRunSummary struct {
 	CostMicros NullableInt64 `json:"costMicros"`
 	CredentialKind NullableString `json:"credentialKind"`
 	FundingMode NullableString `json:"fundingMode"`
+	FundingNote NullableString `json:"fundingNote"`
 	Id string `json:"id"`
 	Model string `json:"model"`
 	PromptKey NullableString `json:"promptKey"`
@@ -46,7 +47,7 @@ type _AgentRunSummary AgentRunSummary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAgentRunSummary(accountingSource NullableString, agentKind string, billedTo NullableString, coderAccountId NullableString, completedAt NullableString, costMicros NullableInt64, credentialKind NullableString, fundingMode NullableString, id string, model string, promptKey NullableString, startedAt string, status string, taskId NullableString, tokensIn NullableInt32, tokensOut NullableInt32, usageCompleteness NullableString) *AgentRunSummary {
+func NewAgentRunSummary(accountingSource NullableString, agentKind string, billedTo NullableString, coderAccountId NullableString, completedAt NullableString, costMicros NullableInt64, credentialKind NullableString, fundingMode NullableString, fundingNote NullableString, id string, model string, promptKey NullableString, startedAt string, status string, taskId NullableString, tokensIn NullableInt32, tokensOut NullableInt32, usageCompleteness NullableString) *AgentRunSummary {
 	this := AgentRunSummary{}
 	this.AccountingSource = accountingSource
 	this.AgentKind = agentKind
@@ -56,6 +57,7 @@ func NewAgentRunSummary(accountingSource NullableString, agentKind string, bille
 	this.CostMicros = costMicros
 	this.CredentialKind = credentialKind
 	this.FundingMode = fundingMode
+	this.FundingNote = fundingNote
 	this.Id = id
 	this.Model = model
 	this.PromptKey = promptKey
@@ -280,6 +282,32 @@ func (o *AgentRunSummary) GetFundingModeOk() (*string, bool) {
 // SetFundingMode sets field value
 func (o *AgentRunSummary) SetFundingMode(v string) {
 	o.FundingMode.Set(&v)
+}
+
+// GetFundingNote returns the FundingNote field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AgentRunSummary) GetFundingNote() string {
+	if o == nil || o.FundingNote.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.FundingNote.Get()
+}
+
+// GetFundingNoteOk returns a tuple with the FundingNote field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AgentRunSummary) GetFundingNoteOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FundingNote.Get(), o.FundingNote.IsSet()
+}
+
+// SetFundingNote sets field value
+func (o *AgentRunSummary) SetFundingNote(v string) {
+	o.FundingNote.Set(&v)
 }
 
 // GetId returns the Id field value
@@ -526,6 +554,7 @@ func (o AgentRunSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize["costMicros"] = o.CostMicros.Get()
 	toSerialize["credentialKind"] = o.CredentialKind.Get()
 	toSerialize["fundingMode"] = o.FundingMode.Get()
+	toSerialize["fundingNote"] = o.FundingNote.Get()
 	toSerialize["id"] = o.Id
 	toSerialize["model"] = o.Model
 	toSerialize["promptKey"] = o.PromptKey.Get()
@@ -556,6 +585,7 @@ func (o *AgentRunSummary) UnmarshalJSON(data []byte) (err error) {
 		"costMicros",
 		"credentialKind",
 		"fundingMode",
+		"fundingNote",
 		"id",
 		"model",
 		"promptKey",
@@ -602,6 +632,7 @@ func (o *AgentRunSummary) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "costMicros")
 		delete(additionalProperties, "credentialKind")
 		delete(additionalProperties, "fundingMode")
+		delete(additionalProperties, "fundingNote")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "model")
 		delete(additionalProperties, "promptKey")

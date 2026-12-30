@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,9 +23,11 @@ type ResolvedSettingsCycle struct {
 	Coder string `json:"coder"`
 	CoderScopeId NullableString `json:"coderScopeId"`
 	Effort NullableString `json:"effort"`
+	Fast NullableBool `json:"fast"`
 	Funding ResolvedSettingsCycleFunding `json:"funding"`
 	MaxParallelCycles NullableInt32 `json:"maxParallelCycles"`
 	Model NullableString `json:"model"`
+	ModelUnavailable bool `json:"modelUnavailable"`
 	Source ResolvedSettingsCycleSource `json:"source"`
 	AdditionalProperties map[string]interface{}
 }
@@ -36,14 +38,16 @@ type _ResolvedSettingsCycle ResolvedSettingsCycle
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResolvedSettingsCycle(coder string, coderScopeId NullableString, effort NullableString, funding ResolvedSettingsCycleFunding, maxParallelCycles NullableInt32, model NullableString, source ResolvedSettingsCycleSource) *ResolvedSettingsCycle {
+func NewResolvedSettingsCycle(coder string, coderScopeId NullableString, effort NullableString, fast NullableBool, funding ResolvedSettingsCycleFunding, maxParallelCycles NullableInt32, model NullableString, modelUnavailable bool, source ResolvedSettingsCycleSource) *ResolvedSettingsCycle {
 	this := ResolvedSettingsCycle{}
 	this.Coder = coder
 	this.CoderScopeId = coderScopeId
 	this.Effort = effort
+	this.Fast = fast
 	this.Funding = funding
 	this.MaxParallelCycles = maxParallelCycles
 	this.Model = model
+	this.ModelUnavailable = modelUnavailable
 	this.Source = source
 	return &this
 }
@@ -132,6 +136,32 @@ func (o *ResolvedSettingsCycle) SetEffort(v string) {
 	o.Effort.Set(&v)
 }
 
+// GetFast returns the Fast field value
+// If the value is explicit nil, the zero value for bool will be returned
+func (o *ResolvedSettingsCycle) GetFast() bool {
+	if o == nil || o.Fast.Get() == nil {
+		var ret bool
+		return ret
+	}
+
+	return *o.Fast.Get()
+}
+
+// GetFastOk returns a tuple with the Fast field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ResolvedSettingsCycle) GetFastOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Fast.Get(), o.Fast.IsSet()
+}
+
+// SetFast sets field value
+func (o *ResolvedSettingsCycle) SetFast(v bool) {
+	o.Fast.Set(&v)
+}
+
 // GetFunding returns the Funding field value
 func (o *ResolvedSettingsCycle) GetFunding() ResolvedSettingsCycleFunding {
 	if o == nil {
@@ -208,6 +238,30 @@ func (o *ResolvedSettingsCycle) SetModel(v string) {
 	o.Model.Set(&v)
 }
 
+// GetModelUnavailable returns the ModelUnavailable field value
+func (o *ResolvedSettingsCycle) GetModelUnavailable() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ModelUnavailable
+}
+
+// GetModelUnavailableOk returns a tuple with the ModelUnavailable field value
+// and a boolean to check if the value has been set.
+func (o *ResolvedSettingsCycle) GetModelUnavailableOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ModelUnavailable, true
+}
+
+// SetModelUnavailable sets field value
+func (o *ResolvedSettingsCycle) SetModelUnavailable(v bool) {
+	o.ModelUnavailable = v
+}
+
 // GetSource returns the Source field value
 func (o *ResolvedSettingsCycle) GetSource() ResolvedSettingsCycleSource {
 	if o == nil {
@@ -245,9 +299,11 @@ func (o ResolvedSettingsCycle) ToMap() (map[string]interface{}, error) {
 	toSerialize["coder"] = o.Coder
 	toSerialize["coderScopeId"] = o.CoderScopeId.Get()
 	toSerialize["effort"] = o.Effort.Get()
+	toSerialize["fast"] = o.Fast.Get()
 	toSerialize["funding"] = o.Funding
 	toSerialize["maxParallelCycles"] = o.MaxParallelCycles.Get()
 	toSerialize["model"] = o.Model.Get()
+	toSerialize["modelUnavailable"] = o.ModelUnavailable
 	toSerialize["source"] = o.Source
 
 	for key, value := range o.AdditionalProperties {
@@ -265,9 +321,11 @@ func (o *ResolvedSettingsCycle) UnmarshalJSON(data []byte) (err error) {
 		"coder",
 		"coderScopeId",
 		"effort",
+		"fast",
 		"funding",
 		"maxParallelCycles",
 		"model",
+		"modelUnavailable",
 		"source",
 	}
 
@@ -301,9 +359,11 @@ func (o *ResolvedSettingsCycle) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "coder")
 		delete(additionalProperties, "coderScopeId")
 		delete(additionalProperties, "effort")
+		delete(additionalProperties, "fast")
 		delete(additionalProperties, "funding")
 		delete(additionalProperties, "maxParallelCycles")
 		delete(additionalProperties, "model")
+		delete(additionalProperties, "modelUnavailable")
 		delete(additionalProperties, "source")
 		o.AdditionalProperties = additionalProperties
 	}

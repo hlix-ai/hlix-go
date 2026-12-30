@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,6 +22,8 @@ var _ MappedNullable = &Project{}
 type Project struct {
 	ArchivedAt NullableString `json:"archivedAt"`
 	AssignedUserId NullableString `json:"assignedUserId"`
+	AutopilotName NullableString `json:"autopilotName"`
+	AutopilotState NullableProjectAutopilotState `json:"autopilotState"`
 	BranchNames string `json:"branchNames"`
 	BranchPrefix NullableString `json:"branchPrefix"`
 	BranchPrefixLockedAt NullableString `json:"branchPrefixLockedAt"`
@@ -33,16 +35,22 @@ type Project struct {
 	CreatedAt string `json:"createdAt"`
 	CustomDomain NullableString `json:"customDomain"`
 	CycleCap NullableInt32 `json:"cycleCap"`
+	DeliversCycles bool `json:"deliversCycles"`
+	DeliveryMode NullableString `json:"deliveryMode"`
+	DesignFirst bool `json:"designFirst"`
 	DetectedCommands NullableProjectDetectedCommands `json:"detectedCommands"`
+	DetectedStack NullableProjectDetectedStack `json:"detectedStack"`
 	EnvironmentSnapshot NullableProjectEnvironmentSnapshot `json:"environmentSnapshot"`
-	ExtraUsage NullableString `json:"extraUsage"`
 	GrowthAutopilot bool `json:"growthAutopilot"`
 	GrowthDailyBudgetMicros NullableInt64 `json:"growthDailyBudgetMicros"`
-	GrowthSendingSchedule NullableCreateGrowthPlaySendingSchedule `json:"growthSendingSchedule"`
+	GrowthSendingSchedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule `json:"growthSendingSchedule"`
+	HasCampaigns bool `json:"hasCampaigns"`
+	HomeAgentId NullableString `json:"homeAgentId"`
 	Id string `json:"id"`
 	InitialProposalRequired bool `json:"initialProposalRequired"`
+	IsDefault bool `json:"isDefault"`
+	IsSample bool `json:"isSample"`
 	Iteration int32 `json:"iteration"`
-	Kind string `json:"kind"`
 	MachineSize NullableString `json:"machineSize"`
 	MaxRevisions NullableInt32 `json:"maxRevisions"`
 	MobileTargetsInitialized bool `json:"mobileTargetsInitialized"`
@@ -54,6 +62,7 @@ type Project struct {
 	PreviewCommand NullableString `json:"previewCommand"`
 	PreviewMergedAt NullableString `json:"previewMergedAt"`
 	PreviewPort NullableInt32 `json:"previewPort"`
+	ProjectMirrorPolicy NullableProjectProjectMirrorPolicy `json:"projectMirrorPolicy"`
 	Repos []ProjectReposInner `json:"repos"`
 	Round int32 `json:"round"`
 	Runtime ProjectRuntime `json:"runtime"`
@@ -65,6 +74,7 @@ type Project struct {
 	Tier NullableString `json:"tier"`
 	UseWorkspaceBrand bool `json:"useWorkspaceBrand"`
 	VerifyCommand NullableString `json:"verifyCommand"`
+	Visibility string `json:"visibility"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -74,10 +84,12 @@ type _Project Project
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewProject(archivedAt NullableString, assignedUserId NullableString, branchNames string, branchPrefix NullableString, branchPrefixLockedAt NullableString, brief NullableString, claudeMd NullableString, clientAccountId NullableString, completedAtLastRevision int32, costCapMicros NullableInt64, createdAt string, customDomain NullableString, cycleCap NullableInt32, detectedCommands NullableProjectDetectedCommands, environmentSnapshot NullableProjectEnvironmentSnapshot, extraUsage NullableString, growthAutopilot bool, growthDailyBudgetMicros NullableInt64, growthSendingSchedule NullableCreateGrowthPlaySendingSchedule, id string, initialProposalRequired bool, iteration int32, kind string, machineSize NullableString, maxRevisions NullableInt32, mobileTargetsInitialized bool, name string, organizationId string, pausedAt NullableString, pausedByUserId NullableString, prUrl NullableString, previewCommand NullableString, previewMergedAt NullableString, previewPort NullableInt32, repos []ProjectReposInner, round int32, runtime ProjectRuntime, setupReport NullableProjectSetupReport, slug string, sources ProjectSources, stack string, stalledRevisions int32, tier NullableString, useWorkspaceBrand bool, verifyCommand NullableString) *Project {
+func NewProject(archivedAt NullableString, assignedUserId NullableString, autopilotName NullableString, autopilotState NullableProjectAutopilotState, branchNames string, branchPrefix NullableString, branchPrefixLockedAt NullableString, brief NullableString, claudeMd NullableString, clientAccountId NullableString, completedAtLastRevision int32, costCapMicros NullableInt64, createdAt string, customDomain NullableString, cycleCap NullableInt32, deliversCycles bool, deliveryMode NullableString, designFirst bool, detectedCommands NullableProjectDetectedCommands, detectedStack NullableProjectDetectedStack, environmentSnapshot NullableProjectEnvironmentSnapshot, growthAutopilot bool, growthDailyBudgetMicros NullableInt64, growthSendingSchedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule, hasCampaigns bool, homeAgentId NullableString, id string, initialProposalRequired bool, isDefault bool, isSample bool, iteration int32, machineSize NullableString, maxRevisions NullableInt32, mobileTargetsInitialized bool, name string, organizationId string, pausedAt NullableString, pausedByUserId NullableString, prUrl NullableString, previewCommand NullableString, previewMergedAt NullableString, previewPort NullableInt32, projectMirrorPolicy NullableProjectProjectMirrorPolicy, repos []ProjectReposInner, round int32, runtime ProjectRuntime, setupReport NullableProjectSetupReport, slug string, sources ProjectSources, stack string, stalledRevisions int32, tier NullableString, useWorkspaceBrand bool, verifyCommand NullableString, visibility string) *Project {
 	this := Project{}
 	this.ArchivedAt = archivedAt
 	this.AssignedUserId = assignedUserId
+	this.AutopilotName = autopilotName
+	this.AutopilotState = autopilotState
 	this.BranchNames = branchNames
 	this.BranchPrefix = branchPrefix
 	this.BranchPrefixLockedAt = branchPrefixLockedAt
@@ -89,16 +101,22 @@ func NewProject(archivedAt NullableString, assignedUserId NullableString, branch
 	this.CreatedAt = createdAt
 	this.CustomDomain = customDomain
 	this.CycleCap = cycleCap
+	this.DeliversCycles = deliversCycles
+	this.DeliveryMode = deliveryMode
+	this.DesignFirst = designFirst
 	this.DetectedCommands = detectedCommands
+	this.DetectedStack = detectedStack
 	this.EnvironmentSnapshot = environmentSnapshot
-	this.ExtraUsage = extraUsage
 	this.GrowthAutopilot = growthAutopilot
 	this.GrowthDailyBudgetMicros = growthDailyBudgetMicros
 	this.GrowthSendingSchedule = growthSendingSchedule
+	this.HasCampaigns = hasCampaigns
+	this.HomeAgentId = homeAgentId
 	this.Id = id
 	this.InitialProposalRequired = initialProposalRequired
+	this.IsDefault = isDefault
+	this.IsSample = isSample
 	this.Iteration = iteration
-	this.Kind = kind
 	this.MachineSize = machineSize
 	this.MaxRevisions = maxRevisions
 	this.MobileTargetsInitialized = mobileTargetsInitialized
@@ -110,6 +128,7 @@ func NewProject(archivedAt NullableString, assignedUserId NullableString, branch
 	this.PreviewCommand = previewCommand
 	this.PreviewMergedAt = previewMergedAt
 	this.PreviewPort = previewPort
+	this.ProjectMirrorPolicy = projectMirrorPolicy
 	this.Repos = repos
 	this.Round = round
 	this.Runtime = runtime
@@ -121,6 +140,7 @@ func NewProject(archivedAt NullableString, assignedUserId NullableString, branch
 	this.Tier = tier
 	this.UseWorkspaceBrand = useWorkspaceBrand
 	this.VerifyCommand = verifyCommand
+	this.Visibility = visibility
 	return &this
 }
 
@@ -182,6 +202,58 @@ func (o *Project) GetAssignedUserIdOk() (*string, bool) {
 // SetAssignedUserId sets field value
 func (o *Project) SetAssignedUserId(v string) {
 	o.AssignedUserId.Set(&v)
+}
+
+// GetAutopilotName returns the AutopilotName field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Project) GetAutopilotName() string {
+	if o == nil || o.AutopilotName.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.AutopilotName.Get()
+}
+
+// GetAutopilotNameOk returns a tuple with the AutopilotName field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Project) GetAutopilotNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AutopilotName.Get(), o.AutopilotName.IsSet()
+}
+
+// SetAutopilotName sets field value
+func (o *Project) SetAutopilotName(v string) {
+	o.AutopilotName.Set(&v)
+}
+
+// GetAutopilotState returns the AutopilotState field value
+// If the value is explicit nil, the zero value for ProjectAutopilotState will be returned
+func (o *Project) GetAutopilotState() ProjectAutopilotState {
+	if o == nil || o.AutopilotState.Get() == nil {
+		var ret ProjectAutopilotState
+		return ret
+	}
+
+	return *o.AutopilotState.Get()
+}
+
+// GetAutopilotStateOk returns a tuple with the AutopilotState field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Project) GetAutopilotStateOk() (*ProjectAutopilotState, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AutopilotState.Get(), o.AutopilotState.IsSet()
+}
+
+// SetAutopilotState sets field value
+func (o *Project) SetAutopilotState(v ProjectAutopilotState) {
+	o.AutopilotState.Set(&v)
 }
 
 // GetBranchNames returns the BranchNames field value
@@ -464,6 +536,80 @@ func (o *Project) SetCycleCap(v int32) {
 	o.CycleCap.Set(&v)
 }
 
+// GetDeliversCycles returns the DeliversCycles field value
+func (o *Project) GetDeliversCycles() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.DeliversCycles
+}
+
+// GetDeliversCyclesOk returns a tuple with the DeliversCycles field value
+// and a boolean to check if the value has been set.
+func (o *Project) GetDeliversCyclesOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.DeliversCycles, true
+}
+
+// SetDeliversCycles sets field value
+func (o *Project) SetDeliversCycles(v bool) {
+	o.DeliversCycles = v
+}
+
+// GetDeliveryMode returns the DeliveryMode field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Project) GetDeliveryMode() string {
+	if o == nil || o.DeliveryMode.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.DeliveryMode.Get()
+}
+
+// GetDeliveryModeOk returns a tuple with the DeliveryMode field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Project) GetDeliveryModeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DeliveryMode.Get(), o.DeliveryMode.IsSet()
+}
+
+// SetDeliveryMode sets field value
+func (o *Project) SetDeliveryMode(v string) {
+	o.DeliveryMode.Set(&v)
+}
+
+// GetDesignFirst returns the DesignFirst field value
+func (o *Project) GetDesignFirst() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.DesignFirst
+}
+
+// GetDesignFirstOk returns a tuple with the DesignFirst field value
+// and a boolean to check if the value has been set.
+func (o *Project) GetDesignFirstOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.DesignFirst, true
+}
+
+// SetDesignFirst sets field value
+func (o *Project) SetDesignFirst(v bool) {
+	o.DesignFirst = v
+}
+
 // GetDetectedCommands returns the DetectedCommands field value
 // If the value is explicit nil, the zero value for ProjectDetectedCommands will be returned
 func (o *Project) GetDetectedCommands() ProjectDetectedCommands {
@@ -490,6 +636,32 @@ func (o *Project) SetDetectedCommands(v ProjectDetectedCommands) {
 	o.DetectedCommands.Set(&v)
 }
 
+// GetDetectedStack returns the DetectedStack field value
+// If the value is explicit nil, the zero value for ProjectDetectedStack will be returned
+func (o *Project) GetDetectedStack() ProjectDetectedStack {
+	if o == nil || o.DetectedStack.Get() == nil {
+		var ret ProjectDetectedStack
+		return ret
+	}
+
+	return *o.DetectedStack.Get()
+}
+
+// GetDetectedStackOk returns a tuple with the DetectedStack field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Project) GetDetectedStackOk() (*ProjectDetectedStack, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DetectedStack.Get(), o.DetectedStack.IsSet()
+}
+
+// SetDetectedStack sets field value
+func (o *Project) SetDetectedStack(v ProjectDetectedStack) {
+	o.DetectedStack.Set(&v)
+}
+
 // GetEnvironmentSnapshot returns the EnvironmentSnapshot field value
 // If the value is explicit nil, the zero value for ProjectEnvironmentSnapshot will be returned
 func (o *Project) GetEnvironmentSnapshot() ProjectEnvironmentSnapshot {
@@ -514,32 +686,6 @@ func (o *Project) GetEnvironmentSnapshotOk() (*ProjectEnvironmentSnapshot, bool)
 // SetEnvironmentSnapshot sets field value
 func (o *Project) SetEnvironmentSnapshot(v ProjectEnvironmentSnapshot) {
 	o.EnvironmentSnapshot.Set(&v)
-}
-
-// GetExtraUsage returns the ExtraUsage field value
-// If the value is explicit nil, the zero value for string will be returned
-func (o *Project) GetExtraUsage() string {
-	if o == nil || o.ExtraUsage.Get() == nil {
-		var ret string
-		return ret
-	}
-
-	return *o.ExtraUsage.Get()
-}
-
-// GetExtraUsageOk returns a tuple with the ExtraUsage field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Project) GetExtraUsageOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.ExtraUsage.Get(), o.ExtraUsage.IsSet()
-}
-
-// SetExtraUsage sets field value
-func (o *Project) SetExtraUsage(v string) {
-	o.ExtraUsage.Set(&v)
 }
 
 // GetGrowthAutopilot returns the GrowthAutopilot field value
@@ -593,10 +739,10 @@ func (o *Project) SetGrowthDailyBudgetMicros(v int64) {
 }
 
 // GetGrowthSendingSchedule returns the GrowthSendingSchedule field value
-// If the value is explicit nil, the zero value for CreateGrowthPlaySendingSchedule will be returned
-func (o *Project) GetGrowthSendingSchedule() CreateGrowthPlaySendingSchedule {
+// If the value is explicit nil, the zero value for ClusterGrowthCampaignsCampaignsInnerSendingSchedule will be returned
+func (o *Project) GetGrowthSendingSchedule() ClusterGrowthCampaignsCampaignsInnerSendingSchedule {
 	if o == nil || o.GrowthSendingSchedule.Get() == nil {
-		var ret CreateGrowthPlaySendingSchedule
+		var ret ClusterGrowthCampaignsCampaignsInnerSendingSchedule
 		return ret
 	}
 
@@ -606,7 +752,7 @@ func (o *Project) GetGrowthSendingSchedule() CreateGrowthPlaySendingSchedule {
 // GetGrowthSendingScheduleOk returns a tuple with the GrowthSendingSchedule field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Project) GetGrowthSendingScheduleOk() (*CreateGrowthPlaySendingSchedule, bool) {
+func (o *Project) GetGrowthSendingScheduleOk() (*ClusterGrowthCampaignsCampaignsInnerSendingSchedule, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -614,8 +760,58 @@ func (o *Project) GetGrowthSendingScheduleOk() (*CreateGrowthPlaySendingSchedule
 }
 
 // SetGrowthSendingSchedule sets field value
-func (o *Project) SetGrowthSendingSchedule(v CreateGrowthPlaySendingSchedule) {
+func (o *Project) SetGrowthSendingSchedule(v ClusterGrowthCampaignsCampaignsInnerSendingSchedule) {
 	o.GrowthSendingSchedule.Set(&v)
+}
+
+// GetHasCampaigns returns the HasCampaigns field value
+func (o *Project) GetHasCampaigns() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.HasCampaigns
+}
+
+// GetHasCampaignsOk returns a tuple with the HasCampaigns field value
+// and a boolean to check if the value has been set.
+func (o *Project) GetHasCampaignsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.HasCampaigns, true
+}
+
+// SetHasCampaigns sets field value
+func (o *Project) SetHasCampaigns(v bool) {
+	o.HasCampaigns = v
+}
+
+// GetHomeAgentId returns the HomeAgentId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Project) GetHomeAgentId() string {
+	if o == nil || o.HomeAgentId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.HomeAgentId.Get()
+}
+
+// GetHomeAgentIdOk returns a tuple with the HomeAgentId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Project) GetHomeAgentIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.HomeAgentId.Get(), o.HomeAgentId.IsSet()
+}
+
+// SetHomeAgentId sets field value
+func (o *Project) SetHomeAgentId(v string) {
+	o.HomeAgentId.Set(&v)
 }
 
 // GetId returns the Id field value
@@ -666,6 +862,54 @@ func (o *Project) SetInitialProposalRequired(v bool) {
 	o.InitialProposalRequired = v
 }
 
+// GetIsDefault returns the IsDefault field value
+func (o *Project) GetIsDefault() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsDefault
+}
+
+// GetIsDefaultOk returns a tuple with the IsDefault field value
+// and a boolean to check if the value has been set.
+func (o *Project) GetIsDefaultOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IsDefault, true
+}
+
+// SetIsDefault sets field value
+func (o *Project) SetIsDefault(v bool) {
+	o.IsDefault = v
+}
+
+// GetIsSample returns the IsSample field value
+func (o *Project) GetIsSample() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.IsSample
+}
+
+// GetIsSampleOk returns a tuple with the IsSample field value
+// and a boolean to check if the value has been set.
+func (o *Project) GetIsSampleOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IsSample, true
+}
+
+// SetIsSample sets field value
+func (o *Project) SetIsSample(v bool) {
+	o.IsSample = v
+}
+
 // GetIteration returns the Iteration field value
 func (o *Project) GetIteration() int32 {
 	if o == nil {
@@ -688,30 +932,6 @@ func (o *Project) GetIterationOk() (*int32, bool) {
 // SetIteration sets field value
 func (o *Project) SetIteration(v int32) {
 	o.Iteration = v
-}
-
-// GetKind returns the Kind field value
-func (o *Project) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *Project) GetKindOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *Project) SetKind(v string) {
-	o.Kind = v
 }
 
 // GetMachineSize returns the MachineSize field value
@@ -994,6 +1214,32 @@ func (o *Project) SetPreviewPort(v int32) {
 	o.PreviewPort.Set(&v)
 }
 
+// GetProjectMirrorPolicy returns the ProjectMirrorPolicy field value
+// If the value is explicit nil, the zero value for ProjectProjectMirrorPolicy will be returned
+func (o *Project) GetProjectMirrorPolicy() ProjectProjectMirrorPolicy {
+	if o == nil || o.ProjectMirrorPolicy.Get() == nil {
+		var ret ProjectProjectMirrorPolicy
+		return ret
+	}
+
+	return *o.ProjectMirrorPolicy.Get()
+}
+
+// GetProjectMirrorPolicyOk returns a tuple with the ProjectMirrorPolicy field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Project) GetProjectMirrorPolicyOk() (*ProjectProjectMirrorPolicy, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProjectMirrorPolicy.Get(), o.ProjectMirrorPolicy.IsSet()
+}
+
+// SetProjectMirrorPolicy sets field value
+func (o *Project) SetProjectMirrorPolicy(v ProjectProjectMirrorPolicy) {
+	o.ProjectMirrorPolicy.Set(&v)
+}
+
 // GetRepos returns the Repos field value
 func (o *Project) GetRepos() []ProjectReposInner {
 	if o == nil {
@@ -1264,6 +1510,30 @@ func (o *Project) SetVerifyCommand(v string) {
 	o.VerifyCommand.Set(&v)
 }
 
+// GetVisibility returns the Visibility field value
+func (o *Project) GetVisibility() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Visibility
+}
+
+// GetVisibilityOk returns a tuple with the Visibility field value
+// and a boolean to check if the value has been set.
+func (o *Project) GetVisibilityOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Visibility, true
+}
+
+// SetVisibility sets field value
+func (o *Project) SetVisibility(v string) {
+	o.Visibility = v
+}
+
 func (o Project) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1276,6 +1546,8 @@ func (o Project) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["archivedAt"] = o.ArchivedAt.Get()
 	toSerialize["assignedUserId"] = o.AssignedUserId.Get()
+	toSerialize["autopilotName"] = o.AutopilotName.Get()
+	toSerialize["autopilotState"] = o.AutopilotState.Get()
 	toSerialize["branchNames"] = o.BranchNames
 	toSerialize["branchPrefix"] = o.BranchPrefix.Get()
 	toSerialize["branchPrefixLockedAt"] = o.BranchPrefixLockedAt.Get()
@@ -1287,16 +1559,22 @@ func (o Project) ToMap() (map[string]interface{}, error) {
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["customDomain"] = o.CustomDomain.Get()
 	toSerialize["cycleCap"] = o.CycleCap.Get()
+	toSerialize["deliversCycles"] = o.DeliversCycles
+	toSerialize["deliveryMode"] = o.DeliveryMode.Get()
+	toSerialize["designFirst"] = o.DesignFirst
 	toSerialize["detectedCommands"] = o.DetectedCommands.Get()
+	toSerialize["detectedStack"] = o.DetectedStack.Get()
 	toSerialize["environmentSnapshot"] = o.EnvironmentSnapshot.Get()
-	toSerialize["extraUsage"] = o.ExtraUsage.Get()
 	toSerialize["growthAutopilot"] = o.GrowthAutopilot
 	toSerialize["growthDailyBudgetMicros"] = o.GrowthDailyBudgetMicros.Get()
 	toSerialize["growthSendingSchedule"] = o.GrowthSendingSchedule.Get()
+	toSerialize["hasCampaigns"] = o.HasCampaigns
+	toSerialize["homeAgentId"] = o.HomeAgentId.Get()
 	toSerialize["id"] = o.Id
 	toSerialize["initialProposalRequired"] = o.InitialProposalRequired
+	toSerialize["isDefault"] = o.IsDefault
+	toSerialize["isSample"] = o.IsSample
 	toSerialize["iteration"] = o.Iteration
-	toSerialize["kind"] = o.Kind
 	toSerialize["machineSize"] = o.MachineSize.Get()
 	toSerialize["maxRevisions"] = o.MaxRevisions.Get()
 	toSerialize["mobileTargetsInitialized"] = o.MobileTargetsInitialized
@@ -1308,6 +1586,7 @@ func (o Project) ToMap() (map[string]interface{}, error) {
 	toSerialize["previewCommand"] = o.PreviewCommand.Get()
 	toSerialize["previewMergedAt"] = o.PreviewMergedAt.Get()
 	toSerialize["previewPort"] = o.PreviewPort.Get()
+	toSerialize["projectMirrorPolicy"] = o.ProjectMirrorPolicy.Get()
 	toSerialize["repos"] = o.Repos
 	toSerialize["round"] = o.Round
 	toSerialize["runtime"] = o.Runtime
@@ -1319,6 +1598,7 @@ func (o Project) ToMap() (map[string]interface{}, error) {
 	toSerialize["tier"] = o.Tier.Get()
 	toSerialize["useWorkspaceBrand"] = o.UseWorkspaceBrand
 	toSerialize["verifyCommand"] = o.VerifyCommand.Get()
+	toSerialize["visibility"] = o.Visibility
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1334,6 +1614,8 @@ func (o *Project) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"archivedAt",
 		"assignedUserId",
+		"autopilotName",
+		"autopilotState",
 		"branchNames",
 		"branchPrefix",
 		"branchPrefixLockedAt",
@@ -1345,16 +1627,22 @@ func (o *Project) UnmarshalJSON(data []byte) (err error) {
 		"createdAt",
 		"customDomain",
 		"cycleCap",
+		"deliversCycles",
+		"deliveryMode",
+		"designFirst",
 		"detectedCommands",
+		"detectedStack",
 		"environmentSnapshot",
-		"extraUsage",
 		"growthAutopilot",
 		"growthDailyBudgetMicros",
 		"growthSendingSchedule",
+		"hasCampaigns",
+		"homeAgentId",
 		"id",
 		"initialProposalRequired",
+		"isDefault",
+		"isSample",
 		"iteration",
-		"kind",
 		"machineSize",
 		"maxRevisions",
 		"mobileTargetsInitialized",
@@ -1366,6 +1654,7 @@ func (o *Project) UnmarshalJSON(data []byte) (err error) {
 		"previewCommand",
 		"previewMergedAt",
 		"previewPort",
+		"projectMirrorPolicy",
 		"repos",
 		"round",
 		"runtime",
@@ -1377,6 +1666,7 @@ func (o *Project) UnmarshalJSON(data []byte) (err error) {
 		"tier",
 		"useWorkspaceBrand",
 		"verifyCommand",
+		"visibility",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -1408,6 +1698,8 @@ func (o *Project) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "archivedAt")
 		delete(additionalProperties, "assignedUserId")
+		delete(additionalProperties, "autopilotName")
+		delete(additionalProperties, "autopilotState")
 		delete(additionalProperties, "branchNames")
 		delete(additionalProperties, "branchPrefix")
 		delete(additionalProperties, "branchPrefixLockedAt")
@@ -1419,16 +1711,22 @@ func (o *Project) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "customDomain")
 		delete(additionalProperties, "cycleCap")
+		delete(additionalProperties, "deliversCycles")
+		delete(additionalProperties, "deliveryMode")
+		delete(additionalProperties, "designFirst")
 		delete(additionalProperties, "detectedCommands")
+		delete(additionalProperties, "detectedStack")
 		delete(additionalProperties, "environmentSnapshot")
-		delete(additionalProperties, "extraUsage")
 		delete(additionalProperties, "growthAutopilot")
 		delete(additionalProperties, "growthDailyBudgetMicros")
 		delete(additionalProperties, "growthSendingSchedule")
+		delete(additionalProperties, "hasCampaigns")
+		delete(additionalProperties, "homeAgentId")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "initialProposalRequired")
+		delete(additionalProperties, "isDefault")
+		delete(additionalProperties, "isSample")
 		delete(additionalProperties, "iteration")
-		delete(additionalProperties, "kind")
 		delete(additionalProperties, "machineSize")
 		delete(additionalProperties, "maxRevisions")
 		delete(additionalProperties, "mobileTargetsInitialized")
@@ -1440,6 +1738,7 @@ func (o *Project) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "previewCommand")
 		delete(additionalProperties, "previewMergedAt")
 		delete(additionalProperties, "previewPort")
+		delete(additionalProperties, "projectMirrorPolicy")
 		delete(additionalProperties, "repos")
 		delete(additionalProperties, "round")
 		delete(additionalProperties, "runtime")
@@ -1451,6 +1750,7 @@ func (o *Project) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "tier")
 		delete(additionalProperties, "useWorkspaceBrand")
 		delete(additionalProperties, "verifyCommand")
+		delete(additionalProperties, "visibility")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,7 +21,7 @@ var _ MappedNullable = &HlixCodeModels{}
 // HlixCodeModels struct for HlixCodeModels
 type HlixCodeModels struct {
 	Default string `json:"default"`
-	Models []HlixCodeModelsModelsInner `json:"models"`
+	Models []ClockifyWorkspacesResponseWorkspacesInner `json:"models"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _HlixCodeModels HlixCodeModels
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHlixCodeModels(default_ string, models []HlixCodeModelsModelsInner) *HlixCodeModels {
+func NewHlixCodeModels(default_ string, models []ClockifyWorkspacesResponseWorkspacesInner) *HlixCodeModels {
 	this := HlixCodeModels{}
 	this.Default = default_
 	this.Models = models
@@ -71,9 +71,9 @@ func (o *HlixCodeModels) SetDefault(v string) {
 }
 
 // GetModels returns the Models field value
-func (o *HlixCodeModels) GetModels() []HlixCodeModelsModelsInner {
+func (o *HlixCodeModels) GetModels() []ClockifyWorkspacesResponseWorkspacesInner {
 	if o == nil {
-		var ret []HlixCodeModelsModelsInner
+		var ret []ClockifyWorkspacesResponseWorkspacesInner
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *HlixCodeModels) GetModels() []HlixCodeModelsModelsInner {
 
 // GetModelsOk returns a tuple with the Models field value
 // and a boolean to check if the value has been set.
-func (o *HlixCodeModels) GetModelsOk() ([]HlixCodeModelsModelsInner, bool) {
+func (o *HlixCodeModels) GetModelsOk() ([]ClockifyWorkspacesResponseWorkspacesInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *HlixCodeModels) GetModelsOk() ([]HlixCodeModelsModelsInner, bool) {
 }
 
 // SetModels sets field value
-func (o *HlixCodeModels) SetModels(v []HlixCodeModelsModelsInner) {
+func (o *HlixCodeModels) SetModels(v []ClockifyWorkspacesResponseWorkspacesInner) {
 	o.Models = v
 }
 

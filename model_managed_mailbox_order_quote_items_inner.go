@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -28,9 +28,6 @@ type ManagedMailboxOrderQuoteItemsInner struct {
 	Kind string `json:"kind"`
 	Quantity int32 `json:"quantity"`
 	RenewalBilledMicros NullableInt64 `json:"renewalBilledMicros"`
-	RenewalCostMicros NullableInt64 `json:"renewalCostMicros"`
-	TotalCostMicros int64 `json:"totalCostMicros"`
-	UnitCostMicros int64 `json:"unitCostMicros"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -40,7 +37,7 @@ type _ManagedMailboxOrderQuoteItemsInner ManagedMailboxOrderQuoteItemsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedMailboxOrderQuoteItemsInner(address NullableString, billedMicros int64, billingCycle string, billingSource string, domain string, kind string, quantity int32, renewalBilledMicros NullableInt64, renewalCostMicros NullableInt64, totalCostMicros int64, unitCostMicros int64) *ManagedMailboxOrderQuoteItemsInner {
+func NewManagedMailboxOrderQuoteItemsInner(address NullableString, billedMicros int64, billingCycle string, billingSource string, domain string, kind string, quantity int32, renewalBilledMicros NullableInt64) *ManagedMailboxOrderQuoteItemsInner {
 	this := ManagedMailboxOrderQuoteItemsInner{}
 	this.Address = address
 	this.BilledMicros = billedMicros
@@ -50,9 +47,6 @@ func NewManagedMailboxOrderQuoteItemsInner(address NullableString, billedMicros 
 	this.Kind = kind
 	this.Quantity = quantity
 	this.RenewalBilledMicros = renewalBilledMicros
-	this.RenewalCostMicros = renewalCostMicros
-	this.TotalCostMicros = totalCostMicros
-	this.UnitCostMicros = unitCostMicros
 	return &this
 }
 
@@ -260,80 +254,6 @@ func (o *ManagedMailboxOrderQuoteItemsInner) SetRenewalBilledMicros(v int64) {
 	o.RenewalBilledMicros.Set(&v)
 }
 
-// GetRenewalCostMicros returns the RenewalCostMicros field value
-// If the value is explicit nil, the zero value for int64 will be returned
-func (o *ManagedMailboxOrderQuoteItemsInner) GetRenewalCostMicros() int64 {
-	if o == nil || o.RenewalCostMicros.Get() == nil {
-		var ret int64
-		return ret
-	}
-
-	return *o.RenewalCostMicros.Get()
-}
-
-// GetRenewalCostMicrosOk returns a tuple with the RenewalCostMicros field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ManagedMailboxOrderQuoteItemsInner) GetRenewalCostMicrosOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.RenewalCostMicros.Get(), o.RenewalCostMicros.IsSet()
-}
-
-// SetRenewalCostMicros sets field value
-func (o *ManagedMailboxOrderQuoteItemsInner) SetRenewalCostMicros(v int64) {
-	o.RenewalCostMicros.Set(&v)
-}
-
-// GetTotalCostMicros returns the TotalCostMicros field value
-func (o *ManagedMailboxOrderQuoteItemsInner) GetTotalCostMicros() int64 {
-	if o == nil {
-		var ret int64
-		return ret
-	}
-
-	return o.TotalCostMicros
-}
-
-// GetTotalCostMicrosOk returns a tuple with the TotalCostMicros field value
-// and a boolean to check if the value has been set.
-func (o *ManagedMailboxOrderQuoteItemsInner) GetTotalCostMicrosOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.TotalCostMicros, true
-}
-
-// SetTotalCostMicros sets field value
-func (o *ManagedMailboxOrderQuoteItemsInner) SetTotalCostMicros(v int64) {
-	o.TotalCostMicros = v
-}
-
-// GetUnitCostMicros returns the UnitCostMicros field value
-func (o *ManagedMailboxOrderQuoteItemsInner) GetUnitCostMicros() int64 {
-	if o == nil {
-		var ret int64
-		return ret
-	}
-
-	return o.UnitCostMicros
-}
-
-// GetUnitCostMicrosOk returns a tuple with the UnitCostMicros field value
-// and a boolean to check if the value has been set.
-func (o *ManagedMailboxOrderQuoteItemsInner) GetUnitCostMicrosOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.UnitCostMicros, true
-}
-
-// SetUnitCostMicros sets field value
-func (o *ManagedMailboxOrderQuoteItemsInner) SetUnitCostMicros(v int64) {
-	o.UnitCostMicros = v
-}
-
 func (o ManagedMailboxOrderQuoteItemsInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -352,9 +272,6 @@ func (o ManagedMailboxOrderQuoteItemsInner) ToMap() (map[string]interface{}, err
 	toSerialize["kind"] = o.Kind
 	toSerialize["quantity"] = o.Quantity
 	toSerialize["renewalBilledMicros"] = o.RenewalBilledMicros.Get()
-	toSerialize["renewalCostMicros"] = o.RenewalCostMicros.Get()
-	toSerialize["totalCostMicros"] = o.TotalCostMicros
-	toSerialize["unitCostMicros"] = o.UnitCostMicros
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -376,9 +293,6 @@ func (o *ManagedMailboxOrderQuoteItemsInner) UnmarshalJSON(data []byte) (err err
 		"kind",
 		"quantity",
 		"renewalBilledMicros",
-		"renewalCostMicros",
-		"totalCostMicros",
-		"unitCostMicros",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -416,9 +330,6 @@ func (o *ManagedMailboxOrderQuoteItemsInner) UnmarshalJSON(data []byte) (err err
 		delete(additionalProperties, "kind")
 		delete(additionalProperties, "quantity")
 		delete(additionalProperties, "renewalBilledMicros")
-		delete(additionalProperties, "renewalCostMicros")
-		delete(additionalProperties, "totalCostMicros")
-		delete(additionalProperties, "unitCostMicros")
 		o.AdditionalProperties = additionalProperties
 	}
 

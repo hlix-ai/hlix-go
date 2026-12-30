@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,8 +21,11 @@ var _ MappedNullable = &GrowthStateReachValue{}
 // GrowthStateReachValue struct for GrowthStateReachValue
 type GrowthStateReachValue struct {
 	Found int32 `json:"found"`
+	Interested int32 `json:"interested"`
 	Reachable int32 `json:"reachable"`
-	Sample NullableGrowthStateReachValueSample `json:"sample"`
+	Replied int32 `json:"replied"`
+	Sample NullableClusterGrowthCampaignsCampaignsInnerReachSample `json:"sample"`
+	Sent int32 `json:"sent"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,11 +35,14 @@ type _GrowthStateReachValue GrowthStateReachValue
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthStateReachValue(found int32, reachable int32, sample NullableGrowthStateReachValueSample) *GrowthStateReachValue {
+func NewGrowthStateReachValue(found int32, interested int32, reachable int32, replied int32, sample NullableClusterGrowthCampaignsCampaignsInnerReachSample, sent int32) *GrowthStateReachValue {
 	this := GrowthStateReachValue{}
 	this.Found = found
+	this.Interested = interested
 	this.Reachable = reachable
+	this.Replied = replied
 	this.Sample = sample
+	this.Sent = sent
 	return &this
 }
 
@@ -72,6 +78,30 @@ func (o *GrowthStateReachValue) SetFound(v int32) {
 	o.Found = v
 }
 
+// GetInterested returns the Interested field value
+func (o *GrowthStateReachValue) GetInterested() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Interested
+}
+
+// GetInterestedOk returns a tuple with the Interested field value
+// and a boolean to check if the value has been set.
+func (o *GrowthStateReachValue) GetInterestedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Interested, true
+}
+
+// SetInterested sets field value
+func (o *GrowthStateReachValue) SetInterested(v int32) {
+	o.Interested = v
+}
+
 // GetReachable returns the Reachable field value
 func (o *GrowthStateReachValue) GetReachable() int32 {
 	if o == nil {
@@ -96,11 +126,35 @@ func (o *GrowthStateReachValue) SetReachable(v int32) {
 	o.Reachable = v
 }
 
+// GetReplied returns the Replied field value
+func (o *GrowthStateReachValue) GetReplied() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Replied
+}
+
+// GetRepliedOk returns a tuple with the Replied field value
+// and a boolean to check if the value has been set.
+func (o *GrowthStateReachValue) GetRepliedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Replied, true
+}
+
+// SetReplied sets field value
+func (o *GrowthStateReachValue) SetReplied(v int32) {
+	o.Replied = v
+}
+
 // GetSample returns the Sample field value
-// If the value is explicit nil, the zero value for GrowthStateReachValueSample will be returned
-func (o *GrowthStateReachValue) GetSample() GrowthStateReachValueSample {
+// If the value is explicit nil, the zero value for ClusterGrowthCampaignsCampaignsInnerReachSample will be returned
+func (o *GrowthStateReachValue) GetSample() ClusterGrowthCampaignsCampaignsInnerReachSample {
 	if o == nil || o.Sample.Get() == nil {
-		var ret GrowthStateReachValueSample
+		var ret ClusterGrowthCampaignsCampaignsInnerReachSample
 		return ret
 	}
 
@@ -110,7 +164,7 @@ func (o *GrowthStateReachValue) GetSample() GrowthStateReachValueSample {
 // GetSampleOk returns a tuple with the Sample field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GrowthStateReachValue) GetSampleOk() (*GrowthStateReachValueSample, bool) {
+func (o *GrowthStateReachValue) GetSampleOk() (*ClusterGrowthCampaignsCampaignsInnerReachSample, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -118,8 +172,32 @@ func (o *GrowthStateReachValue) GetSampleOk() (*GrowthStateReachValueSample, boo
 }
 
 // SetSample sets field value
-func (o *GrowthStateReachValue) SetSample(v GrowthStateReachValueSample) {
+func (o *GrowthStateReachValue) SetSample(v ClusterGrowthCampaignsCampaignsInnerReachSample) {
 	o.Sample.Set(&v)
+}
+
+// GetSent returns the Sent field value
+func (o *GrowthStateReachValue) GetSent() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Sent
+}
+
+// GetSentOk returns a tuple with the Sent field value
+// and a boolean to check if the value has been set.
+func (o *GrowthStateReachValue) GetSentOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Sent, true
+}
+
+// SetSent sets field value
+func (o *GrowthStateReachValue) SetSent(v int32) {
+	o.Sent = v
 }
 
 func (o GrowthStateReachValue) MarshalJSON() ([]byte, error) {
@@ -133,8 +211,11 @@ func (o GrowthStateReachValue) MarshalJSON() ([]byte, error) {
 func (o GrowthStateReachValue) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["found"] = o.Found
+	toSerialize["interested"] = o.Interested
 	toSerialize["reachable"] = o.Reachable
+	toSerialize["replied"] = o.Replied
 	toSerialize["sample"] = o.Sample.Get()
+	toSerialize["sent"] = o.Sent
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -149,8 +230,11 @@ func (o *GrowthStateReachValue) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"found",
+		"interested",
 		"reachable",
+		"replied",
 		"sample",
+		"sent",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -181,8 +265,11 @@ func (o *GrowthStateReachValue) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "found")
+		delete(additionalProperties, "interested")
 		delete(additionalProperties, "reachable")
+		delete(additionalProperties, "replied")
 		delete(additionalProperties, "sample")
+		delete(additionalProperties, "sent")
 		o.AdditionalProperties = additionalProperties
 	}
 

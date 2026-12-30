@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Basis** | **string** |  |
 **CapturedAt** | **string** |  |
-**CostMicros** | **int64** |  |
+**CostMicros** | Pointer to **int64** |  | [optional]
 **InputPricePerMTokensMicros** | **int64** |  |
-**MarkupBps** | **float32** |  |
+**MarkupBps** | Pointer to **float32** |  | [optional]
 **ModelIdentifier** | **string** |  |
 **OutputPricePerMTokensMicros** | **int64** |  |
 **TokensIn** | **float32** |  |
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewClientBillableRateSnapshotAnyOf1
 
-`func NewClientBillableRateSnapshotAnyOf1(basis string, capturedAt string, costMicros int64, inputPricePerMTokensMicros int64, markupBps float32, modelIdentifier string, outputPricePerMTokensMicros int64, tokensIn float32, tokensOut float32, ) *ClientBillableRateSnapshotAnyOf1`
+`func NewClientBillableRateSnapshotAnyOf1(basis string, capturedAt string, inputPricePerMTokensMicros int64, modelIdentifier string, outputPricePerMTokensMicros int64, tokensIn float32, tokensOut float32, ) *ClientBillableRateSnapshotAnyOf1`
 
 NewClientBillableRateSnapshotAnyOf1 instantiates a new ClientBillableRateSnapshotAnyOf1 object
 This constructor sets required properties and applies declared defaults.
@@ -90,6 +90,11 @@ and a boolean to check if the value has been set.
 
 SetCostMicros sets CostMicros field to given value.
 
+### HasCostMicros
+
+`func (o *ClientBillableRateSnapshotAnyOf1) HasCostMicros() bool`
+
+HasCostMicros returns a boolean if a field has been set.
 
 ### GetInputPricePerMTokensMicros
 
@@ -130,6 +135,11 @@ and a boolean to check if the value has been set.
 
 SetMarkupBps sets MarkupBps field to given value.
 
+### HasMarkupBps
+
+`func (o *ClientBillableRateSnapshotAnyOf1) HasMarkupBps() bool`
+
+HasMarkupBps returns a boolean if a field has been set.
 
 ### GetModelIdentifier
 

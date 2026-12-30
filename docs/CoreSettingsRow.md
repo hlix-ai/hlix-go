@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Coder** | **NullableString** |  |
 **CreatedAt** | **string** |  |
 **Effort** | **NullableString** |  |
+**Fast** | **NullableBool** |  |
 **Funding** | [**NullableCoreSettingsRowFunding**](CoreSettingsRowFunding.md) |  |
 **Id** | **string** |  |
 **MaxParallelCycles** | **NullableInt32** |  |
@@ -19,7 +20,7 @@ Name | Type | Description | Notes
 
 ### NewCoreSettingsRow
 
-`func NewCoreSettingsRow(coder NullableString, createdAt string, effort NullableString, funding NullableCoreSettingsRowFunding, id string, maxParallelCycles NullableInt32, model NullableString, projectId NullableString, slot string, updatedAt string, ) *CoreSettingsRow`
+`func NewCoreSettingsRow(coder NullableString, createdAt string, effort NullableString, fast NullableBool, funding NullableCoreSettingsRowFunding, id string, maxParallelCycles NullableInt32, model NullableString, projectId NullableString, slot string, updatedAt string, ) *CoreSettingsRow`
 
 NewCoreSettingsRow instantiates a new CoreSettingsRow object
 This constructor sets required properties and applies declared defaults.
@@ -112,6 +113,36 @@ SetEffort sets Effort field to given value.
 `func (o *CoreSettingsRow) UnsetEffort()`
 
 UnsetEffort ensures that no value is present for Effort, not even an explicit nil
+### GetFast
+
+`func (o *CoreSettingsRow) GetFast() bool`
+
+GetFast returns the Fast field if non-nil, zero value otherwise.
+
+### GetFastOk
+
+`func (o *CoreSettingsRow) GetFastOk() (*bool, bool)`
+
+GetFastOk returns a tuple with the Fast field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFast
+
+`func (o *CoreSettingsRow) SetFast(v bool)`
+
+SetFast sets Fast field to given value.
+
+
+### SetFastNil
+
+`func (o *CoreSettingsRow) SetFastNil(b bool)`
+
+ SetFastNil sets the value for Fast to be an explicit nil
+
+### UnsetFast
+`func (o *CoreSettingsRow) UnsetFast()`
+
+UnsetFast ensures that no value is present for Fast, not even an explicit nil
 ### GetFunding
 
 `func (o *CoreSettingsRow) GetFunding() CoreSettingsRowFunding`

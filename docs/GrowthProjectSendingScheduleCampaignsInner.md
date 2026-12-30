@@ -8,14 +8,14 @@ Name | Type | Description | Notes
 **Name** | **string** |  |
 **PlayId** | **string** |  |
 **Rows** | [**[]GrowthProjectSendingScheduleCampaignsInnerRowsInner**](GrowthProjectSendingScheduleCampaignsInnerRowsInner.md) |  |
-**Schedule** | [**NullableCreateGrowthPlaySendingSchedule**](CreateGrowthPlaySendingSchedule.md) |  |
+**Schedule** | [**NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule**](ClusterGrowthCampaignsCampaignsInnerSendingSchedule.md) |  |
 **Source** | **string** |  |
 
 ## Methods
 
 ### NewGrowthProjectSendingScheduleCampaignsInner
 
-`func NewGrowthProjectSendingScheduleCampaignsInner(effective GrowthProjectSendingScheduleCampaignsInnerEffective, name string, playId string, rows []GrowthProjectSendingScheduleCampaignsInnerRowsInner, schedule NullableCreateGrowthPlaySendingSchedule, source string, ) *GrowthProjectSendingScheduleCampaignsInner`
+`func NewGrowthProjectSendingScheduleCampaignsInner(effective GrowthProjectSendingScheduleCampaignsInnerEffective, name string, playId string, rows []GrowthProjectSendingScheduleCampaignsInnerRowsInner, schedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule, source string, ) *GrowthProjectSendingScheduleCampaignsInner`
 
 NewGrowthProjectSendingScheduleCampaignsInner instantiates a new GrowthProjectSendingScheduleCampaignsInner object
 This constructor sets required properties and applies declared defaults.
@@ -110,20 +110,20 @@ SetRows sets Rows field to given value.
 
 ### GetSchedule
 
-`func (o *GrowthProjectSendingScheduleCampaignsInner) GetSchedule() CreateGrowthPlaySendingSchedule`
+`func (o *GrowthProjectSendingScheduleCampaignsInner) GetSchedule() ClusterGrowthCampaignsCampaignsInnerSendingSchedule`
 
 GetSchedule returns the Schedule field if non-nil, zero value otherwise.
 
 ### GetScheduleOk
 
-`func (o *GrowthProjectSendingScheduleCampaignsInner) GetScheduleOk() (*CreateGrowthPlaySendingSchedule, bool)`
+`func (o *GrowthProjectSendingScheduleCampaignsInner) GetScheduleOk() (*ClusterGrowthCampaignsCampaignsInnerSendingSchedule, bool)`
 
 GetScheduleOk returns a tuple with the Schedule field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSchedule
 
-`func (o *GrowthProjectSendingScheduleCampaignsInner) SetSchedule(v CreateGrowthPlaySendingSchedule)`
+`func (o *GrowthProjectSendingScheduleCampaignsInner) SetSchedule(v ClusterGrowthCampaignsCampaignsInnerSendingSchedule)`
 
 SetSchedule sets Schedule field to given value.
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,6 +22,7 @@ var _ MappedNullable = &ResolvedSettingsProjectManager{}
 type ResolvedSettingsProjectManager struct {
 	Effort NullableString `json:"effort"`
 	Model NullableString `json:"model"`
+	ModelUnavailable bool `json:"modelUnavailable"`
 	Source ResolvedSettingsProjectManagerSource `json:"source"`
 	AdditionalProperties map[string]interface{}
 }
@@ -32,10 +33,11 @@ type _ResolvedSettingsProjectManager ResolvedSettingsProjectManager
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResolvedSettingsProjectManager(effort NullableString, model NullableString, source ResolvedSettingsProjectManagerSource) *ResolvedSettingsProjectManager {
+func NewResolvedSettingsProjectManager(effort NullableString, model NullableString, modelUnavailable bool, source ResolvedSettingsProjectManagerSource) *ResolvedSettingsProjectManager {
 	this := ResolvedSettingsProjectManager{}
 	this.Effort = effort
 	this.Model = model
+	this.ModelUnavailable = modelUnavailable
 	this.Source = source
 	return &this
 }
@@ -100,6 +102,30 @@ func (o *ResolvedSettingsProjectManager) SetModel(v string) {
 	o.Model.Set(&v)
 }
 
+// GetModelUnavailable returns the ModelUnavailable field value
+func (o *ResolvedSettingsProjectManager) GetModelUnavailable() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ModelUnavailable
+}
+
+// GetModelUnavailableOk returns a tuple with the ModelUnavailable field value
+// and a boolean to check if the value has been set.
+func (o *ResolvedSettingsProjectManager) GetModelUnavailableOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ModelUnavailable, true
+}
+
+// SetModelUnavailable sets field value
+func (o *ResolvedSettingsProjectManager) SetModelUnavailable(v bool) {
+	o.ModelUnavailable = v
+}
+
 // GetSource returns the Source field value
 func (o *ResolvedSettingsProjectManager) GetSource() ResolvedSettingsProjectManagerSource {
 	if o == nil {
@@ -136,6 +162,7 @@ func (o ResolvedSettingsProjectManager) ToMap() (map[string]interface{}, error) 
 	toSerialize := map[string]interface{}{}
 	toSerialize["effort"] = o.Effort.Get()
 	toSerialize["model"] = o.Model.Get()
+	toSerialize["modelUnavailable"] = o.ModelUnavailable
 	toSerialize["source"] = o.Source
 
 	for key, value := range o.AdditionalProperties {
@@ -152,6 +179,7 @@ func (o *ResolvedSettingsProjectManager) UnmarshalJSON(data []byte) (err error) 
 	requiredProperties := []string{
 		"effort",
 		"model",
+		"modelUnavailable",
 		"source",
 	}
 
@@ -184,6 +212,7 @@ func (o *ResolvedSettingsProjectManager) UnmarshalJSON(data []byte) (err error) 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "effort")
 		delete(additionalProperties, "model")
+		delete(additionalProperties, "modelUnavailable")
 		delete(additionalProperties, "source")
 		o.AdditionalProperties = additionalProperties
 	}

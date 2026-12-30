@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,7 +21,9 @@ var _ MappedNullable = &InitialProposalDetailResponseRevisionContentBrandKit{}
 
 // InitialProposalDetailResponseRevisionContentBrandKit struct for InitialProposalDetailResponseRevisionContentBrandKit
 type InitialProposalDetailResponseRevisionContentBrandKit struct {
+	ClientReports *InitialProposalDetailResponseRevisionContentBrandKitClientReports `json:"clientReports,omitempty"`
 	Colors InitialProposalDetailResponseRevisionContentBrandKitColors `json:"colors"`
+	Dark *InitialProposalDetailResponseRevisionContentBrandKitDark `json:"dark,omitempty"`
 	Description NullableString `json:"description"`
 	ExtractedAt NullableTime `json:"extractedAt"`
 	HeaderMode *string `json:"headerMode,omitempty"`
@@ -68,6 +70,38 @@ func NewInitialProposalDetailResponseRevisionContentBrandKitWithDefaults() *Init
 	return &this
 }
 
+// GetClientReports returns the ClientReports field value if set, zero value otherwise.
+func (o *InitialProposalDetailResponseRevisionContentBrandKit) GetClientReports() InitialProposalDetailResponseRevisionContentBrandKitClientReports {
+	if o == nil || IsNil(o.ClientReports) {
+		var ret InitialProposalDetailResponseRevisionContentBrandKitClientReports
+		return ret
+	}
+	return *o.ClientReports
+}
+
+// GetClientReportsOk returns a tuple with the ClientReports field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InitialProposalDetailResponseRevisionContentBrandKit) GetClientReportsOk() (*InitialProposalDetailResponseRevisionContentBrandKitClientReports, bool) {
+	if o == nil || IsNil(o.ClientReports) {
+		return nil, false
+	}
+	return o.ClientReports, true
+}
+
+// HasClientReports returns a boolean if a field has been set.
+func (o *InitialProposalDetailResponseRevisionContentBrandKit) HasClientReports() bool {
+	if o != nil && !IsNil(o.ClientReports) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientReports gets a reference to the given InitialProposalDetailResponseRevisionContentBrandKitClientReports and assigns it to the ClientReports field.
+func (o *InitialProposalDetailResponseRevisionContentBrandKit) SetClientReports(v InitialProposalDetailResponseRevisionContentBrandKitClientReports) {
+	o.ClientReports = &v
+}
+
 // GetColors returns the Colors field value
 func (o *InitialProposalDetailResponseRevisionContentBrandKit) GetColors() InitialProposalDetailResponseRevisionContentBrandKitColors {
 	if o == nil {
@@ -90,6 +124,38 @@ func (o *InitialProposalDetailResponseRevisionContentBrandKit) GetColorsOk() (*I
 // SetColors sets field value
 func (o *InitialProposalDetailResponseRevisionContentBrandKit) SetColors(v InitialProposalDetailResponseRevisionContentBrandKitColors) {
 	o.Colors = v
+}
+
+// GetDark returns the Dark field value if set, zero value otherwise.
+func (o *InitialProposalDetailResponseRevisionContentBrandKit) GetDark() InitialProposalDetailResponseRevisionContentBrandKitDark {
+	if o == nil || IsNil(o.Dark) {
+		var ret InitialProposalDetailResponseRevisionContentBrandKitDark
+		return ret
+	}
+	return *o.Dark
+}
+
+// GetDarkOk returns a tuple with the Dark field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InitialProposalDetailResponseRevisionContentBrandKit) GetDarkOk() (*InitialProposalDetailResponseRevisionContentBrandKitDark, bool) {
+	if o == nil || IsNil(o.Dark) {
+		return nil, false
+	}
+	return o.Dark, true
+}
+
+// HasDark returns a boolean if a field has been set.
+func (o *InitialProposalDetailResponseRevisionContentBrandKit) HasDark() bool {
+	if o != nil && !IsNil(o.Dark) {
+		return true
+	}
+
+	return false
+}
+
+// SetDark gets a reference to the given InitialProposalDetailResponseRevisionContentBrandKitDark and assigns it to the Dark field.
+func (o *InitialProposalDetailResponseRevisionContentBrandKit) SetDark(v InitialProposalDetailResponseRevisionContentBrandKitDark) {
+	o.Dark = &v
 }
 
 // GetDescription returns the Description field value
@@ -520,7 +586,13 @@ func (o InitialProposalDetailResponseRevisionContentBrandKit) MarshalJSON() ([]b
 
 func (o InitialProposalDetailResponseRevisionContentBrandKit) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.ClientReports) {
+		toSerialize["clientReports"] = o.ClientReports
+	}
 	toSerialize["colors"] = o.Colors
+	if !IsNil(o.Dark) {
+		toSerialize["dark"] = o.Dark
+	}
 	toSerialize["description"] = o.Description.Get()
 	toSerialize["extractedAt"] = o.ExtractedAt.Get()
 	if !IsNil(o.HeaderMode) {
@@ -597,7 +669,9 @@ func (o *InitialProposalDetailResponseRevisionContentBrandKit) UnmarshalJSON(dat
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "clientReports")
 		delete(additionalProperties, "colors")
+		delete(additionalProperties, "dark")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "extractedAt")
 		delete(additionalProperties, "headerMode")

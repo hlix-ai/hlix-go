@@ -5,13 +5,18 @@ All URIs are relative to *https://server.hlix.ai*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**ClearAiSettings**](ModelConfigAPI.md#clearaisettings) | **Delete** /v1/api/model-config/{slot} | Clear one workspace settings group
+[**ClearMediaSettings**](ModelConfigAPI.md#clearmediasettings) | **Delete** /v1/api/model-config/media | Clear the workspace&#39;s media slot
 [**ClearProjectAiSettings**](ModelConfigAPI.md#clearprojectaisettings) | **Delete** /v1/api/model-config/projects/{projectId}/{slot} | Clear a project&#39;s override of one settings group
+[**ClearProjectMediaSettings**](ModelConfigAPI.md#clearprojectmediasettings) | **Delete** /v1/api/model-config/projects/{projectId}/media | Clear a project&#39;s override of the media slot
+[**GetMediaSettings**](ModelConfigAPI.md#getmediasettings) | **Get** /v1/api/model-config/media | Read the workspace&#39;s media slot
 [**GetResolvedAiSettings**](ModelConfigAPI.md#getresolvedaisettings) | **Get** /v1/api/model-config/resolved | Resolve the workspace&#39;s AI settings, with provenance
 [**GetResolvedProjectAiSettings**](ModelConfigAPI.md#getresolvedprojectaisettings) | **Get** /v1/api/model-config/projects/{projectId}/resolved | Resolve a project&#39;s AI settings, with provenance
 [**ListAiSettings**](ModelConfigAPI.md#listaisettings) | **Get** /v1/api/model-config | List the workspace&#39;s AI settings rows
-[**ListModelCatalog**](ModelConfigAPI.md#listmodelcatalog) | **Get** /v1/api/model-config/catalog | List current tool-capable chat models
+[**ListModelCatalog**](ModelConfigAPI.md#listmodelcatalog) | **Get** /v1/api/model-config/catalog | List the models a picker offers: thinking models, or the media models of one capability
 [**SetAiSettings**](ModelConfigAPI.md#setaisettings) | **Put** /v1/api/model-config/{slot} | Set one workspace settings group
+[**SetMediaSettings**](ModelConfigAPI.md#setmediasettings) | **Put** /v1/api/model-config/media | Set the workspace&#39;s media slot
 [**SetProjectAiSettings**](ModelConfigAPI.md#setprojectaisettings) | **Put** /v1/api/model-config/projects/{projectId}/{slot} | Set a project&#39;s override of one settings group
+[**SetProjectMediaSettings**](ModelConfigAPI.md#setprojectmediasettings) | **Put** /v1/api/model-config/projects/{projectId}/media | Set a project&#39;s override of the media slot
 
 
 
@@ -70,6 +75,75 @@ Pass optional parameters through the `apiClearAiSettingsRequest` request builder
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**DeletedAck**](DeletedAck.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ClearMediaSettings
+
+> DeletedAck ClearMediaSettings(ctx).XOrganizationId(xOrganizationId).Execute()
+
+Clear the workspace's media slot
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ModelConfigAPI.ClearMediaSettings(ctx).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ModelConfigAPI.ClearMediaSettings``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ClearMediaSettings`: DeletedAck
+	fmt.Fprintf(os.Stdout, "Response from `ModelConfigAPI.ClearMediaSettings`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiClearMediaSettingsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
 
 ### Return type
@@ -153,6 +227,150 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**DeletedAck**](DeletedAck.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ClearProjectMediaSettings
+
+> DeletedAck ClearProjectMediaSettings(ctx, projectId).XOrganizationId(xOrganizationId).Execute()
+
+Clear a project's override of the media slot
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ModelConfigAPI.ClearProjectMediaSettings(ctx, projectId).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ModelConfigAPI.ClearProjectMediaSettings``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ClearProjectMediaSettings`: DeletedAck
+	fmt.Fprintf(os.Stdout, "Response from `ModelConfigAPI.ClearProjectMediaSettings`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiClearProjectMediaSettingsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**DeletedAck**](DeletedAck.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetMediaSettings
+
+> WorkspaceMediaSettings GetMediaSettings(ctx).XOrganizationId(xOrganizationId).Execute()
+
+Read the workspace's media slot
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ModelConfigAPI.GetMediaSettings(ctx).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ModelConfigAPI.GetMediaSettings``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetMediaSettings`: WorkspaceMediaSettings
+	fmt.Fprintf(os.Stdout, "Response from `ModelConfigAPI.GetMediaSettings`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetMediaSettingsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**WorkspaceMediaSettings**](WorkspaceMediaSettings.md)
 
 ### Authorization
 
@@ -383,9 +601,9 @@ Name | Type | Description  | Notes
 
 ## ListModelCatalog
 
-> ModelCatalog ListModelCatalog(ctx).XOrganizationId(xOrganizationId).Execute()
+> ModelCatalog ListModelCatalog(ctx).Makes(makes).StartsFrom(startsFrom).ProjectId(projectId).Coder(coder).XOrganizationId(xOrganizationId).Execute()
 
-List current tool-capable chat models
+List the models a picker offers: thinking models, or the media models of one capability
 
 ### Example
 
@@ -405,11 +623,15 @@ func main() {
 	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
+	makes := "makes_example" // string | `text` (the default: tool-capable chat models), or a media capability: `video`, `image`, `speech` or `music`. Media rows carry `makes`, `media` (what it starts from, its limits and its unit price) and `recommended` from the hlix policy. (optional)
+	startsFrom := "startsFrom_example" // string | What the work starts from (`image`, `first_last_frame`, `reference_images`, `sound`): each row then carries `fit`, `{ usable: true }` or `{ usable: false, reason }`. (optional)
+	projectId := "projectId_example" // string | A project whose cost cap applies: a media model whose dearest call exceeds what the cap leaves is `above_cost_cap`. (optional)
+	coder := "coder_example" // string | The thinking list for the cycle's harness on Hlix credits: `hlix` (the default, and the project manager's) offers the models the hlix harness runs, a family by its alias; an outside harness (`codex`, `opencode`, ...) offers every model the AI proxy serves it. (optional)
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ModelConfigAPI.ListModelCatalog(ctx).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.ModelConfigAPI.ListModelCatalog(ctx).Makes(makes).StartsFrom(startsFrom).ProjectId(projectId).Coder(coder).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ModelConfigAPI.ListModelCatalog``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -430,6 +652,10 @@ Pass optional parameters through the `apiListModelCatalogRequest` request builde
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **makes** | **string** | &#x60;text&#x60; (the default: tool-capable chat models), or a media capability: &#x60;video&#x60;, &#x60;image&#x60;, &#x60;speech&#x60; or &#x60;music&#x60;. Media rows carry &#x60;makes&#x60;, &#x60;media&#x60; (what it starts from, its limits and its unit price) and &#x60;recommended&#x60; from the hlix policy. |
+ **startsFrom** | **string** | What the work starts from (&#x60;image&#x60;, &#x60;first_last_frame&#x60;, &#x60;reference_images&#x60;, &#x60;sound&#x60;): each row then carries &#x60;fit&#x60;, &#x60;{ usable: true }&#x60; or &#x60;{ usable: false, reason }&#x60;. |
+ **projectId** | **string** | A project whose cost cap applies: a media model whose dearest call exceeds what the cap leaves is &#x60;above_cost_cap&#x60;. |
+ **coder** | **string** | The thinking list for the cycle&#39;s harness on Hlix credits: &#x60;hlix&#x60; (the default, and the project manager&#39;s) offers the models the hlix harness runs, a family by its alias; an outside harness (&#x60;codex&#x60;, &#x60;opencode&#x60;, ...) offers every model the AI proxy serves it. |
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
 
 ### Return type
@@ -531,6 +757,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## SetMediaSettings
+
+> MediaSettingsRow SetMediaSettings(ctx).MediaSettings(mediaSettings).XOrganizationId(xOrganizationId).Execute()
+
+Set the workspace's media slot
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	var mediaSettings openapiclient.MediaSettings
+	if err := json.Unmarshal([]byte("{}"), &mediaSettings); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ModelConfigAPI.SetMediaSettings(ctx).MediaSettings(mediaSettings).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ModelConfigAPI.SetMediaSettings``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SetMediaSettings`: MediaSettingsRow
+	fmt.Fprintf(os.Stdout, "Response from `ModelConfigAPI.SetMediaSettings`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiSetMediaSettingsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **mediaSettings** | [**MediaSettings**](MediaSettings.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**MediaSettingsRow**](MediaSettingsRow.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## SetProjectAiSettings
 
 > CoreSettingsRow SetProjectAiSettings(ctx, projectId, slot).UpsertSettings(upsertSettings).XOrganizationId(xOrganizationId).Execute()
@@ -600,6 +901,87 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**CoreSettingsRow**](CoreSettingsRow.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## SetProjectMediaSettings
+
+> MediaSettingsRow SetProjectMediaSettings(ctx, projectId).ProjectMediaSettings(projectMediaSettings).XOrganizationId(xOrganizationId).Execute()
+
+Set a project's override of the media slot
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	var projectMediaSettings openapiclient.ProjectMediaSettings
+	if err := json.Unmarshal([]byte("{}"), &projectMediaSettings); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ModelConfigAPI.SetProjectMediaSettings(ctx, projectId).ProjectMediaSettings(projectMediaSettings).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ModelConfigAPI.SetProjectMediaSettings``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SetProjectMediaSettings`: MediaSettingsRow
+	fmt.Fprintf(os.Stdout, "Response from `ModelConfigAPI.SetProjectMediaSettings`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiSetProjectMediaSettingsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **projectMediaSettings** | [**ProjectMediaSettings**](ProjectMediaSettings.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**MediaSettingsRow**](MediaSettingsRow.md)
 
 ### Authorization
 

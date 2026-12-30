@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,6 +20,8 @@ var _ MappedNullable = &MobileTargetsInput{}
 
 // MobileTargetsInput struct for MobileTargetsInput
 type MobileTargetsInput struct {
+	// Ids of targets the person removed. Only these are removed: a target missing from `targets` is left as it is.
+	Removed []string `json:"removed,omitempty"`
 	Targets []MobileTargetsInputTargetsInner `json:"targets"`
 	AdditionalProperties map[string]interface{}
 }
@@ -42,6 +44,38 @@ func NewMobileTargetsInput(targets []MobileTargetsInputTargetsInner) *MobileTarg
 func NewMobileTargetsInputWithDefaults() *MobileTargetsInput {
 	this := MobileTargetsInput{}
 	return &this
+}
+
+// GetRemoved returns the Removed field value if set, zero value otherwise.
+func (o *MobileTargetsInput) GetRemoved() []string {
+	if o == nil || IsNil(o.Removed) {
+		var ret []string
+		return ret
+	}
+	return o.Removed
+}
+
+// GetRemovedOk returns a tuple with the Removed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MobileTargetsInput) GetRemovedOk() ([]string, bool) {
+	if o == nil || IsNil(o.Removed) {
+		return nil, false
+	}
+	return o.Removed, true
+}
+
+// HasRemoved returns a boolean if a field has been set.
+func (o *MobileTargetsInput) HasRemoved() bool {
+	if o != nil && !IsNil(o.Removed) {
+		return true
+	}
+
+	return false
+}
+
+// SetRemoved gets a reference to the given []string and assigns it to the Removed field.
+func (o *MobileTargetsInput) SetRemoved(v []string) {
+	o.Removed = v
 }
 
 // GetTargets returns the Targets field value
@@ -78,6 +112,9 @@ func (o MobileTargetsInput) MarshalJSON() ([]byte, error) {
 
 func (o MobileTargetsInput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Removed) {
+		toSerialize["removed"] = o.Removed
+	}
 	toSerialize["targets"] = o.Targets
 
 	for key, value := range o.AdditionalProperties {
@@ -122,6 +159,7 @@ func (o *MobileTargetsInput) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "removed")
 		delete(additionalProperties, "targets")
 		o.AdditionalProperties = additionalProperties
 	}

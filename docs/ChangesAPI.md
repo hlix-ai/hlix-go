@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**GetProjectChangeFile**](ChangesAPI.md#getprojectchangefile) | **Get** /v1/api/projects/{id}/changes/file | Get one changed file&#39;s unified diff
 [**GetProjectChanges**](ChangesAPI.md#getprojectchanges) | **Get** /v1/api/projects/{id}/changes | Get the project&#39;s changed files and checkpoint commits
 [**GetProjectFileContent**](ChangesAPI.md#getprojectfilecontent) | **Get** /v1/api/projects/{id}/files/content | Get one file of the project&#39;s head tree
+[**LeaveProjectEditBranch**](ChangesAPI.md#leaveprojecteditbranch) | **Post** /v1/api/projects/{id}/branches/leave | Let a cluster&#39;s editor go on from the branch hlix reads
 [**ListProjectBranches**](ChangesAPI.md#listprojectbranches) | **Get** /v1/api/projects/{id}/branches | List the branches of the project the Files surface can read
 [**ListProjectFiles**](ChangesAPI.md#listprojectfiles) | **Get** /v1/api/projects/{id}/files | List every path in the project&#39;s head tree
 [**MergeProjectEditBranch**](ChangesAPI.md#mergeprojecteditbranch) | **Post** /v1/api/projects/{id}/branches/merge | Merge an edit branch back into the branch it was cut from
@@ -343,6 +344,87 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## LeaveProjectEditBranch
+
+> LeaveEditBranchResult LeaveProjectEditBranch(ctx, id).MergeEditBranch(mergeEditBranch).XOrganizationId(xOrganizationId).Execute()
+
+Let a cluster's editor go on from the branch hlix reads
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	var mergeEditBranch openapiclient.MergeEditBranch
+	if err := json.Unmarshal([]byte("{\"ref\":\"text\"}"), &mergeEditBranch); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ChangesAPI.LeaveProjectEditBranch(ctx, id).MergeEditBranch(mergeEditBranch).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ChangesAPI.LeaveProjectEditBranch``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `LeaveProjectEditBranch`: LeaveEditBranchResult
+	fmt.Fprintf(os.Stdout, "Response from `ChangesAPI.LeaveProjectEditBranch`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiLeaveProjectEditBranchRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **mergeEditBranch** | [**MergeEditBranch**](MergeEditBranch.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**LeaveEditBranchResult**](LeaveEditBranchResult.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

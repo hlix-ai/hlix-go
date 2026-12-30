@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Direction** | Pointer to **string** |  | [optional]
 **Height** | **int32** |  |
 **Id** | **string** |  |
 **Name** | **string** |  |
@@ -27,6 +28,31 @@ Its arguments change when the model's required properties change.
 
 NewDesignDetailRevisionFramesInnerWithDefaults instantiates a new DesignDetailRevisionFramesInner object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetDirection
+
+`func (o *DesignDetailRevisionFramesInner) GetDirection() string`
+
+GetDirection returns the Direction field if non-nil, zero value otherwise.
+
+### GetDirectionOk
+
+`func (o *DesignDetailRevisionFramesInner) GetDirectionOk() (*string, bool)`
+
+GetDirectionOk returns a tuple with the Direction field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDirection
+
+`func (o *DesignDetailRevisionFramesInner) SetDirection(v string)`
+
+SetDirection sets Direction field to given value.
+
+### HasDirection
+
+`func (o *DesignDetailRevisionFramesInner) HasDirection() bool`
+
+HasDirection returns a boolean if a field has been set.
 
 ### GetHeight
 

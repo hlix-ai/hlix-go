@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Projects** | [**[]ClientPortalOverviewProjectsInner**](ClientPortalOverviewProjectsInner.md) |  |
-**RecentActivity** | [**[]ClientOverviewReportRecentActivityInner**](ClientOverviewReportRecentActivityInner.md) |  |
+**RecentActivity** | [**[]ClientHistoryPageItemsInner**](ClientHistoryPageItemsInner.md) |  |
 
 ## Methods
 
 ### NewClientPortalOverview
 
-`func NewClientPortalOverview(projects []ClientPortalOverviewProjectsInner, recentActivity []ClientOverviewReportRecentActivityInner, ) *ClientPortalOverview`
+`func NewClientPortalOverview(projects []ClientPortalOverviewProjectsInner, recentActivity []ClientHistoryPageItemsInner, ) *ClientPortalOverview`
 
 NewClientPortalOverview instantiates a new ClientPortalOverview object
 This constructor sets required properties and applies declared defaults.
@@ -46,20 +46,20 @@ SetProjects sets Projects field to given value.
 
 ### GetRecentActivity
 
-`func (o *ClientPortalOverview) GetRecentActivity() []ClientOverviewReportRecentActivityInner`
+`func (o *ClientPortalOverview) GetRecentActivity() []ClientHistoryPageItemsInner`
 
 GetRecentActivity returns the RecentActivity field if non-nil, zero value otherwise.
 
 ### GetRecentActivityOk
 
-`func (o *ClientPortalOverview) GetRecentActivityOk() (*[]ClientOverviewReportRecentActivityInner, bool)`
+`func (o *ClientPortalOverview) GetRecentActivityOk() (*[]ClientHistoryPageItemsInner, bool)`
 
 GetRecentActivityOk returns a tuple with the RecentActivity field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRecentActivity
 
-`func (o *ClientPortalOverview) SetRecentActivity(v []ClientOverviewReportRecentActivityInner)`
+`func (o *ClientPortalOverview) SetRecentActivity(v []ClientHistoryPageItemsInner)`
 
 SetRecentActivity sets RecentActivity field to given value.
 

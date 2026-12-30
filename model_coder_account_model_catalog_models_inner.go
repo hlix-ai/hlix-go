@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,7 +21,10 @@ var _ MappedNullable = &CoderAccountModelCatalogModelsInner{}
 
 // CoderAccountModelCatalogModelsInner struct for CoderAccountModelCatalogModelsInner
 type CoderAccountModelCatalogModelsInner struct {
-	Id string `json:"id" validate:"regexp=^[\\\\w.\\/:~@+-]+$"`
+	DefaultEffort *string `json:"defaultEffort,omitempty" validate:"regexp=^[a-z]{1,16}$"`
+	Efforts []string `json:"efforts,omitempty"`
+	Hidden *bool `json:"hidden,omitempty"`
+	Id string `json:"id" validate:"regexp=^[\\\\w.\\/:~@+\\\\[\\\\]-]+$"`
 	Name string `json:"name" validate:"regexp=^[^\\\\x00-\\\\x1f\\\\x7f]+$"`
 }
 
@@ -33,6 +36,8 @@ type _CoderAccountModelCatalogModelsInner CoderAccountModelCatalogModelsInner
 // will change when the set of required properties is changed
 func NewCoderAccountModelCatalogModelsInner(id string, name string) *CoderAccountModelCatalogModelsInner {
 	this := CoderAccountModelCatalogModelsInner{}
+	var hidden bool = true
+	this.Hidden = &hidden
 	this.Id = id
 	this.Name = name
 	return &this
@@ -43,7 +48,105 @@ func NewCoderAccountModelCatalogModelsInner(id string, name string) *CoderAccoun
 // but it doesn't guarantee that properties required by API are set
 func NewCoderAccountModelCatalogModelsInnerWithDefaults() *CoderAccountModelCatalogModelsInner {
 	this := CoderAccountModelCatalogModelsInner{}
+	var hidden bool = true
+	this.Hidden = &hidden
 	return &this
+}
+
+// GetDefaultEffort returns the DefaultEffort field value if set, zero value otherwise.
+func (o *CoderAccountModelCatalogModelsInner) GetDefaultEffort() string {
+	if o == nil || IsNil(o.DefaultEffort) {
+		var ret string
+		return ret
+	}
+	return *o.DefaultEffort
+}
+
+// GetDefaultEffortOk returns a tuple with the DefaultEffort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CoderAccountModelCatalogModelsInner) GetDefaultEffortOk() (*string, bool) {
+	if o == nil || IsNil(o.DefaultEffort) {
+		return nil, false
+	}
+	return o.DefaultEffort, true
+}
+
+// HasDefaultEffort returns a boolean if a field has been set.
+func (o *CoderAccountModelCatalogModelsInner) HasDefaultEffort() bool {
+	if o != nil && !IsNil(o.DefaultEffort) {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultEffort gets a reference to the given string and assigns it to the DefaultEffort field.
+func (o *CoderAccountModelCatalogModelsInner) SetDefaultEffort(v string) {
+	o.DefaultEffort = &v
+}
+
+// GetEfforts returns the Efforts field value if set, zero value otherwise.
+func (o *CoderAccountModelCatalogModelsInner) GetEfforts() []string {
+	if o == nil || IsNil(o.Efforts) {
+		var ret []string
+		return ret
+	}
+	return o.Efforts
+}
+
+// GetEffortsOk returns a tuple with the Efforts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CoderAccountModelCatalogModelsInner) GetEffortsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Efforts) {
+		return nil, false
+	}
+	return o.Efforts, true
+}
+
+// HasEfforts returns a boolean if a field has been set.
+func (o *CoderAccountModelCatalogModelsInner) HasEfforts() bool {
+	if o != nil && !IsNil(o.Efforts) {
+		return true
+	}
+
+	return false
+}
+
+// SetEfforts gets a reference to the given []string and assigns it to the Efforts field.
+func (o *CoderAccountModelCatalogModelsInner) SetEfforts(v []string) {
+	o.Efforts = v
+}
+
+// GetHidden returns the Hidden field value if set, zero value otherwise.
+func (o *CoderAccountModelCatalogModelsInner) GetHidden() bool {
+	if o == nil || IsNil(o.Hidden) {
+		var ret bool
+		return ret
+	}
+	return *o.Hidden
+}
+
+// GetHiddenOk returns a tuple with the Hidden field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CoderAccountModelCatalogModelsInner) GetHiddenOk() (*bool, bool) {
+	if o == nil || IsNil(o.Hidden) {
+		return nil, false
+	}
+	return o.Hidden, true
+}
+
+// HasHidden returns a boolean if a field has been set.
+func (o *CoderAccountModelCatalogModelsInner) HasHidden() bool {
+	if o != nil && !IsNil(o.Hidden) {
+		return true
+	}
+
+	return false
+}
+
+// SetHidden gets a reference to the given bool and assigns it to the Hidden field.
+func (o *CoderAccountModelCatalogModelsInner) SetHidden(v bool) {
+	o.Hidden = &v
 }
 
 // GetId returns the Id field value
@@ -104,6 +207,15 @@ func (o CoderAccountModelCatalogModelsInner) MarshalJSON() ([]byte, error) {
 
 func (o CoderAccountModelCatalogModelsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.DefaultEffort) {
+		toSerialize["defaultEffort"] = o.DefaultEffort
+	}
+	if !IsNil(o.Efforts) {
+		toSerialize["efforts"] = o.Efforts
+	}
+	if !IsNil(o.Hidden) {
+		toSerialize["hidden"] = o.Hidden
+	}
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
 	return toSerialize, nil

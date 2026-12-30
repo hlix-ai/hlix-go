@@ -7,10 +7,10 @@ Method | HTTP request | Description
 [**CallTool**](ToolsAPI.md#calltool) | **Post** /v1/api/tools/{toolId}/call | Create or revisit a durable tool invocation
 [**DescribeTool**](ToolsAPI.md#describetool) | **Get** /v1/api/tools/{toolId} | Read the accepted input schema and execution policy
 [**GetToolCall**](ToolsAPI.md#gettoolcall) | **Get** /v1/api/tool-calls/{callId} | Read a persisted tool result and cost status
-[**GetToolConnection**](ToolsAPI.md#gettoolconnection) | **Get** /v1/api/tools/connections/treg | Read safe Treg connection state
+[**GetToolConnection**](ToolsAPI.md#gettoolconnection) | **Get** /v1/api/tools/connections/catalog | Read the state of the tool catalog connection
 [**ListToolCalls**](ToolsAPI.md#listtoolcalls) | **Get** /v1/api/tool-calls | List recent workspace tool invocations
-[**RemoveToolConnection**](ToolsAPI.md#removetoolconnection) | **Delete** /v1/api/tools/connections/treg | Remove a workspace Treg connection
-[**SaveToolConnection**](ToolsAPI.md#savetoolconnection) | **Put** /v1/api/tools/connections/treg | Save a workspace Treg connection
+[**RemoveToolConnection**](ToolsAPI.md#removetoolconnection) | **Delete** /v1/api/tools/connections/catalog | Remove the workspace&#39;s own tool catalog connection
+[**SaveToolConnection**](ToolsAPI.md#savetoolconnection) | **Put** /v1/api/tools/connections/catalog | Save the workspace&#39;s own tool catalog connection
 [**SearchTools**](ToolsAPI.md#searchtools) | **Get** /v1/api/tools | Search available tools and inspect funding readiness
 
 
@@ -250,7 +250,7 @@ Name | Type | Description  | Notes
 
 > ToolConnection GetToolConnection(ctx).XOrganizationId(xOrganizationId).Execute()
 
-Read safe Treg connection state
+Read the state of the tool catalog connection
 
 ### Example
 
@@ -394,7 +394,7 @@ Name | Type | Description  | Notes
 
 > ToolConnection RemoveToolConnection(ctx).XOrganizationId(xOrganizationId).Execute()
 
-Remove a workspace Treg connection
+Remove the workspace's own tool catalog connection
 
 ### Example
 
@@ -463,7 +463,7 @@ Name | Type | Description  | Notes
 
 > ToolConnection SaveToolConnection(ctx).SaveToolConnection(saveToolConnection).XOrganizationId(xOrganizationId).Execute()
 
-Save a workspace Treg connection
+Save the workspace's own tool catalog connection
 
 ### Example
 

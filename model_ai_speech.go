@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -27,6 +27,7 @@ type AiSpeech struct {
 	Provider *string `json:"provider,omitempty"`
 	Url string `json:"url"`
 	Usage *AiGeneratedImagesUsage `json:"usage,omitempty"`
+	Voice *AiSpeechVoice `json:"voice,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -238,6 +239,38 @@ func (o *AiSpeech) SetUsage(v AiGeneratedImagesUsage) {
 	o.Usage = &v
 }
 
+// GetVoice returns the Voice field value if set, zero value otherwise.
+func (o *AiSpeech) GetVoice() AiSpeechVoice {
+	if o == nil || IsNil(o.Voice) {
+		var ret AiSpeechVoice
+		return ret
+	}
+	return *o.Voice
+}
+
+// GetVoiceOk returns a tuple with the Voice field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiSpeech) GetVoiceOk() (*AiSpeechVoice, bool) {
+	if o == nil || IsNil(o.Voice) {
+		return nil, false
+	}
+	return o.Voice, true
+}
+
+// HasVoice returns a boolean if a field has been set.
+func (o *AiSpeech) HasVoice() bool {
+	if o != nil && !IsNil(o.Voice) {
+		return true
+	}
+
+	return false
+}
+
+// SetVoice gets a reference to the given AiSpeechVoice and assigns it to the Voice field.
+func (o *AiSpeech) SetVoice(v AiSpeechVoice) {
+	o.Voice = &v
+}
+
 func (o AiSpeech) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -258,6 +291,9 @@ func (o AiSpeech) ToMap() (map[string]interface{}, error) {
 	toSerialize["url"] = o.Url
 	if !IsNil(o.Usage) {
 		toSerialize["usage"] = o.Usage
+	}
+	if !IsNil(o.Voice) {
+		toSerialize["voice"] = o.Voice
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -313,6 +349,7 @@ func (o *AiSpeech) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "provider")
 		delete(additionalProperties, "url")
 		delete(additionalProperties, "usage")
+		delete(additionalProperties, "voice")
 		o.AdditionalProperties = additionalProperties
 	}
 

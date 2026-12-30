@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Apps** | Pointer to [**[]ProjectDetectedCommandsAppsInner**](ProjectDetectedCommandsAppsInner.md) |  | [optional]
 **Mobile** | Pointer to **bool** |  | [optional]
+**MobileTargets** | Pointer to [**[]ProjectDetectedCommandsMobileTargetsInner**](ProjectDetectedCommandsMobileTargetsInner.md) |  | [optional]
 **PreviewCommand** | **NullableString** |  |
 **PreviewPort** | **NullableInt32** |  |
 **VerifyCommand** | **NullableString** |  |
@@ -76,6 +77,31 @@ SetMobile sets Mobile field to given value.
 `func (o *ProjectDetectedCommands) HasMobile() bool`
 
 HasMobile returns a boolean if a field has been set.
+
+### GetMobileTargets
+
+`func (o *ProjectDetectedCommands) GetMobileTargets() []ProjectDetectedCommandsMobileTargetsInner`
+
+GetMobileTargets returns the MobileTargets field if non-nil, zero value otherwise.
+
+### GetMobileTargetsOk
+
+`func (o *ProjectDetectedCommands) GetMobileTargetsOk() (*[]ProjectDetectedCommandsMobileTargetsInner, bool)`
+
+GetMobileTargetsOk returns a tuple with the MobileTargets field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMobileTargets
+
+`func (o *ProjectDetectedCommands) SetMobileTargets(v []ProjectDetectedCommandsMobileTargetsInner)`
+
+SetMobileTargets sets MobileTargets field to given value.
+
+### HasMobileTargets
+
+`func (o *ProjectDetectedCommands) HasMobileTargets() bool`
+
+HasMobileTargets returns a boolean if a field has been set.
 
 ### GetPreviewCommand
 

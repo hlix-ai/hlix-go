@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,7 +20,8 @@ var _ MappedNullable = &DirectCycleConflict{}
 
 // DirectCycleConflict struct for DirectCycleConflict
 type DirectCycleConflict struct {
-	Code *string `json:"code,omitempty"`
+	// `CYCLE_DUPLICATE_TITLE` when the title is taken, else the refusal's own code or `conflict`.
+	Code string `json:"code"`
 	Error string `json:"error"`
 	AdditionalProperties map[string]interface{}
 }
@@ -31,8 +32,9 @@ type _DirectCycleConflict DirectCycleConflict
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDirectCycleConflict(error_ string) *DirectCycleConflict {
+func NewDirectCycleConflict(code string, error_ string) *DirectCycleConflict {
 	this := DirectCycleConflict{}
+	this.Code = code
 	this.Error = error_
 	return &this
 }
@@ -45,36 +47,28 @@ func NewDirectCycleConflictWithDefaults() *DirectCycleConflict {
 	return &this
 }
 
-// GetCode returns the Code field value if set, zero value otherwise.
+// GetCode returns the Code field value
 func (o *DirectCycleConflict) GetCode() string {
-	if o == nil || IsNil(o.Code) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Code
+
+	return o.Code
 }
 
-// GetCodeOk returns a tuple with the Code field value if set, nil otherwise
+// GetCodeOk returns a tuple with the Code field value
 // and a boolean to check if the value has been set.
 func (o *DirectCycleConflict) GetCodeOk() (*string, bool) {
-	if o == nil || IsNil(o.Code) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Code, true
+	return &o.Code, true
 }
 
-// HasCode returns a boolean if a field has been set.
-func (o *DirectCycleConflict) HasCode() bool {
-	if o != nil && !IsNil(o.Code) {
-		return true
-	}
-
-	return false
-}
-
-// SetCode gets a reference to the given string and assigns it to the Code field.
+// SetCode sets field value
 func (o *DirectCycleConflict) SetCode(v string) {
-	o.Code = &v
+	o.Code = v
 }
 
 // GetError returns the Error field value
@@ -111,9 +105,7 @@ func (o DirectCycleConflict) MarshalJSON() ([]byte, error) {
 
 func (o DirectCycleConflict) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Code) {
-		toSerialize["code"] = o.Code
-	}
+	toSerialize["code"] = o.Code
 	toSerialize["error"] = o.Error
 
 	for key, value := range o.AdditionalProperties {
@@ -128,6 +120,7 @@ func (o *DirectCycleConflict) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"code",
 		"error",
 	}
 

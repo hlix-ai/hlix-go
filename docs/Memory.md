@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Category** | **string** |  |
 **Confidence** | **float32** |  |
 **CreatedAt** | **string** |  |
+**Evidence** | Pointer to [**[]MemoryEvidenceInner**](MemoryEvidenceInner.md) |  | [optional]
 **Id** | **string** |  |
 **Key** | **string** |  |
 **OrganizationId** | **string** |  |
@@ -94,6 +95,31 @@ and a boolean to check if the value has been set.
 
 SetCreatedAt sets CreatedAt field to given value.
 
+
+### GetEvidence
+
+`func (o *Memory) GetEvidence() []MemoryEvidenceInner`
+
+GetEvidence returns the Evidence field if non-nil, zero value otherwise.
+
+### GetEvidenceOk
+
+`func (o *Memory) GetEvidenceOk() (*[]MemoryEvidenceInner, bool)`
+
+GetEvidenceOk returns a tuple with the Evidence field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEvidence
+
+`func (o *Memory) SetEvidence(v []MemoryEvidenceInner)`
+
+SetEvidence sets Evidence field to given value.
+
+### HasEvidence
+
+`func (o *Memory) HasEvidence() bool`
+
+HasEvidence returns a boolean if a field has been set.
 
 ### GetId
 

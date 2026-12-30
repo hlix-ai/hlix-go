@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **GeneratedAt** | **string** |  |
 **Invoices** | [**[]ClientBillingReportInvoicesInner**](ClientBillingReportInvoicesInner.md) |  |
 **Projects** | [**[]ClientOverviewReportProjectsInner**](ClientOverviewReportProjectsInner.md) |  |
-**RecentActivity** | [**[]ClientOverviewReportRecentActivityInner**](ClientOverviewReportRecentActivityInner.md) |  |
+**RecentActivity** | [**[]ClientHistoryPageItemsInner**](ClientHistoryPageItemsInner.md) |  |
 **Scope** | **string** |  |
 **Summary** | [**ClientOverviewReportSummary**](ClientOverviewReportSummary.md) |  |
 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewClientOverviewReport
 
-`func NewClientOverviewReport(generatedAt string, invoices []ClientBillingReportInvoicesInner, projects []ClientOverviewReportProjectsInner, recentActivity []ClientOverviewReportRecentActivityInner, scope string, summary ClientOverviewReportSummary, ) *ClientOverviewReport`
+`func NewClientOverviewReport(generatedAt string, invoices []ClientBillingReportInvoicesInner, projects []ClientOverviewReportProjectsInner, recentActivity []ClientHistoryPageItemsInner, scope string, summary ClientOverviewReportSummary, ) *ClientOverviewReport`
 
 NewClientOverviewReport instantiates a new ClientOverviewReport object
 This constructor sets required properties and applies declared defaults.
@@ -90,20 +90,20 @@ SetProjects sets Projects field to given value.
 
 ### GetRecentActivity
 
-`func (o *ClientOverviewReport) GetRecentActivity() []ClientOverviewReportRecentActivityInner`
+`func (o *ClientOverviewReport) GetRecentActivity() []ClientHistoryPageItemsInner`
 
 GetRecentActivity returns the RecentActivity field if non-nil, zero value otherwise.
 
 ### GetRecentActivityOk
 
-`func (o *ClientOverviewReport) GetRecentActivityOk() (*[]ClientOverviewReportRecentActivityInner, bool)`
+`func (o *ClientOverviewReport) GetRecentActivityOk() (*[]ClientHistoryPageItemsInner, bool)`
 
 GetRecentActivityOk returns a tuple with the RecentActivity field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRecentActivity
 
-`func (o *ClientOverviewReport) SetRecentActivity(v []ClientOverviewReportRecentActivityInner)`
+`func (o *ClientOverviewReport) SetRecentActivity(v []ClientHistoryPageItemsInner)`
 
 SetRecentActivity sets RecentActivity field to given value.
 

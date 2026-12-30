@@ -5,6 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Agents** | Pointer to [**[]ProjectRoadmapCyclesInnerAgentsInner**](ProjectRoadmapCyclesInnerAgentsInner.md) |  | [optional]
+**AutopilotStopped** | **bool** |  |
+**Campaign** | **bool** |  |
 **CostMicros** | **NullableInt64** |  |
 **CycleId** | **NullableString** |  |
 **DisplayId** | Pointer to **string** |  | [optional]
@@ -12,12 +14,14 @@ Name | Type | Description | Notes
 **Handling** | **NullableString** |  |
 **LinearIssueIdentifier** | **NullableString** |  |
 **LinearIssueUrl** | **NullableString** |  |
+**Local** | **bool** |  |
 **Order** | **int32** |  |
 **Owner** | Pointer to [**NullableDesktopControlledBy**](DesktopControlledBy.md) |  | [optional]
 **Quick** | **bool** |  |
 **RequestedByUserId** | **NullableString** |  |
 **Setup** | **bool** |  |
 **Source** | **NullableString** |  |
+**Stage** | **string** |  |
 **Status** | **string** |  |
 **TaskDone** | **int32** |  |
 **TaskTotal** | **int32** |  |
@@ -27,7 +31,7 @@ Name | Type | Description | Notes
 
 ### NewProjectRoadmapCyclesInner
 
-`func NewProjectRoadmapCyclesInner(costMicros NullableInt64, cycleId NullableString, handling NullableString, linearIssueIdentifier NullableString, linearIssueUrl NullableString, order int32, quick bool, requestedByUserId NullableString, setup bool, source NullableString, status string, taskDone int32, taskTotal int32, title string, ) *ProjectRoadmapCyclesInner`
+`func NewProjectRoadmapCyclesInner(autopilotStopped bool, campaign bool, costMicros NullableInt64, cycleId NullableString, handling NullableString, linearIssueIdentifier NullableString, linearIssueUrl NullableString, local bool, order int32, quick bool, requestedByUserId NullableString, setup bool, source NullableString, stage string, status string, taskDone int32, taskTotal int32, title string, ) *ProjectRoadmapCyclesInner`
 
 NewProjectRoadmapCyclesInner instantiates a new ProjectRoadmapCyclesInner object
 This constructor sets required properties and applies declared defaults.
@@ -64,6 +68,46 @@ SetAgents sets Agents field to given value.
 `func (o *ProjectRoadmapCyclesInner) HasAgents() bool`
 
 HasAgents returns a boolean if a field has been set.
+
+### GetAutopilotStopped
+
+`func (o *ProjectRoadmapCyclesInner) GetAutopilotStopped() bool`
+
+GetAutopilotStopped returns the AutopilotStopped field if non-nil, zero value otherwise.
+
+### GetAutopilotStoppedOk
+
+`func (o *ProjectRoadmapCyclesInner) GetAutopilotStoppedOk() (*bool, bool)`
+
+GetAutopilotStoppedOk returns a tuple with the AutopilotStopped field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutopilotStopped
+
+`func (o *ProjectRoadmapCyclesInner) SetAutopilotStopped(v bool)`
+
+SetAutopilotStopped sets AutopilotStopped field to given value.
+
+
+### GetCampaign
+
+`func (o *ProjectRoadmapCyclesInner) GetCampaign() bool`
+
+GetCampaign returns the Campaign field if non-nil, zero value otherwise.
+
+### GetCampaignOk
+
+`func (o *ProjectRoadmapCyclesInner) GetCampaignOk() (*bool, bool)`
+
+GetCampaignOk returns a tuple with the Campaign field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCampaign
+
+`func (o *ProjectRoadmapCyclesInner) SetCampaign(v bool)`
+
+SetCampaign sets Campaign field to given value.
+
 
 ### GetCostMicros
 
@@ -275,6 +319,26 @@ SetLinearIssueUrl sets LinearIssueUrl field to given value.
 `func (o *ProjectRoadmapCyclesInner) UnsetLinearIssueUrl()`
 
 UnsetLinearIssueUrl ensures that no value is present for LinearIssueUrl, not even an explicit nil
+### GetLocal
+
+`func (o *ProjectRoadmapCyclesInner) GetLocal() bool`
+
+GetLocal returns the Local field if non-nil, zero value otherwise.
+
+### GetLocalOk
+
+`func (o *ProjectRoadmapCyclesInner) GetLocalOk() (*bool, bool)`
+
+GetLocalOk returns a tuple with the Local field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocal
+
+`func (o *ProjectRoadmapCyclesInner) SetLocal(v bool)`
+
+SetLocal sets Local field to given value.
+
+
 ### GetOrder
 
 `func (o *ProjectRoadmapCyclesInner) GetOrder() int32`
@@ -430,6 +494,26 @@ SetSource sets Source field to given value.
 `func (o *ProjectRoadmapCyclesInner) UnsetSource()`
 
 UnsetSource ensures that no value is present for Source, not even an explicit nil
+### GetStage
+
+`func (o *ProjectRoadmapCyclesInner) GetStage() string`
+
+GetStage returns the Stage field if non-nil, zero value otherwise.
+
+### GetStageOk
+
+`func (o *ProjectRoadmapCyclesInner) GetStageOk() (*string, bool)`
+
+GetStageOk returns a tuple with the Stage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStage
+
+`func (o *ProjectRoadmapCyclesInner) SetStage(v string)`
+
+SetStage sets Stage field to given value.
+
+
 ### GetStatus
 
 `func (o *ProjectRoadmapCyclesInner) GetStatus() string`

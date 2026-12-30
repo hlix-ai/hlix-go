@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Code** | Pointer to **string** |  | [optional]
+**Code** | **string** | &#x60;CYCLE_DUPLICATE_TITLE&#x60; when the title is taken, else the refusal&#39;s own code or &#x60;conflict&#x60;. |
 **Error** | **string** |  |
 
 ## Methods
 
 ### NewDirectCycleConflict
 
-`func NewDirectCycleConflict(error_ string, ) *DirectCycleConflict`
+`func NewDirectCycleConflict(code string, error_ string, ) *DirectCycleConflict`
 
 NewDirectCycleConflict instantiates a new DirectCycleConflict object
 This constructor sets required properties and applies declared defaults.
@@ -43,11 +43,6 @@ and a boolean to check if the value has been set.
 
 SetCode sets Code field to given value.
 
-### HasCode
-
-`func (o *DirectCycleConflict) HasCode() bool`
-
-HasCode returns a boolean if a field has been set.
 
 ### GetError
 

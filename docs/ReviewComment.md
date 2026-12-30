@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthorId** | **string** |  |
+**AuthorType** | **string** |  |
 **Body** | **string** |  |
 **CreatedAt** | **string** |  |
 **CycleId** | **string** |  |
@@ -21,13 +22,14 @@ Name | Type | Description | Notes
 **SelectedText** | **NullableString** |  |
 **Side** | **NullableString** |  |
 **Stale** | **bool** |  |
+**TaskId** | **NullableString** |  |
 **UpdatedAt** | **string** |  |
 
 ## Methods
 
 ### NewReviewComment
 
-`func NewReviewComment(authorId string, body string, createdAt string, cycleId string, headSha string, id string, lineEnd NullableFloat32, lineStart NullableFloat32, path NullableString, projectId string, resolution string, resolvedAt NullableString, resolvedBy NullableString, revisionIteration NullableFloat32, selectedText NullableString, side NullableString, stale bool, updatedAt string, ) *ReviewComment`
+`func NewReviewComment(authorId string, authorType string, body string, createdAt string, cycleId string, headSha string, id string, lineEnd NullableFloat32, lineStart NullableFloat32, path NullableString, projectId string, resolution string, resolvedAt NullableString, resolvedBy NullableString, revisionIteration NullableFloat32, selectedText NullableString, side NullableString, stale bool, taskId NullableString, updatedAt string, ) *ReviewComment`
 
 NewReviewComment instantiates a new ReviewComment object
 This constructor sets required properties and applies declared defaults.
@@ -58,6 +60,26 @@ and a boolean to check if the value has been set.
 `func (o *ReviewComment) SetAuthorId(v string)`
 
 SetAuthorId sets AuthorId field to given value.
+
+
+### GetAuthorType
+
+`func (o *ReviewComment) GetAuthorType() string`
+
+GetAuthorType returns the AuthorType field if non-nil, zero value otherwise.
+
+### GetAuthorTypeOk
+
+`func (o *ReviewComment) GetAuthorTypeOk() (*string, bool)`
+
+GetAuthorTypeOk returns a tuple with the AuthorType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthorType
+
+`func (o *ReviewComment) SetAuthorType(v string)`
+
+SetAuthorType sets AuthorType field to given value.
 
 
 ### GetBody
@@ -460,6 +482,36 @@ and a boolean to check if the value has been set.
 SetStale sets Stale field to given value.
 
 
+### GetTaskId
+
+`func (o *ReviewComment) GetTaskId() string`
+
+GetTaskId returns the TaskId field if non-nil, zero value otherwise.
+
+### GetTaskIdOk
+
+`func (o *ReviewComment) GetTaskIdOk() (*string, bool)`
+
+GetTaskIdOk returns a tuple with the TaskId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTaskId
+
+`func (o *ReviewComment) SetTaskId(v string)`
+
+SetTaskId sets TaskId field to given value.
+
+
+### SetTaskIdNil
+
+`func (o *ReviewComment) SetTaskIdNil(b bool)`
+
+ SetTaskIdNil sets the value for TaskId to be an explicit nil
+
+### UnsetTaskId
+`func (o *ReviewComment) UnsetTaskId()`
+
+UnsetTaskId ensures that no value is present for TaskId, not even an explicit nil
 ### GetUpdatedAt
 
 `func (o *ReviewComment) GetUpdatedAt() string`

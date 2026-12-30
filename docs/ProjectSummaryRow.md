@@ -10,10 +10,13 @@ Name | Type | Description | Notes
 **ArchivedAt** | **NullableString** |  |
 **AssignedUserId** | **NullableString** |  |
 **Attention** | [**[]AgencyOverviewReportAttentionInnerAttentionItem**](AgencyOverviewReportAttentionInnerAttentionItem.md) |  |
+**AutopilotName** | **NullableString** |  |
+**AutopilotState** | [**NullableProjectAutopilotState**](ProjectAutopilotState.md) |  |
 **BranchNames** | **string** |  |
 **BranchPrefix** | **NullableString** |  |
 **BranchPrefixLockedAt** | **NullableString** |  |
 **Brief** | **NullableString** |  |
+**CampaignsLive** | Pointer to **bool** |  | [optional]
 **ClaudeMd** | **NullableString** |  |
 **ClientAccountId** | **NullableString** |  |
 **CompletedAtLastRevision** | **int32** |  |
@@ -23,17 +26,23 @@ Name | Type | Description | Notes
 **CycleCap** | **NullableInt32** |  |
 **CycleCount** | **int32** |  |
 **CyclesDone** | **int32** |  |
+**DeliversCycles** | **bool** |  |
+**DeliveryMode** | **NullableString** |  |
 **DeliveryStatus** | **NullableString** |  |
+**DesignFirst** | **bool** |  |
 **DetectedCommands** | [**NullableProjectDetectedCommands**](ProjectDetectedCommands.md) |  |
+**DetectedStack** | [**NullableProjectDetectedStack**](ProjectDetectedStack.md) |  |
 **EnvironmentSnapshot** | [**NullableProjectEnvironmentSnapshot**](ProjectEnvironmentSnapshot.md) |  |
-**ExtraUsage** | **NullableString** |  |
 **GrowthAutopilot** | **bool** |  |
 **GrowthDailyBudgetMicros** | **NullableInt64** |  |
-**GrowthSendingSchedule** | [**NullableCreateGrowthPlaySendingSchedule**](CreateGrowthPlaySendingSchedule.md) |  |
+**GrowthSendingSchedule** | [**NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule**](ClusterGrowthCampaignsCampaignsInnerSendingSchedule.md) |  |
+**HasCampaigns** | **bool** |  |
+**HomeAgentId** | **NullableString** |  |
 **Id** | **string** |  |
 **InitialProposalRequired** | **bool** |  |
+**IsDefault** | **bool** |  |
+**IsSample** | **bool** |  |
 **Iteration** | **int32** |  |
-**Kind** | **string** |  |
 **LastActivityAt** | **NullableString** |  |
 **LatestCycleStatus** | **NullableString** |  |
 **MachineSize** | **NullableString** |  |
@@ -48,6 +57,7 @@ Name | Type | Description | Notes
 **PreviewCommand** | **NullableString** |  |
 **PreviewMergedAt** | **NullableString** |  |
 **PreviewPort** | **NullableInt32** |  |
+**ProjectMirrorPolicy** | [**NullableProjectProjectMirrorPolicy**](ProjectProjectMirrorPolicy.md) |  |
 **Round** | **int32** |  |
 **RunningAgents** | **int32** |  |
 **Runtime** | [**ProjectRuntime**](ProjectRuntime.md) |  |
@@ -61,12 +71,13 @@ Name | Type | Description | Notes
 **TotalCostMicros** | **NullableInt64** |  |
 **UseWorkspaceBrand** | **bool** |  |
 **VerifyCommand** | **NullableString** |  |
+**Visibility** | **string** |  |
 
 ## Methods
 
 ### NewProjectSummaryRow
 
-`func NewProjectSummaryRow(activeCycles int32, agentCount int32, approvals int32, archivedAt NullableString, assignedUserId NullableString, attention []AgencyOverviewReportAttentionInnerAttentionItem, branchNames string, branchPrefix NullableString, branchPrefixLockedAt NullableString, brief NullableString, claudeMd NullableString, clientAccountId NullableString, completedAtLastRevision int32, costCapMicros NullableInt64, createdAt string, customDomain NullableString, cycleCap NullableInt32, cycleCount int32, cyclesDone int32, deliveryStatus NullableString, detectedCommands NullableProjectDetectedCommands, environmentSnapshot NullableProjectEnvironmentSnapshot, extraUsage NullableString, growthAutopilot bool, growthDailyBudgetMicros NullableInt64, growthSendingSchedule NullableCreateGrowthPlaySendingSchedule, id string, initialProposalRequired bool, iteration int32, kind string, lastActivityAt NullableString, latestCycleStatus NullableString, machineSize NullableString, maxRevisions NullableInt32, mobileTargetsInitialized bool, name string, organizationId string, pauseReason NullableString, pausedAt NullableString, pausedByUserId NullableString, prUrl NullableString, previewCommand NullableString, previewMergedAt NullableString, previewPort NullableInt32, round int32, runningAgents int32, runtime ProjectRuntime, setupReport NullableProjectSetupReport, slug string, sources ProjectSources, stack string, stalledRevisions int32, status string, tier NullableString, totalCostMicros NullableInt64, useWorkspaceBrand bool, verifyCommand NullableString, ) *ProjectSummaryRow`
+`func NewProjectSummaryRow(activeCycles int32, agentCount int32, approvals int32, archivedAt NullableString, assignedUserId NullableString, attention []AgencyOverviewReportAttentionInnerAttentionItem, autopilotName NullableString, autopilotState NullableProjectAutopilotState, branchNames string, branchPrefix NullableString, branchPrefixLockedAt NullableString, brief NullableString, claudeMd NullableString, clientAccountId NullableString, completedAtLastRevision int32, costCapMicros NullableInt64, createdAt string, customDomain NullableString, cycleCap NullableInt32, cycleCount int32, cyclesDone int32, deliversCycles bool, deliveryMode NullableString, deliveryStatus NullableString, designFirst bool, detectedCommands NullableProjectDetectedCommands, detectedStack NullableProjectDetectedStack, environmentSnapshot NullableProjectEnvironmentSnapshot, growthAutopilot bool, growthDailyBudgetMicros NullableInt64, growthSendingSchedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule, hasCampaigns bool, homeAgentId NullableString, id string, initialProposalRequired bool, isDefault bool, isSample bool, iteration int32, lastActivityAt NullableString, latestCycleStatus NullableString, machineSize NullableString, maxRevisions NullableInt32, mobileTargetsInitialized bool, name string, organizationId string, pauseReason NullableString, pausedAt NullableString, pausedByUserId NullableString, prUrl NullableString, previewCommand NullableString, previewMergedAt NullableString, previewPort NullableInt32, projectMirrorPolicy NullableProjectProjectMirrorPolicy, round int32, runningAgents int32, runtime ProjectRuntime, setupReport NullableProjectSetupReport, slug string, sources ProjectSources, stack string, stalledRevisions int32, status string, tier NullableString, totalCostMicros NullableInt64, useWorkspaceBrand bool, verifyCommand NullableString, visibility string, ) *ProjectSummaryRow`
 
 NewProjectSummaryRow instantiates a new ProjectSummaryRow object
 This constructor sets required properties and applies declared defaults.
@@ -219,6 +230,66 @@ and a boolean to check if the value has been set.
 SetAttention sets Attention field to given value.
 
 
+### GetAutopilotName
+
+`func (o *ProjectSummaryRow) GetAutopilotName() string`
+
+GetAutopilotName returns the AutopilotName field if non-nil, zero value otherwise.
+
+### GetAutopilotNameOk
+
+`func (o *ProjectSummaryRow) GetAutopilotNameOk() (*string, bool)`
+
+GetAutopilotNameOk returns a tuple with the AutopilotName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutopilotName
+
+`func (o *ProjectSummaryRow) SetAutopilotName(v string)`
+
+SetAutopilotName sets AutopilotName field to given value.
+
+
+### SetAutopilotNameNil
+
+`func (o *ProjectSummaryRow) SetAutopilotNameNil(b bool)`
+
+ SetAutopilotNameNil sets the value for AutopilotName to be an explicit nil
+
+### UnsetAutopilotName
+`func (o *ProjectSummaryRow) UnsetAutopilotName()`
+
+UnsetAutopilotName ensures that no value is present for AutopilotName, not even an explicit nil
+### GetAutopilotState
+
+`func (o *ProjectSummaryRow) GetAutopilotState() ProjectAutopilotState`
+
+GetAutopilotState returns the AutopilotState field if non-nil, zero value otherwise.
+
+### GetAutopilotStateOk
+
+`func (o *ProjectSummaryRow) GetAutopilotStateOk() (*ProjectAutopilotState, bool)`
+
+GetAutopilotStateOk returns a tuple with the AutopilotState field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutopilotState
+
+`func (o *ProjectSummaryRow) SetAutopilotState(v ProjectAutopilotState)`
+
+SetAutopilotState sets AutopilotState field to given value.
+
+
+### SetAutopilotStateNil
+
+`func (o *ProjectSummaryRow) SetAutopilotStateNil(b bool)`
+
+ SetAutopilotStateNil sets the value for AutopilotState to be an explicit nil
+
+### UnsetAutopilotState
+`func (o *ProjectSummaryRow) UnsetAutopilotState()`
+
+UnsetAutopilotState ensures that no value is present for AutopilotState, not even an explicit nil
 ### GetBranchNames
 
 `func (o *ProjectSummaryRow) GetBranchNames() string`
@@ -329,6 +400,31 @@ SetBrief sets Brief field to given value.
 `func (o *ProjectSummaryRow) UnsetBrief()`
 
 UnsetBrief ensures that no value is present for Brief, not even an explicit nil
+### GetCampaignsLive
+
+`func (o *ProjectSummaryRow) GetCampaignsLive() bool`
+
+GetCampaignsLive returns the CampaignsLive field if non-nil, zero value otherwise.
+
+### GetCampaignsLiveOk
+
+`func (o *ProjectSummaryRow) GetCampaignsLiveOk() (*bool, bool)`
+
+GetCampaignsLiveOk returns a tuple with the CampaignsLive field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCampaignsLive
+
+`func (o *ProjectSummaryRow) SetCampaignsLive(v bool)`
+
+SetCampaignsLive sets CampaignsLive field to given value.
+
+### HasCampaignsLive
+
+`func (o *ProjectSummaryRow) HasCampaignsLive() bool`
+
+HasCampaignsLive returns a boolean if a field has been set.
+
 ### GetClaudeMd
 
 `func (o *ProjectSummaryRow) GetClaudeMd() string`
@@ -559,6 +655,56 @@ and a boolean to check if the value has been set.
 SetCyclesDone sets CyclesDone field to given value.
 
 
+### GetDeliversCycles
+
+`func (o *ProjectSummaryRow) GetDeliversCycles() bool`
+
+GetDeliversCycles returns the DeliversCycles field if non-nil, zero value otherwise.
+
+### GetDeliversCyclesOk
+
+`func (o *ProjectSummaryRow) GetDeliversCyclesOk() (*bool, bool)`
+
+GetDeliversCyclesOk returns a tuple with the DeliversCycles field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeliversCycles
+
+`func (o *ProjectSummaryRow) SetDeliversCycles(v bool)`
+
+SetDeliversCycles sets DeliversCycles field to given value.
+
+
+### GetDeliveryMode
+
+`func (o *ProjectSummaryRow) GetDeliveryMode() string`
+
+GetDeliveryMode returns the DeliveryMode field if non-nil, zero value otherwise.
+
+### GetDeliveryModeOk
+
+`func (o *ProjectSummaryRow) GetDeliveryModeOk() (*string, bool)`
+
+GetDeliveryModeOk returns a tuple with the DeliveryMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeliveryMode
+
+`func (o *ProjectSummaryRow) SetDeliveryMode(v string)`
+
+SetDeliveryMode sets DeliveryMode field to given value.
+
+
+### SetDeliveryModeNil
+
+`func (o *ProjectSummaryRow) SetDeliveryModeNil(b bool)`
+
+ SetDeliveryModeNil sets the value for DeliveryMode to be an explicit nil
+
+### UnsetDeliveryMode
+`func (o *ProjectSummaryRow) UnsetDeliveryMode()`
+
+UnsetDeliveryMode ensures that no value is present for DeliveryMode, not even an explicit nil
 ### GetDeliveryStatus
 
 `func (o *ProjectSummaryRow) GetDeliveryStatus() string`
@@ -589,6 +735,26 @@ SetDeliveryStatus sets DeliveryStatus field to given value.
 `func (o *ProjectSummaryRow) UnsetDeliveryStatus()`
 
 UnsetDeliveryStatus ensures that no value is present for DeliveryStatus, not even an explicit nil
+### GetDesignFirst
+
+`func (o *ProjectSummaryRow) GetDesignFirst() bool`
+
+GetDesignFirst returns the DesignFirst field if non-nil, zero value otherwise.
+
+### GetDesignFirstOk
+
+`func (o *ProjectSummaryRow) GetDesignFirstOk() (*bool, bool)`
+
+GetDesignFirstOk returns a tuple with the DesignFirst field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDesignFirst
+
+`func (o *ProjectSummaryRow) SetDesignFirst(v bool)`
+
+SetDesignFirst sets DesignFirst field to given value.
+
+
 ### GetDetectedCommands
 
 `func (o *ProjectSummaryRow) GetDetectedCommands() ProjectDetectedCommands`
@@ -619,6 +785,36 @@ SetDetectedCommands sets DetectedCommands field to given value.
 `func (o *ProjectSummaryRow) UnsetDetectedCommands()`
 
 UnsetDetectedCommands ensures that no value is present for DetectedCommands, not even an explicit nil
+### GetDetectedStack
+
+`func (o *ProjectSummaryRow) GetDetectedStack() ProjectDetectedStack`
+
+GetDetectedStack returns the DetectedStack field if non-nil, zero value otherwise.
+
+### GetDetectedStackOk
+
+`func (o *ProjectSummaryRow) GetDetectedStackOk() (*ProjectDetectedStack, bool)`
+
+GetDetectedStackOk returns a tuple with the DetectedStack field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDetectedStack
+
+`func (o *ProjectSummaryRow) SetDetectedStack(v ProjectDetectedStack)`
+
+SetDetectedStack sets DetectedStack field to given value.
+
+
+### SetDetectedStackNil
+
+`func (o *ProjectSummaryRow) SetDetectedStackNil(b bool)`
+
+ SetDetectedStackNil sets the value for DetectedStack to be an explicit nil
+
+### UnsetDetectedStack
+`func (o *ProjectSummaryRow) UnsetDetectedStack()`
+
+UnsetDetectedStack ensures that no value is present for DetectedStack, not even an explicit nil
 ### GetEnvironmentSnapshot
 
 `func (o *ProjectSummaryRow) GetEnvironmentSnapshot() ProjectEnvironmentSnapshot`
@@ -649,36 +845,6 @@ SetEnvironmentSnapshot sets EnvironmentSnapshot field to given value.
 `func (o *ProjectSummaryRow) UnsetEnvironmentSnapshot()`
 
 UnsetEnvironmentSnapshot ensures that no value is present for EnvironmentSnapshot, not even an explicit nil
-### GetExtraUsage
-
-`func (o *ProjectSummaryRow) GetExtraUsage() string`
-
-GetExtraUsage returns the ExtraUsage field if non-nil, zero value otherwise.
-
-### GetExtraUsageOk
-
-`func (o *ProjectSummaryRow) GetExtraUsageOk() (*string, bool)`
-
-GetExtraUsageOk returns a tuple with the ExtraUsage field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetExtraUsage
-
-`func (o *ProjectSummaryRow) SetExtraUsage(v string)`
-
-SetExtraUsage sets ExtraUsage field to given value.
-
-
-### SetExtraUsageNil
-
-`func (o *ProjectSummaryRow) SetExtraUsageNil(b bool)`
-
- SetExtraUsageNil sets the value for ExtraUsage to be an explicit nil
-
-### UnsetExtraUsage
-`func (o *ProjectSummaryRow) UnsetExtraUsage()`
-
-UnsetExtraUsage ensures that no value is present for ExtraUsage, not even an explicit nil
 ### GetGrowthAutopilot
 
 `func (o *ProjectSummaryRow) GetGrowthAutopilot() bool`
@@ -731,20 +897,20 @@ SetGrowthDailyBudgetMicros sets GrowthDailyBudgetMicros field to given value.
 UnsetGrowthDailyBudgetMicros ensures that no value is present for GrowthDailyBudgetMicros, not even an explicit nil
 ### GetGrowthSendingSchedule
 
-`func (o *ProjectSummaryRow) GetGrowthSendingSchedule() CreateGrowthPlaySendingSchedule`
+`func (o *ProjectSummaryRow) GetGrowthSendingSchedule() ClusterGrowthCampaignsCampaignsInnerSendingSchedule`
 
 GetGrowthSendingSchedule returns the GrowthSendingSchedule field if non-nil, zero value otherwise.
 
 ### GetGrowthSendingScheduleOk
 
-`func (o *ProjectSummaryRow) GetGrowthSendingScheduleOk() (*CreateGrowthPlaySendingSchedule, bool)`
+`func (o *ProjectSummaryRow) GetGrowthSendingScheduleOk() (*ClusterGrowthCampaignsCampaignsInnerSendingSchedule, bool)`
 
 GetGrowthSendingScheduleOk returns a tuple with the GrowthSendingSchedule field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGrowthSendingSchedule
 
-`func (o *ProjectSummaryRow) SetGrowthSendingSchedule(v CreateGrowthPlaySendingSchedule)`
+`func (o *ProjectSummaryRow) SetGrowthSendingSchedule(v ClusterGrowthCampaignsCampaignsInnerSendingSchedule)`
 
 SetGrowthSendingSchedule sets GrowthSendingSchedule field to given value.
 
@@ -759,6 +925,56 @@ SetGrowthSendingSchedule sets GrowthSendingSchedule field to given value.
 `func (o *ProjectSummaryRow) UnsetGrowthSendingSchedule()`
 
 UnsetGrowthSendingSchedule ensures that no value is present for GrowthSendingSchedule, not even an explicit nil
+### GetHasCampaigns
+
+`func (o *ProjectSummaryRow) GetHasCampaigns() bool`
+
+GetHasCampaigns returns the HasCampaigns field if non-nil, zero value otherwise.
+
+### GetHasCampaignsOk
+
+`func (o *ProjectSummaryRow) GetHasCampaignsOk() (*bool, bool)`
+
+GetHasCampaignsOk returns a tuple with the HasCampaigns field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHasCampaigns
+
+`func (o *ProjectSummaryRow) SetHasCampaigns(v bool)`
+
+SetHasCampaigns sets HasCampaigns field to given value.
+
+
+### GetHomeAgentId
+
+`func (o *ProjectSummaryRow) GetHomeAgentId() string`
+
+GetHomeAgentId returns the HomeAgentId field if non-nil, zero value otherwise.
+
+### GetHomeAgentIdOk
+
+`func (o *ProjectSummaryRow) GetHomeAgentIdOk() (*string, bool)`
+
+GetHomeAgentIdOk returns a tuple with the HomeAgentId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHomeAgentId
+
+`func (o *ProjectSummaryRow) SetHomeAgentId(v string)`
+
+SetHomeAgentId sets HomeAgentId field to given value.
+
+
+### SetHomeAgentIdNil
+
+`func (o *ProjectSummaryRow) SetHomeAgentIdNil(b bool)`
+
+ SetHomeAgentIdNil sets the value for HomeAgentId to be an explicit nil
+
+### UnsetHomeAgentId
+`func (o *ProjectSummaryRow) UnsetHomeAgentId()`
+
+UnsetHomeAgentId ensures that no value is present for HomeAgentId, not even an explicit nil
 ### GetId
 
 `func (o *ProjectSummaryRow) GetId() string`
@@ -799,6 +1015,46 @@ and a boolean to check if the value has been set.
 SetInitialProposalRequired sets InitialProposalRequired field to given value.
 
 
+### GetIsDefault
+
+`func (o *ProjectSummaryRow) GetIsDefault() bool`
+
+GetIsDefault returns the IsDefault field if non-nil, zero value otherwise.
+
+### GetIsDefaultOk
+
+`func (o *ProjectSummaryRow) GetIsDefaultOk() (*bool, bool)`
+
+GetIsDefaultOk returns a tuple with the IsDefault field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsDefault
+
+`func (o *ProjectSummaryRow) SetIsDefault(v bool)`
+
+SetIsDefault sets IsDefault field to given value.
+
+
+### GetIsSample
+
+`func (o *ProjectSummaryRow) GetIsSample() bool`
+
+GetIsSample returns the IsSample field if non-nil, zero value otherwise.
+
+### GetIsSampleOk
+
+`func (o *ProjectSummaryRow) GetIsSampleOk() (*bool, bool)`
+
+GetIsSampleOk returns a tuple with the IsSample field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsSample
+
+`func (o *ProjectSummaryRow) SetIsSample(v bool)`
+
+SetIsSample sets IsSample field to given value.
+
+
 ### GetIteration
 
 `func (o *ProjectSummaryRow) GetIteration() int32`
@@ -817,26 +1073,6 @@ and a boolean to check if the value has been set.
 `func (o *ProjectSummaryRow) SetIteration(v int32)`
 
 SetIteration sets Iteration field to given value.
-
-
-### GetKind
-
-`func (o *ProjectSummaryRow) GetKind() string`
-
-GetKind returns the Kind field if non-nil, zero value otherwise.
-
-### GetKindOk
-
-`func (o *ProjectSummaryRow) GetKindOk() (*string, bool)`
-
-GetKindOk returns a tuple with the Kind field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetKind
-
-`func (o *ProjectSummaryRow) SetKind(v string)`
-
-SetKind sets Kind field to given value.
 
 
 ### GetLastActivityAt
@@ -1229,6 +1465,36 @@ SetPreviewPort sets PreviewPort field to given value.
 `func (o *ProjectSummaryRow) UnsetPreviewPort()`
 
 UnsetPreviewPort ensures that no value is present for PreviewPort, not even an explicit nil
+### GetProjectMirrorPolicy
+
+`func (o *ProjectSummaryRow) GetProjectMirrorPolicy() ProjectProjectMirrorPolicy`
+
+GetProjectMirrorPolicy returns the ProjectMirrorPolicy field if non-nil, zero value otherwise.
+
+### GetProjectMirrorPolicyOk
+
+`func (o *ProjectSummaryRow) GetProjectMirrorPolicyOk() (*ProjectProjectMirrorPolicy, bool)`
+
+GetProjectMirrorPolicyOk returns a tuple with the ProjectMirrorPolicy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjectMirrorPolicy
+
+`func (o *ProjectSummaryRow) SetProjectMirrorPolicy(v ProjectProjectMirrorPolicy)`
+
+SetProjectMirrorPolicy sets ProjectMirrorPolicy field to given value.
+
+
+### SetProjectMirrorPolicyNil
+
+`func (o *ProjectSummaryRow) SetProjectMirrorPolicyNil(b bool)`
+
+ SetProjectMirrorPolicyNil sets the value for ProjectMirrorPolicy to be an explicit nil
+
+### UnsetProjectMirrorPolicy
+`func (o *ProjectSummaryRow) UnsetProjectMirrorPolicy()`
+
+UnsetProjectMirrorPolicy ensures that no value is present for ProjectMirrorPolicy, not even an explicit nil
 ### GetRound
 
 `func (o *ProjectSummaryRow) GetRound() int32`
@@ -1529,6 +1795,26 @@ SetVerifyCommand sets VerifyCommand field to given value.
 `func (o *ProjectSummaryRow) UnsetVerifyCommand()`
 
 UnsetVerifyCommand ensures that no value is present for VerifyCommand, not even an explicit nil
+### GetVisibility
+
+`func (o *ProjectSummaryRow) GetVisibility() string`
+
+GetVisibility returns the Visibility field if non-nil, zero value otherwise.
+
+### GetVisibilityOk
+
+`func (o *ProjectSummaryRow) GetVisibilityOk() (*string, bool)`
+
+GetVisibilityOk returns a tuple with the Visibility field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVisibility
+
+`func (o *ProjectSummaryRow) SetVisibility(v string)`
+
+SetVisibility sets Visibility field to given value.
+
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

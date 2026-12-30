@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -256,7 +256,7 @@ func (r ApiCreateClientBillableRequest) XOrganizationId(xOrganizationId string) 
 	return r
 }
 
-func (r ApiCreateClientBillableRequest) Execute() (*ClientBillable, *http.Response, error) {
+func (r ApiCreateClientBillableRequest) Execute() (*SkippedAgentUsage, *http.Response, error) {
 	return r.ApiService.CreateClientBillableExecute(r)
 }
 
@@ -274,13 +274,13 @@ func (a *ClientBillingAPIService) CreateClientBillable(ctx context.Context) ApiC
 }
 
 // Execute executes the request
-//  @return ClientBillable
-func (a *ClientBillingAPIService) CreateClientBillableExecute(r ApiCreateClientBillableRequest) (*ClientBillable, *http.Response, error) {
+//  @return SkippedAgentUsage
+func (a *ClientBillingAPIService) CreateClientBillableExecute(r ApiCreateClientBillableRequest) (*SkippedAgentUsage, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ClientBillable
+		localVarReturnValue  *SkippedAgentUsage
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientBillingAPIService.CreateClientBillable")

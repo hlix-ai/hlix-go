@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **ParentId** | Pointer to **NullableString** |  | [optional]
 **Route** | Pointer to **NullableString** |  | [optional]
 **Shape** | Pointer to **NullableString** |  | [optional]
+**Sketch** | Pointer to [**NullableCanvasAgentOpsOpsInnerOneOf1SetSketch**](CanvasAgentOpsOpsInnerOneOf1SetSketch.md) |  | [optional]
+**Source** | Pointer to **NullableString** |  | [optional]
 **Template** | Pointer to **NullableString** |  | [optional]
 **Text** | Pointer to **NullableString** |  | [optional]
 **To** | Pointer to [**NullableCanvasAgentOpsOpsInnerOneOfElementTo**](CanvasAgentOpsOpsInnerOneOfElementTo.md) |  | [optional]
@@ -390,6 +392,76 @@ HasShape returns a boolean if a field has been set.
 `func (o *CanvasAgentOpsOpsInnerOneOf1Set) UnsetShape()`
 
 UnsetShape ensures that no value is present for Shape, not even an explicit nil
+### GetSketch
+
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) GetSketch() CanvasAgentOpsOpsInnerOneOf1SetSketch`
+
+GetSketch returns the Sketch field if non-nil, zero value otherwise.
+
+### GetSketchOk
+
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) GetSketchOk() (*CanvasAgentOpsOpsInnerOneOf1SetSketch, bool)`
+
+GetSketchOk returns a tuple with the Sketch field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSketch
+
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) SetSketch(v CanvasAgentOpsOpsInnerOneOf1SetSketch)`
+
+SetSketch sets Sketch field to given value.
+
+### HasSketch
+
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) HasSketch() bool`
+
+HasSketch returns a boolean if a field has been set.
+
+### SetSketchNil
+
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) SetSketchNil(b bool)`
+
+ SetSketchNil sets the value for Sketch to be an explicit nil
+
+### UnsetSketch
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) UnsetSketch()`
+
+UnsetSketch ensures that no value is present for Sketch, not even an explicit nil
+### GetSource
+
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) GetSource() string`
+
+GetSource returns the Source field if non-nil, zero value otherwise.
+
+### GetSourceOk
+
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) GetSourceOk() (*string, bool)`
+
+GetSourceOk returns a tuple with the Source field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSource
+
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) SetSource(v string)`
+
+SetSource sets Source field to given value.
+
+### HasSource
+
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) HasSource() bool`
+
+HasSource returns a boolean if a field has been set.
+
+### SetSourceNil
+
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) SetSourceNil(b bool)`
+
+ SetSourceNil sets the value for Source to be an explicit nil
+
+### UnsetSource
+`func (o *CanvasAgentOpsOpsInnerOneOf1Set) UnsetSource()`
+
+UnsetSource ensures that no value is present for Source, not even an explicit nil
 ### GetTemplate
 
 `func (o *CanvasAgentOpsOpsInnerOneOf1Set) GetTemplate() string`

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,7 +20,12 @@ var _ MappedNullable = &CoderAccountUsage{}
 
 // CoderAccountUsage struct for CoderAccountUsage
 type CoderAccountUsage struct {
-	CapturedAt string `json:"capturedAt"`
+	CapturedAt NullableString `json:"capturedAt"`
+	Credits *CoderAccountUsageCredits `json:"credits,omitempty"`
+	Error *CoderAccountUsageError `json:"error,omitempty"`
+	LimitReached *string `json:"limitReached,omitempty"`
+	Plan *string `json:"plan,omitempty"`
+	Source *string `json:"source,omitempty"`
 	Windows []CoderAccountUsageWindowsInner `json:"windows"`
 	AdditionalProperties map[string]interface{}
 }
@@ -31,7 +36,7 @@ type _CoderAccountUsage CoderAccountUsage
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCoderAccountUsage(capturedAt string, windows []CoderAccountUsageWindowsInner) *CoderAccountUsage {
+func NewCoderAccountUsage(capturedAt NullableString, windows []CoderAccountUsageWindowsInner) *CoderAccountUsage {
 	this := CoderAccountUsage{}
 	this.CapturedAt = capturedAt
 	this.Windows = windows
@@ -47,27 +52,189 @@ func NewCoderAccountUsageWithDefaults() *CoderAccountUsage {
 }
 
 // GetCapturedAt returns the CapturedAt field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *CoderAccountUsage) GetCapturedAt() string {
-	if o == nil {
+	if o == nil || o.CapturedAt.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.CapturedAt
+	return *o.CapturedAt.Get()
 }
 
 // GetCapturedAtOk returns a tuple with the CapturedAt field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CoderAccountUsage) GetCapturedAtOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.CapturedAt, true
+	return o.CapturedAt.Get(), o.CapturedAt.IsSet()
 }
 
 // SetCapturedAt sets field value
 func (o *CoderAccountUsage) SetCapturedAt(v string) {
-	o.CapturedAt = v
+	o.CapturedAt.Set(&v)
+}
+
+// GetCredits returns the Credits field value if set, zero value otherwise.
+func (o *CoderAccountUsage) GetCredits() CoderAccountUsageCredits {
+	if o == nil || IsNil(o.Credits) {
+		var ret CoderAccountUsageCredits
+		return ret
+	}
+	return *o.Credits
+}
+
+// GetCreditsOk returns a tuple with the Credits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CoderAccountUsage) GetCreditsOk() (*CoderAccountUsageCredits, bool) {
+	if o == nil || IsNil(o.Credits) {
+		return nil, false
+	}
+	return o.Credits, true
+}
+
+// HasCredits returns a boolean if a field has been set.
+func (o *CoderAccountUsage) HasCredits() bool {
+	if o != nil && !IsNil(o.Credits) {
+		return true
+	}
+
+	return false
+}
+
+// SetCredits gets a reference to the given CoderAccountUsageCredits and assigns it to the Credits field.
+func (o *CoderAccountUsage) SetCredits(v CoderAccountUsageCredits) {
+	o.Credits = &v
+}
+
+// GetError returns the Error field value if set, zero value otherwise.
+func (o *CoderAccountUsage) GetError() CoderAccountUsageError {
+	if o == nil || IsNil(o.Error) {
+		var ret CoderAccountUsageError
+		return ret
+	}
+	return *o.Error
+}
+
+// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CoderAccountUsage) GetErrorOk() (*CoderAccountUsageError, bool) {
+	if o == nil || IsNil(o.Error) {
+		return nil, false
+	}
+	return o.Error, true
+}
+
+// HasError returns a boolean if a field has been set.
+func (o *CoderAccountUsage) HasError() bool {
+	if o != nil && !IsNil(o.Error) {
+		return true
+	}
+
+	return false
+}
+
+// SetError gets a reference to the given CoderAccountUsageError and assigns it to the Error field.
+func (o *CoderAccountUsage) SetError(v CoderAccountUsageError) {
+	o.Error = &v
+}
+
+// GetLimitReached returns the LimitReached field value if set, zero value otherwise.
+func (o *CoderAccountUsage) GetLimitReached() string {
+	if o == nil || IsNil(o.LimitReached) {
+		var ret string
+		return ret
+	}
+	return *o.LimitReached
+}
+
+// GetLimitReachedOk returns a tuple with the LimitReached field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CoderAccountUsage) GetLimitReachedOk() (*string, bool) {
+	if o == nil || IsNil(o.LimitReached) {
+		return nil, false
+	}
+	return o.LimitReached, true
+}
+
+// HasLimitReached returns a boolean if a field has been set.
+func (o *CoderAccountUsage) HasLimitReached() bool {
+	if o != nil && !IsNil(o.LimitReached) {
+		return true
+	}
+
+	return false
+}
+
+// SetLimitReached gets a reference to the given string and assigns it to the LimitReached field.
+func (o *CoderAccountUsage) SetLimitReached(v string) {
+	o.LimitReached = &v
+}
+
+// GetPlan returns the Plan field value if set, zero value otherwise.
+func (o *CoderAccountUsage) GetPlan() string {
+	if o == nil || IsNil(o.Plan) {
+		var ret string
+		return ret
+	}
+	return *o.Plan
+}
+
+// GetPlanOk returns a tuple with the Plan field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CoderAccountUsage) GetPlanOk() (*string, bool) {
+	if o == nil || IsNil(o.Plan) {
+		return nil, false
+	}
+	return o.Plan, true
+}
+
+// HasPlan returns a boolean if a field has been set.
+func (o *CoderAccountUsage) HasPlan() bool {
+	if o != nil && !IsNil(o.Plan) {
+		return true
+	}
+
+	return false
+}
+
+// SetPlan gets a reference to the given string and assigns it to the Plan field.
+func (o *CoderAccountUsage) SetPlan(v string) {
+	o.Plan = &v
+}
+
+// GetSource returns the Source field value if set, zero value otherwise.
+func (o *CoderAccountUsage) GetSource() string {
+	if o == nil || IsNil(o.Source) {
+		var ret string
+		return ret
+	}
+	return *o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CoderAccountUsage) GetSourceOk() (*string, bool) {
+	if o == nil || IsNil(o.Source) {
+		return nil, false
+	}
+	return o.Source, true
+}
+
+// HasSource returns a boolean if a field has been set.
+func (o *CoderAccountUsage) HasSource() bool {
+	if o != nil && !IsNil(o.Source) {
+		return true
+	}
+
+	return false
+}
+
+// SetSource gets a reference to the given string and assigns it to the Source field.
+func (o *CoderAccountUsage) SetSource(v string) {
+	o.Source = &v
 }
 
 // GetWindows returns the Windows field value
@@ -104,7 +271,22 @@ func (o CoderAccountUsage) MarshalJSON() ([]byte, error) {
 
 func (o CoderAccountUsage) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["capturedAt"] = o.CapturedAt
+	toSerialize["capturedAt"] = o.CapturedAt.Get()
+	if !IsNil(o.Credits) {
+		toSerialize["credits"] = o.Credits
+	}
+	if !IsNil(o.Error) {
+		toSerialize["error"] = o.Error
+	}
+	if !IsNil(o.LimitReached) {
+		toSerialize["limitReached"] = o.LimitReached
+	}
+	if !IsNil(o.Plan) {
+		toSerialize["plan"] = o.Plan
+	}
+	if !IsNil(o.Source) {
+		toSerialize["source"] = o.Source
+	}
 	toSerialize["windows"] = o.Windows
 
 	for key, value := range o.AdditionalProperties {
@@ -151,6 +333,11 @@ func (o *CoderAccountUsage) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "capturedAt")
+		delete(additionalProperties, "credits")
+		delete(additionalProperties, "error")
+		delete(additionalProperties, "limitReached")
+		delete(additionalProperties, "plan")
+		delete(additionalProperties, "source")
 		delete(additionalProperties, "windows")
 		o.AdditionalProperties = additionalProperties
 	}

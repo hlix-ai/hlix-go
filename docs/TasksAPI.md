@@ -172,7 +172,7 @@ Name | Type | Description  | Notes
 
 ## GetTask
 
-> Task GetTask(ctx, id).XOrganizationId(xOrganizationId).XClientPortal(xClientPortal).Execute()
+> TaskWithInsight GetTask(ctx, id).XOrganizationId(xOrganizationId).XClientPortal(xClientPortal).Execute()
 
 Get one task
 
@@ -204,7 +204,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.GetTask``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetTask`: Task
+	// response from `GetTask`: TaskWithInsight
 	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.GetTask`: %v\n", resp)
 }
 ```
@@ -230,7 +230,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Task**](Task.md)
+[**TaskWithInsight**](TaskWithInsight.md)
 
 ### Authorization
 
@@ -324,7 +324,7 @@ Name | Type | Description  | Notes
 
 ## ListTasks
 
-> []Task ListTasks(ctx).ProjectId(projectId).Status(status).XOrganizationId(xOrganizationId).Execute()
+> []TaskWithInsight ListTasks(ctx).ProjectId(projectId).Status(status).XOrganizationId(xOrganizationId).Execute()
 
 List tasks in the workspace
 
@@ -357,7 +357,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.ListTasks``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListTasks`: []Task
+	// response from `ListTasks`: []TaskWithInsight
 	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.ListTasks`: %v\n", resp)
 }
 ```
@@ -379,7 +379,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**[]Task**](Task.md)
+[**[]TaskWithInsight**](TaskWithInsight.md)
 
 ### Authorization
 

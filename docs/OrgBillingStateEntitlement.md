@@ -7,10 +7,9 @@ This model accepts at least one of the alternatives below. Required JSON propert
 | Alternative | Required JSON properties |
 | --- | --- |
 | [OrgBillingStateEntitlementAnyOf](OrgBillingStateEntitlementAnyOf.md) | `kind` |
-| [OrgBillingStateEntitlementAnyOf1](OrgBillingStateEntitlementAnyOf1.md) | `kind`, `subscription` |
-| [OrgBillingStateEntitlementAnyOf2](OrgBillingStateEntitlementAnyOf2.md) | `credit`, `kind`, `orgCapOnlyMillicents` |
-| [OrgBillingStateEntitlementAnyOf3](OrgBillingStateEntitlementAnyOf3.md) | `kind`, `orgCapOnlyMillicents`, `reason` |
-| [OrgBillingStateEntitlementAnyOf4](OrgBillingStateEntitlementAnyOf4.md) | `kind`, `reason` |
+| [OrgBillingStateEntitlementAnyOf1](OrgBillingStateEntitlementAnyOf1.md) | `balance`, `card`, `freeCreditMicros`, `kind`, `orgCapOnlyMillicents`, `plan`, `projectLimit` |
+| [OrgBillingStateEntitlementAnyOf2](OrgBillingStateEntitlementAnyOf2.md) | `kind`, `orgCapOnlyMillicents`, `reason` |
+| [OrgBillingStateEntitlementAnyOf3](OrgBillingStateEntitlementAnyOf3.md) | `kind`, `reason` |
 
 Construct a branch model and assign its pointer field below, or use a wrapping function when one is listed. Use `encoding/json` for JSON serialization.
 
@@ -22,7 +21,6 @@ Construct a branch model and assign its pointer field below, or use a wrapping f
 | `OrgBillingStateEntitlementAnyOf1` | `*OrgBillingStateEntitlementAnyOf1` |
 | `OrgBillingStateEntitlementAnyOf2` | `*OrgBillingStateEntitlementAnyOf2` |
 | `OrgBillingStateEntitlementAnyOf3` | `*OrgBillingStateEntitlementAnyOf3` |
-| `OrgBillingStateEntitlementAnyOf4` | `*OrgBillingStateEntitlementAnyOf4` |
 
 ## Methods
 

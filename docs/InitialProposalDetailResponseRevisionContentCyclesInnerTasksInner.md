@@ -4,9 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Billable** | **bool** |  |
 **DoneWhen** | **string** |  |
-**Quote** | [**NullableInitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote**](InitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote.md) |  |
 **Size** | **string** |  |
 **TaskId** | **string** |  |
 **Title** | **string** |  |
@@ -15,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewInitialProposalDetailResponseRevisionContentCyclesInnerTasksInner
 
-`func NewInitialProposalDetailResponseRevisionContentCyclesInnerTasksInner(billable bool, doneWhen string, quote NullableInitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote, size string, taskId string, title string, ) *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner`
+`func NewInitialProposalDetailResponseRevisionContentCyclesInnerTasksInner(doneWhen string, size string, taskId string, title string, ) *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner`
 
 NewInitialProposalDetailResponseRevisionContentCyclesInnerTasksInner instantiates a new InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner object
 This constructor sets required properties and applies declared defaults.
@@ -27,26 +25,6 @@ Its arguments change when the model's required properties change.
 
 NewInitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerWithDefaults instantiates a new InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner object
 This constructor applies declared defaults. It does not ensure required properties are set.
-
-### GetBillable
-
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) GetBillable() bool`
-
-GetBillable returns the Billable field if non-nil, zero value otherwise.
-
-### GetBillableOk
-
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) GetBillableOk() (*bool, bool)`
-
-GetBillableOk returns a tuple with the Billable field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBillable
-
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) SetBillable(v bool)`
-
-SetBillable sets Billable field to given value.
-
 
 ### GetDoneWhen
 
@@ -68,36 +46,6 @@ and a boolean to check if the value has been set.
 SetDoneWhen sets DoneWhen field to given value.
 
 
-### GetQuote
-
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) GetQuote() InitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote`
-
-GetQuote returns the Quote field if non-nil, zero value otherwise.
-
-### GetQuoteOk
-
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) GetQuoteOk() (*InitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote, bool)`
-
-GetQuoteOk returns a tuple with the Quote field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetQuote
-
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) SetQuote(v InitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote)`
-
-SetQuote sets Quote field to given value.
-
-
-### SetQuoteNil
-
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) SetQuoteNil(b bool)`
-
- SetQuoteNil sets the value for Quote to be an explicit nil
-
-### UnsetQuote
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) UnsetQuote()`
-
-UnsetQuote ensures that no value is present for Quote, not even an explicit nil
 ### GetSize
 
 `func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) GetSize() string`

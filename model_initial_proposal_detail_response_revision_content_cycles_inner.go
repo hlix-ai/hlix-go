@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,7 +23,6 @@ var _ MappedNullable = &InitialProposalDetailResponseRevisionContentCyclesInner{
 type InitialProposalDetailResponseRevisionContentCyclesInner struct {
 	CycleId string `json:"cycleId" validate:"regexp=^[A-Za-z0-9][A-Za-z0-9._:-]*$"`
 	DependsOnCycleIds []string `json:"dependsOnCycleIds"`
-	InitialScopeCredits NullableInt32 `json:"initialScopeCredits"`
 	Summary string `json:"summary"`
 	Tasks []InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner `json:"tasks"`
 	Title string `json:"title"`
@@ -35,11 +34,10 @@ type _InitialProposalDetailResponseRevisionContentCyclesInner InitialProposalDet
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInitialProposalDetailResponseRevisionContentCyclesInner(cycleId string, dependsOnCycleIds []string, initialScopeCredits NullableInt32, summary string, tasks []InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner, title string) *InitialProposalDetailResponseRevisionContentCyclesInner {
+func NewInitialProposalDetailResponseRevisionContentCyclesInner(cycleId string, dependsOnCycleIds []string, summary string, tasks []InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner, title string) *InitialProposalDetailResponseRevisionContentCyclesInner {
 	this := InitialProposalDetailResponseRevisionContentCyclesInner{}
 	this.CycleId = cycleId
 	this.DependsOnCycleIds = dependsOnCycleIds
-	this.InitialScopeCredits = initialScopeCredits
 	this.Summary = summary
 	this.Tasks = tasks
 	this.Title = title
@@ -100,32 +98,6 @@ func (o *InitialProposalDetailResponseRevisionContentCyclesInner) GetDependsOnCy
 // SetDependsOnCycleIds sets field value
 func (o *InitialProposalDetailResponseRevisionContentCyclesInner) SetDependsOnCycleIds(v []string) {
 	o.DependsOnCycleIds = v
-}
-
-// GetInitialScopeCredits returns the InitialScopeCredits field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *InitialProposalDetailResponseRevisionContentCyclesInner) GetInitialScopeCredits() int32 {
-	if o == nil || o.InitialScopeCredits.Get() == nil {
-		var ret int32
-		return ret
-	}
-
-	return *o.InitialScopeCredits.Get()
-}
-
-// GetInitialScopeCreditsOk returns a tuple with the InitialScopeCredits field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *InitialProposalDetailResponseRevisionContentCyclesInner) GetInitialScopeCreditsOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.InitialScopeCredits.Get(), o.InitialScopeCredits.IsSet()
-}
-
-// SetInitialScopeCredits sets field value
-func (o *InitialProposalDetailResponseRevisionContentCyclesInner) SetInitialScopeCredits(v int32) {
-	o.InitialScopeCredits.Set(&v)
 }
 
 // GetSummary returns the Summary field value
@@ -212,7 +184,6 @@ func (o InitialProposalDetailResponseRevisionContentCyclesInner) ToMap() (map[st
 	toSerialize := map[string]interface{}{}
 	toSerialize["cycleId"] = o.CycleId
 	toSerialize["dependsOnCycleIds"] = o.DependsOnCycleIds
-	toSerialize["initialScopeCredits"] = o.InitialScopeCredits.Get()
 	toSerialize["summary"] = o.Summary
 	toSerialize["tasks"] = o.Tasks
 	toSerialize["title"] = o.Title
@@ -226,7 +197,6 @@ func (o *InitialProposalDetailResponseRevisionContentCyclesInner) UnmarshalJSON(
 	requiredProperties := []string{
 		"cycleId",
 		"dependsOnCycleIds",
-		"initialScopeCredits",
 		"summary",
 		"tasks",
 		"title",

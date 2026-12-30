@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Cluster** | Pointer to **string** |  | [optional]
 **Files** | [**[]CommitEditsFilesInner**](CommitEditsFilesInner.md) |  |
 **HeadSha** | **string** |  |
 **Message** | **string** |  |
@@ -26,6 +27,31 @@ Its arguments change when the model's required properties change.
 
 NewCommitEditsWithDefaults instantiates a new CommitEdits object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetCluster
+
+`func (o *CommitEdits) GetCluster() string`
+
+GetCluster returns the Cluster field if non-nil, zero value otherwise.
+
+### GetClusterOk
+
+`func (o *CommitEdits) GetClusterOk() (*string, bool)`
+
+GetClusterOk returns a tuple with the Cluster field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCluster
+
+`func (o *CommitEdits) SetCluster(v string)`
+
+SetCluster sets Cluster field to given value.
+
+### HasCluster
+
+`func (o *CommitEdits) HasCluster() bool`
+
+HasCluster returns a boolean if a field has been set.
 
 ### GetFiles
 

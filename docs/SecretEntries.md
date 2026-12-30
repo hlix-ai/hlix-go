@@ -5,13 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Entries** | [**[]SecretEntriesEntriesInner**](SecretEntriesEntriesInner.md) |  |
+**Notices** | [**[]SecretEntriesNoticesInner**](SecretEntriesNoticesInner.md) |  |
 **Warnings** | **[]string** |  |
 
 ## Methods
 
 ### NewSecretEntries
 
-`func NewSecretEntries(entries []SecretEntriesEntriesInner, warnings []string, ) *SecretEntries`
+`func NewSecretEntries(entries []SecretEntriesEntriesInner, notices []SecretEntriesNoticesInner, warnings []string, ) *SecretEntries`
 
 NewSecretEntries instantiates a new SecretEntries object
 This constructor sets required properties and applies declared defaults.
@@ -42,6 +43,26 @@ and a boolean to check if the value has been set.
 `func (o *SecretEntries) SetEntries(v []SecretEntriesEntriesInner)`
 
 SetEntries sets Entries field to given value.
+
+
+### GetNotices
+
+`func (o *SecretEntries) GetNotices() []SecretEntriesNoticesInner`
+
+GetNotices returns the Notices field if non-nil, zero value otherwise.
+
+### GetNoticesOk
+
+`func (o *SecretEntries) GetNoticesOk() (*[]SecretEntriesNoticesInner, bool)`
+
+GetNoticesOk returns a tuple with the Notices field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNotices
+
+`func (o *SecretEntries) SetNotices(v []SecretEntriesNoticesInner)`
+
+SetNotices sets Notices field to given value.
 
 
 ### GetWarnings

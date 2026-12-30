@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BookingUrl** | Pointer to **NullableString** |  | [optional]
-**CountrySendingOverrides** | Pointer to [**map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue**](CreateGrowthPlaySendingScheduleCountryOverridesValue.md) |  | [optional]
+**CountrySendingOverrides** | Pointer to [**map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue**](ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue.md) |  | [optional]
 **FollowUpDays** | Pointer to **[]interface{}** |  | [optional]
 **MailboxDailyMax** | Pointer to **NullableInt32** |  | [optional]
 **MonthlyCapMicros** | Pointer to **NullableInt64** |  | [optional]
@@ -69,20 +69,20 @@ HasBookingUrl returns a boolean if a field has been set.
 UnsetBookingUrl ensures that no value is present for BookingUrl, not even an explicit nil
 ### GetCountrySendingOverrides
 
-`func (o *UpdateGrowthSettings) GetCountrySendingOverrides() map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue`
+`func (o *UpdateGrowthSettings) GetCountrySendingOverrides() map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue`
 
 GetCountrySendingOverrides returns the CountrySendingOverrides field if non-nil, zero value otherwise.
 
 ### GetCountrySendingOverridesOk
 
-`func (o *UpdateGrowthSettings) GetCountrySendingOverridesOk() (*map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue, bool)`
+`func (o *UpdateGrowthSettings) GetCountrySendingOverridesOk() (*map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue, bool)`
 
 GetCountrySendingOverridesOk returns a tuple with the CountrySendingOverrides field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCountrySendingOverrides
 
-`func (o *UpdateGrowthSettings) SetCountrySendingOverrides(v map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue)`
+`func (o *UpdateGrowthSettings) SetCountrySendingOverrides(v map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue)`
 
 SetCountrySendingOverrides sets CountrySendingOverrides field to given value.
 

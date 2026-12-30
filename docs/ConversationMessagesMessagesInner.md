@@ -5,8 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthorUserId** | Pointer to **string** |  | [optional]
+**ConnectorSetups** | Pointer to [**[]ConversationMessagesMessagesInnerConnectorSetupsInner**](ConversationMessagesMessagesInnerConnectorSetupsInner.md) |  | [optional]
 **CreatedAt** | Pointer to **float32** |  | [optional]
 **Failed** | Pointer to [**ConversationMessagesMessagesInnerFailed**](ConversationMessagesMessagesInnerFailed.md) |  | [optional]
+**Guest** | Pointer to [**ConversationMessagesMessagesInnerGuest**](ConversationMessagesMessagesInnerGuest.md) |  | [optional]
 **Id** | **string** |  |
 **IsError** | Pointer to **bool** |  | [optional]
 **Presentation** | Pointer to [**ConversationMessagesMessagesInnerPresentation**](ConversationMessagesMessagesInnerPresentation.md) |  | [optional]
@@ -15,6 +17,7 @@ Name | Type | Description | Notes
 **ToolCallId** | Pointer to **string** |  | [optional]
 **ToolCalls** | Pointer to [**[]ConversationMessagesMessagesInnerToolCallsInner**](ConversationMessagesMessagesInnerToolCallsInner.md) |  | [optional]
 **ToolName** | Pointer to **string** |  | [optional]
+**Waiting** | Pointer to **bool** |  | [optional]
 
 ## Methods
 
@@ -57,6 +60,31 @@ SetAuthorUserId sets AuthorUserId field to given value.
 `func (o *ConversationMessagesMessagesInner) HasAuthorUserId() bool`
 
 HasAuthorUserId returns a boolean if a field has been set.
+
+### GetConnectorSetups
+
+`func (o *ConversationMessagesMessagesInner) GetConnectorSetups() []ConversationMessagesMessagesInnerConnectorSetupsInner`
+
+GetConnectorSetups returns the ConnectorSetups field if non-nil, zero value otherwise.
+
+### GetConnectorSetupsOk
+
+`func (o *ConversationMessagesMessagesInner) GetConnectorSetupsOk() (*[]ConversationMessagesMessagesInnerConnectorSetupsInner, bool)`
+
+GetConnectorSetupsOk returns a tuple with the ConnectorSetups field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConnectorSetups
+
+`func (o *ConversationMessagesMessagesInner) SetConnectorSetups(v []ConversationMessagesMessagesInnerConnectorSetupsInner)`
+
+SetConnectorSetups sets ConnectorSetups field to given value.
+
+### HasConnectorSetups
+
+`func (o *ConversationMessagesMessagesInner) HasConnectorSetups() bool`
+
+HasConnectorSetups returns a boolean if a field has been set.
 
 ### GetCreatedAt
 
@@ -107,6 +135,31 @@ SetFailed sets Failed field to given value.
 `func (o *ConversationMessagesMessagesInner) HasFailed() bool`
 
 HasFailed returns a boolean if a field has been set.
+
+### GetGuest
+
+`func (o *ConversationMessagesMessagesInner) GetGuest() ConversationMessagesMessagesInnerGuest`
+
+GetGuest returns the Guest field if non-nil, zero value otherwise.
+
+### GetGuestOk
+
+`func (o *ConversationMessagesMessagesInner) GetGuestOk() (*ConversationMessagesMessagesInnerGuest, bool)`
+
+GetGuestOk returns a tuple with the Guest field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGuest
+
+`func (o *ConversationMessagesMessagesInner) SetGuest(v ConversationMessagesMessagesInnerGuest)`
+
+SetGuest sets Guest field to given value.
+
+### HasGuest
+
+`func (o *ConversationMessagesMessagesInner) HasGuest() bool`
+
+HasGuest returns a boolean if a field has been set.
 
 ### GetId
 
@@ -292,6 +345,31 @@ SetToolName sets ToolName field to given value.
 `func (o *ConversationMessagesMessagesInner) HasToolName() bool`
 
 HasToolName returns a boolean if a field has been set.
+
+### GetWaiting
+
+`func (o *ConversationMessagesMessagesInner) GetWaiting() bool`
+
+GetWaiting returns the Waiting field if non-nil, zero value otherwise.
+
+### GetWaitingOk
+
+`func (o *ConversationMessagesMessagesInner) GetWaitingOk() (*bool, bool)`
+
+GetWaitingOk returns a tuple with the Waiting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWaiting
+
+`func (o *ConversationMessagesMessagesInner) SetWaiting(v bool)`
+
+SetWaiting sets Waiting field to given value.
+
+### HasWaiting
+
+`func (o *ConversationMessagesMessagesInner) HasWaiting() bool`
+
+HasWaiting returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

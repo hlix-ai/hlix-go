@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **Angle** | Pointer to **string** |  | [optional]
 **AutoSendReplies** | Pointer to **bool** |  | [optional]
 **DailyBudgetMicros** | Pointer to **int64** |  | [optional]
+**EmailInstructions** | Pointer to **NullableString** |  | [optional]
+**EmailVariants** | Pointer to [**[]ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner**](ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner.md) |  | [optional]
 **ExampleClients** | Pointer to **[]string** |  | [optional]
 **ExcludeDe** | Pointer to **bool** |  | [optional]
 **ExcludeEu** | Pointer to **bool** |  | [optional]
@@ -18,8 +20,8 @@ Name | Type | Description | Notes
 **NegativeCriteria** | Pointer to **[]string** |  | [optional]
 **PositiveCriteria** | Pointer to **[]string** |  | [optional]
 **ReviewFirstN** | Pointer to **int32** |  | [optional]
-**SendingSchedule** | Pointer to [**NullableCreateGrowthPlaySendingSchedule**](CreateGrowthPlaySendingSchedule.md) |  | [optional]
-**Sequence** | Pointer to [**NullableCreateGrowthPlaySequence**](CreateGrowthPlaySequence.md) |  | [optional]
+**SendingSchedule** | Pointer to [**NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule**](ClusterGrowthCampaignsCampaignsInnerSendingSchedule.md) |  | [optional]
+**Sequence** | Pointer to [**NullableClusterGrowthCampaignsCampaignsInnerSequence**](ClusterGrowthCampaignsCampaignsInnerSequence.md) |  | [optional]
 **Status** | Pointer to **string** |  | [optional]
 **Who** | [**CreateGrowthPlayWho**](CreateGrowthPlayWho.md) |  |
 **WhyNow** | Pointer to [**CreateGrowthPlayWhyNow**](CreateGrowthPlayWhyNow.md) |  | [optional]
@@ -116,6 +118,76 @@ SetDailyBudgetMicros sets DailyBudgetMicros field to given value.
 
 HasDailyBudgetMicros returns a boolean if a field has been set.
 
+### GetEmailInstructions
+
+`func (o *CreateGrowthPlay) GetEmailInstructions() string`
+
+GetEmailInstructions returns the EmailInstructions field if non-nil, zero value otherwise.
+
+### GetEmailInstructionsOk
+
+`func (o *CreateGrowthPlay) GetEmailInstructionsOk() (*string, bool)`
+
+GetEmailInstructionsOk returns a tuple with the EmailInstructions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmailInstructions
+
+`func (o *CreateGrowthPlay) SetEmailInstructions(v string)`
+
+SetEmailInstructions sets EmailInstructions field to given value.
+
+### HasEmailInstructions
+
+`func (o *CreateGrowthPlay) HasEmailInstructions() bool`
+
+HasEmailInstructions returns a boolean if a field has been set.
+
+### SetEmailInstructionsNil
+
+`func (o *CreateGrowthPlay) SetEmailInstructionsNil(b bool)`
+
+ SetEmailInstructionsNil sets the value for EmailInstructions to be an explicit nil
+
+### UnsetEmailInstructions
+`func (o *CreateGrowthPlay) UnsetEmailInstructions()`
+
+UnsetEmailInstructions ensures that no value is present for EmailInstructions, not even an explicit nil
+### GetEmailVariants
+
+`func (o *CreateGrowthPlay) GetEmailVariants() []ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner`
+
+GetEmailVariants returns the EmailVariants field if non-nil, zero value otherwise.
+
+### GetEmailVariantsOk
+
+`func (o *CreateGrowthPlay) GetEmailVariantsOk() (*[]ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner, bool)`
+
+GetEmailVariantsOk returns a tuple with the EmailVariants field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmailVariants
+
+`func (o *CreateGrowthPlay) SetEmailVariants(v []ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner)`
+
+SetEmailVariants sets EmailVariants field to given value.
+
+### HasEmailVariants
+
+`func (o *CreateGrowthPlay) HasEmailVariants() bool`
+
+HasEmailVariants returns a boolean if a field has been set.
+
+### SetEmailVariantsNil
+
+`func (o *CreateGrowthPlay) SetEmailVariantsNil(b bool)`
+
+ SetEmailVariantsNil sets the value for EmailVariants to be an explicit nil
+
+### UnsetEmailVariants
+`func (o *CreateGrowthPlay) UnsetEmailVariants()`
+
+UnsetEmailVariants ensures that no value is present for EmailVariants, not even an explicit nil
 ### GetExampleClients
 
 `func (o *CreateGrowthPlay) GetExampleClients() []string`
@@ -388,20 +460,20 @@ HasReviewFirstN returns a boolean if a field has been set.
 
 ### GetSendingSchedule
 
-`func (o *CreateGrowthPlay) GetSendingSchedule() CreateGrowthPlaySendingSchedule`
+`func (o *CreateGrowthPlay) GetSendingSchedule() ClusterGrowthCampaignsCampaignsInnerSendingSchedule`
 
 GetSendingSchedule returns the SendingSchedule field if non-nil, zero value otherwise.
 
 ### GetSendingScheduleOk
 
-`func (o *CreateGrowthPlay) GetSendingScheduleOk() (*CreateGrowthPlaySendingSchedule, bool)`
+`func (o *CreateGrowthPlay) GetSendingScheduleOk() (*ClusterGrowthCampaignsCampaignsInnerSendingSchedule, bool)`
 
 GetSendingScheduleOk returns a tuple with the SendingSchedule field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSendingSchedule
 
-`func (o *CreateGrowthPlay) SetSendingSchedule(v CreateGrowthPlaySendingSchedule)`
+`func (o *CreateGrowthPlay) SetSendingSchedule(v ClusterGrowthCampaignsCampaignsInnerSendingSchedule)`
 
 SetSendingSchedule sets SendingSchedule field to given value.
 
@@ -423,20 +495,20 @@ HasSendingSchedule returns a boolean if a field has been set.
 UnsetSendingSchedule ensures that no value is present for SendingSchedule, not even an explicit nil
 ### GetSequence
 
-`func (o *CreateGrowthPlay) GetSequence() CreateGrowthPlaySequence`
+`func (o *CreateGrowthPlay) GetSequence() ClusterGrowthCampaignsCampaignsInnerSequence`
 
 GetSequence returns the Sequence field if non-nil, zero value otherwise.
 
 ### GetSequenceOk
 
-`func (o *CreateGrowthPlay) GetSequenceOk() (*CreateGrowthPlaySequence, bool)`
+`func (o *CreateGrowthPlay) GetSequenceOk() (*ClusterGrowthCampaignsCampaignsInnerSequence, bool)`
 
 GetSequenceOk returns a tuple with the Sequence field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSequence
 
-`func (o *CreateGrowthPlay) SetSequence(v CreateGrowthPlaySequence)`
+`func (o *CreateGrowthPlay) SetSequence(v ClusterGrowthCampaignsCampaignsInnerSequence)`
 
 SetSequence sets Sequence field to given value.
 

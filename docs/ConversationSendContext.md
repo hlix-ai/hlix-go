@@ -7,7 +7,9 @@ Name | Type | Description | Notes
 **Cycle** | Pointer to **string** |  | [optional]
 **File** | Pointer to **string** |  | [optional]
 **Line** | Pointer to **int32** |  | [optional]
+**ProjectId** | Pointer to **string** |  | [optional]
 **Selection** | Pointer to **string** |  | [optional]
+**Surface** | Pointer to **string** |  | [optional]
 **Tab** | Pointer to **string** |  | [optional]
 
 ## Methods
@@ -102,6 +104,31 @@ SetLine sets Line field to given value.
 
 HasLine returns a boolean if a field has been set.
 
+### GetProjectId
+
+`func (o *ConversationSendContext) GetProjectId() string`
+
+GetProjectId returns the ProjectId field if non-nil, zero value otherwise.
+
+### GetProjectIdOk
+
+`func (o *ConversationSendContext) GetProjectIdOk() (*string, bool)`
+
+GetProjectIdOk returns a tuple with the ProjectId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjectId
+
+`func (o *ConversationSendContext) SetProjectId(v string)`
+
+SetProjectId sets ProjectId field to given value.
+
+### HasProjectId
+
+`func (o *ConversationSendContext) HasProjectId() bool`
+
+HasProjectId returns a boolean if a field has been set.
+
 ### GetSelection
 
 `func (o *ConversationSendContext) GetSelection() string`
@@ -126,6 +153,31 @@ SetSelection sets Selection field to given value.
 `func (o *ConversationSendContext) HasSelection() bool`
 
 HasSelection returns a boolean if a field has been set.
+
+### GetSurface
+
+`func (o *ConversationSendContext) GetSurface() string`
+
+GetSurface returns the Surface field if non-nil, zero value otherwise.
+
+### GetSurfaceOk
+
+`func (o *ConversationSendContext) GetSurfaceOk() (*string, bool)`
+
+GetSurfaceOk returns a tuple with the Surface field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSurface
+
+`func (o *ConversationSendContext) SetSurface(v string)`
+
+SetSurface sets Surface field to given value.
+
+### HasSurface
+
+`func (o *ConversationSendContext) HasSurface() bool`
+
+HasSurface returns a boolean if a field has been set.
 
 ### GetTab
 

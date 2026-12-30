@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,11 +22,11 @@ var _ MappedNullable = &OrgBillingState{}
 type OrgBillingState struct {
 	ActiveMeters []OrgBillingStateActiveMetersInner `json:"activeMeters"`
 	ActiveSubscriptions []OrgBillingStateActiveSubscriptionsInner `json:"activeSubscriptions"`
-	BillingMode string `json:"billingMode"`
 	Configured bool `json:"configured"`
-	Credits NullableOrgBillingStateCredits `json:"credits"`
+	Credit NullableOrgBillingStateCredit `json:"credit"`
 	Entitlement OrgBillingStateEntitlement `json:"entitlement"`
 	Orders []OrgBillingStateOrdersInner `json:"orders"`
+	PlanStarts OrgBillingStatePlanStarts `json:"planStarts"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,15 +36,15 @@ type _OrgBillingState OrgBillingState
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrgBillingState(activeMeters []OrgBillingStateActiveMetersInner, activeSubscriptions []OrgBillingStateActiveSubscriptionsInner, billingMode string, configured bool, credits NullableOrgBillingStateCredits, entitlement OrgBillingStateEntitlement, orders []OrgBillingStateOrdersInner) *OrgBillingState {
+func NewOrgBillingState(activeMeters []OrgBillingStateActiveMetersInner, activeSubscriptions []OrgBillingStateActiveSubscriptionsInner, configured bool, credit NullableOrgBillingStateCredit, entitlement OrgBillingStateEntitlement, orders []OrgBillingStateOrdersInner, planStarts OrgBillingStatePlanStarts) *OrgBillingState {
 	this := OrgBillingState{}
 	this.ActiveMeters = activeMeters
 	this.ActiveSubscriptions = activeSubscriptions
-	this.BillingMode = billingMode
 	this.Configured = configured
-	this.Credits = credits
+	this.Credit = credit
 	this.Entitlement = entitlement
 	this.Orders = orders
+	this.PlanStarts = planStarts
 	return &this
 }
 
@@ -104,30 +104,6 @@ func (o *OrgBillingState) SetActiveSubscriptions(v []OrgBillingStateActiveSubscr
 	o.ActiveSubscriptions = v
 }
 
-// GetBillingMode returns the BillingMode field value
-func (o *OrgBillingState) GetBillingMode() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.BillingMode
-}
-
-// GetBillingModeOk returns a tuple with the BillingMode field value
-// and a boolean to check if the value has been set.
-func (o *OrgBillingState) GetBillingModeOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.BillingMode, true
-}
-
-// SetBillingMode sets field value
-func (o *OrgBillingState) SetBillingMode(v string) {
-	o.BillingMode = v
-}
-
 // GetConfigured returns the Configured field value
 func (o *OrgBillingState) GetConfigured() bool {
 	if o == nil {
@@ -152,30 +128,30 @@ func (o *OrgBillingState) SetConfigured(v bool) {
 	o.Configured = v
 }
 
-// GetCredits returns the Credits field value
-// If the value is explicit nil, the zero value for OrgBillingStateCredits will be returned
-func (o *OrgBillingState) GetCredits() OrgBillingStateCredits {
-	if o == nil || o.Credits.Get() == nil {
-		var ret OrgBillingStateCredits
+// GetCredit returns the Credit field value
+// If the value is explicit nil, the zero value for OrgBillingStateCredit will be returned
+func (o *OrgBillingState) GetCredit() OrgBillingStateCredit {
+	if o == nil || o.Credit.Get() == nil {
+		var ret OrgBillingStateCredit
 		return ret
 	}
 
-	return *o.Credits.Get()
+	return *o.Credit.Get()
 }
 
-// GetCreditsOk returns a tuple with the Credits field value
+// GetCreditOk returns a tuple with the Credit field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OrgBillingState) GetCreditsOk() (*OrgBillingStateCredits, bool) {
+func (o *OrgBillingState) GetCreditOk() (*OrgBillingStateCredit, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Credits.Get(), o.Credits.IsSet()
+	return o.Credit.Get(), o.Credit.IsSet()
 }
 
-// SetCredits sets field value
-func (o *OrgBillingState) SetCredits(v OrgBillingStateCredits) {
-	o.Credits.Set(&v)
+// SetCredit sets field value
+func (o *OrgBillingState) SetCredit(v OrgBillingStateCredit) {
+	o.Credit.Set(&v)
 }
 
 // GetEntitlement returns the Entitlement field value
@@ -226,6 +202,30 @@ func (o *OrgBillingState) SetOrders(v []OrgBillingStateOrdersInner) {
 	o.Orders = v
 }
 
+// GetPlanStarts returns the PlanStarts field value
+func (o *OrgBillingState) GetPlanStarts() OrgBillingStatePlanStarts {
+	if o == nil {
+		var ret OrgBillingStatePlanStarts
+		return ret
+	}
+
+	return o.PlanStarts
+}
+
+// GetPlanStartsOk returns a tuple with the PlanStarts field value
+// and a boolean to check if the value has been set.
+func (o *OrgBillingState) GetPlanStartsOk() (*OrgBillingStatePlanStarts, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.PlanStarts, true
+}
+
+// SetPlanStarts sets field value
+func (o *OrgBillingState) SetPlanStarts(v OrgBillingStatePlanStarts) {
+	o.PlanStarts = v
+}
+
 func (o OrgBillingState) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -238,11 +238,11 @@ func (o OrgBillingState) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["activeMeters"] = o.ActiveMeters
 	toSerialize["activeSubscriptions"] = o.ActiveSubscriptions
-	toSerialize["billingMode"] = o.BillingMode
 	toSerialize["configured"] = o.Configured
-	toSerialize["credits"] = o.Credits.Get()
+	toSerialize["credit"] = o.Credit.Get()
 	toSerialize["entitlement"] = o.Entitlement
 	toSerialize["orders"] = o.Orders
+	toSerialize["planStarts"] = o.PlanStarts
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -258,11 +258,11 @@ func (o *OrgBillingState) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"activeMeters",
 		"activeSubscriptions",
-		"billingMode",
 		"configured",
-		"credits",
+		"credit",
 		"entitlement",
 		"orders",
+		"planStarts",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -294,11 +294,11 @@ func (o *OrgBillingState) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "activeMeters")
 		delete(additionalProperties, "activeSubscriptions")
-		delete(additionalProperties, "billingMode")
 		delete(additionalProperties, "configured")
-		delete(additionalProperties, "credits")
+		delete(additionalProperties, "credit")
 		delete(additionalProperties, "entitlement")
 		delete(additionalProperties, "orders")
+		delete(additionalProperties, "planStarts")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,6 +21,7 @@ var _ MappedNullable = &UpsertSettings{}
 type UpsertSettings struct {
 	Coder NullableString `json:"coder,omitempty"`
 	Effort NullableString `json:"effort,omitempty"`
+	Fast NullableBool `json:"fast,omitempty"`
 	Funding NullableUpsertSettingsFunding `json:"funding,omitempty"`
 	MaxParallelCycles NullableInt32 `json:"maxParallelCycles,omitempty"`
 	Model NullableString `json:"model,omitempty"`
@@ -128,6 +129,48 @@ func (o *UpsertSettings) SetEffortNil() {
 // UnsetEffort ensures that no value is present for Effort, not even an explicit nil
 func (o *UpsertSettings) UnsetEffort() {
 	o.Effort.Unset()
+}
+
+// GetFast returns the Fast field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpsertSettings) GetFast() bool {
+	if o == nil || IsNil(o.Fast.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Fast.Get()
+}
+
+// GetFastOk returns a tuple with the Fast field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpsertSettings) GetFastOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Fast.Get(), o.Fast.IsSet()
+}
+
+// HasFast returns a boolean if a field has been set.
+func (o *UpsertSettings) HasFast() bool {
+	if o != nil && o.Fast.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFast gets a reference to the given NullableBool and assigns it to the Fast field.
+func (o *UpsertSettings) SetFast(v bool) {
+	o.Fast.Set(&v)
+}
+// SetFastNil sets the value for Fast to be an explicit nil
+func (o *UpsertSettings) SetFastNil() {
+	o.Fast.Set(nil)
+}
+
+// UnsetFast ensures that no value is present for Fast, not even an explicit nil
+func (o *UpsertSettings) UnsetFast() {
+	o.Fast.Unset()
 }
 
 // GetFunding returns the Funding field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -272,6 +315,9 @@ func (o UpsertSettings) ToMap() (map[string]interface{}, error) {
 	if o.Effort.IsSet() {
 		toSerialize["effort"] = o.Effort.Get()
 	}
+	if o.Fast.IsSet() {
+		toSerialize["fast"] = o.Fast.Get()
+	}
 	if o.Funding.IsSet() {
 		toSerialize["funding"] = o.Funding.Get()
 	}
@@ -305,6 +351,7 @@ func (o *UpsertSettings) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "coder")
 		delete(additionalProperties, "effort")
+		delete(additionalProperties, "fast")
 		delete(additionalProperties, "funding")
 		delete(additionalProperties, "maxParallelCycles")
 		delete(additionalProperties, "model")

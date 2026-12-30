@@ -7,16 +7,18 @@ Name | Type | Description | Notes
 **Coder** | **string** |  |
 **CoderScopeId** | **NullableString** |  |
 **Effort** | **NullableString** |  |
+**Fast** | **NullableBool** |  |
 **Funding** | [**ResolvedSettingsCycleFunding**](ResolvedSettingsCycleFunding.md) |  |
 **MaxParallelCycles** | **NullableInt32** |  |
 **Model** | **NullableString** |  |
+**ModelUnavailable** | **bool** |  |
 **Source** | [**ResolvedSettingsCycleSource**](ResolvedSettingsCycleSource.md) |  |
 
 ## Methods
 
 ### NewResolvedSettingsCycle
 
-`func NewResolvedSettingsCycle(coder string, coderScopeId NullableString, effort NullableString, funding ResolvedSettingsCycleFunding, maxParallelCycles NullableInt32, model NullableString, source ResolvedSettingsCycleSource, ) *ResolvedSettingsCycle`
+`func NewResolvedSettingsCycle(coder string, coderScopeId NullableString, effort NullableString, fast NullableBool, funding ResolvedSettingsCycleFunding, maxParallelCycles NullableInt32, model NullableString, modelUnavailable bool, source ResolvedSettingsCycleSource, ) *ResolvedSettingsCycle`
 
 NewResolvedSettingsCycle instantiates a new ResolvedSettingsCycle object
 This constructor sets required properties and applies declared defaults.
@@ -109,6 +111,36 @@ SetEffort sets Effort field to given value.
 `func (o *ResolvedSettingsCycle) UnsetEffort()`
 
 UnsetEffort ensures that no value is present for Effort, not even an explicit nil
+### GetFast
+
+`func (o *ResolvedSettingsCycle) GetFast() bool`
+
+GetFast returns the Fast field if non-nil, zero value otherwise.
+
+### GetFastOk
+
+`func (o *ResolvedSettingsCycle) GetFastOk() (*bool, bool)`
+
+GetFastOk returns a tuple with the Fast field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFast
+
+`func (o *ResolvedSettingsCycle) SetFast(v bool)`
+
+SetFast sets Fast field to given value.
+
+
+### SetFastNil
+
+`func (o *ResolvedSettingsCycle) SetFastNil(b bool)`
+
+ SetFastNil sets the value for Fast to be an explicit nil
+
+### UnsetFast
+`func (o *ResolvedSettingsCycle) UnsetFast()`
+
+UnsetFast ensures that no value is present for Fast, not even an explicit nil
 ### GetFunding
 
 `func (o *ResolvedSettingsCycle) GetFunding() ResolvedSettingsCycleFunding`
@@ -189,6 +221,26 @@ SetModel sets Model field to given value.
 `func (o *ResolvedSettingsCycle) UnsetModel()`
 
 UnsetModel ensures that no value is present for Model, not even an explicit nil
+### GetModelUnavailable
+
+`func (o *ResolvedSettingsCycle) GetModelUnavailable() bool`
+
+GetModelUnavailable returns the ModelUnavailable field if non-nil, zero value otherwise.
+
+### GetModelUnavailableOk
+
+`func (o *ResolvedSettingsCycle) GetModelUnavailableOk() (*bool, bool)`
+
+GetModelUnavailableOk returns a tuple with the ModelUnavailable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModelUnavailable
+
+`func (o *ResolvedSettingsCycle) SetModelUnavailable(v bool)`
+
+SetModelUnavailable sets ModelUnavailable field to given value.
+
+
 ### GetSource
 
 `func (o *ResolvedSettingsCycle) GetSource() ResolvedSettingsCycleSource`

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,7 +20,7 @@ var _ MappedNullable = &SequenceExplainer{}
 
 // SequenceExplainer struct for SequenceExplainer
 type SequenceExplainer struct {
-	Edges []SequenceExplainerEdgesInner `json:"edges"`
+	Edges []PreviewPagesEdgesInner `json:"edges"`
 	Nodes []SequenceExplainerNodesInner `json:"nodes"`
 	AdditionalProperties map[string]interface{}
 }
@@ -31,7 +31,7 @@ type _SequenceExplainer SequenceExplainer
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSequenceExplainer(edges []SequenceExplainerEdgesInner, nodes []SequenceExplainerNodesInner) *SequenceExplainer {
+func NewSequenceExplainer(edges []PreviewPagesEdgesInner, nodes []SequenceExplainerNodesInner) *SequenceExplainer {
 	this := SequenceExplainer{}
 	this.Edges = edges
 	this.Nodes = nodes
@@ -47,9 +47,9 @@ func NewSequenceExplainerWithDefaults() *SequenceExplainer {
 }
 
 // GetEdges returns the Edges field value
-func (o *SequenceExplainer) GetEdges() []SequenceExplainerEdgesInner {
+func (o *SequenceExplainer) GetEdges() []PreviewPagesEdgesInner {
 	if o == nil {
-		var ret []SequenceExplainerEdgesInner
+		var ret []PreviewPagesEdgesInner
 		return ret
 	}
 
@@ -58,7 +58,7 @@ func (o *SequenceExplainer) GetEdges() []SequenceExplainerEdgesInner {
 
 // GetEdgesOk returns a tuple with the Edges field value
 // and a boolean to check if the value has been set.
-func (o *SequenceExplainer) GetEdgesOk() ([]SequenceExplainerEdgesInner, bool) {
+func (o *SequenceExplainer) GetEdgesOk() ([]PreviewPagesEdgesInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -66,7 +66,7 @@ func (o *SequenceExplainer) GetEdgesOk() ([]SequenceExplainerEdgesInner, bool) {
 }
 
 // SetEdges sets field value
-func (o *SequenceExplainer) SetEdges(v []SequenceExplainerEdgesInner) {
+func (o *SequenceExplainer) SetEdges(v []PreviewPagesEdgesInner) {
 	o.Edges = v
 }
 

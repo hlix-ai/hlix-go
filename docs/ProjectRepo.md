@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **CreatedAt** | **string** |  |
 **DefaultBranch** | **string** |  |
 **DetectedCommands** | [**NullableProjectDetectedCommands**](ProjectDetectedCommands.md) |  |
+**FullName** | **string** | The repository&#39;s name: owner/name on GitHub, workspace/project (by slug) in HLIX Repos. &#x60;hlix repo clone&#x60; takes it. |
 **GithubInstallationId** | **NullableString** |  |
 **GithubRepoId** | **NullableInt32** |  |
 **Id** | **string** |  |
@@ -22,13 +23,14 @@ Name | Type | Description | Notes
 **ProjectId** | **string** |  |
 **Provider** | **string** |  |
 **SetupCommand** | **NullableString** |  |
+**StarterCommit** | **NullableString** |  |
 **VerifyCommand** | **NullableString** |  |
 
 ## Methods
 
 ### NewProjectRepo
 
-`func NewProjectRepo(cloneUrl string, createdAt string, defaultBranch string, detectedCommands NullableProjectDetectedCommands, githubInstallationId NullableString, githubRepoId NullableInt32, id string, isPrimary bool, label NullableString, name string, organizationId string, owner string, previewCommand NullableString, previewPort NullableInt32, projectId string, provider string, setupCommand NullableString, verifyCommand NullableString, ) *ProjectRepo`
+`func NewProjectRepo(cloneUrl string, createdAt string, defaultBranch string, detectedCommands NullableProjectDetectedCommands, fullName string, githubInstallationId NullableString, githubRepoId NullableInt32, id string, isPrimary bool, label NullableString, name string, organizationId string, owner string, previewCommand NullableString, previewPort NullableInt32, projectId string, provider string, setupCommand NullableString, starterCommit NullableString, verifyCommand NullableString, ) *ProjectRepo`
 
 NewProjectRepo instantiates a new ProjectRepo object
 This constructor sets required properties and applies declared defaults.
@@ -156,6 +158,26 @@ SetDetectedCommands sets DetectedCommands field to given value.
 `func (o *ProjectRepo) UnsetDetectedCommands()`
 
 UnsetDetectedCommands ensures that no value is present for DetectedCommands, not even an explicit nil
+### GetFullName
+
+`func (o *ProjectRepo) GetFullName() string`
+
+GetFullName returns the FullName field if non-nil, zero value otherwise.
+
+### GetFullNameOk
+
+`func (o *ProjectRepo) GetFullNameOk() (*string, bool)`
+
+GetFullNameOk returns a tuple with the FullName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFullName
+
+`func (o *ProjectRepo) SetFullName(v string)`
+
+SetFullName sets FullName field to given value.
+
+
 ### GetGithubInstallationId
 
 `func (o *ProjectRepo) GetGithubInstallationId() string`
@@ -476,6 +498,36 @@ SetSetupCommand sets SetupCommand field to given value.
 `func (o *ProjectRepo) UnsetSetupCommand()`
 
 UnsetSetupCommand ensures that no value is present for SetupCommand, not even an explicit nil
+### GetStarterCommit
+
+`func (o *ProjectRepo) GetStarterCommit() string`
+
+GetStarterCommit returns the StarterCommit field if non-nil, zero value otherwise.
+
+### GetStarterCommitOk
+
+`func (o *ProjectRepo) GetStarterCommitOk() (*string, bool)`
+
+GetStarterCommitOk returns a tuple with the StarterCommit field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStarterCommit
+
+`func (o *ProjectRepo) SetStarterCommit(v string)`
+
+SetStarterCommit sets StarterCommit field to given value.
+
+
+### SetStarterCommitNil
+
+`func (o *ProjectRepo) SetStarterCommitNil(b bool)`
+
+ SetStarterCommitNil sets the value for StarterCommit to be an explicit nil
+
+### UnsetStarterCommit
+`func (o *ProjectRepo) UnsetStarterCommit()`
+
+UnsetStarterCommit ensures that no value is present for StarterCommit, not even an explicit nil
 ### GetVerifyCommand
 
 `func (o *ProjectRepo) GetVerifyCommand() string`

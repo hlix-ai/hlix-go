@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,12 +20,14 @@ var _ MappedNullable = &WorkspaceUsageTotals{}
 
 // WorkspaceUsageTotals struct for WorkspaceUsageTotals
 type WorkspaceUsageTotals struct {
-	// The price in micros of the usage (cost plus markup). In metered billing it is what the workspace is charged and what the meter is sent; in task billing the workspace pays per accepted task, so it is the price equivalent of the usage, not a charge. Requests on the workspace's own key or login are in no total. Null when a request has no price yet.
-	CostMicros NullableInt64 `json:"costMicros"`
+	// The price in micros of the usage (cost plus markup). It is what the workspace is charged and what the meter is sent, in micros of Hlix Dollars (H$ 1 = US$ 1). Requests on the workspace's own key or login are in no total. A request with no price yet adds nothing: totals.unpricedRuns counts them.
+	CostMicros int64 `json:"costMicros"`
 	IncompleteUsageRuns float32 `json:"incompleteUsageRuns"`
 	Runs float32 `json:"runs"`
 	TokensIn float32 `json:"tokensIn"`
 	TokensOut float32 `json:"tokensOut"`
+	// Model requests in the window that have no price yet (still running, or their cost is not reported yet). They are in no amount.
+	UnpricedRuns int32 `json:"unpricedRuns"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -35,13 +37,14 @@ type _WorkspaceUsageTotals WorkspaceUsageTotals
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkspaceUsageTotals(costMicros NullableInt64, incompleteUsageRuns float32, runs float32, tokensIn float32, tokensOut float32) *WorkspaceUsageTotals {
+func NewWorkspaceUsageTotals(costMicros int64, incompleteUsageRuns float32, runs float32, tokensIn float32, tokensOut float32, unpricedRuns int32) *WorkspaceUsageTotals {
 	this := WorkspaceUsageTotals{}
 	this.CostMicros = costMicros
 	this.IncompleteUsageRuns = incompleteUsageRuns
 	this.Runs = runs
 	this.TokensIn = tokensIn
 	this.TokensOut = tokensOut
+	this.UnpricedRuns = unpricedRuns
 	return &this
 }
 
@@ -54,29 +57,27 @@ func NewWorkspaceUsageTotalsWithDefaults() *WorkspaceUsageTotals {
 }
 
 // GetCostMicros returns the CostMicros field value
-// If the value is explicit nil, the zero value for int64 will be returned
 func (o *WorkspaceUsageTotals) GetCostMicros() int64 {
-	if o == nil || o.CostMicros.Get() == nil {
+	if o == nil {
 		var ret int64
 		return ret
 	}
 
-	return *o.CostMicros.Get()
+	return o.CostMicros
 }
 
 // GetCostMicrosOk returns a tuple with the CostMicros field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WorkspaceUsageTotals) GetCostMicrosOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.CostMicros.Get(), o.CostMicros.IsSet()
+	return &o.CostMicros, true
 }
 
 // SetCostMicros sets field value
 func (o *WorkspaceUsageTotals) SetCostMicros(v int64) {
-	o.CostMicros.Set(&v)
+	o.CostMicros = v
 }
 
 // GetIncompleteUsageRuns returns the IncompleteUsageRuns field value
@@ -175,6 +176,30 @@ func (o *WorkspaceUsageTotals) SetTokensOut(v float32) {
 	o.TokensOut = v
 }
 
+// GetUnpricedRuns returns the UnpricedRuns field value
+func (o *WorkspaceUsageTotals) GetUnpricedRuns() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.UnpricedRuns
+}
+
+// GetUnpricedRunsOk returns a tuple with the UnpricedRuns field value
+// and a boolean to check if the value has been set.
+func (o *WorkspaceUsageTotals) GetUnpricedRunsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.UnpricedRuns, true
+}
+
+// SetUnpricedRuns sets field value
+func (o *WorkspaceUsageTotals) SetUnpricedRuns(v int32) {
+	o.UnpricedRuns = v
+}
+
 func (o WorkspaceUsageTotals) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -185,11 +210,12 @@ func (o WorkspaceUsageTotals) MarshalJSON() ([]byte, error) {
 
 func (o WorkspaceUsageTotals) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["costMicros"] = o.CostMicros.Get()
+	toSerialize["costMicros"] = o.CostMicros
 	toSerialize["incompleteUsageRuns"] = o.IncompleteUsageRuns
 	toSerialize["runs"] = o.Runs
 	toSerialize["tokensIn"] = o.TokensIn
 	toSerialize["tokensOut"] = o.TokensOut
+	toSerialize["unpricedRuns"] = o.UnpricedRuns
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -208,6 +234,7 @@ func (o *WorkspaceUsageTotals) UnmarshalJSON(data []byte) (err error) {
 		"runs",
 		"tokensIn",
 		"tokensOut",
+		"unpricedRuns",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -242,6 +269,7 @@ func (o *WorkspaceUsageTotals) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "runs")
 		delete(additionalProperties, "tokensIn")
 		delete(additionalProperties, "tokensOut")
+		delete(additionalProperties, "unpricedRuns")
 		o.AdditionalProperties = additionalProperties
 	}
 

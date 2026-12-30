@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -33,6 +33,8 @@ type CanvasAgentOpsOpsInnerOneOfElement struct {
 	ParentId NullableString `json:"parentId,omitempty" validate:"regexp=^[\\\\w-]{1,64}$"`
 	Route *string `json:"route,omitempty"`
 	Shape *string `json:"shape,omitempty"`
+	Sketch *CanvasAgentOpsOpsInnerOneOfElementSketch `json:"sketch,omitempty"`
+	Source *string `json:"source,omitempty"`
 	Template *string `json:"template,omitempty" validate:"regexp=^[\\\\w:-]{1,80}$"`
 	Text *string `json:"text,omitempty"`
 	To NullableCanvasAgentOpsOpsInnerOneOfElementTo `json:"to,omitempty"`
@@ -439,6 +441,70 @@ func (o *CanvasAgentOpsOpsInnerOneOfElement) SetShape(v string) {
 	o.Shape = &v
 }
 
+// GetSketch returns the Sketch field value if set, zero value otherwise.
+func (o *CanvasAgentOpsOpsInnerOneOfElement) GetSketch() CanvasAgentOpsOpsInnerOneOfElementSketch {
+	if o == nil || IsNil(o.Sketch) {
+		var ret CanvasAgentOpsOpsInnerOneOfElementSketch
+		return ret
+	}
+	return *o.Sketch
+}
+
+// GetSketchOk returns a tuple with the Sketch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CanvasAgentOpsOpsInnerOneOfElement) GetSketchOk() (*CanvasAgentOpsOpsInnerOneOfElementSketch, bool) {
+	if o == nil || IsNil(o.Sketch) {
+		return nil, false
+	}
+	return o.Sketch, true
+}
+
+// HasSketch returns a boolean if a field has been set.
+func (o *CanvasAgentOpsOpsInnerOneOfElement) HasSketch() bool {
+	if o != nil && !IsNil(o.Sketch) {
+		return true
+	}
+
+	return false
+}
+
+// SetSketch gets a reference to the given CanvasAgentOpsOpsInnerOneOfElementSketch and assigns it to the Sketch field.
+func (o *CanvasAgentOpsOpsInnerOneOfElement) SetSketch(v CanvasAgentOpsOpsInnerOneOfElementSketch) {
+	o.Sketch = &v
+}
+
+// GetSource returns the Source field value if set, zero value otherwise.
+func (o *CanvasAgentOpsOpsInnerOneOfElement) GetSource() string {
+	if o == nil || IsNil(o.Source) {
+		var ret string
+		return ret
+	}
+	return *o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CanvasAgentOpsOpsInnerOneOfElement) GetSourceOk() (*string, bool) {
+	if o == nil || IsNil(o.Source) {
+		return nil, false
+	}
+	return o.Source, true
+}
+
+// HasSource returns a boolean if a field has been set.
+func (o *CanvasAgentOpsOpsInnerOneOfElement) HasSource() bool {
+	if o != nil && !IsNil(o.Source) {
+		return true
+	}
+
+	return false
+}
+
+// SetSource gets a reference to the given string and assigns it to the Source field.
+func (o *CanvasAgentOpsOpsInnerOneOfElement) SetSource(v string) {
+	o.Source = &v
+}
+
 // GetTemplate returns the Template field value if set, zero value otherwise.
 func (o *CanvasAgentOpsOpsInnerOneOfElement) GetTemplate() string {
 	if o == nil || IsNil(o.Template) {
@@ -712,6 +778,12 @@ func (o CanvasAgentOpsOpsInnerOneOfElement) ToMap() (map[string]interface{}, err
 	}
 	if !IsNil(o.Shape) {
 		toSerialize["shape"] = o.Shape
+	}
+	if !IsNil(o.Sketch) {
+		toSerialize["sketch"] = o.Sketch
+	}
+	if !IsNil(o.Source) {
+		toSerialize["source"] = o.Source
 	}
 	if !IsNil(o.Template) {
 		toSerialize["template"] = o.Template

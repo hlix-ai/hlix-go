@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,7 +21,6 @@ var _ MappedNullable = &OrgBillingStateEntitlementAnyOf3{}
 // OrgBillingStateEntitlementAnyOf3 struct for OrgBillingStateEntitlementAnyOf3
 type OrgBillingStateEntitlementAnyOf3 struct {
 	Kind string `json:"kind"`
-	OrgCapOnlyMillicents NullableFloat32 `json:"orgCapOnlyMillicents"`
 	Reason string `json:"reason"`
 	AdditionalProperties map[string]interface{}
 }
@@ -32,10 +31,9 @@ type _OrgBillingStateEntitlementAnyOf3 OrgBillingStateEntitlementAnyOf3
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrgBillingStateEntitlementAnyOf3(kind string, orgCapOnlyMillicents NullableFloat32, reason string) *OrgBillingStateEntitlementAnyOf3 {
+func NewOrgBillingStateEntitlementAnyOf3(kind string, reason string) *OrgBillingStateEntitlementAnyOf3 {
 	this := OrgBillingStateEntitlementAnyOf3{}
 	this.Kind = kind
-	this.OrgCapOnlyMillicents = orgCapOnlyMillicents
 	this.Reason = reason
 	return &this
 }
@@ -70,32 +68,6 @@ func (o *OrgBillingStateEntitlementAnyOf3) GetKindOk() (*string, bool) {
 // SetKind sets field value
 func (o *OrgBillingStateEntitlementAnyOf3) SetKind(v string) {
 	o.Kind = v
-}
-
-// GetOrgCapOnlyMillicents returns the OrgCapOnlyMillicents field value
-// If the value is explicit nil, the zero value for float32 will be returned
-func (o *OrgBillingStateEntitlementAnyOf3) GetOrgCapOnlyMillicents() float32 {
-	if o == nil || o.OrgCapOnlyMillicents.Get() == nil {
-		var ret float32
-		return ret
-	}
-
-	return *o.OrgCapOnlyMillicents.Get()
-}
-
-// GetOrgCapOnlyMillicentsOk returns a tuple with the OrgCapOnlyMillicents field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OrgBillingStateEntitlementAnyOf3) GetOrgCapOnlyMillicentsOk() (*float32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.OrgCapOnlyMillicents.Get(), o.OrgCapOnlyMillicents.IsSet()
-}
-
-// SetOrgCapOnlyMillicents sets field value
-func (o *OrgBillingStateEntitlementAnyOf3) SetOrgCapOnlyMillicents(v float32) {
-	o.OrgCapOnlyMillicents.Set(&v)
 }
 
 // GetReason returns the Reason field value
@@ -133,7 +105,6 @@ func (o OrgBillingStateEntitlementAnyOf3) MarshalJSON() ([]byte, error) {
 func (o OrgBillingStateEntitlementAnyOf3) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["kind"] = o.Kind
-	toSerialize["orgCapOnlyMillicents"] = o.OrgCapOnlyMillicents.Get()
 	toSerialize["reason"] = o.Reason
 
 	for key, value := range o.AdditionalProperties {
@@ -149,7 +120,6 @@ func (o *OrgBillingStateEntitlementAnyOf3) UnmarshalJSON(data []byte) (err error
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"kind",
-		"orgCapOnlyMillicents",
 		"reason",
 	}
 
@@ -181,7 +151,6 @@ func (o *OrgBillingStateEntitlementAnyOf3) UnmarshalJSON(data []byte) (err error
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "kind")
-		delete(additionalProperties, "orgCapOnlyMillicents")
 		delete(additionalProperties, "reason")
 		o.AdditionalProperties = additionalProperties
 	}

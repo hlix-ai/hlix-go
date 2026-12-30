@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -19,11 +19,15 @@ var _ MappedNullable = &UpdateProject{}
 
 // UpdateProject struct for UpdateProject
 type UpdateProject struct {
+	// Display name for Hlix Autopilot in this project. Set to null to restore the default.
+	AutopilotName NullableString `json:"autopilotName,omitempty" validate:"regexp=^[^\\\\x00-\\\\x1f\\\\x7f-\\\\x9f\\\\u2028\\\\u2029]+$"`
 	BranchPrefix NullableString `json:"branchPrefix,omitempty"`
 	Brief NullableString `json:"brief,omitempty"`
 	ClaudeMd *string `json:"claudeMd,omitempty"`
 	CostCapMicros NullableInt64 `json:"costCapMicros,omitempty"`
 	CycleCap NullableInt32 `json:"cycleCap,omitempty"`
+	DeliveryMode *string `json:"deliveryMode,omitempty"`
+	DesignFirst *bool `json:"designFirst,omitempty"`
 	InitialProposalRequired *bool `json:"initialProposalRequired,omitempty"`
 	MachineSize NullableString `json:"machineSize,omitempty"`
 	MaxRevisions NullableInt32 `json:"maxRevisions,omitempty"`
@@ -36,6 +40,7 @@ type UpdateProject struct {
 	Tier NullableString `json:"tier,omitempty"`
 	UseWorkspaceBrand *bool `json:"useWorkspaceBrand,omitempty"`
 	VerifyCommand NullableString `json:"verifyCommand,omitempty"`
+	Visibility *string `json:"visibility,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -56,6 +61,48 @@ func NewUpdateProject() *UpdateProject {
 func NewUpdateProjectWithDefaults() *UpdateProject {
 	this := UpdateProject{}
 	return &this
+}
+
+// GetAutopilotName returns the AutopilotName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateProject) GetAutopilotName() string {
+	if o == nil || IsNil(o.AutopilotName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AutopilotName.Get()
+}
+
+// GetAutopilotNameOk returns a tuple with the AutopilotName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateProject) GetAutopilotNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AutopilotName.Get(), o.AutopilotName.IsSet()
+}
+
+// HasAutopilotName returns a boolean if a field has been set.
+func (o *UpdateProject) HasAutopilotName() bool {
+	if o != nil && o.AutopilotName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAutopilotName gets a reference to the given NullableString and assigns it to the AutopilotName field.
+func (o *UpdateProject) SetAutopilotName(v string) {
+	o.AutopilotName.Set(&v)
+}
+// SetAutopilotNameNil sets the value for AutopilotName to be an explicit nil
+func (o *UpdateProject) SetAutopilotNameNil() {
+	o.AutopilotName.Set(nil)
+}
+
+// UnsetAutopilotName ensures that no value is present for AutopilotName, not even an explicit nil
+func (o *UpdateProject) UnsetAutopilotName() {
+	o.AutopilotName.Unset()
 }
 
 // GetBranchPrefix returns the BranchPrefix field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -256,6 +303,70 @@ func (o *UpdateProject) SetCycleCapNil() {
 // UnsetCycleCap ensures that no value is present for CycleCap, not even an explicit nil
 func (o *UpdateProject) UnsetCycleCap() {
 	o.CycleCap.Unset()
+}
+
+// GetDeliveryMode returns the DeliveryMode field value if set, zero value otherwise.
+func (o *UpdateProject) GetDeliveryMode() string {
+	if o == nil || IsNil(o.DeliveryMode) {
+		var ret string
+		return ret
+	}
+	return *o.DeliveryMode
+}
+
+// GetDeliveryModeOk returns a tuple with the DeliveryMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateProject) GetDeliveryModeOk() (*string, bool) {
+	if o == nil || IsNil(o.DeliveryMode) {
+		return nil, false
+	}
+	return o.DeliveryMode, true
+}
+
+// HasDeliveryMode returns a boolean if a field has been set.
+func (o *UpdateProject) HasDeliveryMode() bool {
+	if o != nil && !IsNil(o.DeliveryMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeliveryMode gets a reference to the given string and assigns it to the DeliveryMode field.
+func (o *UpdateProject) SetDeliveryMode(v string) {
+	o.DeliveryMode = &v
+}
+
+// GetDesignFirst returns the DesignFirst field value if set, zero value otherwise.
+func (o *UpdateProject) GetDesignFirst() bool {
+	if o == nil || IsNil(o.DesignFirst) {
+		var ret bool
+		return ret
+	}
+	return *o.DesignFirst
+}
+
+// GetDesignFirstOk returns a tuple with the DesignFirst field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateProject) GetDesignFirstOk() (*bool, bool) {
+	if o == nil || IsNil(o.DesignFirst) {
+		return nil, false
+	}
+	return o.DesignFirst, true
+}
+
+// HasDesignFirst returns a boolean if a field has been set.
+func (o *UpdateProject) HasDesignFirst() bool {
+	if o != nil && !IsNil(o.DesignFirst) {
+		return true
+	}
+
+	return false
+}
+
+// SetDesignFirst gets a reference to the given bool and assigns it to the DesignFirst field.
+func (o *UpdateProject) SetDesignFirst(v bool) {
+	o.DesignFirst = &v
 }
 
 // GetInitialProposalRequired returns the InitialProposalRequired field value if set, zero value otherwise.
@@ -702,6 +813,38 @@ func (o *UpdateProject) UnsetVerifyCommand() {
 	o.VerifyCommand.Unset()
 }
 
+// GetVisibility returns the Visibility field value if set, zero value otherwise.
+func (o *UpdateProject) GetVisibility() string {
+	if o == nil || IsNil(o.Visibility) {
+		var ret string
+		return ret
+	}
+	return *o.Visibility
+}
+
+// GetVisibilityOk returns a tuple with the Visibility field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateProject) GetVisibilityOk() (*string, bool) {
+	if o == nil || IsNil(o.Visibility) {
+		return nil, false
+	}
+	return o.Visibility, true
+}
+
+// HasVisibility returns a boolean if a field has been set.
+func (o *UpdateProject) HasVisibility() bool {
+	if o != nil && !IsNil(o.Visibility) {
+		return true
+	}
+
+	return false
+}
+
+// SetVisibility gets a reference to the given string and assigns it to the Visibility field.
+func (o *UpdateProject) SetVisibility(v string) {
+	o.Visibility = &v
+}
+
 func (o UpdateProject) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -712,6 +855,9 @@ func (o UpdateProject) MarshalJSON() ([]byte, error) {
 
 func (o UpdateProject) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.AutopilotName.IsSet() {
+		toSerialize["autopilotName"] = o.AutopilotName.Get()
+	}
 	if o.BranchPrefix.IsSet() {
 		toSerialize["branchPrefix"] = o.BranchPrefix.Get()
 	}
@@ -726,6 +872,12 @@ func (o UpdateProject) ToMap() (map[string]interface{}, error) {
 	}
 	if o.CycleCap.IsSet() {
 		toSerialize["cycleCap"] = o.CycleCap.Get()
+	}
+	if !IsNil(o.DeliveryMode) {
+		toSerialize["deliveryMode"] = o.DeliveryMode
+	}
+	if !IsNil(o.DesignFirst) {
+		toSerialize["designFirst"] = o.DesignFirst
 	}
 	if !IsNil(o.InitialProposalRequired) {
 		toSerialize["initialProposalRequired"] = o.InitialProposalRequired
@@ -763,6 +915,9 @@ func (o UpdateProject) ToMap() (map[string]interface{}, error) {
 	if o.VerifyCommand.IsSet() {
 		toSerialize["verifyCommand"] = o.VerifyCommand.Get()
 	}
+	if !IsNil(o.Visibility) {
+		toSerialize["visibility"] = o.Visibility
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -785,11 +940,14 @@ func (o *UpdateProject) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "autopilotName")
 		delete(additionalProperties, "branchPrefix")
 		delete(additionalProperties, "brief")
 		delete(additionalProperties, "claudeMd")
 		delete(additionalProperties, "costCapMicros")
 		delete(additionalProperties, "cycleCap")
+		delete(additionalProperties, "deliveryMode")
+		delete(additionalProperties, "designFirst")
 		delete(additionalProperties, "initialProposalRequired")
 		delete(additionalProperties, "machineSize")
 		delete(additionalProperties, "maxRevisions")
@@ -802,6 +960,7 @@ func (o *UpdateProject) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "tier")
 		delete(additionalProperties, "useWorkspaceBrand")
 		delete(additionalProperties, "verifyCommand")
+		delete(additionalProperties, "visibility")
 		o.AdditionalProperties = additionalProperties
 	}
 

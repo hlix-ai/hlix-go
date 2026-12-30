@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,15 +22,16 @@ var _ MappedNullable = &GrowthOverview{}
 type GrowthOverview struct {
 	Autopilot GrowthOverviewAutopilot `json:"autopilot"`
 	Budget GrowthOverviewBudget `json:"budget"`
-	CampaignId NullableString `json:"campaignId"`
 	Campaigns []GrowthOverviewCampaignsInner `json:"campaigns"`
+	CostPerEmailMicros NullableInt64 `json:"costPerEmailMicros"`
 	Days []GrowthOverviewDaysInner `json:"days"`
-	Previous GrowthOverviewPrevious `json:"previous"`
+	Failed int32 `json:"failed"`
+	LastReplies []GrowthOverviewLastRepliesInner `json:"lastReplies"`
+	ModelsMicros int64 `json:"modelsMicros"`
+	Previous NullableGrowthOverviewPrevious `json:"previous"`
 	Range GrowthOverviewRange `json:"range"`
-	Threads GrowthOverviewThreads `json:"threads"`
-	Totals GrowthOverviewPrevious `json:"totals"`
-	UnansweredHotLeads int32 `json:"unansweredHotLeads"`
-	Week GrowthOverviewWeek `json:"week"`
+	Totals GrowthOverviewTotals `json:"totals"`
+	Waiting GrowthOverviewWaiting `json:"waiting"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -40,19 +41,20 @@ type _GrowthOverview GrowthOverview
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthOverview(autopilot GrowthOverviewAutopilot, budget GrowthOverviewBudget, campaignId NullableString, campaigns []GrowthOverviewCampaignsInner, days []GrowthOverviewDaysInner, previous GrowthOverviewPrevious, range_ GrowthOverviewRange, threads GrowthOverviewThreads, totals GrowthOverviewPrevious, unansweredHotLeads int32, week GrowthOverviewWeek) *GrowthOverview {
+func NewGrowthOverview(autopilot GrowthOverviewAutopilot, budget GrowthOverviewBudget, campaigns []GrowthOverviewCampaignsInner, costPerEmailMicros NullableInt64, days []GrowthOverviewDaysInner, failed int32, lastReplies []GrowthOverviewLastRepliesInner, modelsMicros int64, previous NullableGrowthOverviewPrevious, range_ GrowthOverviewRange, totals GrowthOverviewTotals, waiting GrowthOverviewWaiting) *GrowthOverview {
 	this := GrowthOverview{}
 	this.Autopilot = autopilot
 	this.Budget = budget
-	this.CampaignId = campaignId
 	this.Campaigns = campaigns
+	this.CostPerEmailMicros = costPerEmailMicros
 	this.Days = days
+	this.Failed = failed
+	this.LastReplies = lastReplies
+	this.ModelsMicros = modelsMicros
 	this.Previous = previous
 	this.Range = range_
-	this.Threads = threads
 	this.Totals = totals
-	this.UnansweredHotLeads = unansweredHotLeads
-	this.Week = week
+	this.Waiting = waiting
 	return &this
 }
 
@@ -112,32 +114,6 @@ func (o *GrowthOverview) SetBudget(v GrowthOverviewBudget) {
 	o.Budget = v
 }
 
-// GetCampaignId returns the CampaignId field value
-// If the value is explicit nil, the zero value for string will be returned
-func (o *GrowthOverview) GetCampaignId() string {
-	if o == nil || o.CampaignId.Get() == nil {
-		var ret string
-		return ret
-	}
-
-	return *o.CampaignId.Get()
-}
-
-// GetCampaignIdOk returns a tuple with the CampaignId field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GrowthOverview) GetCampaignIdOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.CampaignId.Get(), o.CampaignId.IsSet()
-}
-
-// SetCampaignId sets field value
-func (o *GrowthOverview) SetCampaignId(v string) {
-	o.CampaignId.Set(&v)
-}
-
 // GetCampaigns returns the Campaigns field value
 func (o *GrowthOverview) GetCampaigns() []GrowthOverviewCampaignsInner {
 	if o == nil {
@@ -160,6 +136,32 @@ func (o *GrowthOverview) GetCampaignsOk() ([]GrowthOverviewCampaignsInner, bool)
 // SetCampaigns sets field value
 func (o *GrowthOverview) SetCampaigns(v []GrowthOverviewCampaignsInner) {
 	o.Campaigns = v
+}
+
+// GetCostPerEmailMicros returns the CostPerEmailMicros field value
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *GrowthOverview) GetCostPerEmailMicros() int64 {
+	if o == nil || o.CostPerEmailMicros.Get() == nil {
+		var ret int64
+		return ret
+	}
+
+	return *o.CostPerEmailMicros.Get()
+}
+
+// GetCostPerEmailMicrosOk returns a tuple with the CostPerEmailMicros field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GrowthOverview) GetCostPerEmailMicrosOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CostPerEmailMicros.Get(), o.CostPerEmailMicros.IsSet()
+}
+
+// SetCostPerEmailMicros sets field value
+func (o *GrowthOverview) SetCostPerEmailMicros(v int64) {
+	o.CostPerEmailMicros.Set(&v)
 }
 
 // GetDays returns the Days field value
@@ -186,28 +188,102 @@ func (o *GrowthOverview) SetDays(v []GrowthOverviewDaysInner) {
 	o.Days = v
 }
 
-// GetPrevious returns the Previous field value
-func (o *GrowthOverview) GetPrevious() GrowthOverviewPrevious {
+// GetFailed returns the Failed field value
+func (o *GrowthOverview) GetFailed() int32 {
 	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Failed
+}
+
+// GetFailedOk returns a tuple with the Failed field value
+// and a boolean to check if the value has been set.
+func (o *GrowthOverview) GetFailedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Failed, true
+}
+
+// SetFailed sets field value
+func (o *GrowthOverview) SetFailed(v int32) {
+	o.Failed = v
+}
+
+// GetLastReplies returns the LastReplies field value
+func (o *GrowthOverview) GetLastReplies() []GrowthOverviewLastRepliesInner {
+	if o == nil {
+		var ret []GrowthOverviewLastRepliesInner
+		return ret
+	}
+
+	return o.LastReplies
+}
+
+// GetLastRepliesOk returns a tuple with the LastReplies field value
+// and a boolean to check if the value has been set.
+func (o *GrowthOverview) GetLastRepliesOk() ([]GrowthOverviewLastRepliesInner, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LastReplies, true
+}
+
+// SetLastReplies sets field value
+func (o *GrowthOverview) SetLastReplies(v []GrowthOverviewLastRepliesInner) {
+	o.LastReplies = v
+}
+
+// GetModelsMicros returns the ModelsMicros field value
+func (o *GrowthOverview) GetModelsMicros() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.ModelsMicros
+}
+
+// GetModelsMicrosOk returns a tuple with the ModelsMicros field value
+// and a boolean to check if the value has been set.
+func (o *GrowthOverview) GetModelsMicrosOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ModelsMicros, true
+}
+
+// SetModelsMicros sets field value
+func (o *GrowthOverview) SetModelsMicros(v int64) {
+	o.ModelsMicros = v
+}
+
+// GetPrevious returns the Previous field value
+// If the value is explicit nil, the zero value for GrowthOverviewPrevious will be returned
+func (o *GrowthOverview) GetPrevious() GrowthOverviewPrevious {
+	if o == nil || o.Previous.Get() == nil {
 		var ret GrowthOverviewPrevious
 		return ret
 	}
 
-	return o.Previous
+	return *o.Previous.Get()
 }
 
 // GetPreviousOk returns a tuple with the Previous field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GrowthOverview) GetPreviousOk() (*GrowthOverviewPrevious, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Previous, true
+	return o.Previous.Get(), o.Previous.IsSet()
 }
 
 // SetPrevious sets field value
 func (o *GrowthOverview) SetPrevious(v GrowthOverviewPrevious) {
-	o.Previous = v
+	o.Previous.Set(&v)
 }
 
 // GetRange returns the Range field value
@@ -234,34 +310,10 @@ func (o *GrowthOverview) SetRange(v GrowthOverviewRange) {
 	o.Range = v
 }
 
-// GetThreads returns the Threads field value
-func (o *GrowthOverview) GetThreads() GrowthOverviewThreads {
-	if o == nil {
-		var ret GrowthOverviewThreads
-		return ret
-	}
-
-	return o.Threads
-}
-
-// GetThreadsOk returns a tuple with the Threads field value
-// and a boolean to check if the value has been set.
-func (o *GrowthOverview) GetThreadsOk() (*GrowthOverviewThreads, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Threads, true
-}
-
-// SetThreads sets field value
-func (o *GrowthOverview) SetThreads(v GrowthOverviewThreads) {
-	o.Threads = v
-}
-
 // GetTotals returns the Totals field value
-func (o *GrowthOverview) GetTotals() GrowthOverviewPrevious {
+func (o *GrowthOverview) GetTotals() GrowthOverviewTotals {
 	if o == nil {
-		var ret GrowthOverviewPrevious
+		var ret GrowthOverviewTotals
 		return ret
 	}
 
@@ -270,7 +322,7 @@ func (o *GrowthOverview) GetTotals() GrowthOverviewPrevious {
 
 // GetTotalsOk returns a tuple with the Totals field value
 // and a boolean to check if the value has been set.
-func (o *GrowthOverview) GetTotalsOk() (*GrowthOverviewPrevious, bool) {
+func (o *GrowthOverview) GetTotalsOk() (*GrowthOverviewTotals, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -278,56 +330,32 @@ func (o *GrowthOverview) GetTotalsOk() (*GrowthOverviewPrevious, bool) {
 }
 
 // SetTotals sets field value
-func (o *GrowthOverview) SetTotals(v GrowthOverviewPrevious) {
+func (o *GrowthOverview) SetTotals(v GrowthOverviewTotals) {
 	o.Totals = v
 }
 
-// GetUnansweredHotLeads returns the UnansweredHotLeads field value
-func (o *GrowthOverview) GetUnansweredHotLeads() int32 {
+// GetWaiting returns the Waiting field value
+func (o *GrowthOverview) GetWaiting() GrowthOverviewWaiting {
 	if o == nil {
-		var ret int32
+		var ret GrowthOverviewWaiting
 		return ret
 	}
 
-	return o.UnansweredHotLeads
+	return o.Waiting
 }
 
-// GetUnansweredHotLeadsOk returns a tuple with the UnansweredHotLeads field value
+// GetWaitingOk returns a tuple with the Waiting field value
 // and a boolean to check if the value has been set.
-func (o *GrowthOverview) GetUnansweredHotLeadsOk() (*int32, bool) {
+func (o *GrowthOverview) GetWaitingOk() (*GrowthOverviewWaiting, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.UnansweredHotLeads, true
+	return &o.Waiting, true
 }
 
-// SetUnansweredHotLeads sets field value
-func (o *GrowthOverview) SetUnansweredHotLeads(v int32) {
-	o.UnansweredHotLeads = v
-}
-
-// GetWeek returns the Week field value
-func (o *GrowthOverview) GetWeek() GrowthOverviewWeek {
-	if o == nil {
-		var ret GrowthOverviewWeek
-		return ret
-	}
-
-	return o.Week
-}
-
-// GetWeekOk returns a tuple with the Week field value
-// and a boolean to check if the value has been set.
-func (o *GrowthOverview) GetWeekOk() (*GrowthOverviewWeek, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Week, true
-}
-
-// SetWeek sets field value
-func (o *GrowthOverview) SetWeek(v GrowthOverviewWeek) {
-	o.Week = v
+// SetWaiting sets field value
+func (o *GrowthOverview) SetWaiting(v GrowthOverviewWaiting) {
+	o.Waiting = v
 }
 
 func (o GrowthOverview) MarshalJSON() ([]byte, error) {
@@ -342,15 +370,16 @@ func (o GrowthOverview) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["autopilot"] = o.Autopilot
 	toSerialize["budget"] = o.Budget
-	toSerialize["campaignId"] = o.CampaignId.Get()
 	toSerialize["campaigns"] = o.Campaigns
+	toSerialize["costPerEmailMicros"] = o.CostPerEmailMicros.Get()
 	toSerialize["days"] = o.Days
-	toSerialize["previous"] = o.Previous
+	toSerialize["failed"] = o.Failed
+	toSerialize["lastReplies"] = o.LastReplies
+	toSerialize["modelsMicros"] = o.ModelsMicros
+	toSerialize["previous"] = o.Previous.Get()
 	toSerialize["range"] = o.Range
-	toSerialize["threads"] = o.Threads
 	toSerialize["totals"] = o.Totals
-	toSerialize["unansweredHotLeads"] = o.UnansweredHotLeads
-	toSerialize["week"] = o.Week
+	toSerialize["waiting"] = o.Waiting
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -366,15 +395,16 @@ func (o *GrowthOverview) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"autopilot",
 		"budget",
-		"campaignId",
 		"campaigns",
+		"costPerEmailMicros",
 		"days",
+		"failed",
+		"lastReplies",
+		"modelsMicros",
 		"previous",
 		"range",
-		"threads",
 		"totals",
-		"unansweredHotLeads",
-		"week",
+		"waiting",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -406,15 +436,16 @@ func (o *GrowthOverview) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "autopilot")
 		delete(additionalProperties, "budget")
-		delete(additionalProperties, "campaignId")
 		delete(additionalProperties, "campaigns")
+		delete(additionalProperties, "costPerEmailMicros")
 		delete(additionalProperties, "days")
+		delete(additionalProperties, "failed")
+		delete(additionalProperties, "lastReplies")
+		delete(additionalProperties, "modelsMicros")
 		delete(additionalProperties, "previous")
 		delete(additionalProperties, "range")
-		delete(additionalProperties, "threads")
 		delete(additionalProperties, "totals")
-		delete(additionalProperties, "unansweredHotLeads")
-		delete(additionalProperties, "week")
+		delete(additionalProperties, "waiting")
 		o.AdditionalProperties = additionalProperties
 	}
 

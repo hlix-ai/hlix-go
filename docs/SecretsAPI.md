@@ -7,11 +7,11 @@ Method | HTTP request | Description
 [**CreateProjectSecretsConfig**](SecretsAPI.md#createprojectsecretsconfig) | **Post** /v1/api/secrets/project/{projectId} | Configure a secrets provider
 [**DeleteProjectSecretEntry**](SecretsAPI.md#deleteprojectsecretentry) | **Delete** /v1/api/secrets/project/{projectId}/entries/{key} | Remove one secret from the project store
 [**DeleteProjectSecretsConfig**](SecretsAPI.md#deleteprojectsecretsconfig) | **Delete** /v1/api/secrets/project/{projectId}/{configId} | Delete a secrets config
+[**ExportProjectSecretFiles**](SecretsAPI.md#exportprojectsecretfiles) | **Post** /v1/api/secrets/project/{projectId}/export-files | Export every secret file of the project, values in clear
 [**ExportProjectSecrets**](SecretsAPI.md#exportprojectsecrets) | **Post** /v1/api/secrets/project/{projectId}/export | Export one source file&#39;s secrets, values in clear
 [**ImportProjectSecretFiles**](SecretsAPI.md#importprojectsecretfiles) | **Put** /v1/api/secrets/project/{projectId}/files | Upload whole secret files and let the store parse them
 [**ListProjectSecretEntries**](SecretsAPI.md#listprojectsecretentries) | **Get** /v1/api/secrets/project/{projectId}/entries | List the project&#39;s secrets, masked, with the file each belongs to
 [**ListProjectSecretsConfigs**](SecretsAPI.md#listprojectsecretsconfigs) | **Get** /v1/api/secrets/project/{projectId} | List a project&#39;s secrets configs
-[**ListProjectSecretsSyncLogs**](SecretsAPI.md#listprojectsecretssynclogs) | **Get** /v1/api/secrets/project/{projectId}/sync-logs | List a project&#39;s secrets sync history
 [**TestProjectSecrets**](SecretsAPI.md#testprojectsecrets) | **Post** /v1/api/secrets/project/{projectId}/test | Resolve the project&#39;s secrets and report the key names
 [**UpdateProjectSecretsConfig**](SecretsAPI.md#updateprojectsecretsconfig) | **Patch** /v1/api/secrets/project/{projectId}/{configId} | Update a secrets config
 [**UpsertProjectSecretEntries**](SecretsAPI.md#upsertprojectsecretentries) | **Put** /v1/api/secrets/project/{projectId}/entries | Create or replace secrets in the project store
@@ -246,6 +246,87 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ExportProjectSecretFiles
+
+> SecretFilesExported ExportProjectSecretFiles(ctx, projectId).ExportSecretFiles(exportSecretFiles).XOrganizationId(xOrganizationId).Execute()
+
+Export every secret file of the project, values in clear
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	var exportSecretFiles openapiclient.ExportSecretFiles
+	if err := json.Unmarshal([]byte("{}"), &exportSecretFiles); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SecretsAPI.ExportProjectSecretFiles(ctx, projectId).ExportSecretFiles(exportSecretFiles).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SecretsAPI.ExportProjectSecretFiles``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ExportProjectSecretFiles`: SecretFilesExported
+	fmt.Fprintf(os.Stdout, "Response from `SecretsAPI.ExportProjectSecretFiles`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiExportProjectSecretFilesRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **exportSecretFiles** | [**ExportSecretFiles**](ExportSecretFiles.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**SecretFilesExported**](SecretFilesExported.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -550,81 +631,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**[]SecretsConfigSummary**](SecretsConfigSummary.md)
-
-### Authorization
-
-[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ListProjectSecretsSyncLogs
-
-> []SecretsSyncLog ListProjectSecretsSyncLogs(ctx, projectId).XOrganizationId(xOrganizationId).Execute()
-
-List a project's secrets sync history
-
-### Example
-
-Replace example resource IDs and request values with your own before running.
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/hlix-ai/hlix-go"
-)
-
-func main() {
-	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
-		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
-	})
-	projectId := "projectId_example" // string |
-	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecretsAPI.ListProjectSecretsSyncLogs(ctx, projectId).XOrganizationId(xOrganizationId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SecretsAPI.ListProjectSecretsSyncLogs``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ListProjectSecretsSyncLogs`: []SecretsSyncLog
-	fmt.Fprintf(os.Stdout, "Response from `SecretsAPI.ListProjectSecretsSyncLogs`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**projectId** | **string** |  |
-
-### Other Parameters
-
-Pass optional parameters through the `apiListProjectSecretsSyncLogsRequest` request builder.
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
-
-### Return type
-
-[**[]SecretsSyncLog**](SecretsSyncLog.md)
 
 ### Authorization
 

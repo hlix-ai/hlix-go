@@ -9,7 +9,6 @@ Name | Type | Description | Notes
 **CreatedAt** | **string** |  |
 **DailyLimit** | **int32** |  |
 **Id** | **string** |  |
-**LastError** | **NullableString** |  |
 **Provider** | **string** |  |
 **RampStartedAt** | **NullableString** |  |
 **SentToday** | **int32** |  |
@@ -19,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewGrowthMailbox
 
-`func NewGrowthMailbox(address string, allowanceToday int32, createdAt string, dailyLimit int32, id string, lastError NullableString, provider string, rampStartedAt NullableString, sentToday int32, status string, ) *GrowthMailbox`
+`func NewGrowthMailbox(address string, allowanceToday int32, createdAt string, dailyLimit int32, id string, provider string, rampStartedAt NullableString, sentToday int32, status string, ) *GrowthMailbox`
 
 NewGrowthMailbox instantiates a new GrowthMailbox object
 This constructor sets required properties and applies declared defaults.
@@ -132,36 +131,6 @@ and a boolean to check if the value has been set.
 SetId sets Id field to given value.
 
 
-### GetLastError
-
-`func (o *GrowthMailbox) GetLastError() string`
-
-GetLastError returns the LastError field if non-nil, zero value otherwise.
-
-### GetLastErrorOk
-
-`func (o *GrowthMailbox) GetLastErrorOk() (*string, bool)`
-
-GetLastErrorOk returns a tuple with the LastError field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLastError
-
-`func (o *GrowthMailbox) SetLastError(v string)`
-
-SetLastError sets LastError field to given value.
-
-
-### SetLastErrorNil
-
-`func (o *GrowthMailbox) SetLastErrorNil(b bool)`
-
- SetLastErrorNil sets the value for LastError to be an explicit nil
-
-### UnsetLastError
-`func (o *GrowthMailbox) UnsetLastError()`
-
-UnsetLastError ensures that no value is present for LastError, not even an explicit nil
 ### GetProvider
 
 `func (o *GrowthMailbox) GetProvider() string`

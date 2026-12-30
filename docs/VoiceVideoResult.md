@@ -1,0 +1,49 @@
+# VoiceVideoResult
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Ok** | **bool** |  | [default to true]
+
+## Methods
+
+### NewVoiceVideoResult
+
+`func NewVoiceVideoResult(ok bool, ) *VoiceVideoResult`
+
+NewVoiceVideoResult instantiates a new VoiceVideoResult object
+This constructor sets required properties and applies declared defaults.
+Its arguments change when the model's required properties change.
+
+### NewVoiceVideoResultWithDefaults
+
+`func NewVoiceVideoResultWithDefaults() *VoiceVideoResult`
+
+NewVoiceVideoResultWithDefaults instantiates a new VoiceVideoResult object
+This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetOk
+
+`func (o *VoiceVideoResult) GetOk() bool`
+
+GetOk returns the Ok field if non-nil, zero value otherwise.
+
+### GetOkOk
+
+`func (o *VoiceVideoResult) GetOkOk() (*bool, bool)`
+
+GetOkOk returns a tuple with the Ok field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOk
+
+`func (o *VoiceVideoResult) SetOk(v bool)`
+
+SetOk sets Ok field to given value.
+
+
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

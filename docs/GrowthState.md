@@ -12,12 +12,13 @@ Name | Type | Description | Notes
 **Project** | [**GrowthProjectCreatedProject**](GrowthProjectCreatedProject.md) |  |
 **Reach** | [**map[string]GrowthStateReachValue**](GrowthStateReachValue.md) |  |
 **WebsiteUrl** | **NullableString** |  |
+**Writing** | [**map[string]GrowthStateWritingValue**](GrowthStateWritingValue.md) |  |
 
 ## Methods
 
 ### NewGrowthState
 
-`func NewGrowthState(brain NullableGrowthStateBrain, campaigns []GrowthStateCampaignsInner, droppedFacts NullableInt32, lastRun NullableGrowthStateLastRun, leadList GrowthStateLeadList, project GrowthProjectCreatedProject, reach map[string]GrowthStateReachValue, websiteUrl NullableString, ) *GrowthState`
+`func NewGrowthState(brain NullableGrowthStateBrain, campaigns []GrowthStateCampaignsInner, droppedFacts NullableInt32, lastRun NullableGrowthStateLastRun, leadList GrowthStateLeadList, project GrowthProjectCreatedProject, reach map[string]GrowthStateReachValue, websiteUrl NullableString, writing map[string]GrowthStateWritingValue, ) *GrowthState`
 
 NewGrowthState instantiates a new GrowthState object
 This constructor sets required properties and applies declared defaults.
@@ -230,6 +231,26 @@ SetWebsiteUrl sets WebsiteUrl field to given value.
 `func (o *GrowthState) UnsetWebsiteUrl()`
 
 UnsetWebsiteUrl ensures that no value is present for WebsiteUrl, not even an explicit nil
+### GetWriting
+
+`func (o *GrowthState) GetWriting() map[string]GrowthStateWritingValue`
+
+GetWriting returns the Writing field if non-nil, zero value otherwise.
+
+### GetWritingOk
+
+`func (o *GrowthState) GetWritingOk() (*map[string]GrowthStateWritingValue, bool)`
+
+GetWritingOk returns a tuple with the Writing field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWriting
+
+`func (o *GrowthState) SetWriting(v map[string]GrowthStateWritingValue)`
+
+SetWriting sets Writing field to given value.
+
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

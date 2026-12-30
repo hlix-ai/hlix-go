@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**NextCursor** | Pointer to **string** |  | [optional]
 **Plugins** | [**[]PluginListResponsePluginsInner**](PluginListResponsePluginsInner.md) |  |
 
 ## Methods
@@ -22,6 +23,31 @@ Its arguments change when the model's required properties change.
 
 NewPluginListResponseWithDefaults instantiates a new PluginListResponse object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetNextCursor
+
+`func (o *PluginListResponse) GetNextCursor() string`
+
+GetNextCursor returns the NextCursor field if non-nil, zero value otherwise.
+
+### GetNextCursorOk
+
+`func (o *PluginListResponse) GetNextCursorOk() (*string, bool)`
+
+GetNextCursorOk returns a tuple with the NextCursor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNextCursor
+
+`func (o *PluginListResponse) SetNextCursor(v string)`
+
+SetNextCursor sets NextCursor field to given value.
+
+### HasNextCursor
+
+`func (o *PluginListResponse) HasNextCursor() bool`
+
+HasNextCursor returns a boolean if a field has been set.
 
 ### GetPlugins
 

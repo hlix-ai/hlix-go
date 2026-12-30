@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,6 +20,7 @@ var _ MappedNullable = &PluginListResponse{}
 
 // PluginListResponse struct for PluginListResponse
 type PluginListResponse struct {
+	NextCursor *string `json:"nextCursor,omitempty"`
 	Plugins []PluginListResponsePluginsInner `json:"plugins"`
 	AdditionalProperties map[string]interface{}
 }
@@ -42,6 +43,38 @@ func NewPluginListResponse(plugins []PluginListResponsePluginsInner) *PluginList
 func NewPluginListResponseWithDefaults() *PluginListResponse {
 	this := PluginListResponse{}
 	return &this
+}
+
+// GetNextCursor returns the NextCursor field value if set, zero value otherwise.
+func (o *PluginListResponse) GetNextCursor() string {
+	if o == nil || IsNil(o.NextCursor) {
+		var ret string
+		return ret
+	}
+	return *o.NextCursor
+}
+
+// GetNextCursorOk returns a tuple with the NextCursor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PluginListResponse) GetNextCursorOk() (*string, bool) {
+	if o == nil || IsNil(o.NextCursor) {
+		return nil, false
+	}
+	return o.NextCursor, true
+}
+
+// HasNextCursor returns a boolean if a field has been set.
+func (o *PluginListResponse) HasNextCursor() bool {
+	if o != nil && !IsNil(o.NextCursor) {
+		return true
+	}
+
+	return false
+}
+
+// SetNextCursor gets a reference to the given string and assigns it to the NextCursor field.
+func (o *PluginListResponse) SetNextCursor(v string) {
+	o.NextCursor = &v
 }
 
 // GetPlugins returns the Plugins field value
@@ -78,6 +111,9 @@ func (o PluginListResponse) MarshalJSON() ([]byte, error) {
 
 func (o PluginListResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.NextCursor) {
+		toSerialize["nextCursor"] = o.NextCursor
+	}
 	toSerialize["plugins"] = o.Plugins
 
 	for key, value := range o.AdditionalProperties {
@@ -122,6 +158,7 @@ func (o *PluginListResponse) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "nextCursor")
 		delete(additionalProperties, "plugins")
 		o.AdditionalProperties = additionalProperties
 	}

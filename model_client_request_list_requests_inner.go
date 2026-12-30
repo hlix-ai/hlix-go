@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,17 +23,25 @@ type ClientRequestListRequestsInner struct {
 	ApprovedRevision NullableInt32 `json:"approvedRevision"`
 	Attachments []ClientRequestDetailAttachmentsInner `json:"attachments"`
 	CanApprove bool `json:"canApprove"`
+	CanPost bool `json:"canPost"`
 	CanRespond bool `json:"canRespond"`
 	CreatedAt string `json:"createdAt"`
 	CurrentPlan NullableClientRequestDetailCurrentPlan `json:"currentPlan"`
 	CycleId NullableString `json:"cycleId"`
+	// The delivery made for the request's cycle, when the caller may open it
+	DeliverableId NullableString `json:"deliverableId"`
 	Id string `json:"id"`
+	LastMessage NullableClientRequestListRequestsInnerLastMessage `json:"lastMessage"`
 	ProjectId string `json:"projectId"`
 	RequestId NullableString `json:"requestId"`
 	RequesterUserId string `json:"requesterUserId"`
 	Status string `json:"status"`
+	// The agency's note to the client, only while the request is paused or rejected
+	StatusNote NullableString `json:"statusNote"`
 	Title string `json:"title"`
 	TurnPending bool `json:"turnPending"`
+	// The assistant replied after the requester last opened the request; always false for anyone else
+	Unread bool `json:"unread"`
 	UpdatedAt string `json:"updatedAt"`
 	AdditionalProperties map[string]interface{}
 }
@@ -44,22 +52,27 @@ type _ClientRequestListRequestsInner ClientRequestListRequestsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewClientRequestListRequestsInner(approvedRevision NullableInt32, attachments []ClientRequestDetailAttachmentsInner, canApprove bool, canRespond bool, createdAt string, currentPlan NullableClientRequestDetailCurrentPlan, cycleId NullableString, id string, projectId string, requestId NullableString, requesterUserId string, status string, title string, turnPending bool, updatedAt string) *ClientRequestListRequestsInner {
+func NewClientRequestListRequestsInner(approvedRevision NullableInt32, attachments []ClientRequestDetailAttachmentsInner, canApprove bool, canPost bool, canRespond bool, createdAt string, currentPlan NullableClientRequestDetailCurrentPlan, cycleId NullableString, deliverableId NullableString, id string, lastMessage NullableClientRequestListRequestsInnerLastMessage, projectId string, requestId NullableString, requesterUserId string, status string, statusNote NullableString, title string, turnPending bool, unread bool, updatedAt string) *ClientRequestListRequestsInner {
 	this := ClientRequestListRequestsInner{}
 	this.ApprovedRevision = approvedRevision
 	this.Attachments = attachments
 	this.CanApprove = canApprove
+	this.CanPost = canPost
 	this.CanRespond = canRespond
 	this.CreatedAt = createdAt
 	this.CurrentPlan = currentPlan
 	this.CycleId = cycleId
+	this.DeliverableId = deliverableId
 	this.Id = id
+	this.LastMessage = lastMessage
 	this.ProjectId = projectId
 	this.RequestId = requestId
 	this.RequesterUserId = requesterUserId
 	this.Status = status
+	this.StatusNote = statusNote
 	this.Title = title
 	this.TurnPending = turnPending
+	this.Unread = unread
 	this.UpdatedAt = updatedAt
 	return &this
 }
@@ -144,6 +157,30 @@ func (o *ClientRequestListRequestsInner) GetCanApproveOk() (*bool, bool) {
 // SetCanApprove sets field value
 func (o *ClientRequestListRequestsInner) SetCanApprove(v bool) {
 	o.CanApprove = v
+}
+
+// GetCanPost returns the CanPost field value
+func (o *ClientRequestListRequestsInner) GetCanPost() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CanPost
+}
+
+// GetCanPostOk returns a tuple with the CanPost field value
+// and a boolean to check if the value has been set.
+func (o *ClientRequestListRequestsInner) GetCanPostOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CanPost, true
+}
+
+// SetCanPost sets field value
+func (o *ClientRequestListRequestsInner) SetCanPost(v bool) {
+	o.CanPost = v
 }
 
 // GetCanRespond returns the CanRespond field value
@@ -246,6 +283,32 @@ func (o *ClientRequestListRequestsInner) SetCycleId(v string) {
 	o.CycleId.Set(&v)
 }
 
+// GetDeliverableId returns the DeliverableId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ClientRequestListRequestsInner) GetDeliverableId() string {
+	if o == nil || o.DeliverableId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.DeliverableId.Get()
+}
+
+// GetDeliverableIdOk returns a tuple with the DeliverableId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ClientRequestListRequestsInner) GetDeliverableIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DeliverableId.Get(), o.DeliverableId.IsSet()
+}
+
+// SetDeliverableId sets field value
+func (o *ClientRequestListRequestsInner) SetDeliverableId(v string) {
+	o.DeliverableId.Set(&v)
+}
+
 // GetId returns the Id field value
 func (o *ClientRequestListRequestsInner) GetId() string {
 	if o == nil {
@@ -268,6 +331,32 @@ func (o *ClientRequestListRequestsInner) GetIdOk() (*string, bool) {
 // SetId sets field value
 func (o *ClientRequestListRequestsInner) SetId(v string) {
 	o.Id = v
+}
+
+// GetLastMessage returns the LastMessage field value
+// If the value is explicit nil, the zero value for ClientRequestListRequestsInnerLastMessage will be returned
+func (o *ClientRequestListRequestsInner) GetLastMessage() ClientRequestListRequestsInnerLastMessage {
+	if o == nil || o.LastMessage.Get() == nil {
+		var ret ClientRequestListRequestsInnerLastMessage
+		return ret
+	}
+
+	return *o.LastMessage.Get()
+}
+
+// GetLastMessageOk returns a tuple with the LastMessage field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ClientRequestListRequestsInner) GetLastMessageOk() (*ClientRequestListRequestsInnerLastMessage, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LastMessage.Get(), o.LastMessage.IsSet()
+}
+
+// SetLastMessage sets field value
+func (o *ClientRequestListRequestsInner) SetLastMessage(v ClientRequestListRequestsInnerLastMessage) {
+	o.LastMessage.Set(&v)
 }
 
 // GetProjectId returns the ProjectId field value
@@ -368,6 +457,32 @@ func (o *ClientRequestListRequestsInner) SetStatus(v string) {
 	o.Status = v
 }
 
+// GetStatusNote returns the StatusNote field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ClientRequestListRequestsInner) GetStatusNote() string {
+	if o == nil || o.StatusNote.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.StatusNote.Get()
+}
+
+// GetStatusNoteOk returns a tuple with the StatusNote field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ClientRequestListRequestsInner) GetStatusNoteOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StatusNote.Get(), o.StatusNote.IsSet()
+}
+
+// SetStatusNote sets field value
+func (o *ClientRequestListRequestsInner) SetStatusNote(v string) {
+	o.StatusNote.Set(&v)
+}
+
 // GetTitle returns the Title field value
 func (o *ClientRequestListRequestsInner) GetTitle() string {
 	if o == nil {
@@ -416,6 +531,30 @@ func (o *ClientRequestListRequestsInner) SetTurnPending(v bool) {
 	o.TurnPending = v
 }
 
+// GetUnread returns the Unread field value
+func (o *ClientRequestListRequestsInner) GetUnread() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Unread
+}
+
+// GetUnreadOk returns a tuple with the Unread field value
+// and a boolean to check if the value has been set.
+func (o *ClientRequestListRequestsInner) GetUnreadOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Unread, true
+}
+
+// SetUnread sets field value
+func (o *ClientRequestListRequestsInner) SetUnread(v bool) {
+	o.Unread = v
+}
+
 // GetUpdatedAt returns the UpdatedAt field value
 func (o *ClientRequestListRequestsInner) GetUpdatedAt() string {
 	if o == nil {
@@ -453,17 +592,22 @@ func (o ClientRequestListRequestsInner) ToMap() (map[string]interface{}, error) 
 	toSerialize["approvedRevision"] = o.ApprovedRevision.Get()
 	toSerialize["attachments"] = o.Attachments
 	toSerialize["canApprove"] = o.CanApprove
+	toSerialize["canPost"] = o.CanPost
 	toSerialize["canRespond"] = o.CanRespond
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["currentPlan"] = o.CurrentPlan.Get()
 	toSerialize["cycleId"] = o.CycleId.Get()
+	toSerialize["deliverableId"] = o.DeliverableId.Get()
 	toSerialize["id"] = o.Id
+	toSerialize["lastMessage"] = o.LastMessage.Get()
 	toSerialize["projectId"] = o.ProjectId
 	toSerialize["requestId"] = o.RequestId.Get()
 	toSerialize["requesterUserId"] = o.RequesterUserId
 	toSerialize["status"] = o.Status
+	toSerialize["statusNote"] = o.StatusNote.Get()
 	toSerialize["title"] = o.Title
 	toSerialize["turnPending"] = o.TurnPending
+	toSerialize["unread"] = o.Unread
 	toSerialize["updatedAt"] = o.UpdatedAt
 
 	for key, value := range o.AdditionalProperties {
@@ -481,17 +625,22 @@ func (o *ClientRequestListRequestsInner) UnmarshalJSON(data []byte) (err error) 
 		"approvedRevision",
 		"attachments",
 		"canApprove",
+		"canPost",
 		"canRespond",
 		"createdAt",
 		"currentPlan",
 		"cycleId",
+		"deliverableId",
 		"id",
+		"lastMessage",
 		"projectId",
 		"requestId",
 		"requesterUserId",
 		"status",
+		"statusNote",
 		"title",
 		"turnPending",
+		"unread",
 		"updatedAt",
 	}
 
@@ -525,17 +674,22 @@ func (o *ClientRequestListRequestsInner) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "approvedRevision")
 		delete(additionalProperties, "attachments")
 		delete(additionalProperties, "canApprove")
+		delete(additionalProperties, "canPost")
 		delete(additionalProperties, "canRespond")
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "currentPlan")
 		delete(additionalProperties, "cycleId")
+		delete(additionalProperties, "deliverableId")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "lastMessage")
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "requestId")
 		delete(additionalProperties, "requesterUserId")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "statusNote")
 		delete(additionalProperties, "title")
 		delete(additionalProperties, "turnPending")
+		delete(additionalProperties, "unread")
 		delete(additionalProperties, "updatedAt")
 		o.AdditionalProperties = additionalProperties
 	}

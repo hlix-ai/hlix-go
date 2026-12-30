@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,8 +20,10 @@ var _ MappedNullable = &AttentionSummary{}
 
 // AttentionSummary struct for AttentionSummary
 type AttentionSummary struct {
+	AsOf string `json:"asOf"`
 	CountsByKind AttentionSummaryCountsByKind `json:"countsByKind"`
 	Items []AttentionSummaryItemsInner `json:"items"`
+	NextChangeAt NullableString `json:"nextChangeAt"`
 	Total int32 `json:"total"`
 	Truncated bool `json:"truncated"`
 	AdditionalProperties map[string]interface{}
@@ -33,10 +35,12 @@ type _AttentionSummary AttentionSummary
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAttentionSummary(countsByKind AttentionSummaryCountsByKind, items []AttentionSummaryItemsInner, total int32, truncated bool) *AttentionSummary {
+func NewAttentionSummary(asOf string, countsByKind AttentionSummaryCountsByKind, items []AttentionSummaryItemsInner, nextChangeAt NullableString, total int32, truncated bool) *AttentionSummary {
 	this := AttentionSummary{}
+	this.AsOf = asOf
 	this.CountsByKind = countsByKind
 	this.Items = items
+	this.NextChangeAt = nextChangeAt
 	this.Total = total
 	this.Truncated = truncated
 	return &this
@@ -48,6 +52,30 @@ func NewAttentionSummary(countsByKind AttentionSummaryCountsByKind, items []Atte
 func NewAttentionSummaryWithDefaults() *AttentionSummary {
 	this := AttentionSummary{}
 	return &this
+}
+
+// GetAsOf returns the AsOf field value
+func (o *AttentionSummary) GetAsOf() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AsOf
+}
+
+// GetAsOfOk returns a tuple with the AsOf field value
+// and a boolean to check if the value has been set.
+func (o *AttentionSummary) GetAsOfOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AsOf, true
+}
+
+// SetAsOf sets field value
+func (o *AttentionSummary) SetAsOf(v string) {
+	o.AsOf = v
 }
 
 // GetCountsByKind returns the CountsByKind field value
@@ -96,6 +124,32 @@ func (o *AttentionSummary) GetItemsOk() ([]AttentionSummaryItemsInner, bool) {
 // SetItems sets field value
 func (o *AttentionSummary) SetItems(v []AttentionSummaryItemsInner) {
 	o.Items = v
+}
+
+// GetNextChangeAt returns the NextChangeAt field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AttentionSummary) GetNextChangeAt() string {
+	if o == nil || o.NextChangeAt.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.NextChangeAt.Get()
+}
+
+// GetNextChangeAtOk returns a tuple with the NextChangeAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AttentionSummary) GetNextChangeAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NextChangeAt.Get(), o.NextChangeAt.IsSet()
+}
+
+// SetNextChangeAt sets field value
+func (o *AttentionSummary) SetNextChangeAt(v string) {
+	o.NextChangeAt.Set(&v)
 }
 
 // GetTotal returns the Total field value
@@ -156,8 +210,10 @@ func (o AttentionSummary) MarshalJSON() ([]byte, error) {
 
 func (o AttentionSummary) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["asOf"] = o.AsOf
 	toSerialize["countsByKind"] = o.CountsByKind
 	toSerialize["items"] = o.Items
+	toSerialize["nextChangeAt"] = o.NextChangeAt.Get()
 	toSerialize["total"] = o.Total
 	toSerialize["truncated"] = o.Truncated
 
@@ -173,8 +229,10 @@ func (o *AttentionSummary) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"asOf",
 		"countsByKind",
 		"items",
+		"nextChangeAt",
 		"total",
 		"truncated",
 	}
@@ -206,8 +264,10 @@ func (o *AttentionSummary) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "asOf")
 		delete(additionalProperties, "countsByKind")
 		delete(additionalProperties, "items")
+		delete(additionalProperties, "nextChangeAt")
 		delete(additionalProperties, "total")
 		delete(additionalProperties, "truncated")
 		o.AdditionalProperties = additionalProperties

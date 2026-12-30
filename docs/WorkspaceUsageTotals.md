@@ -4,17 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CostMicros** | **NullableInt64** | The price in micros of the usage (cost plus markup). In metered billing it is what the workspace is charged and what the meter is sent; in task billing the workspace pays per accepted task, so it is the price equivalent of the usage, not a charge. Requests on the workspace&#39;s own key or login are in no total. Null when a request has no price yet. |
+**CostMicros** | **int64** | The price in micros of the usage (cost plus markup). It is what the workspace is charged and what the meter is sent, in micros of Hlix Dollars (H$ 1 &#x3D; US$ 1). Requests on the workspace&#39;s own key or login are in no total. A request with no price yet adds nothing: totals.unpricedRuns counts them. |
 **IncompleteUsageRuns** | **float32** |  |
 **Runs** | **float32** |  |
 **TokensIn** | **float32** |  |
 **TokensOut** | **float32** |  |
+**UnpricedRuns** | **int32** | Model requests in the window that have no price yet (still running, or their cost is not reported yet). They are in no amount. |
 
 ## Methods
 
 ### NewWorkspaceUsageTotals
 
-`func NewWorkspaceUsageTotals(costMicros NullableInt64, incompleteUsageRuns float32, runs float32, tokensIn float32, tokensOut float32, ) *WorkspaceUsageTotals`
+`func NewWorkspaceUsageTotals(costMicros int64, incompleteUsageRuns float32, runs float32, tokensIn float32, tokensOut float32, unpricedRuns int32, ) *WorkspaceUsageTotals`
 
 NewWorkspaceUsageTotals instantiates a new WorkspaceUsageTotals object
 This constructor sets required properties and applies declared defaults.
@@ -47,16 +48,6 @@ and a boolean to check if the value has been set.
 SetCostMicros sets CostMicros field to given value.
 
 
-### SetCostMicrosNil
-
-`func (o *WorkspaceUsageTotals) SetCostMicrosNil(b bool)`
-
- SetCostMicrosNil sets the value for CostMicros to be an explicit nil
-
-### UnsetCostMicros
-`func (o *WorkspaceUsageTotals) UnsetCostMicros()`
-
-UnsetCostMicros ensures that no value is present for CostMicros, not even an explicit nil
 ### GetIncompleteUsageRuns
 
 `func (o *WorkspaceUsageTotals) GetIncompleteUsageRuns() float32`
@@ -135,6 +126,26 @@ and a boolean to check if the value has been set.
 `func (o *WorkspaceUsageTotals) SetTokensOut(v float32)`
 
 SetTokensOut sets TokensOut field to given value.
+
+
+### GetUnpricedRuns
+
+`func (o *WorkspaceUsageTotals) GetUnpricedRuns() int32`
+
+GetUnpricedRuns returns the UnpricedRuns field if non-nil, zero value otherwise.
+
+### GetUnpricedRunsOk
+
+`func (o *WorkspaceUsageTotals) GetUnpricedRunsOk() (*int32, bool)`
+
+GetUnpricedRunsOk returns a tuple with the UnpricedRuns field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUnpricedRuns
+
+`func (o *WorkspaceUsageTotals) SetUnpricedRuns(v int32)`
+
+SetUnpricedRuns sets UnpricedRuns field to given value.
 
 
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,9 +21,7 @@ var _ MappedNullable = &InitialProposalDetailResponseRevisionContentCyclesInnerT
 
 // InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner struct for InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner
 type InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner struct {
-	Billable bool `json:"billable"`
 	DoneWhen string `json:"doneWhen"`
-	Quote NullableInitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote `json:"quote"`
 	Size string `json:"size"`
 	TaskId string `json:"taskId" validate:"regexp=^[A-Za-z0-9][A-Za-z0-9._:-]*$"`
 	Title string `json:"title"`
@@ -35,11 +33,9 @@ type _InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner InitialP
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInitialProposalDetailResponseRevisionContentCyclesInnerTasksInner(billable bool, doneWhen string, quote NullableInitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote, size string, taskId string, title string) *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner {
+func NewInitialProposalDetailResponseRevisionContentCyclesInnerTasksInner(doneWhen string, size string, taskId string, title string) *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner {
 	this := InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner{}
-	this.Billable = billable
 	this.DoneWhen = doneWhen
-	this.Quote = quote
 	this.Size = size
 	this.TaskId = taskId
 	this.Title = title
@@ -52,30 +48,6 @@ func NewInitialProposalDetailResponseRevisionContentCyclesInnerTasksInner(billab
 func NewInitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerWithDefaults() *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner {
 	this := InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner{}
 	return &this
-}
-
-// GetBillable returns the Billable field value
-func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) GetBillable() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.Billable
-}
-
-// GetBillableOk returns a tuple with the Billable field value
-// and a boolean to check if the value has been set.
-func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) GetBillableOk() (*bool, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Billable, true
-}
-
-// SetBillable sets field value
-func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) SetBillable(v bool) {
-	o.Billable = v
 }
 
 // GetDoneWhen returns the DoneWhen field value
@@ -100,32 +72,6 @@ func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) GetD
 // SetDoneWhen sets field value
 func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) SetDoneWhen(v string) {
 	o.DoneWhen = v
-}
-
-// GetQuote returns the Quote field value
-// If the value is explicit nil, the zero value for InitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote will be returned
-func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) GetQuote() InitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote {
-	if o == nil || o.Quote.Get() == nil {
-		var ret InitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote
-		return ret
-	}
-
-	return *o.Quote.Get()
-}
-
-// GetQuoteOk returns a tuple with the Quote field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) GetQuoteOk() (*InitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Quote.Get(), o.Quote.IsSet()
-}
-
-// SetQuote sets field value
-func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) SetQuote(v InitialProposalDetailResponseRevisionContentCyclesInnerTasksInnerQuote) {
-	o.Quote.Set(&v)
 }
 
 // GetSize returns the Size field value
@@ -210,9 +156,7 @@ func (o InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) Marsh
 
 func (o InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["billable"] = o.Billable
 	toSerialize["doneWhen"] = o.DoneWhen
-	toSerialize["quote"] = o.Quote.Get()
 	toSerialize["size"] = o.Size
 	toSerialize["taskId"] = o.TaskId
 	toSerialize["title"] = o.Title
@@ -224,9 +168,7 @@ func (o *InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner) Unma
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"billable",
 		"doneWhen",
-		"quote",
 		"size",
 		"taskId",
 		"title",

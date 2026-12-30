@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -26,6 +26,8 @@ type WorkspacePortalInvitation struct {
 	ExpiresAt string `json:"expiresAt"`
 	Href string `json:"href"`
 	Id string `json:"id"`
+	InvitedAt string `json:"invitedAt"`
+	InvitedByName NullableString `json:"invitedByName"`
 	ProjectGrants []CustomerAccessRemovedGrantsInner `json:"projectGrants"`
 	Status string `json:"status"`
 	AdditionalProperties map[string]interface{}
@@ -37,7 +39,7 @@ type _WorkspacePortalInvitation WorkspacePortalInvitation
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkspacePortalInvitation(canCreateProjects NullableBool, clientAccountId NullableString, email string, expiresAt string, href string, id string, projectGrants []CustomerAccessRemovedGrantsInner, status string) *WorkspacePortalInvitation {
+func NewWorkspacePortalInvitation(canCreateProjects NullableBool, clientAccountId NullableString, email string, expiresAt string, href string, id string, invitedAt string, invitedByName NullableString, projectGrants []CustomerAccessRemovedGrantsInner, status string) *WorkspacePortalInvitation {
 	this := WorkspacePortalInvitation{}
 	this.CanCreateProjects = canCreateProjects
 	this.ClientAccountId = clientAccountId
@@ -45,6 +47,8 @@ func NewWorkspacePortalInvitation(canCreateProjects NullableBool, clientAccountI
 	this.ExpiresAt = expiresAt
 	this.Href = href
 	this.Id = id
+	this.InvitedAt = invitedAt
+	this.InvitedByName = invitedByName
 	this.ProjectGrants = projectGrants
 	this.Status = status
 	return &this
@@ -206,6 +210,56 @@ func (o *WorkspacePortalInvitation) SetId(v string) {
 	o.Id = v
 }
 
+// GetInvitedAt returns the InvitedAt field value
+func (o *WorkspacePortalInvitation) GetInvitedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.InvitedAt
+}
+
+// GetInvitedAtOk returns a tuple with the InvitedAt field value
+// and a boolean to check if the value has been set.
+func (o *WorkspacePortalInvitation) GetInvitedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.InvitedAt, true
+}
+
+// SetInvitedAt sets field value
+func (o *WorkspacePortalInvitation) SetInvitedAt(v string) {
+	o.InvitedAt = v
+}
+
+// GetInvitedByName returns the InvitedByName field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *WorkspacePortalInvitation) GetInvitedByName() string {
+	if o == nil || o.InvitedByName.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.InvitedByName.Get()
+}
+
+// GetInvitedByNameOk returns a tuple with the InvitedByName field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkspacePortalInvitation) GetInvitedByNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InvitedByName.Get(), o.InvitedByName.IsSet()
+}
+
+// SetInvitedByName sets field value
+func (o *WorkspacePortalInvitation) SetInvitedByName(v string) {
+	o.InvitedByName.Set(&v)
+}
+
 // GetProjectGrants returns the ProjectGrants field value
 func (o *WorkspacePortalInvitation) GetProjectGrants() []CustomerAccessRemovedGrantsInner {
 	if o == nil {
@@ -270,6 +324,8 @@ func (o WorkspacePortalInvitation) ToMap() (map[string]interface{}, error) {
 	toSerialize["expiresAt"] = o.ExpiresAt
 	toSerialize["href"] = o.Href
 	toSerialize["id"] = o.Id
+	toSerialize["invitedAt"] = o.InvitedAt
+	toSerialize["invitedByName"] = o.InvitedByName.Get()
 	toSerialize["projectGrants"] = o.ProjectGrants
 	toSerialize["status"] = o.Status
 
@@ -291,6 +347,8 @@ func (o *WorkspacePortalInvitation) UnmarshalJSON(data []byte) (err error) {
 		"expiresAt",
 		"href",
 		"id",
+		"invitedAt",
+		"invitedByName",
 		"projectGrants",
 		"status",
 	}
@@ -328,6 +386,8 @@ func (o *WorkspacePortalInvitation) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "expiresAt")
 		delete(additionalProperties, "href")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "invitedAt")
+		delete(additionalProperties, "invitedByName")
 		delete(additionalProperties, "projectGrants")
 		delete(additionalProperties, "status")
 		o.AdditionalProperties = additionalProperties

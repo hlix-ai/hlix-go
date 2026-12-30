@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,9 +22,9 @@ var _ MappedNullable = &ClientBillableRateSnapshotAnyOf1{}
 type ClientBillableRateSnapshotAnyOf1 struct {
 	Basis string `json:"basis"`
 	CapturedAt string `json:"capturedAt"`
-	CostMicros int64 `json:"costMicros"`
+	CostMicros *int64 `json:"costMicros,omitempty"`
 	InputPricePerMTokensMicros int64 `json:"inputPricePerMTokensMicros"`
-	MarkupBps float32 `json:"markupBps"`
+	MarkupBps *float32 `json:"markupBps,omitempty"`
 	ModelIdentifier string `json:"modelIdentifier"`
 	OutputPricePerMTokensMicros int64 `json:"outputPricePerMTokensMicros"`
 	TokensIn float32 `json:"tokensIn"`
@@ -38,13 +38,11 @@ type _ClientBillableRateSnapshotAnyOf1 ClientBillableRateSnapshotAnyOf1
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewClientBillableRateSnapshotAnyOf1(basis string, capturedAt string, costMicros int64, inputPricePerMTokensMicros int64, markupBps float32, modelIdentifier string, outputPricePerMTokensMicros int64, tokensIn float32, tokensOut float32) *ClientBillableRateSnapshotAnyOf1 {
+func NewClientBillableRateSnapshotAnyOf1(basis string, capturedAt string, inputPricePerMTokensMicros int64, modelIdentifier string, outputPricePerMTokensMicros int64, tokensIn float32, tokensOut float32) *ClientBillableRateSnapshotAnyOf1 {
 	this := ClientBillableRateSnapshotAnyOf1{}
 	this.Basis = basis
 	this.CapturedAt = capturedAt
-	this.CostMicros = costMicros
 	this.InputPricePerMTokensMicros = inputPricePerMTokensMicros
-	this.MarkupBps = markupBps
 	this.ModelIdentifier = modelIdentifier
 	this.OutputPricePerMTokensMicros = outputPricePerMTokensMicros
 	this.TokensIn = tokensIn
@@ -108,28 +106,36 @@ func (o *ClientBillableRateSnapshotAnyOf1) SetCapturedAt(v string) {
 	o.CapturedAt = v
 }
 
-// GetCostMicros returns the CostMicros field value
+// GetCostMicros returns the CostMicros field value if set, zero value otherwise.
 func (o *ClientBillableRateSnapshotAnyOf1) GetCostMicros() int64 {
-	if o == nil {
+	if o == nil || IsNil(o.CostMicros) {
 		var ret int64
 		return ret
 	}
-
-	return o.CostMicros
+	return *o.CostMicros
 }
 
-// GetCostMicrosOk returns a tuple with the CostMicros field value
+// GetCostMicrosOk returns a tuple with the CostMicros field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ClientBillableRateSnapshotAnyOf1) GetCostMicrosOk() (*int64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.CostMicros) {
 		return nil, false
 	}
-	return &o.CostMicros, true
+	return o.CostMicros, true
 }
 
-// SetCostMicros sets field value
+// HasCostMicros returns a boolean if a field has been set.
+func (o *ClientBillableRateSnapshotAnyOf1) HasCostMicros() bool {
+	if o != nil && !IsNil(o.CostMicros) {
+		return true
+	}
+
+	return false
+}
+
+// SetCostMicros gets a reference to the given int64 and assigns it to the CostMicros field.
 func (o *ClientBillableRateSnapshotAnyOf1) SetCostMicros(v int64) {
-	o.CostMicros = v
+	o.CostMicros = &v
 }
 
 // GetInputPricePerMTokensMicros returns the InputPricePerMTokensMicros field value
@@ -156,28 +162,36 @@ func (o *ClientBillableRateSnapshotAnyOf1) SetInputPricePerMTokensMicros(v int64
 	o.InputPricePerMTokensMicros = v
 }
 
-// GetMarkupBps returns the MarkupBps field value
+// GetMarkupBps returns the MarkupBps field value if set, zero value otherwise.
 func (o *ClientBillableRateSnapshotAnyOf1) GetMarkupBps() float32 {
-	if o == nil {
+	if o == nil || IsNil(o.MarkupBps) {
 		var ret float32
 		return ret
 	}
-
-	return o.MarkupBps
+	return *o.MarkupBps
 }
 
-// GetMarkupBpsOk returns a tuple with the MarkupBps field value
+// GetMarkupBpsOk returns a tuple with the MarkupBps field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ClientBillableRateSnapshotAnyOf1) GetMarkupBpsOk() (*float32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.MarkupBps) {
 		return nil, false
 	}
-	return &o.MarkupBps, true
+	return o.MarkupBps, true
 }
 
-// SetMarkupBps sets field value
+// HasMarkupBps returns a boolean if a field has been set.
+func (o *ClientBillableRateSnapshotAnyOf1) HasMarkupBps() bool {
+	if o != nil && !IsNil(o.MarkupBps) {
+		return true
+	}
+
+	return false
+}
+
+// SetMarkupBps gets a reference to the given float32 and assigns it to the MarkupBps field.
 func (o *ClientBillableRateSnapshotAnyOf1) SetMarkupBps(v float32) {
-	o.MarkupBps = v
+	o.MarkupBps = &v
 }
 
 // GetModelIdentifier returns the ModelIdentifier field value
@@ -288,9 +302,13 @@ func (o ClientBillableRateSnapshotAnyOf1) ToMap() (map[string]interface{}, error
 	toSerialize := map[string]interface{}{}
 	toSerialize["basis"] = o.Basis
 	toSerialize["capturedAt"] = o.CapturedAt
-	toSerialize["costMicros"] = o.CostMicros
+	if !IsNil(o.CostMicros) {
+		toSerialize["costMicros"] = o.CostMicros
+	}
 	toSerialize["inputPricePerMTokensMicros"] = o.InputPricePerMTokensMicros
-	toSerialize["markupBps"] = o.MarkupBps
+	if !IsNil(o.MarkupBps) {
+		toSerialize["markupBps"] = o.MarkupBps
+	}
 	toSerialize["modelIdentifier"] = o.ModelIdentifier
 	toSerialize["outputPricePerMTokensMicros"] = o.OutputPricePerMTokensMicros
 	toSerialize["tokensIn"] = o.TokensIn
@@ -310,9 +328,7 @@ func (o *ClientBillableRateSnapshotAnyOf1) UnmarshalJSON(data []byte) (err error
 	requiredProperties := []string{
 		"basis",
 		"capturedAt",
-		"costMicros",
 		"inputPricePerMTokensMicros",
-		"markupBps",
 		"modelIdentifier",
 		"outputPricePerMTokensMicros",
 		"tokensIn",

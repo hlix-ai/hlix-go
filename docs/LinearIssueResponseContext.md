@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **Description** | **string** |  |
 **Id** | **string** |  |
 **Identifier** | **string** |  |
-**Labels** | [**[]HlixCodeModelsModelsInner**](HlixCodeModelsModelsInner.md) |  |
+**Labels** | [**[]ClockifyWorkspacesResponseWorkspacesInner**](ClockifyWorkspacesResponseWorkspacesInner.md) |  |
 **Parent** | [**NullableLinearIssueResponseContextParent**](LinearIssueResponseContextParent.md) |  |
 **Priority** | **string** |  |
 **Project** | [**NullableLinearIssueResponseContextProject**](LinearIssueResponseContextProject.md) |  |
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewLinearIssueResponseContext
 
-`func NewLinearIssueResponseContext(archived bool, assignee NullableString, attachments []LinearIssueResponseContextAttachmentsInner, children []LinearIssueResponseContextChildrenInner, comments []LinearIssueResponseContextCommentsInner, description string, id string, identifier string, labels []HlixCodeModelsModelsInner, parent NullableLinearIssueResponseContextParent, priority string, project NullableLinearIssueResponseContextProject, state LinearIssueResponseContextState, team LinearCatalogResponseTeamsInner, title string, updatedAt string, url string, ) *LinearIssueResponseContext`
+`func NewLinearIssueResponseContext(archived bool, assignee NullableString, attachments []LinearIssueResponseContextAttachmentsInner, children []LinearIssueResponseContextChildrenInner, comments []LinearIssueResponseContextCommentsInner, description string, id string, identifier string, labels []ClockifyWorkspacesResponseWorkspacesInner, parent NullableLinearIssueResponseContextParent, priority string, project NullableLinearIssueResponseContextProject, state LinearIssueResponseContextState, team LinearCatalogResponseTeamsInner, title string, updatedAt string, url string, ) *LinearIssueResponseContext`
 
 NewLinearIssueResponseContext instantiates a new LinearIssueResponseContext object
 This constructor sets required properties and applies declared defaults.
@@ -211,20 +211,20 @@ SetIdentifier sets Identifier field to given value.
 
 ### GetLabels
 
-`func (o *LinearIssueResponseContext) GetLabels() []HlixCodeModelsModelsInner`
+`func (o *LinearIssueResponseContext) GetLabels() []ClockifyWorkspacesResponseWorkspacesInner`
 
 GetLabels returns the Labels field if non-nil, zero value otherwise.
 
 ### GetLabelsOk
 
-`func (o *LinearIssueResponseContext) GetLabelsOk() (*[]HlixCodeModelsModelsInner, bool)`
+`func (o *LinearIssueResponseContext) GetLabelsOk() (*[]ClockifyWorkspacesResponseWorkspacesInner, bool)`
 
 GetLabelsOk returns a tuple with the Labels field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLabels
 
-`func (o *LinearIssueResponseContext) SetLabels(v []HlixCodeModelsModelsInner)`
+`func (o *LinearIssueResponseContext) SetLabels(v []ClockifyWorkspacesResponseWorkspacesInner)`
 
 SetLabels sets Labels field to given value.
 

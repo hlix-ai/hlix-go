@@ -8,12 +8,14 @@ Name | Type | Description | Notes
 **Authentication** | Pointer to **string** |  | [optional]
 **Command** | Pointer to **NullableString** |  | [optional]
 **Description** | Pointer to **NullableString** |  | [optional]
+**DisabledTools** | Pointer to **[]string** |  | [optional]
 **Enabled** | Pointer to **bool** |  | [optional]
 **Env** | Pointer to **map[string]string** |  | [optional]
 **Name** | Pointer to **string** |  | [optional]
 **OauthClientId** | Pointer to **NullableString** |  | [optional]
 **OauthClientSecret** | Pointer to **NullableString** |  | [optional]
 **ProjectId** | Pointer to **NullableString** |  | [optional]
+**ServiceAgentId** | Pointer to **string** |  | [optional]
 **Transport** | Pointer to **string** |  | [optional]
 **Url** | Pointer to [**NullableCreateMcpServerUrl**](CreateMcpServerUrl.md) |  | [optional]
 
@@ -164,6 +166,31 @@ HasDescription returns a boolean if a field has been set.
 `func (o *UpdateMcpServer) UnsetDescription()`
 
 UnsetDescription ensures that no value is present for Description, not even an explicit nil
+### GetDisabledTools
+
+`func (o *UpdateMcpServer) GetDisabledTools() []string`
+
+GetDisabledTools returns the DisabledTools field if non-nil, zero value otherwise.
+
+### GetDisabledToolsOk
+
+`func (o *UpdateMcpServer) GetDisabledToolsOk() (*[]string, bool)`
+
+GetDisabledToolsOk returns a tuple with the DisabledTools field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisabledTools
+
+`func (o *UpdateMcpServer) SetDisabledTools(v []string)`
+
+SetDisabledTools sets DisabledTools field to given value.
+
+### HasDisabledTools
+
+`func (o *UpdateMcpServer) HasDisabledTools() bool`
+
+HasDisabledTools returns a boolean if a field has been set.
+
 ### GetEnabled
 
 `func (o *UpdateMcpServer) GetEnabled() bool`
@@ -354,6 +381,31 @@ HasProjectId returns a boolean if a field has been set.
 `func (o *UpdateMcpServer) UnsetProjectId()`
 
 UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
+### GetServiceAgentId
+
+`func (o *UpdateMcpServer) GetServiceAgentId() string`
+
+GetServiceAgentId returns the ServiceAgentId field if non-nil, zero value otherwise.
+
+### GetServiceAgentIdOk
+
+`func (o *UpdateMcpServer) GetServiceAgentIdOk() (*string, bool)`
+
+GetServiceAgentIdOk returns a tuple with the ServiceAgentId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceAgentId
+
+`func (o *UpdateMcpServer) SetServiceAgentId(v string)`
+
+SetServiceAgentId sets ServiceAgentId field to given value.
+
+### HasServiceAgentId
+
+`func (o *UpdateMcpServer) HasServiceAgentId() bool`
+
+HasServiceAgentId returns a boolean if a field has been set.
+
 ### GetTransport
 
 `func (o *UpdateMcpServer) GetTransport() string`

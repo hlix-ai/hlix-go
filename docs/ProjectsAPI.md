@@ -5,23 +5,33 @@ All URIs are relative to *https://server.hlix.ai*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddProjectInitialProposalComment**](ProjectsAPI.md#addprojectinitialproposalcomment) | **Post** /v1/api/projects/{id}/initial-proposal/comments | Comment on a proposal section
+[**AddProjectMember**](ProjectsAPI.md#addprojectmember) | **Post** /v1/api/projects/{id}/members | Add a workspace member to a private project
 [**ApplyCanvasAgentOps**](ProjectsAPI.md#applycanvasagentops) | **Post** /v1/api/projects/{id}/canvas/agent/ops | Draw on the project canvas as hlix, for the caller
 [**ApproveProjectInitialProposal**](ProjectsAPI.md#approveprojectinitialproposal) | **Post** /v1/api/projects/{id}/initial-proposal/approve | Approve the initial plan and release delivery
 [**ArchiveProject**](ProjectsAPI.md#archiveproject) | **Post** /v1/api/projects/{id}/archive | Archive a project
 [**AssignProject**](ProjectsAPI.md#assignproject) | **Patch** /v1/api/projects/{id}/assign | Hand a project to a teammate
+[**AttachProjectDesignSystem**](ProjectsAPI.md#attachprojectdesignsystem) | **Put** /v1/api/projects/{id}/design-system | Attach or replace the project&#39;s design system (DESIGN.md)
 [**AttachProjectGithubRepository**](ProjectsAPI.md#attachprojectgithubrepository) | **Post** /v1/api/projects/{id}/repos/github | Attach an existing GitHub repository by owner/name
 [**AttachProjectRepo**](ProjectsAPI.md#attachprojectrepo) | **Post** /v1/api/projects/{id}/repos | Attach a repository to a project
+[**AuthorizeProjectPostHog**](ProjectsAPI.md#authorizeprojectposthog) | **Post** /v1/api/projects/{id}/connectors/posthog/authorize | Start PostHog sign-in to install Error Tracking alerts
 [**BuildDesign**](ProjectsAPI.md#builddesign) | **Post** /v1/api/projects/{projectId}/designs/{designId}/build | Submit implementation of an accepted prototype
 [**BuildProjectMobileApp**](ProjectsAPI.md#buildprojectmobileapp) | **Post** /v1/api/projects/{id}/mobile/builds | Build a native app preview
+[**CancelProjectAutopilot**](ProjectsAPI.md#cancelprojectautopilot) | **Post** /v1/api/projects/{id}/autopilot/cancel | Cancel the active disposable Autopilot run and clean up its empty branch
+[**ConnectProjectPostHog**](ProjectsAPI.md#connectprojectposthog) | **Post** /v1/api/projects/{id}/connectors/posthog | Manually connect a PostHog project for error tracking notifications
 [**ControlDesktop**](ProjectsAPI.md#controldesktop) | **Post** /v1/api/projects/{id}/desktops/{desktopId}/control | Take control of a Desktop, or give it back
+[**ControlProjectAutopilot**](ProjectsAPI.md#controlprojectautopilot) | **Post** /v1/api/projects/{id}/autopilot/control | Take control of one cycle or a project and read the handoff, or return work to Autopilot
+[**CreateCanvasComments**](ProjectsAPI.md#createcanvascomments) | **Post** /v1/api/projects/{projectId}/canvas-comments | Pin comments on prototype pages and send each as a request
 [**CreateDesign**](ProjectsAPI.md#createdesign) | **Post** /v1/api/projects/{projectId}/designs | Submit a native prototype brief
 [**CreateDesignComment**](ProjectsAPI.md#createdesigncomment) | **Post** /v1/api/projects/{projectId}/designs/{designId}/comments | Comment on a frame without dispatching work
 [**CreateProject**](ProjectsAPI.md#createproject) | **Post** /v1/api/projects | Create a project
+[**CreateSampleProject**](ProjectsAPI.md#createsampleproject) | **Post** /v1/api/projects/sample | Add the sample project
 [**DecideDesign**](ProjectsAPI.md#decidedesign) | **Post** /v1/api/projects/{projectId}/designs/{designId}/decisions | Accept a revision or submit revision work
 [**DecideProjectInitialProposal**](ProjectsAPI.md#decideprojectinitialproposal) | **Post** /v1/api/projects/{id}/initial-proposal/decision | Record the invited client review agent&#39;s optional decision
 [**DeleteProject**](ProjectsAPI.md#deleteproject) | **Delete** /v1/api/projects/{id} | Delete a project
 [**DetachProjectRepo**](ProjectsAPI.md#detachprojectrepo) | **Delete** /v1/api/projects/{id}/repos/{repoId} | Detach a repository from a project
 [**DetectProjectCommands**](ProjectsAPI.md#detectprojectcommands) | **Post** /v1/api/projects/{id}/detect-commands | Re-run command detection without writing anything
+[**DisconnectProjectPostHog**](ProjectsAPI.md#disconnectprojectposthog) | **Delete** /v1/api/projects/{id}/connectors/posthog | Revoke a project&#39;s PostHog webhook credential
+[**DismissProjectRoutineEntry**](ProjectsAPI.md#dismissprojectroutineentry) | **Post** /v1/api/projects/{id}/routine-inbox/{entryId}/dismiss | Dismiss a routine inbox entry
 [**DownloadDesktopEvidence**](ProjectsAPI.md#downloaddesktopevidence) | **Get** /v1/api/projects/{id}/desktops/{desktopId}/evidence/{kind} | Download the screen or replay a finished run kept
 [**EditProjectInitialProposal**](ProjectsAPI.md#editprojectinitialproposal) | **Put** /v1/api/projects/{id}/initial-proposal/revisions/manual | Create a manual business-copy revision
 [**GetCanvasAgentView**](ProjectsAPI.md#getcanvasagentview) | **Get** /v1/api/projects/{id}/canvas/agent | Read the project canvas as an agent may see it
@@ -34,8 +44,12 @@ Method | HTTP request | Description
 [**GetProjectBudget**](ProjectsAPI.md#getprojectbudget) | **Get** /v1/api/projects/{id}/budget | Get the project&#39;s delivery budget and spend to date
 [**GetProjectCanvas**](ProjectsAPI.md#getprojectcanvas) | **Get** /v1/api/projects/{id}/canvas | Read the project canvas without waking its Cloud Machine
 [**GetProjectChatDirectory**](ProjectsAPI.md#getprojectchatdirectory) | **Get** /v1/api/projects/{id}/chats | Get the project&#39;s conversation tree
+[**GetProjectConnectorConnectionSummary**](ProjectsAPI.md#getprojectconnectorconnectionsummary) | **Get** /v1/api/connectors/summary | Read workspace project connector status
 [**GetProjectCycleMetrics**](ProjectsAPI.md#getprojectcyclemetrics) | **Get** /v1/api/projects/{id}/cycle-metrics | Get a project&#39;s flow metrics computed from cycle stage history
+[**GetProjectDeliveryMode**](ProjectsAPI.md#getprojectdeliverymode) | **Get** /v1/api/projects/{id}/delivery-mode | Get the delivery mode and Autopilot branch, with cycle handoffs when view&#x3D;controls or the legacy preview otherwise
+[**GetProjectDesignSystem**](ProjectsAPI.md#getprojectdesignsystem) | **Get** /v1/api/projects/{id}/design-system | Read the project&#39;s design system
 [**GetProjectDirectorClip**](ProjectsAPI.md#getprojectdirectorclip) | **Get** /v1/api/projects/{id}/director/clips/{clipId} | Read an audience-scoped Director video segment
+[**GetProjectEntry**](ProjectsAPI.md#getprojectentry) | **Get** /v1/api/projects/{id}/entry | Read everything the project page shows when it opens
 [**GetProjectEnvironment**](ProjectsAPI.md#getprojectenvironment) | **Get** /v1/api/projects/{id}/environment | Read the project&#39;s saved Cloud Machine environment
 [**GetProjectInitialProposal**](ProjectsAPI.md#getprojectinitialproposal) | **Get** /v1/api/projects/{id}/initial-proposal | Read the current initial SDD/SOW
 [**GetProjectInitialProposalLogo**](ProjectsAPI.md#getprojectinitialproposallogo) | **Get** /v1/api/projects/{id}/initial-proposal/logo | Read the frozen agency logo
@@ -43,6 +57,10 @@ Method | HTTP request | Description
 [**GetProjectMobileBuilds**](ProjectsAPI.md#getprojectmobilebuilds) | **Get** /v1/api/projects/{id}/mobile/builds | List saved native builds
 [**GetProjectMobileSession**](ProjectsAPI.md#getprojectmobilesession) | **Get** /v1/api/projects/{id}/mobile/sessions/{sessionId} | Read your private app preview
 [**GetProjectMobileTargets**](ProjectsAPI.md#getprojectmobiletargets) | **Get** /v1/api/projects/{id}/mobile/targets | List native app targets
+[**GetProjectOutputFile**](ProjectsAPI.md#getprojectoutputfile) | **Get** /v1/api/projects/{id}/outputs/{outputId}/file | Open one output&#39;s file as a short-lived signed address a player can seek in
+[**GetProjectOutputPoster**](ProjectsAPI.md#getprojectoutputposter) | **Get** /v1/api/projects/{id}/outputs/{outputId}/poster | Open a video output&#39;s still frame as a short-lived signed address
+[**GetProjectOutputRequest**](ProjectsAPI.md#getprojectoutputrequest) | **Get** /v1/api/projects/{id}/outputs/requests/{key} | Read one request&#39;s deliveries and every part, newest delivery first
+[**GetProjectPostHogConnector**](ProjectsAPI.md#getprojectposthogconnector) | **Get** /v1/api/projects/{id}/connectors/posthog | Read a project&#39;s PostHog connection and recent issue notifications
 [**GetProjectReview**](ProjectsAPI.md#getprojectreview) | **Get** /v1/api/projects/{id}/review | Read recorded verification evidence for completed project cycles
 [**GetProjectRoadmap**](ProjectsAPI.md#getprojectroadmap) | **Get** /v1/api/projects/{id}/roadmap | Get the project&#39;s roadmap
 [**GetProjectRunDiagnostics**](ProjectsAPI.md#getprojectrundiagnostics) | **Get** /v1/api/projects/{id}/diagnostics | Read why a project failed or is waiting
@@ -51,35 +69,57 @@ Method | HTTP request | Description
 [**GetProjectTeamInsights**](ProjectsAPI.md#getprojectteaminsights) | **Get** /v1/api/projects/{id}/insights | Get a project&#39;s Cloud Machine totals and estimated completion
 [**GetProjectTerminalAccess**](ProjectsAPI.md#getprojectterminalaccess) | **Get** /v1/api/projects/{id}/terminal | Open a shell into the project&#39;s Cloud Machine
 [**GetProjectUsage**](ProjectsAPI.md#getprojectusage) | **Get** /v1/api/projects/{id}/usage | Get the project&#39;s cost and token roll-up
+[**GetWhatYouMissed**](ProjectsAPI.md#getwhatyoumissed) | **Get** /v1/api/what-you-missed | What you missed
 [**KeepProjectEnvironmentAlive**](ProjectsAPI.md#keepprojectenvironmentalive) | **Post** /v1/api/projects/{id}/environment/keepalive | Tell a running environment it is still in use
+[**ListCanvasComments**](ProjectsAPI.md#listcanvascomments) | **Get** /v1/api/projects/{projectId}/canvas-comments | List the pins on a project&#39;s prototype pages
 [**ListDesigns**](ProjectsAPI.md#listdesigns) | **Get** /v1/api/projects/{projectId}/designs | List native project designs
 [**ListDesktops**](ProjectsAPI.md#listdesktops) | **Get** /v1/api/projects/{id}/desktops | List the project&#39;s Desktops
 [**ListProjectArtifacts**](ProjectsAPI.md#listprojectartifacts) | **Get** /v1/api/projects/{id}/artifacts | List a project&#39;s stored artifacts
+[**ListProjectConnectorProjects**](ProjectsAPI.md#listprojectconnectorprojects) | **Get** /v1/api/connectors/projects | Find projects for connector setup
 [**ListProjectImageBuilds**](ProjectsAPI.md#listprojectimagebuilds) | **Get** /v1/api/projects/{id}/image-builds | List the project&#39;s Cloud Machine image builds
 [**ListProjectInitialProposalComments**](ProjectsAPI.md#listprojectinitialproposalcomments) | **Get** /v1/api/projects/{id}/initial-proposal/comments | List section-anchored proposal comments
 [**ListProjectInitialProposalRevisions**](ProjectsAPI.md#listprojectinitialproposalrevisions) | **Get** /v1/api/projects/{id}/initial-proposal/revisions | List proposal revision history
 [**ListProjectLinearSessions**](ProjectsAPI.md#listprojectlinearsessions) | **Get** /v1/api/projects/{id}/linear-sessions | List the Linear conversations delegated into this project
+[**ListProjectMembers**](ProjectsAPI.md#listprojectmembers) | **Get** /v1/api/projects/{id}/members | List explicit members of a project
 [**ListProjectMessages**](ProjectsAPI.md#listprojectmessages) | **Get** /v1/api/projects/{id}/messages | Read the project&#39;s conversation
+[**ListProjectOutputParts**](ProjectsAPI.md#listprojectoutputparts) | **Get** /v1/api/projects/{id}/outputs/parts | Read outputs by id, in the order asked
+[**ListProjectOutputs**](ProjectsAPI.md#listprojectoutputs) | **Get** /v1/api/projects/{id}/outputs | List what a project&#39;s requests made, grouped by request, newest first
+[**ListProjectRemoteDesktops**](ProjectsAPI.md#listprojectremotedesktops) | **Get** /v1/api/projects/{id}/mobile/remote-desktops/{runId} | List remote desktops for a run
 [**ListProjectRepos**](ProjectsAPI.md#listprojectrepos) | **Get** /v1/api/projects/{id}/repos | List a project&#39;s repositories
+[**ListProjectRoutineInbox**](ProjectsAPI.md#listprojectroutineinbox) | **Get** /v1/api/projects/{id}/routine-inbox | List agency routine inbox entries for a project
 [**ListProjects**](ProjectsAPI.md#listprojects) | **Get** /v1/api/projects | List the workspace&#39;s projects
+[**MarkDesignContext**](ProjectsAPI.md#markdesigncontext) | **Put** /v1/api/projects/{projectId}/designs/{designId}/context | Mark a design as project context for planning, or unmark it
+[**MarkProjectSeen**](ProjectsAPI.md#markprojectseen) | **Post** /v1/api/projects/{id}/seen | Mark a project&#39;s chat as seen now
+[**MarkProjectsSeen**](ProjectsAPI.md#markprojectsseen) | **Post** /v1/api/projects/seen | Mark project chats as seen now
+[**MergeProjectOutputRequest**](ProjectsAPI.md#mergeprojectoutputrequest) | **Post** /v1/api/projects/{id}/outputs/requests/{key}/merge | Move every version of a request into another request of the project
 [**MergeProjectReview**](ProjectsAPI.md#mergeprojectreview) | **Post** /v1/api/projects/{id}/review/merge | Merge a reviewed preview pull request at its exact head commit
+[**OpenProjectAutopilotPr**](ProjectsAPI.md#openprojectautopilotpr) | **Post** /v1/api/projects/{id}/autopilot/pr | Find or open the combined pull request for the active disposable Autopilot branch
 [**ProjectWorkspaceExec**](ProjectsAPI.md#projectworkspaceexec) | **Post** /v1/api/projects/{id}/workspace/exec | Run a command in the project&#39;s Cloud Machine
 [**ProjectWorkspaceFs**](ProjectsAPI.md#projectworkspacefs) | **Post** /v1/api/projects/{id}/workspace/fs | Read or write a file in the project&#39;s Cloud Machine
+[**PromoteProjectRoutineEntry**](ProjectsAPI.md#promoteprojectroutineentry) | **Post** /v1/api/projects/{id}/routine-inbox/{entryId}/promote | Promote a routine inbox entry into the project chat
 [**PublishDesignRevision**](ProjectsAPI.md#publishdesignrevision) | **Post** /v1/api/projects/{projectId}/designs/{designId}/revisions | Publish a tested playable prototype
 [**PublishProjectInitialProposal**](ProjectsAPI.md#publishprojectinitialproposal) | **Post** /v1/api/projects/{id}/initial-proposal/publish | Publish a branded proposal revision
 [**RebuildProjectEnvironment**](ProjectsAPI.md#rebuildprojectenvironment) | **Post** /v1/api/projects/{id}/environment/rebuild | Build the project&#39;s environment again
+[**RemoveProjectDesignSystem**](ProjectsAPI.md#removeprojectdesignsystem) | **Delete** /v1/api/projects/{id}/design-system | Remove the project&#39;s attached design system
+[**RemoveProjectMember**](ProjectsAPI.md#removeprojectmember) | **Delete** /v1/api/projects/{id}/members/{userId} | Remove a workspace member from a private project
+[**RemoveSampleProject**](ProjectsAPI.md#removesampleproject) | **Delete** /v1/api/projects/sample | Remove the sample project
 [**RequestProjectDelivery**](ProjectsAPI.md#requestprojectdelivery) | **Post** /v1/api/projects/{id}/delivery | Open the project&#39;s pull request now
+[**ResolveCanvasComment**](ProjectsAPI.md#resolvecanvascomment) | **Patch** /v1/api/projects/{projectId}/canvas-comments/{commentId} | Mark a pin resolved or open it again
 [**ResolveDesignComment**](ProjectsAPI.md#resolvedesigncomment) | **Patch** /v1/api/projects/{projectId}/designs/{designId}/comments/{commentId} | Resolve or reopen a design comment
 [**ResolveProjectInitialProposal**](ProjectsAPI.md#resolveprojectinitialproposal) | **Get** /v1/api/projects/initial-proposal-by-id/{proposalId} | Resolve a proposal deep link
 [**ResolveProjectInitialProposalComment**](ProjectsAPI.md#resolveprojectinitialproposalcomment) | **Patch** /v1/api/projects/{id}/initial-proposal/comments/{commentId} | Resolve or reopen a proposal comment
-[**ResumeProject**](ProjectsAPI.md#resumeproject) | **Post** /v1/api/projects/{id}/resume | Resume a stopped project, or start one that never started
+[**ResumeProject**](ProjectsAPI.md#resumeproject) | **Post** /v1/api/projects/{id}/resume | Resume Autopilot, or start a project that never started
 [**ReviseProjectInitialProposal**](ProjectsAPI.md#reviseprojectinitialproposal) | **Post** /v1/api/projects/{id}/initial-proposal/revisions | Request a targeted AI revision
+[**RunProjectTerminalGit**](ProjectsAPI.md#runprojectterminalgit) | **Post** /v1/api/projects/{id}/terminal/git | Pull or push on the project&#39;s Cloud Machine terminal
+[**SelectPostHogProject**](ProjectsAPI.md#selectposthogproject) | **Post** /v1/api/projects/{id}/connectors/posthog/select | Choose an authorized PostHog project when more than one is available
 [**SetPrimaryProjectRepo**](ProjectsAPI.md#setprimaryprojectrepo) | **Post** /v1/api/projects/{id}/repos/{repoId}/primary | Make a repository the project&#39;s primary
 [**SetProjectMobileTargets**](ProjectsAPI.md#setprojectmobiletargets) | **Put** /v1/api/projects/{id}/mobile/targets | Configure native app targets
-[**StartProject**](ProjectsAPI.md#startproject) | **Post** /v1/api/projects/{id}/start | Start the project&#39;s autonomous run
+[**SplitProjectOutputVersion**](ProjectsAPI.md#splitprojectoutputversion) | **Post** /v1/api/projects/{id}/outputs/requests/{key}/versions/{round}/split | Take one version out of a request into a request of its own
+[**StartProject**](ProjectsAPI.md#startproject) | **Post** /v1/api/projects/{id}/start | Start a direct Cloud cycle or run the project with Hlix Autopilot
+[**StartProjectAutopilot**](ProjectsAPI.md#startprojectautopilot) | **Post** /v1/api/projects/{id}/autopilot/start | Start Autopilot for the project or selected cycles, or add cycles to the current branch
 [**StartProjectMobileAgentSession**](ProjectsAPI.md#startprojectmobileagentsession) | **Post** /v1/api/projects/{id}/mobile/agent-sessions | Start a native test device for this agent run
 [**StartProjectMobileSession**](ProjectsAPI.md#startprojectmobilesession) | **Post** /v1/api/projects/{id}/mobile/sessions | Start a private app preview
-[**StopProject**](ProjectsAPI.md#stopproject) | **Post** /v1/api/projects/{id}/stop | Stop every agent working on the project
+[**StopProject**](ProjectsAPI.md#stopproject) | **Post** /v1/api/projects/{id}/stop | Stop Autopilot in the project
 [**StopProjectMobileAgentSession**](ProjectsAPI.md#stopprojectmobileagentsession) | **Delete** /v1/api/projects/{id}/mobile/agent-sessions/{sessionId} | Stop this agent run&#39;s native test device
 [**StopProjectMobileSession**](ProjectsAPI.md#stopprojectmobilesession) | **Delete** /v1/api/projects/{id}/mobile/sessions/{sessionId} | End your private app preview
 [**SuggestProjectStack**](ProjectsAPI.md#suggestprojectstack) | **Post** /v1/api/projects/{id}/suggest-stack | Propose a stack string from the project&#39;s own evidence
@@ -158,6 +198,87 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**InitialProposalComment**](InitialProposalComment.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AddProjectMember
+
+> ProjectMember AddProjectMember(ctx, id).AddProjectMember(addProjectMember).XOrganizationId(xOrganizationId).Execute()
+
+Add a workspace member to a private project
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	var addProjectMember openapiclient.AddProjectMember
+	if err := json.Unmarshal([]byte("{\"userId\":\"text\"}"), &addProjectMember); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.AddProjectMember(ctx, id).AddProjectMember(addProjectMember).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.AddProjectMember``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AddProjectMember`: ProjectMember
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.AddProjectMember`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiAddProjectMemberRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **addProjectMember** | [**AddProjectMember**](AddProjectMember.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectMember**](ProjectMember.md)
 
 ### Authorization
 
@@ -491,6 +612,87 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## AttachProjectDesignSystem
+
+> ProjectDesignSystemState AttachProjectDesignSystem(ctx, id).AttachDesignSystem(attachDesignSystem).XOrganizationId(xOrganizationId).Execute()
+
+Attach or replace the project's design system (DESIGN.md)
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	var attachDesignSystem openapiclient.AttachDesignSystem
+	if err := json.Unmarshal([]byte("{\"content\":\"text\"}"), &attachDesignSystem); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.AttachProjectDesignSystem(ctx, id).AttachDesignSystem(attachDesignSystem).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.AttachProjectDesignSystem``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AttachProjectDesignSystem`: ProjectDesignSystemState
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.AttachProjectDesignSystem`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiAttachProjectDesignSystemRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **attachDesignSystem** | [**AttachDesignSystem**](AttachDesignSystem.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectDesignSystemState**](ProjectDesignSystemState.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## AttachProjectGithubRepository
 
 > ProjectRepo AttachProjectGithubRepository(ctx, id).AttachGithubRepository(attachGithubRepository).XOrganizationId(xOrganizationId).Execute()
@@ -638,6 +840,87 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ProjectRepo**](ProjectRepo.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AuthorizeProjectPostHog
+
+> PosthogAuthorization AuthorizeProjectPostHog(ctx, id).PosthogAuthorize(posthogAuthorize).XOrganizationId(xOrganizationId).Execute()
+
+Start PostHog sign-in to install Error Tracking alerts
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	var posthogAuthorize openapiclient.PosthogAuthorize
+	if err := json.Unmarshal([]byte("{}"), &posthogAuthorize); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.AuthorizeProjectPostHog(ctx, id).PosthogAuthorize(posthogAuthorize).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.AuthorizeProjectPostHog``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AuthorizeProjectPostHog`: PosthogAuthorization
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.AuthorizeProjectPostHog`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiAuthorizeProjectPostHogRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **posthogAuthorize** | [**PosthogAuthorize**](PosthogAuthorize.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**PosthogAuthorization**](PosthogAuthorization.md)
 
 ### Authorization
 
@@ -819,6 +1102,168 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CancelProjectAutopilot
+
+> AutopilotCanceled CancelProjectAutopilot(ctx, id).CancelAutopilot(cancelAutopilot).XOrganizationId(xOrganizationId).Execute()
+
+Cancel the active disposable Autopilot run and clean up its empty branch
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	var cancelAutopilot openapiclient.CancelAutopilot
+	if err := json.Unmarshal([]byte("{}"), &cancelAutopilot); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.CancelProjectAutopilot(ctx, id).CancelAutopilot(cancelAutopilot).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.CancelProjectAutopilot``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CancelProjectAutopilot`: AutopilotCanceled
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.CancelProjectAutopilot`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiCancelProjectAutopilotRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **cancelAutopilot** | [**CancelAutopilot**](CancelAutopilot.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**AutopilotCanceled**](AutopilotCanceled.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ConnectProjectPostHog
+
+> PosthogConnected ConnectProjectPostHog(ctx, id).PosthogConfig(posthogConfig).XOrganizationId(xOrganizationId).Execute()
+
+Manually connect a PostHog project for error tracking notifications
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	var posthogConfig openapiclient.PosthogConfig
+	if err := json.Unmarshal([]byte("{\"posthogProjectId\":\"123\",\"region\":\"us\"}"), &posthogConfig); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.ConnectProjectPostHog(ctx, id).PosthogConfig(posthogConfig).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ConnectProjectPostHog``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ConnectProjectPostHog`: PosthogConnected
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ConnectProjectPostHog`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiConnectProjectPostHogRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **posthogConfig** | [**PosthogConfig**](PosthogConfig.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**PosthogConnected**](PosthogConnected.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ControlDesktop
 
 > DesktopControlResult ControlDesktop(ctx, id, desktopId).DesktopControl(desktopControl).XOrganizationId(xOrganizationId).Execute()
@@ -888,6 +1333,164 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**DesktopControlResult**](DesktopControlResult.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ControlProjectAutopilot
+
+> AutopilotControlResult ControlProjectAutopilot(ctx, id).AutopilotControl(autopilotControl).XOrganizationId(xOrganizationId).Execute()
+
+Take control of one cycle or a project and read the handoff, or return work to Autopilot
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	autopilotControl := openapiclient.AutopilotControl{AutopilotControlOneOf: openapiclient.NewAutopilotControlOneOf("Action_example")} // AutopilotControl |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.ControlProjectAutopilot(ctx, id).AutopilotControl(autopilotControl).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ControlProjectAutopilot``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ControlProjectAutopilot`: AutopilotControlResult
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ControlProjectAutopilot`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiControlProjectAutopilotRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **autopilotControl** | [**AutopilotControl**](AutopilotControl.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**AutopilotControlResult**](AutopilotControlResult.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateCanvasComments
+
+> CanvasCommentsSent CreateCanvasComments(ctx, projectId).CreateCanvasComments(createCanvasComments).XOrganizationId(xOrganizationId).Execute()
+
+Pin comments on prototype pages and send each as a request
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	var createCanvasComments openapiclient.CreateCanvasComments
+	if err := json.Unmarshal([]byte("{\"comments\":[{\"body\":\"text\",\"id\":\"123e4567-e89b-42d3-a456-426614174000\",\"pageRoute\":\"text\",\"x\":1,\"y\":1}]}"), &createCanvasComments); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.CreateCanvasComments(ctx, projectId).CreateCanvasComments(createCanvasComments).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.CreateCanvasComments``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateCanvasComments`: CanvasCommentsSent
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.CreateCanvasComments`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiCreateCanvasCommentsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **createCanvasComments** | [**CreateCanvasComments**](CreateCanvasComments.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**CanvasCommentsSent**](CanvasCommentsSent.md)
 
 ### Authorization
 
@@ -1071,7 +1674,7 @@ Name | Type | Description  | Notes
 
 ## CreateProject
 
-> Project CreateProject(ctx).CreateProject(createProject).XOrganizationId(xOrganizationId).Execute()
+> ProjectCreated CreateProject(ctx).CreateProject(createProject).XOrganizationId(xOrganizationId).Execute()
 
 Create a project
 
@@ -1107,7 +1710,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.CreateProject``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateProject`: Project
+	// response from `CreateProject`: ProjectCreated
 	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.CreateProject`: %v\n", resp)
 }
 ```
@@ -1128,7 +1731,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Project**](Project.md)
+[**ProjectCreated**](ProjectCreated.md)
 
 ### Authorization
 
@@ -1137,6 +1740,75 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateSampleProject
+
+> Project CreateSampleProject(ctx).XOrganizationId(xOrganizationId).Execute()
+
+Add the sample project
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.CreateSampleProject(ctx).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.CreateSampleProject``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateSampleProject`: Project
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.CreateSampleProject`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiCreateSampleProjectRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**Project**](Project.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1534,6 +2206,159 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DisconnectProjectPostHog
+
+> PosthogDisconnected DisconnectProjectPostHog(ctx, id).XOrganizationId(xOrganizationId).Execute()
+
+Revoke a project's PostHog webhook credential
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.DisconnectProjectPostHog(ctx, id).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.DisconnectProjectPostHog``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DisconnectProjectPostHog`: PosthogDisconnected
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.DisconnectProjectPostHog`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiDisconnectProjectPostHogRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**PosthogDisconnected**](PosthogDisconnected.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DismissProjectRoutineEntry
+
+> DismissRoutineEntryResponse DismissProjectRoutineEntry(ctx, id, entryId).XOrganizationId(xOrganizationId).Execute()
+
+Dismiss a routine inbox entry
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	entryId := "entryId_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.DismissProjectRoutineEntry(ctx, id, entryId).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.DismissProjectRoutineEntry``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DismissProjectRoutineEntry`: DismissRoutineEntryResponse
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.DismissProjectRoutineEntry`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+**entryId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiDismissProjectRoutineEntryRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**DismissRoutineEntryResponse**](DismissRoutineEntryResponse.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2475,6 +3300,77 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetProjectConnectorConnectionSummary
+
+> ProjectConnectorConnectionSummary GetProjectConnectorConnectionSummary(ctx).XOrganizationId(xOrganizationId).Execute()
+
+Read workspace project connector status
+
+
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.GetProjectConnectorConnectionSummary(ctx).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.GetProjectConnectorConnectionSummary``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetProjectConnectorConnectionSummary`: ProjectConnectorConnectionSummary
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.GetProjectConnectorConnectionSummary`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetProjectConnectorConnectionSummaryRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectConnectorConnectionSummary**](ProjectConnectorConnectionSummary.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetProjectCycleMetrics
 
 > CycleMetrics GetProjectCycleMetrics(ctx, id).XOrganizationId(xOrganizationId).Execute()
@@ -2535,6 +3431,158 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**CycleMetrics**](CycleMetrics.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetProjectDeliveryMode
+
+> ProjectDeliveryState GetProjectDeliveryMode(ctx, id).View(view).XOrganizationId(xOrganizationId).Execute()
+
+Get the delivery mode and Autopilot branch, with cycle handoffs when view=controls or the legacy preview otherwise
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	view := "view_example" // string | Use controls for a current list of Cloud cycles and handoffs without a repository lookup. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.GetProjectDeliveryMode(ctx, id).View(view).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.GetProjectDeliveryMode``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetProjectDeliveryMode`: ProjectDeliveryState
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.GetProjectDeliveryMode`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetProjectDeliveryModeRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **view** | **string** | Use controls for a current list of Cloud cycles and handoffs without a repository lookup. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectDeliveryState**](ProjectDeliveryState.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetProjectDesignSystem
+
+> ProjectDesignSystemState GetProjectDesignSystem(ctx, id).XOrganizationId(xOrganizationId).Execute()
+
+Read the project's design system
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.GetProjectDesignSystem(ctx, id).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.GetProjectDesignSystem``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetProjectDesignSystem`: ProjectDesignSystemState
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.GetProjectDesignSystem`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetProjectDesignSystemRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectDesignSystemState**](ProjectDesignSystemState.md)
 
 ### Authorization
 
@@ -2628,6 +3676,85 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: application/json, application/octet-stream
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetProjectEntry
+
+> ProjectEntry GetProjectEntry(ctx, id).CycleId(cycleId).CycleLimit(cycleLimit).XOrganizationId(xOrganizationId).Execute()
+
+Read everything the project page shows when it opens
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	cycleId := "cycleId_example" // string | The cycle the page is addressed to; it is the cycle whose detail comes back in `cycle`. Without it, the cycle agents are working on, else the next queued one, else the newest that was not canceled. (optional)
+	cycleLimit := "cycleLimit_example" // string | Page size of the cycle list in `cycles`, 1–500; 200 when omitted, as on `GET /v1/api/cycles`. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.GetProjectEntry(ctx, id).CycleId(cycleId).CycleLimit(cycleLimit).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.GetProjectEntry``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetProjectEntry`: ProjectEntry
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.GetProjectEntry`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetProjectEntryRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **cycleId** | **string** | The cycle the page is addressed to; it is the cycle whose detail comes back in &#x60;cycle&#x60;. Without it, the cycle agents are working on, else the next queued one, else the newest that was not canceled. |
+ **cycleLimit** | **string** | Page size of the cycle list in &#x60;cycles&#x60;, 1–500; 200 when omitted, as on &#x60;GET /v1/api/cycles&#x60;. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectEntry**](ProjectEntry.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -3156,6 +4283,317 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**MobileTargetsView**](MobileTargetsView.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetProjectOutputFile
+
+> OutputFile GetProjectOutputFile(ctx, id, outputId).Download(download).XOrganizationId(xOrganizationId).Execute()
+
+Open one output's file as a short-lived signed address a player can seek in
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	outputId := "outputId_example" // string |
+	download := "download_example" // string | Set to `1` to save the file: the signed address then carries the file's readable name as its download name, and where no address can be signed the answer is the file's own bytes under that name. Without it the answer is JSON, whose `url` is this route with `download=1` when no address can be signed. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.GetProjectOutputFile(ctx, id, outputId).Download(download).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.GetProjectOutputFile``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetProjectOutputFile`: OutputFile
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.GetProjectOutputFile`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+**outputId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetProjectOutputFileRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **download** | **string** | Set to &#x60;1&#x60; to save the file: the signed address then carries the file&#39;s readable name as its download name, and where no address can be signed the answer is the file&#39;s own bytes under that name. Without it the answer is JSON, whose &#x60;url&#x60; is this route with &#x60;download&#x3D;1&#x60; when no address can be signed. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**OutputFile**](OutputFile.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/octet-stream
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetProjectOutputPoster
+
+> OutputFile GetProjectOutputPoster(ctx, id, outputId).XOrganizationId(xOrganizationId).Execute()
+
+Open a video output's still frame as a short-lived signed address
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	outputId := "outputId_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.GetProjectOutputPoster(ctx, id, outputId).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.GetProjectOutputPoster``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetProjectOutputPoster`: OutputFile
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.GetProjectOutputPoster`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+**outputId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetProjectOutputPosterRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**OutputFile**](OutputFile.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetProjectOutputRequest
+
+> OutputGroupDetail GetProjectOutputRequest(ctx, id, key).XOrganizationId(xOrganizationId).Execute()
+
+Read one request's deliveries and every part, newest delivery first
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	key := "key_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.GetProjectOutputRequest(ctx, id, key).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.GetProjectOutputRequest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetProjectOutputRequest`: OutputGroupDetail
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.GetProjectOutputRequest`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+**key** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetProjectOutputRequestRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**OutputGroupDetail**](OutputGroupDetail.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetProjectPostHogConnector
+
+> PosthogStatus GetProjectPostHogConnector(ctx, id).XOrganizationId(xOrganizationId).Execute()
+
+Read a project's PostHog connection and recent issue notifications
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.GetProjectPostHogConnector(ctx, id).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.GetProjectPostHogConnector``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetProjectPostHogConnector`: PosthogStatus
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.GetProjectPostHogConnector`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetProjectPostHogConnectorRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**PosthogStatus**](PosthogStatus.md)
 
 ### Authorization
 
@@ -3778,6 +5216,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetWhatYouMissed
+
+> WhatYouMissed GetWhatYouMissed(ctx).XOrganizationId(xOrganizationId).XClientPortal(xClientPortal).Execute()
+
+What you missed
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.GetWhatYouMissed(ctx).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.GetWhatYouMissed``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetWhatYouMissed`: WhatYouMissed
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.GetWhatYouMissed`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetWhatYouMissedRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+ **xClientPortal** | **string** | The agency Workspace ID for a signed-in client&#39;s portal requests. A verified user session and portal membership are required; API keys cannot authenticate portal access. This header does not grant agency administration access. |
+
+### Return type
+
+[**WhatYouMissed**](WhatYouMissed.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## KeepProjectEnvironmentAlive
 
 > ProjectEnvironmentKeepAlive KeepProjectEnvironmentAlive(ctx, id).XOrganizationId(xOrganizationId).Execute()
@@ -3838,6 +5346,85 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ProjectEnvironmentKeepAlive**](ProjectEnvironmentKeepAlive.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListCanvasComments
+
+> CanvasCommentPage ListCanvasComments(ctx, projectId).Cursor(cursor).Limit(limit).XOrganizationId(xOrganizationId).Execute()
+
+List the pins on a project's prototype pages
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	cursor := "cursor_example" // string | The `nextCursor` of the previous page. (optional)
+	limit := "limit_example" // string | Pins per page, newest first (default 50, at most 100). (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.ListCanvasComments(ctx, projectId).Cursor(cursor).Limit(limit).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ListCanvasComments``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListCanvasComments`: CanvasCommentPage
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ListCanvasComments`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiListCanvasCommentsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **cursor** | **string** | The &#x60;nextCursor&#x60; of the previous page. |
+ **limit** | **string** | Pins per page, newest first (default 50, at most 100). |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**CanvasCommentPage**](CanvasCommentPage.md)
 
 ### Authorization
 
@@ -4065,6 +5652,81 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**[]StoredArtifact**](StoredArtifact.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListProjectConnectorProjects
+
+> ProjectConnectorProjectList ListProjectConnectorProjects(ctx).Search(search).Cursor(cursor).Limit(limit).XOrganizationId(xOrganizationId).Execute()
+
+Find projects for connector setup
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	search := "search_example" // string | Match project name or slug. (optional)
+	cursor := "cursor_example" // string | The nextCursor from the preceding page with the same search. (optional)
+	limit := "limit_example" // string | Number of results to return, from 1 to 50. Defaults to 25. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.ListProjectConnectorProjects(ctx).Search(search).Cursor(cursor).Limit(limit).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ListProjectConnectorProjects``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListProjectConnectorProjects`: ProjectConnectorProjectList
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ListProjectConnectorProjects`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiListProjectConnectorProjectsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **search** | **string** | Match project name or slug. |
+ **cursor** | **string** | The nextCursor from the preceding page with the same search. |
+ **limit** | **string** | Number of results to return, from 1 to 50. Defaults to 25. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectConnectorProjectList**](ProjectConnectorProjectList.md)
 
 ### Authorization
 
@@ -4382,6 +6044,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListProjectMembers
+
+> ProjectMembersList ListProjectMembers(ctx, id).XOrganizationId(xOrganizationId).Execute()
+
+List explicit members of a project
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.ListProjectMembers(ctx, id).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ListProjectMembers``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListProjectMembers`: ProjectMembersList
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ListProjectMembers`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiListProjectMembersRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectMembersList**](ProjectMembersList.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ListProjectMessages
 
 > WireMessagePage ListProjectMessages(ctx, id).AgentId(agentId).Limit(limit).Before(before).XOrganizationId(xOrganizationId).XClientPortal(xClientPortal).Execute()
@@ -4407,7 +6144,7 @@ func main() {
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
 	id := "id_example" // string |
-	agentId := "agentId_example" // string | Read this agent's project thread instead of the project manager's. (optional)
+	agentId := "agentId_example" // string | Read this agent’s project chat. Omit the agent ID for the Hlix Autopilot chat. (optional)
 	limit := "limit_example" // string | How many stored turns one page holds, 1 to 200. Default 50. (optional)
 	before := "before_example" // string | The `nextCursor` of the page you have: read the turns older than it. (optional)
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
@@ -4440,7 +6177,7 @@ Pass optional parameters through the `apiListProjectMessagesRequest` request bui
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **agentId** | **string** | Read this agent&#39;s project thread instead of the project manager&#39;s. |
+ **agentId** | **string** | Read this agent’s project chat. Omit the agent ID for the Hlix Autopilot chat. |
  **limit** | **string** | How many stored turns one page holds, 1 to 200. Default 50. |
  **before** | **string** | The &#x60;nextCursor&#x60; of the page you have: read the turns older than it. |
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
@@ -4449,6 +6186,256 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**WireMessagePage**](WireMessagePage.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListProjectOutputParts
+
+> OutputParts ListProjectOutputParts(ctx, id).Ids(ids).XOrganizationId(xOrganizationId).Execute()
+
+Read outputs by id, in the order asked
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	ids := "ids_example" // string | Output ids, separated by commas. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.ListProjectOutputParts(ctx, id).Ids(ids).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ListProjectOutputParts``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListProjectOutputParts`: OutputParts
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ListProjectOutputParts`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiListProjectOutputPartsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **ids** | **string** | Output ids, separated by commas. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**OutputParts**](OutputParts.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListProjectOutputs
+
+> OutputsPage ListProjectOutputs(ctx, id).Cursor(cursor).Limit(limit).Kind(kind).State(state).Source(source).CycleId(cycleId).From(from).To(to).Q(q).Ref(ref).XOrganizationId(xOrganizationId).Execute()
+
+List what a project's requests made, grouped by request, newest first
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	cursor := "cursor_example" // string | `nextCursor` of the preceding page. (optional)
+	limit := "limit_example" // string | Requests per page, 1 to 100; 30 by default. (optional)
+	kind := "kind_example" // string | Only requests that made this kind: video, image, audio, text, file, data or link. (optional)
+	state := "state_example" // string | Only requests in this state: delivered, in_review or sent_back. (optional)
+	source := "source_example" // string | Only what this kind of request asked: service, tool or cycle. (optional)
+	cycleId := "cycleId_example" // string | Only what was made inside this cycle. (optional)
+	from := "from_example" // string | Only requests with a write at or after this time (epoch milliseconds). (optional)
+	to := "to_example" // string | Only requests with a write at or before this time (epoch milliseconds). (optional)
+	q := "q_example" // string | Words of the request's title or of a file name. (optional)
+	ref := "ref_example" // string | Only this request: its key (`tool:<ref>`) or the id of a tool call whose results it holds. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.ListProjectOutputs(ctx, id).Cursor(cursor).Limit(limit).Kind(kind).State(state).Source(source).CycleId(cycleId).From(from).To(to).Q(q).Ref(ref).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ListProjectOutputs``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListProjectOutputs`: OutputsPage
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ListProjectOutputs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiListProjectOutputsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **cursor** | **string** | &#x60;nextCursor&#x60; of the preceding page. |
+ **limit** | **string** | Requests per page, 1 to 100; 30 by default. |
+ **kind** | **string** | Only requests that made this kind: video, image, audio, text, file, data or link. |
+ **state** | **string** | Only requests in this state: delivered, in_review or sent_back. |
+ **source** | **string** | Only what this kind of request asked: service, tool or cycle. |
+ **cycleId** | **string** | Only what was made inside this cycle. |
+ **from** | **string** | Only requests with a write at or after this time (epoch milliseconds). |
+ **to** | **string** | Only requests with a write at or before this time (epoch milliseconds). |
+ **q** | **string** | Words of the request&#39;s title or of a file name. |
+ **ref** | **string** | Only this request: its key (&#x60;tool:&lt;ref&gt;&#x60;) or the id of a tool call whose results it holds. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**OutputsPage**](OutputsPage.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListProjectRemoteDesktops
+
+> RemoteDesktopsView ListProjectRemoteDesktops(ctx, id, runId).XOrganizationId(xOrganizationId).Execute()
+
+List remote desktops for a run
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	runId := "runId_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.ListProjectRemoteDesktops(ctx, id, runId).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ListProjectRemoteDesktops``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListProjectRemoteDesktops`: RemoteDesktopsView
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ListProjectRemoteDesktops`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+**runId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiListProjectRemoteDesktopsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**RemoteDesktopsView**](RemoteDesktopsView.md)
 
 ### Authorization
 
@@ -4539,9 +6526,92 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListProjectRoutineInbox
+
+> ProjectRoutineInbox ListProjectRoutineInbox(ctx, id).Kind(kind).IncludePromoted(includePromoted).IncludeDismissed(includeDismissed).Limit(limit).XOrganizationId(xOrganizationId).Execute()
+
+List agency routine inbox entries for a project
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	kind := "kind_example" // string | Filter by routine kind (`checkin`, `heartbeat`, or `dreaming`). (optional)
+	includePromoted := "includePromoted_example" // string | Include entries already promoted to project chat (defaults to `true`). (optional)
+	includeDismissed := "includeDismissed_example" // string | Include dismissed entries (defaults to `false`). (optional)
+	limit := "limit_example" // string | Maximum number of entries to return (1-200, defaults to 50). (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.ListProjectRoutineInbox(ctx, id).Kind(kind).IncludePromoted(includePromoted).IncludeDismissed(includeDismissed).Limit(limit).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ListProjectRoutineInbox``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListProjectRoutineInbox`: ProjectRoutineInbox
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ListProjectRoutineInbox`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiListProjectRoutineInboxRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **kind** | **string** | Filter by routine kind (&#x60;checkin&#x60;, &#x60;heartbeat&#x60;, or &#x60;dreaming&#x60;). |
+ **includePromoted** | **string** | Include entries already promoted to project chat (defaults to &#x60;true&#x60;). |
+ **includeDismissed** | **string** | Include dismissed entries (defaults to &#x60;false&#x60;). |
+ **limit** | **string** | Maximum number of entries to return (1-200, defaults to 50). |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectRoutineInbox**](ProjectRoutineInbox.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ListProjects
 
-> []ProjectSummary ListProjects(ctx).IncludeArchived(includeArchived).XOrganizationId(xOrganizationId).XClientPortal(xClientPortal).Execute()
+> []ProjectSummary ListProjects(ctx).IncludeArchived(includeArchived).Homes(homes).XOrganizationId(xOrganizationId).XClientPortal(xClientPortal).Execute()
 
 List the workspace's projects
 
@@ -4564,11 +6634,12 @@ func main() {
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
 	includeArchived := "includeArchived_example" // string | Set to `true` to include archived projects. They are hidden by default. (optional)
+	homes := "homes_example" // string | Set to `true` to list only the agents' home projects (each is named after its agent, `homeAgentId`), which the plain list never holds. Agency members only. (optional)
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProjectsAPI.ListProjects(ctx).IncludeArchived(includeArchived).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.ProjectsAPI.ListProjects(ctx).IncludeArchived(includeArchived).Homes(homes).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ListProjects``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4590,6 +6661,7 @@ Pass optional parameters through the `apiListProjectsRequest` request builder.
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **includeArchived** | **string** | Set to &#x60;true&#x60; to include archived projects. They are hidden by default. |
+ **homes** | **string** | Set to &#x60;true&#x60; to list only the agents&#39; home projects (each is named after its agent, &#x60;homeAgentId&#x60;), which the plain list never holds. Agency members only. |
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
  **xClientPortal** | **string** | The agency Workspace ID for a signed-in client&#39;s portal requests. A verified user session and portal membership are required; API keys cannot authenticate portal access. This header does not grant agency administration access. |
 
@@ -4604,6 +6676,322 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## MarkDesignContext
+
+> Design MarkDesignContext(ctx, projectId, designId).MarkDesignContext(markDesignContext).XOrganizationId(xOrganizationId).Execute()
+
+Mark a design as project context for planning, or unmark it
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	designId := "designId_example" // string |
+	var markDesignContext openapiclient.MarkDesignContext
+	if err := json.Unmarshal([]byte("{\"marked\":true}"), &markDesignContext); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.MarkDesignContext(ctx, projectId, designId).MarkDesignContext(markDesignContext).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.MarkDesignContext``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `MarkDesignContext`: Design
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.MarkDesignContext`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+**designId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiMarkDesignContextRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **markDesignContext** | [**MarkDesignContext**](MarkDesignContext.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**Design**](Design.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## MarkProjectSeen
+
+> MarkProjectSeen(ctx, id).XOrganizationId(xOrganizationId).XClientPortal(xClientPortal).Execute()
+
+Mark a project's chat as seen now
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	r, err := apiClient.ProjectsAPI.MarkProjectSeen(ctx, id).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.MarkProjectSeen``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiMarkProjectSeenRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+ **xClientPortal** | **string** | The agency Workspace ID for a signed-in client&#39;s portal requests. A verified user session and portal membership are required; API keys cannot authenticate portal access. This header does not grant agency administration access. |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## MarkProjectsSeen
+
+> MarkProjectsSeen(ctx).MarkProjectsSeen(markProjectsSeen).XOrganizationId(xOrganizationId).XClientPortal(xClientPortal).Execute()
+
+Mark project chats as seen now
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	var markProjectsSeen openapiclient.MarkProjectsSeen
+	if err := json.Unmarshal([]byte("{\"projectIds\":[\"text\"]}"), &markProjectsSeen); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	r, err := apiClient.ProjectsAPI.MarkProjectsSeen(ctx).MarkProjectsSeen(markProjectsSeen).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.MarkProjectsSeen``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiMarkProjectsSeenRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **markProjectsSeen** | [**MarkProjectsSeen**](MarkProjectsSeen.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+ **xClientPortal** | **string** | The agency Workspace ID for a signed-in client&#39;s portal requests. A verified user session and portal membership are required; API keys cannot authenticate portal access. This header does not grant agency administration access. |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## MergeProjectOutputRequest
+
+> OutputRequestKey MergeProjectOutputRequest(ctx, id, key).MergeOutputRequest(mergeOutputRequest).XOrganizationId(xOrganizationId).Execute()
+
+Move every version of a request into another request of the project
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	key := "key_example" // string |
+	var mergeOutputRequest openapiclient.MergeOutputRequest
+	if err := json.Unmarshal([]byte("{\"into\":\"text\"}"), &mergeOutputRequest); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.MergeProjectOutputRequest(ctx, id, key).MergeOutputRequest(mergeOutputRequest).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.MergeProjectOutputRequest``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `MergeProjectOutputRequest`: OutputRequestKey
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.MergeProjectOutputRequest`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+**key** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiMergeProjectOutputRequestRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **mergeOutputRequest** | [**MergeOutputRequest**](MergeOutputRequest.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**OutputRequestKey**](OutputRequestKey.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -4677,6 +7065,87 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**MessageAck**](MessageAck.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## OpenProjectAutopilotPr
+
+> AutopilotPullRequest OpenProjectAutopilotPr(ctx, id).OpenAutopilotPr(openAutopilotPr).XOrganizationId(xOrganizationId).Execute()
+
+Find or open the combined pull request for the active disposable Autopilot branch
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	var openAutopilotPr openapiclient.OpenAutopilotPr
+	if err := json.Unmarshal([]byte("{}"), &openAutopilotPr); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.OpenProjectAutopilotPr(ctx, id).OpenAutopilotPr(openAutopilotPr).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.OpenProjectAutopilotPr``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `OpenProjectAutopilotPr`: AutopilotPullRequest
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.OpenProjectAutopilotPr`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiOpenProjectAutopilotPrRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **openAutopilotPr** | [**OpenAutopilotPr**](OpenAutopilotPr.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**AutopilotPullRequest**](AutopilotPullRequest.md)
 
 ### Authorization
 
@@ -4839,6 +7308,90 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**WorkspaceFsResult**](WorkspaceFsResult.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## PromoteProjectRoutineEntry
+
+> PromoteRoutineEntryResponse PromoteProjectRoutineEntry(ctx, id, entryId).PromoteRoutineEntry(promoteRoutineEntry).XOrganizationId(xOrganizationId).Execute()
+
+Promote a routine inbox entry into the project chat
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	entryId := "entryId_example" // string |
+	var promoteRoutineEntry openapiclient.PromoteRoutineEntry
+	if err := json.Unmarshal([]byte("{}"), &promoteRoutineEntry); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.PromoteProjectRoutineEntry(ctx, id, entryId).PromoteRoutineEntry(promoteRoutineEntry).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.PromoteProjectRoutineEntry``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PromoteProjectRoutineEntry`: PromoteRoutineEntryResponse
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.PromoteProjectRoutineEntry`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+**entryId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiPromoteProjectRoutineEntryRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **promoteRoutineEntry** | [**PromoteRoutineEntry**](PromoteRoutineEntry.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**PromoteRoutineEntryResponse**](PromoteRoutineEntryResponse.md)
 
 ### Authorization
 
@@ -5094,6 +7647,228 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## RemoveProjectDesignSystem
+
+> ProjectDesignSystemRemoved RemoveProjectDesignSystem(ctx, id).XOrganizationId(xOrganizationId).Execute()
+
+Remove the project's attached design system
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.RemoveProjectDesignSystem(ctx, id).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.RemoveProjectDesignSystem``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RemoveProjectDesignSystem`: ProjectDesignSystemRemoved
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.RemoveProjectDesignSystem`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiRemoveProjectDesignSystemRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectDesignSystemRemoved**](ProjectDesignSystemRemoved.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RemoveProjectMember
+
+> ProjectMemberRemoved RemoveProjectMember(ctx, id, userId).XOrganizationId(xOrganizationId).Execute()
+
+Remove a workspace member from a private project
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	userId := "userId_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.RemoveProjectMember(ctx, id, userId).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.RemoveProjectMember``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RemoveProjectMember`: ProjectMemberRemoved
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.RemoveProjectMember`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+**userId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiRemoveProjectMemberRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectMemberRemoved**](ProjectMemberRemoved.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RemoveSampleProject
+
+> MessageAck RemoveSampleProject(ctx).XOrganizationId(xOrganizationId).Execute()
+
+Remove the sample project
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.RemoveSampleProject(ctx).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.RemoveSampleProject``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RemoveSampleProject`: MessageAck
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.RemoveSampleProject`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiRemoveSampleProjectRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**MessageAck**](MessageAck.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## RequestProjectDelivery
 
 > ProjectDelivery RequestProjectDelivery(ctx, id).XOrganizationId(xOrganizationId).Execute()
@@ -5162,6 +7937,90 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ResolveCanvasComment
+
+> CanvasCommentResolved ResolveCanvasComment(ctx, projectId, commentId).ResolveCanvasComment(resolveCanvasComment).XOrganizationId(xOrganizationId).Execute()
+
+Mark a pin resolved or open it again
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	commentId := "commentId_example" // string |
+	var resolveCanvasComment openapiclient.ResolveCanvasComment
+	if err := json.Unmarshal([]byte("{\"resolved\":true}"), &resolveCanvasComment); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.ResolveCanvasComment(ctx, projectId, commentId).ResolveCanvasComment(resolveCanvasComment).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ResolveCanvasComment``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ResolveCanvasComment`: CanvasCommentResolved
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ResolveCanvasComment`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+**commentId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiResolveCanvasCommentRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **resolveCanvasComment** | [**ResolveCanvasComment**](ResolveCanvasComment.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**CanvasCommentResolved**](CanvasCommentResolved.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -5421,7 +8280,7 @@ Name | Type | Description  | Notes
 
 > ProjectResumed ResumeProject(ctx, id).XOrganizationId(xOrganizationId).Execute()
 
-Resume a stopped project, or start one that never started
+Resume Autopilot, or start a project that never started
 
 ### Example
 
@@ -5573,6 +8432,168 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## RunProjectTerminalGit
+
+> ProjectTerminalGit RunProjectTerminalGit(ctx, id).TerminalGit(terminalGit).XOrganizationId(xOrganizationId).Execute()
+
+Pull or push on the project's Cloud Machine terminal
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	var terminalGit openapiclient.TerminalGit
+	if err := json.Unmarshal([]byte("{\"action\":\"pull\"}"), &terminalGit); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.RunProjectTerminalGit(ctx, id).TerminalGit(terminalGit).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.RunProjectTerminalGit``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RunProjectTerminalGit`: ProjectTerminalGit
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.RunProjectTerminalGit`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiRunProjectTerminalGitRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **terminalGit** | [**TerminalGit**](TerminalGit.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ProjectTerminalGit**](ProjectTerminalGit.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## SelectPostHogProject
+
+> PosthogSelected SelectPostHogProject(ctx, id).PosthogSelect(posthogSelect).XOrganizationId(xOrganizationId).Execute()
+
+Choose an authorized PostHog project when more than one is available
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	var posthogSelect openapiclient.PosthogSelect
+	if err := json.Unmarshal([]byte("{\"id\":\"123e4567-e89b-42d3-a456-426614174000\",\"posthogProjectId\":\"123\"}"), &posthogSelect); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.SelectPostHogProject(ctx, id).PosthogSelect(posthogSelect).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.SelectPostHogProject``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SelectPostHogProject`: PosthogSelected
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.SelectPostHogProject`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiSelectPostHogProjectRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **posthogSelect** | [**PosthogSelect**](PosthogSelect.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**PosthogSelected**](PosthogSelected.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## SetPrimaryProjectRepo
 
 > ProjectRepo SetPrimaryProjectRepo(ctx, id, repoId).XOrganizationId(xOrganizationId).Execute()
@@ -5678,7 +8699,7 @@ func main() {
 	})
 	id := "id_example" // string |
 	var mobileTargetsInput openapiclient.MobileTargetsInput
-	if err := json.Unmarshal([]byte("{\"targets\":[{\"buildCommand\":\"text\",\"bundleId\":\"app.example.com\",\"framework\":\"native\",\"id\":\"text\",\"name\":\"text\",\"outputPath\":\"text\",\"path\":\"text\",\"platform\":\"ios\",\"repoId\":\"text\"}]}"), &mobileTargetsInput); err != nil {
+	if err := json.Unmarshal([]byte("{\"targets\":[{\"buildCommand\":\"text\",\"framework\":\"native\",\"id\":\"text\",\"name\":\"text\",\"outputPath\":\"text\",\"path\":\"text\",\"platform\":\"ios\",\"repoId\":\"text\"}]}"), &mobileTargetsInput); err != nil {
 		panic(err)
 	}
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
@@ -5732,11 +8753,92 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## SplitProjectOutputVersion
+
+> OutputRequestKey SplitProjectOutputVersion(ctx, id, key, round).XOrganizationId(xOrganizationId).Execute()
+
+Take one version out of a request into a request of its own
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	key := "key_example" // string |
+	round := "round_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.SplitProjectOutputVersion(ctx, id, key, round).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.SplitProjectOutputVersion``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SplitProjectOutputVersion`: OutputRequestKey
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.SplitProjectOutputVersion`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+**key** | **string** |  |
+**round** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiSplitProjectOutputVersionRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**OutputRequestKey**](OutputRequestKey.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## StartProject
 
 > ProjectStarted StartProject(ctx, id).StartProject(startProject).XOrganizationId(xOrganizationId).XClientPortal(xClientPortal).Execute()
 
-Start the project's autonomous run
+Start a direct Cloud cycle or run the project with Hlix Autopilot
 
 ### Example
 
@@ -5799,6 +8901,87 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ProjectStarted**](ProjectStarted.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## StartProjectAutopilot
+
+> AutopilotStarted StartProjectAutopilot(ctx, id).StartAutopilot(startAutopilot).XOrganizationId(xOrganizationId).Execute()
+
+Start Autopilot for the project or selected cycles, or add cycles to the current branch
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	var startAutopilot openapiclient.StartAutopilot
+	if err := json.Unmarshal([]byte("{\"scope\":{\"kind\":\"project\"}}"), &startAutopilot); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProjectsAPI.StartProjectAutopilot(ctx, id).StartAutopilot(startAutopilot).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.StartProjectAutopilot``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `StartProjectAutopilot`: AutopilotStarted
+	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.StartProjectAutopilot`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiStartProjectAutopilotRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **startAutopilot** | [**StartAutopilot**](StartAutopilot.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**AutopilotStarted**](AutopilotStarted.md)
 
 ### Authorization
 
@@ -5980,7 +9163,7 @@ Name | Type | Description  | Notes
 
 > ProjectStopped StopProject(ctx, id).XOrganizationId(xOrganizationId).XClientPortal(xClientPortal).Execute()
 
-Stop every agent working on the project
+Stop Autopilot in the project
 
 ### Example
 

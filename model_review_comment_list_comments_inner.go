@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,6 +21,7 @@ var _ MappedNullable = &ReviewCommentListCommentsInner{}
 // ReviewCommentListCommentsInner struct for ReviewCommentListCommentsInner
 type ReviewCommentListCommentsInner struct {
 	AuthorId string `json:"authorId"`
+	AuthorType string `json:"authorType"`
 	Body string `json:"body"`
 	CreatedAt string `json:"createdAt"`
 	CycleId string `json:"cycleId"`
@@ -37,6 +38,7 @@ type ReviewCommentListCommentsInner struct {
 	SelectedText NullableString `json:"selectedText"`
 	Side NullableString `json:"side"`
 	Stale bool `json:"stale"`
+	TaskId NullableString `json:"taskId"`
 	UpdatedAt string `json:"updatedAt"`
 	AdditionalProperties map[string]interface{}
 }
@@ -47,9 +49,10 @@ type _ReviewCommentListCommentsInner ReviewCommentListCommentsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewReviewCommentListCommentsInner(authorId string, body string, createdAt string, cycleId string, headSha string, id string, lineEnd NullableFloat32, lineStart NullableFloat32, path NullableString, projectId string, resolution string, resolvedAt NullableString, resolvedBy NullableString, revisionIteration NullableFloat32, selectedText NullableString, side NullableString, stale bool, updatedAt string) *ReviewCommentListCommentsInner {
+func NewReviewCommentListCommentsInner(authorId string, authorType string, body string, createdAt string, cycleId string, headSha string, id string, lineEnd NullableFloat32, lineStart NullableFloat32, path NullableString, projectId string, resolution string, resolvedAt NullableString, resolvedBy NullableString, revisionIteration NullableFloat32, selectedText NullableString, side NullableString, stale bool, taskId NullableString, updatedAt string) *ReviewCommentListCommentsInner {
 	this := ReviewCommentListCommentsInner{}
 	this.AuthorId = authorId
+	this.AuthorType = authorType
 	this.Body = body
 	this.CreatedAt = createdAt
 	this.CycleId = cycleId
@@ -66,6 +69,7 @@ func NewReviewCommentListCommentsInner(authorId string, body string, createdAt s
 	this.SelectedText = selectedText
 	this.Side = side
 	this.Stale = stale
+	this.TaskId = taskId
 	this.UpdatedAt = updatedAt
 	return &this
 }
@@ -100,6 +104,30 @@ func (o *ReviewCommentListCommentsInner) GetAuthorIdOk() (*string, bool) {
 // SetAuthorId sets field value
 func (o *ReviewCommentListCommentsInner) SetAuthorId(v string) {
 	o.AuthorId = v
+}
+
+// GetAuthorType returns the AuthorType field value
+func (o *ReviewCommentListCommentsInner) GetAuthorType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.AuthorType
+}
+
+// GetAuthorTypeOk returns a tuple with the AuthorType field value
+// and a boolean to check if the value has been set.
+func (o *ReviewCommentListCommentsInner) GetAuthorTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AuthorType, true
+}
+
+// SetAuthorType sets field value
+func (o *ReviewCommentListCommentsInner) SetAuthorType(v string) {
+	o.AuthorType = v
 }
 
 // GetBody returns the Body field value
@@ -502,6 +530,32 @@ func (o *ReviewCommentListCommentsInner) SetStale(v bool) {
 	o.Stale = v
 }
 
+// GetTaskId returns the TaskId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ReviewCommentListCommentsInner) GetTaskId() string {
+	if o == nil || o.TaskId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.TaskId.Get()
+}
+
+// GetTaskIdOk returns a tuple with the TaskId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ReviewCommentListCommentsInner) GetTaskIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TaskId.Get(), o.TaskId.IsSet()
+}
+
+// SetTaskId sets field value
+func (o *ReviewCommentListCommentsInner) SetTaskId(v string) {
+	o.TaskId.Set(&v)
+}
+
 // GetUpdatedAt returns the UpdatedAt field value
 func (o *ReviewCommentListCommentsInner) GetUpdatedAt() string {
 	if o == nil {
@@ -537,6 +591,7 @@ func (o ReviewCommentListCommentsInner) MarshalJSON() ([]byte, error) {
 func (o ReviewCommentListCommentsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["authorId"] = o.AuthorId
+	toSerialize["authorType"] = o.AuthorType
 	toSerialize["body"] = o.Body
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["cycleId"] = o.CycleId
@@ -553,6 +608,7 @@ func (o ReviewCommentListCommentsInner) ToMap() (map[string]interface{}, error) 
 	toSerialize["selectedText"] = o.SelectedText.Get()
 	toSerialize["side"] = o.Side.Get()
 	toSerialize["stale"] = o.Stale
+	toSerialize["taskId"] = o.TaskId.Get()
 	toSerialize["updatedAt"] = o.UpdatedAt
 
 	for key, value := range o.AdditionalProperties {
@@ -568,6 +624,7 @@ func (o *ReviewCommentListCommentsInner) UnmarshalJSON(data []byte) (err error) 
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"authorId",
+		"authorType",
 		"body",
 		"createdAt",
 		"cycleId",
@@ -584,6 +641,7 @@ func (o *ReviewCommentListCommentsInner) UnmarshalJSON(data []byte) (err error) 
 		"selectedText",
 		"side",
 		"stale",
+		"taskId",
 		"updatedAt",
 	}
 
@@ -615,6 +673,7 @@ func (o *ReviewCommentListCommentsInner) UnmarshalJSON(data []byte) (err error) 
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "authorId")
+		delete(additionalProperties, "authorType")
 		delete(additionalProperties, "body")
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "cycleId")
@@ -631,6 +690,7 @@ func (o *ReviewCommentListCommentsInner) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "selectedText")
 		delete(additionalProperties, "side")
 		delete(additionalProperties, "stale")
+		delete(additionalProperties, "taskId")
 		delete(additionalProperties, "updatedAt")
 		o.AdditionalProperties = additionalProperties
 	}

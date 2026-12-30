@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,8 +21,10 @@ var _ MappedNullable = &ConversationMessagesMessagesInner{}
 // ConversationMessagesMessagesInner struct for ConversationMessagesMessagesInner
 type ConversationMessagesMessagesInner struct {
 	AuthorUserId *string `json:"authorUserId,omitempty"`
+	ConnectorSetups []ConversationMessagesMessagesInnerConnectorSetupsInner `json:"connectorSetups,omitempty"`
 	CreatedAt *float32 `json:"createdAt,omitempty"`
 	Failed *ConversationMessagesMessagesInnerFailed `json:"failed,omitempty"`
+	Guest *ConversationMessagesMessagesInnerGuest `json:"guest,omitempty"`
 	Id string `json:"id"`
 	IsError *bool `json:"isError,omitempty"`
 	Presentation *ConversationMessagesMessagesInnerPresentation `json:"presentation,omitempty"`
@@ -31,6 +33,7 @@ type ConversationMessagesMessagesInner struct {
 	ToolCallId *string `json:"toolCallId,omitempty"`
 	ToolCalls []ConversationMessagesMessagesInnerToolCallsInner `json:"toolCalls,omitempty"`
 	ToolName *string `json:"toolName,omitempty"`
+	Waiting *bool `json:"waiting,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -86,6 +89,38 @@ func (o *ConversationMessagesMessagesInner) HasAuthorUserId() bool {
 // SetAuthorUserId gets a reference to the given string and assigns it to the AuthorUserId field.
 func (o *ConversationMessagesMessagesInner) SetAuthorUserId(v string) {
 	o.AuthorUserId = &v
+}
+
+// GetConnectorSetups returns the ConnectorSetups field value if set, zero value otherwise.
+func (o *ConversationMessagesMessagesInner) GetConnectorSetups() []ConversationMessagesMessagesInnerConnectorSetupsInner {
+	if o == nil || IsNil(o.ConnectorSetups) {
+		var ret []ConversationMessagesMessagesInnerConnectorSetupsInner
+		return ret
+	}
+	return o.ConnectorSetups
+}
+
+// GetConnectorSetupsOk returns a tuple with the ConnectorSetups field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConversationMessagesMessagesInner) GetConnectorSetupsOk() ([]ConversationMessagesMessagesInnerConnectorSetupsInner, bool) {
+	if o == nil || IsNil(o.ConnectorSetups) {
+		return nil, false
+	}
+	return o.ConnectorSetups, true
+}
+
+// HasConnectorSetups returns a boolean if a field has been set.
+func (o *ConversationMessagesMessagesInner) HasConnectorSetups() bool {
+	if o != nil && !IsNil(o.ConnectorSetups) {
+		return true
+	}
+
+	return false
+}
+
+// SetConnectorSetups gets a reference to the given []ConversationMessagesMessagesInnerConnectorSetupsInner and assigns it to the ConnectorSetups field.
+func (o *ConversationMessagesMessagesInner) SetConnectorSetups(v []ConversationMessagesMessagesInnerConnectorSetupsInner) {
+	o.ConnectorSetups = v
 }
 
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
@@ -150,6 +185,38 @@ func (o *ConversationMessagesMessagesInner) HasFailed() bool {
 // SetFailed gets a reference to the given ConversationMessagesMessagesInnerFailed and assigns it to the Failed field.
 func (o *ConversationMessagesMessagesInner) SetFailed(v ConversationMessagesMessagesInnerFailed) {
 	o.Failed = &v
+}
+
+// GetGuest returns the Guest field value if set, zero value otherwise.
+func (o *ConversationMessagesMessagesInner) GetGuest() ConversationMessagesMessagesInnerGuest {
+	if o == nil || IsNil(o.Guest) {
+		var ret ConversationMessagesMessagesInnerGuest
+		return ret
+	}
+	return *o.Guest
+}
+
+// GetGuestOk returns a tuple with the Guest field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConversationMessagesMessagesInner) GetGuestOk() (*ConversationMessagesMessagesInnerGuest, bool) {
+	if o == nil || IsNil(o.Guest) {
+		return nil, false
+	}
+	return o.Guest, true
+}
+
+// HasGuest returns a boolean if a field has been set.
+func (o *ConversationMessagesMessagesInner) HasGuest() bool {
+	if o != nil && !IsNil(o.Guest) {
+		return true
+	}
+
+	return false
+}
+
+// SetGuest gets a reference to the given ConversationMessagesMessagesInnerGuest and assigns it to the Guest field.
+func (o *ConversationMessagesMessagesInner) SetGuest(v ConversationMessagesMessagesInnerGuest) {
+	o.Guest = &v
 }
 
 // GetId returns the Id field value
@@ -384,6 +451,38 @@ func (o *ConversationMessagesMessagesInner) SetToolName(v string) {
 	o.ToolName = &v
 }
 
+// GetWaiting returns the Waiting field value if set, zero value otherwise.
+func (o *ConversationMessagesMessagesInner) GetWaiting() bool {
+	if o == nil || IsNil(o.Waiting) {
+		var ret bool
+		return ret
+	}
+	return *o.Waiting
+}
+
+// GetWaitingOk returns a tuple with the Waiting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConversationMessagesMessagesInner) GetWaitingOk() (*bool, bool) {
+	if o == nil || IsNil(o.Waiting) {
+		return nil, false
+	}
+	return o.Waiting, true
+}
+
+// HasWaiting returns a boolean if a field has been set.
+func (o *ConversationMessagesMessagesInner) HasWaiting() bool {
+	if o != nil && !IsNil(o.Waiting) {
+		return true
+	}
+
+	return false
+}
+
+// SetWaiting gets a reference to the given bool and assigns it to the Waiting field.
+func (o *ConversationMessagesMessagesInner) SetWaiting(v bool) {
+	o.Waiting = &v
+}
+
 func (o ConversationMessagesMessagesInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -397,11 +496,17 @@ func (o ConversationMessagesMessagesInner) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.AuthorUserId) {
 		toSerialize["authorUserId"] = o.AuthorUserId
 	}
+	if !IsNil(o.ConnectorSetups) {
+		toSerialize["connectorSetups"] = o.ConnectorSetups
+	}
 	if !IsNil(o.CreatedAt) {
 		toSerialize["createdAt"] = o.CreatedAt
 	}
 	if !IsNil(o.Failed) {
 		toSerialize["failed"] = o.Failed
+	}
+	if !IsNil(o.Guest) {
+		toSerialize["guest"] = o.Guest
 	}
 	toSerialize["id"] = o.Id
 	if !IsNil(o.IsError) {
@@ -420,6 +525,9 @@ func (o ConversationMessagesMessagesInner) ToMap() (map[string]interface{}, erro
 	}
 	if !IsNil(o.ToolName) {
 		toSerialize["toolName"] = o.ToolName
+	}
+	if !IsNil(o.Waiting) {
+		toSerialize["waiting"] = o.Waiting
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -467,8 +575,10 @@ func (o *ConversationMessagesMessagesInner) UnmarshalJSON(data []byte) (err erro
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "authorUserId")
+		delete(additionalProperties, "connectorSetups")
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "failed")
+		delete(additionalProperties, "guest")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "isError")
 		delete(additionalProperties, "presentation")
@@ -477,6 +587,7 @@ func (o *ConversationMessagesMessagesInner) UnmarshalJSON(data []byte) (err erro
 		delete(additionalProperties, "toolCallId")
 		delete(additionalProperties, "toolCalls")
 		delete(additionalProperties, "toolName")
+		delete(additionalProperties, "waiting")
 		o.AdditionalProperties = additionalProperties
 	}
 

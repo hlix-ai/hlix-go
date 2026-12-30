@@ -4,7 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ConfirmCharge** | Pointer to **bool** | The buyer&#39;s yes to a plan change that charges the saved card at once. Without it such a change is refused with &#x60;confirm_charge&#x60;. | [optional]
 **Plan** | **string** |  |
+**ReturnUrl** | Pointer to **string** |  | [optional]
 **SuccessUrl** | Pointer to **string** |  | [optional]
 
 ## Methods
@@ -23,6 +25,31 @@ Its arguments change when the model's required properties change.
 
 NewBillingCheckoutWithDefaults instantiates a new BillingCheckout object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetConfirmCharge
+
+`func (o *BillingCheckout) GetConfirmCharge() bool`
+
+GetConfirmCharge returns the ConfirmCharge field if non-nil, zero value otherwise.
+
+### GetConfirmChargeOk
+
+`func (o *BillingCheckout) GetConfirmChargeOk() (*bool, bool)`
+
+GetConfirmChargeOk returns a tuple with the ConfirmCharge field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConfirmCharge
+
+`func (o *BillingCheckout) SetConfirmCharge(v bool)`
+
+SetConfirmCharge sets ConfirmCharge field to given value.
+
+### HasConfirmCharge
+
+`func (o *BillingCheckout) HasConfirmCharge() bool`
+
+HasConfirmCharge returns a boolean if a field has been set.
 
 ### GetPlan
 
@@ -43,6 +70,31 @@ and a boolean to check if the value has been set.
 
 SetPlan sets Plan field to given value.
 
+
+### GetReturnUrl
+
+`func (o *BillingCheckout) GetReturnUrl() string`
+
+GetReturnUrl returns the ReturnUrl field if non-nil, zero value otherwise.
+
+### GetReturnUrlOk
+
+`func (o *BillingCheckout) GetReturnUrlOk() (*string, bool)`
+
+GetReturnUrlOk returns a tuple with the ReturnUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReturnUrl
+
+`func (o *BillingCheckout) SetReturnUrl(v string)`
+
+SetReturnUrl sets ReturnUrl field to given value.
+
+### HasReturnUrl
+
+`func (o *BillingCheckout) HasReturnUrl() bool`
+
+HasReturnUrl returns a boolean if a field has been set.
 
 ### GetSuccessUrl
 

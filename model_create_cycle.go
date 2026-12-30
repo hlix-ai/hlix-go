@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,9 +21,12 @@ var _ MappedNullable = &CreateCycle{}
 // CreateCycle struct for CreateCycle
 type CreateCycle struct {
 	Attachments []AnalyzeMediaSourceAnyOf1 `json:"attachments,omitempty"`
+	// The cluster this work runs under: a `clusterId` of the project's clusters that delivers cycles. Without it hlix picks one.
+	ClusterId *string `json:"clusterId,omitempty"`
 	Description string `json:"description"`
-	ProjectId string `json:"projectId" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
+	ProjectId *string `json:"projectId,omitempty" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
 	TargetBranch *string `json:"targetBranch,omitempty"`
+	TaskConfig *CreateCycleTaskConfig `json:"taskConfig,omitempty"`
 	Title string `json:"title"`
 	AdditionalProperties map[string]interface{}
 }
@@ -34,10 +37,9 @@ type _CreateCycle CreateCycle
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateCycle(description string, projectId string, title string) *CreateCycle {
+func NewCreateCycle(description string, title string) *CreateCycle {
 	this := CreateCycle{}
 	this.Description = description
-	this.ProjectId = projectId
 	this.Title = title
 	return &this
 }
@@ -82,6 +84,38 @@ func (o *CreateCycle) SetAttachments(v []AnalyzeMediaSourceAnyOf1) {
 	o.Attachments = v
 }
 
+// GetClusterId returns the ClusterId field value if set, zero value otherwise.
+func (o *CreateCycle) GetClusterId() string {
+	if o == nil || IsNil(o.ClusterId) {
+		var ret string
+		return ret
+	}
+	return *o.ClusterId
+}
+
+// GetClusterIdOk returns a tuple with the ClusterId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCycle) GetClusterIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ClusterId) {
+		return nil, false
+	}
+	return o.ClusterId, true
+}
+
+// HasClusterId returns a boolean if a field has been set.
+func (o *CreateCycle) HasClusterId() bool {
+	if o != nil && !IsNil(o.ClusterId) {
+		return true
+	}
+
+	return false
+}
+
+// SetClusterId gets a reference to the given string and assigns it to the ClusterId field.
+func (o *CreateCycle) SetClusterId(v string) {
+	o.ClusterId = &v
+}
+
 // GetDescription returns the Description field value
 func (o *CreateCycle) GetDescription() string {
 	if o == nil {
@@ -106,28 +140,36 @@ func (o *CreateCycle) SetDescription(v string) {
 	o.Description = v
 }
 
-// GetProjectId returns the ProjectId field value
+// GetProjectId returns the ProjectId field value if set, zero value otherwise.
 func (o *CreateCycle) GetProjectId() string {
-	if o == nil {
+	if o == nil || IsNil(o.ProjectId) {
 		var ret string
 		return ret
 	}
-
-	return o.ProjectId
+	return *o.ProjectId
 }
 
-// GetProjectIdOk returns a tuple with the ProjectId field value
+// GetProjectIdOk returns a tuple with the ProjectId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *CreateCycle) GetProjectIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ProjectId) {
 		return nil, false
 	}
-	return &o.ProjectId, true
+	return o.ProjectId, true
 }
 
-// SetProjectId sets field value
+// HasProjectId returns a boolean if a field has been set.
+func (o *CreateCycle) HasProjectId() bool {
+	if o != nil && !IsNil(o.ProjectId) {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectId gets a reference to the given string and assigns it to the ProjectId field.
 func (o *CreateCycle) SetProjectId(v string) {
-	o.ProjectId = v
+	o.ProjectId = &v
 }
 
 // GetTargetBranch returns the TargetBranch field value if set, zero value otherwise.
@@ -160,6 +202,38 @@ func (o *CreateCycle) HasTargetBranch() bool {
 // SetTargetBranch gets a reference to the given string and assigns it to the TargetBranch field.
 func (o *CreateCycle) SetTargetBranch(v string) {
 	o.TargetBranch = &v
+}
+
+// GetTaskConfig returns the TaskConfig field value if set, zero value otherwise.
+func (o *CreateCycle) GetTaskConfig() CreateCycleTaskConfig {
+	if o == nil || IsNil(o.TaskConfig) {
+		var ret CreateCycleTaskConfig
+		return ret
+	}
+	return *o.TaskConfig
+}
+
+// GetTaskConfigOk returns a tuple with the TaskConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCycle) GetTaskConfigOk() (*CreateCycleTaskConfig, bool) {
+	if o == nil || IsNil(o.TaskConfig) {
+		return nil, false
+	}
+	return o.TaskConfig, true
+}
+
+// HasTaskConfig returns a boolean if a field has been set.
+func (o *CreateCycle) HasTaskConfig() bool {
+	if o != nil && !IsNil(o.TaskConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetTaskConfig gets a reference to the given CreateCycleTaskConfig and assigns it to the TaskConfig field.
+func (o *CreateCycle) SetTaskConfig(v CreateCycleTaskConfig) {
+	o.TaskConfig = &v
 }
 
 // GetTitle returns the Title field value
@@ -199,10 +273,18 @@ func (o CreateCycle) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Attachments) {
 		toSerialize["attachments"] = o.Attachments
 	}
+	if !IsNil(o.ClusterId) {
+		toSerialize["clusterId"] = o.ClusterId
+	}
 	toSerialize["description"] = o.Description
-	toSerialize["projectId"] = o.ProjectId
+	if !IsNil(o.ProjectId) {
+		toSerialize["projectId"] = o.ProjectId
+	}
 	if !IsNil(o.TargetBranch) {
 		toSerialize["targetBranch"] = o.TargetBranch
+	}
+	if !IsNil(o.TaskConfig) {
+		toSerialize["taskConfig"] = o.TaskConfig
 	}
 	toSerialize["title"] = o.Title
 
@@ -219,7 +301,6 @@ func (o *CreateCycle) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"description",
-		"projectId",
 		"title",
 	}
 
@@ -251,9 +332,11 @@ func (o *CreateCycle) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "attachments")
+		delete(additionalProperties, "clusterId")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "targetBranch")
+		delete(additionalProperties, "taskConfig")
 		delete(additionalProperties, "title")
 		o.AdditionalProperties = additionalProperties
 	}

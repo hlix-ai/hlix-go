@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Credit** | [**OrgBillingStateEntitlementAnyOf2Credit**](OrgBillingStateEntitlementAnyOf2Credit.md) |  |
 **Kind** | **string** |  |
 **OrgCapOnlyMillicents** | **NullableFloat32** |  |
+**Reason** | **string** |  |
 
 ## Methods
 
 ### NewOrgBillingStateEntitlementAnyOf2
 
-`func NewOrgBillingStateEntitlementAnyOf2(credit OrgBillingStateEntitlementAnyOf2Credit, kind string, orgCapOnlyMillicents NullableFloat32, ) *OrgBillingStateEntitlementAnyOf2`
+`func NewOrgBillingStateEntitlementAnyOf2(kind string, orgCapOnlyMillicents NullableFloat32, reason string, ) *OrgBillingStateEntitlementAnyOf2`
 
 NewOrgBillingStateEntitlementAnyOf2 instantiates a new OrgBillingStateEntitlementAnyOf2 object
 This constructor sets required properties and applies declared defaults.
@@ -24,26 +24,6 @@ Its arguments change when the model's required properties change.
 
 NewOrgBillingStateEntitlementAnyOf2WithDefaults instantiates a new OrgBillingStateEntitlementAnyOf2 object
 This constructor applies declared defaults. It does not ensure required properties are set.
-
-### GetCredit
-
-`func (o *OrgBillingStateEntitlementAnyOf2) GetCredit() OrgBillingStateEntitlementAnyOf2Credit`
-
-GetCredit returns the Credit field if non-nil, zero value otherwise.
-
-### GetCreditOk
-
-`func (o *OrgBillingStateEntitlementAnyOf2) GetCreditOk() (*OrgBillingStateEntitlementAnyOf2Credit, bool)`
-
-GetCreditOk returns a tuple with the Credit field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCredit
-
-`func (o *OrgBillingStateEntitlementAnyOf2) SetCredit(v OrgBillingStateEntitlementAnyOf2Credit)`
-
-SetCredit sets Credit field to given value.
-
 
 ### GetKind
 
@@ -95,6 +75,26 @@ SetOrgCapOnlyMillicents sets OrgCapOnlyMillicents field to given value.
 `func (o *OrgBillingStateEntitlementAnyOf2) UnsetOrgCapOnlyMillicents()`
 
 UnsetOrgCapOnlyMillicents ensures that no value is present for OrgCapOnlyMillicents, not even an explicit nil
+### GetReason
+
+`func (o *OrgBillingStateEntitlementAnyOf2) GetReason() string`
+
+GetReason returns the Reason field if non-nil, zero value otherwise.
+
+### GetReasonOk
+
+`func (o *OrgBillingStateEntitlementAnyOf2) GetReasonOk() (*string, bool)`
+
+GetReasonOk returns a tuple with the Reason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReason
+
+`func (o *OrgBillingStateEntitlementAnyOf2) SetReason(v string)`
+
+SetReason sets Reason field to given value.
+
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ContextMarkedAt** | Pointer to **NullableString** |  | [optional]
 **CreatedAt** | **string** |  |
 **CycleId** | **NullableString** |  |
 **Id** | **string** |  |
@@ -31,6 +32,41 @@ Its arguments change when the model's required properties change.
 NewDesignWithDefaults instantiates a new Design object
 This constructor applies declared defaults. It does not ensure required properties are set.
 
+### GetContextMarkedAt
+
+`func (o *Design) GetContextMarkedAt() string`
+
+GetContextMarkedAt returns the ContextMarkedAt field if non-nil, zero value otherwise.
+
+### GetContextMarkedAtOk
+
+`func (o *Design) GetContextMarkedAtOk() (*string, bool)`
+
+GetContextMarkedAtOk returns a tuple with the ContextMarkedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContextMarkedAt
+
+`func (o *Design) SetContextMarkedAt(v string)`
+
+SetContextMarkedAt sets ContextMarkedAt field to given value.
+
+### HasContextMarkedAt
+
+`func (o *Design) HasContextMarkedAt() bool`
+
+HasContextMarkedAt returns a boolean if a field has been set.
+
+### SetContextMarkedAtNil
+
+`func (o *Design) SetContextMarkedAtNil(b bool)`
+
+ SetContextMarkedAtNil sets the value for ContextMarkedAt to be an explicit nil
+
+### UnsetContextMarkedAt
+`func (o *Design) UnsetContextMarkedAt()`
+
+UnsetContextMarkedAt ensures that no value is present for ContextMarkedAt, not even an explicit nil
 ### GetCreatedAt
 
 `func (o *Design) GetCreatedAt() string`

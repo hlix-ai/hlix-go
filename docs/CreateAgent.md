@@ -4,18 +4,26 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AvatarColor** | Pointer to **NullableString** |  | [optional]
 **AvatarImageKey** | Pointer to **NullableString** |  | [optional]
 **AvatarKey** | Pointer to **NullableString** |  | [optional]
 **AvatarUrl** | Pointer to **NullableString** |  | [optional]
+**BasedOnRole** | Pointer to **NullableString** |  | [optional]
+**Capabilities** | Pointer to [**AgentCapabilities**](AgentCapabilities.md) |  | [optional]
 **Coder** | Pointer to **NullableString** |  | [optional]
 **Description** | Pointer to **NullableString** |  | [optional]
 **Duty** | Pointer to **string** |  | [optional]
 **Instructions** | Pointer to **NullableString** |  | [optional]
 **ModelOverride** | Pointer to **NullableString** |  | [optional]
 **Name** | **string** |  |
+**PackNames** | Pointer to **[]string** |  | [optional]
 **ProjectId** | Pointer to **NullableString** |  | [optional]
 **ReviewSet** | Pointer to **string** |  | [optional]
+**RouteAccountId** | Pointer to **NullableString** |  | [optional]
+**RouteMode** | Pointer to **NullableString** |  | [optional]
+**RouteProviderId** | Pointer to **NullableString** |  | [optional]
 **RuntimeVersion** | Pointer to **NullableString** |  | [optional]
+**SkillIds** | Pointer to **[]string** |  | [optional]
 
 ## Methods
 
@@ -34,6 +42,41 @@ Its arguments change when the model's required properties change.
 NewCreateAgentWithDefaults instantiates a new CreateAgent object
 This constructor applies declared defaults. It does not ensure required properties are set.
 
+### GetAvatarColor
+
+`func (o *CreateAgent) GetAvatarColor() string`
+
+GetAvatarColor returns the AvatarColor field if non-nil, zero value otherwise.
+
+### GetAvatarColorOk
+
+`func (o *CreateAgent) GetAvatarColorOk() (*string, bool)`
+
+GetAvatarColorOk returns a tuple with the AvatarColor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAvatarColor
+
+`func (o *CreateAgent) SetAvatarColor(v string)`
+
+SetAvatarColor sets AvatarColor field to given value.
+
+### HasAvatarColor
+
+`func (o *CreateAgent) HasAvatarColor() bool`
+
+HasAvatarColor returns a boolean if a field has been set.
+
+### SetAvatarColorNil
+
+`func (o *CreateAgent) SetAvatarColorNil(b bool)`
+
+ SetAvatarColorNil sets the value for AvatarColor to be an explicit nil
+
+### UnsetAvatarColor
+`func (o *CreateAgent) UnsetAvatarColor()`
+
+UnsetAvatarColor ensures that no value is present for AvatarColor, not even an explicit nil
 ### GetAvatarImageKey
 
 `func (o *CreateAgent) GetAvatarImageKey() string`
@@ -139,6 +182,66 @@ HasAvatarUrl returns a boolean if a field has been set.
 `func (o *CreateAgent) UnsetAvatarUrl()`
 
 UnsetAvatarUrl ensures that no value is present for AvatarUrl, not even an explicit nil
+### GetBasedOnRole
+
+`func (o *CreateAgent) GetBasedOnRole() string`
+
+GetBasedOnRole returns the BasedOnRole field if non-nil, zero value otherwise.
+
+### GetBasedOnRoleOk
+
+`func (o *CreateAgent) GetBasedOnRoleOk() (*string, bool)`
+
+GetBasedOnRoleOk returns a tuple with the BasedOnRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBasedOnRole
+
+`func (o *CreateAgent) SetBasedOnRole(v string)`
+
+SetBasedOnRole sets BasedOnRole field to given value.
+
+### HasBasedOnRole
+
+`func (o *CreateAgent) HasBasedOnRole() bool`
+
+HasBasedOnRole returns a boolean if a field has been set.
+
+### SetBasedOnRoleNil
+
+`func (o *CreateAgent) SetBasedOnRoleNil(b bool)`
+
+ SetBasedOnRoleNil sets the value for BasedOnRole to be an explicit nil
+
+### UnsetBasedOnRole
+`func (o *CreateAgent) UnsetBasedOnRole()`
+
+UnsetBasedOnRole ensures that no value is present for BasedOnRole, not even an explicit nil
+### GetCapabilities
+
+`func (o *CreateAgent) GetCapabilities() AgentCapabilities`
+
+GetCapabilities returns the Capabilities field if non-nil, zero value otherwise.
+
+### GetCapabilitiesOk
+
+`func (o *CreateAgent) GetCapabilitiesOk() (*AgentCapabilities, bool)`
+
+GetCapabilitiesOk returns a tuple with the Capabilities field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCapabilities
+
+`func (o *CreateAgent) SetCapabilities(v AgentCapabilities)`
+
+SetCapabilities sets Capabilities field to given value.
+
+### HasCapabilities
+
+`func (o *CreateAgent) HasCapabilities() bool`
+
+HasCapabilities returns a boolean if a field has been set.
+
 ### GetCoder
 
 `func (o *CreateAgent) GetCoder() string`
@@ -324,6 +427,41 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetPackNames
+
+`func (o *CreateAgent) GetPackNames() []string`
+
+GetPackNames returns the PackNames field if non-nil, zero value otherwise.
+
+### GetPackNamesOk
+
+`func (o *CreateAgent) GetPackNamesOk() (*[]string, bool)`
+
+GetPackNamesOk returns a tuple with the PackNames field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPackNames
+
+`func (o *CreateAgent) SetPackNames(v []string)`
+
+SetPackNames sets PackNames field to given value.
+
+### HasPackNames
+
+`func (o *CreateAgent) HasPackNames() bool`
+
+HasPackNames returns a boolean if a field has been set.
+
+### SetPackNamesNil
+
+`func (o *CreateAgent) SetPackNamesNil(b bool)`
+
+ SetPackNamesNil sets the value for PackNames to be an explicit nil
+
+### UnsetPackNames
+`func (o *CreateAgent) UnsetPackNames()`
+
+UnsetPackNames ensures that no value is present for PackNames, not even an explicit nil
 ### GetProjectId
 
 `func (o *CreateAgent) GetProjectId() string`
@@ -384,6 +522,111 @@ SetReviewSet sets ReviewSet field to given value.
 
 HasReviewSet returns a boolean if a field has been set.
 
+### GetRouteAccountId
+
+`func (o *CreateAgent) GetRouteAccountId() string`
+
+GetRouteAccountId returns the RouteAccountId field if non-nil, zero value otherwise.
+
+### GetRouteAccountIdOk
+
+`func (o *CreateAgent) GetRouteAccountIdOk() (*string, bool)`
+
+GetRouteAccountIdOk returns a tuple with the RouteAccountId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRouteAccountId
+
+`func (o *CreateAgent) SetRouteAccountId(v string)`
+
+SetRouteAccountId sets RouteAccountId field to given value.
+
+### HasRouteAccountId
+
+`func (o *CreateAgent) HasRouteAccountId() bool`
+
+HasRouteAccountId returns a boolean if a field has been set.
+
+### SetRouteAccountIdNil
+
+`func (o *CreateAgent) SetRouteAccountIdNil(b bool)`
+
+ SetRouteAccountIdNil sets the value for RouteAccountId to be an explicit nil
+
+### UnsetRouteAccountId
+`func (o *CreateAgent) UnsetRouteAccountId()`
+
+UnsetRouteAccountId ensures that no value is present for RouteAccountId, not even an explicit nil
+### GetRouteMode
+
+`func (o *CreateAgent) GetRouteMode() string`
+
+GetRouteMode returns the RouteMode field if non-nil, zero value otherwise.
+
+### GetRouteModeOk
+
+`func (o *CreateAgent) GetRouteModeOk() (*string, bool)`
+
+GetRouteModeOk returns a tuple with the RouteMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRouteMode
+
+`func (o *CreateAgent) SetRouteMode(v string)`
+
+SetRouteMode sets RouteMode field to given value.
+
+### HasRouteMode
+
+`func (o *CreateAgent) HasRouteMode() bool`
+
+HasRouteMode returns a boolean if a field has been set.
+
+### SetRouteModeNil
+
+`func (o *CreateAgent) SetRouteModeNil(b bool)`
+
+ SetRouteModeNil sets the value for RouteMode to be an explicit nil
+
+### UnsetRouteMode
+`func (o *CreateAgent) UnsetRouteMode()`
+
+UnsetRouteMode ensures that no value is present for RouteMode, not even an explicit nil
+### GetRouteProviderId
+
+`func (o *CreateAgent) GetRouteProviderId() string`
+
+GetRouteProviderId returns the RouteProviderId field if non-nil, zero value otherwise.
+
+### GetRouteProviderIdOk
+
+`func (o *CreateAgent) GetRouteProviderIdOk() (*string, bool)`
+
+GetRouteProviderIdOk returns a tuple with the RouteProviderId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRouteProviderId
+
+`func (o *CreateAgent) SetRouteProviderId(v string)`
+
+SetRouteProviderId sets RouteProviderId field to given value.
+
+### HasRouteProviderId
+
+`func (o *CreateAgent) HasRouteProviderId() bool`
+
+HasRouteProviderId returns a boolean if a field has been set.
+
+### SetRouteProviderIdNil
+
+`func (o *CreateAgent) SetRouteProviderIdNil(b bool)`
+
+ SetRouteProviderIdNil sets the value for RouteProviderId to be an explicit nil
+
+### UnsetRouteProviderId
+`func (o *CreateAgent) UnsetRouteProviderId()`
+
+UnsetRouteProviderId ensures that no value is present for RouteProviderId, not even an explicit nil
 ### GetRuntimeVersion
 
 `func (o *CreateAgent) GetRuntimeVersion() string`
@@ -419,6 +662,41 @@ HasRuntimeVersion returns a boolean if a field has been set.
 `func (o *CreateAgent) UnsetRuntimeVersion()`
 
 UnsetRuntimeVersion ensures that no value is present for RuntimeVersion, not even an explicit nil
+### GetSkillIds
+
+`func (o *CreateAgent) GetSkillIds() []string`
+
+GetSkillIds returns the SkillIds field if non-nil, zero value otherwise.
+
+### GetSkillIdsOk
+
+`func (o *CreateAgent) GetSkillIdsOk() (*[]string, bool)`
+
+GetSkillIdsOk returns a tuple with the SkillIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSkillIds
+
+`func (o *CreateAgent) SetSkillIds(v []string)`
+
+SetSkillIds sets SkillIds field to given value.
+
+### HasSkillIds
+
+`func (o *CreateAgent) HasSkillIds() bool`
+
+HasSkillIds returns a boolean if a field has been set.
+
+### SetSkillIdsNil
+
+`func (o *CreateAgent) SetSkillIdsNil(b bool)`
+
+ SetSkillIdsNil sets the value for SkillIds to be an explicit nil
+
+### UnsetSkillIds
+`func (o *CreateAgent) UnsetSkillIds()`
+
+UnsetSkillIds ensures that no value is present for SkillIds, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -26,6 +26,7 @@ type McpConnectServer struct {
 	Connection McpConnectServerConnection `json:"connection"`
 	CreatedAt string `json:"createdAt"`
 	Description NullableString `json:"description"`
+	DisabledTools []string `json:"disabledTools"`
 	Enabled bool `json:"enabled"`
 	Env map[string]string `json:"env"`
 	HasOauthClientSecret bool `json:"hasOauthClientSecret"`
@@ -34,6 +35,8 @@ type McpConnectServer struct {
 	OauthClientId NullableString `json:"oauthClientId"`
 	OrganizationId string `json:"organizationId"`
 	ProjectId NullableString `json:"projectId"`
+	ServiceAgentId NullableString `json:"serviceAgentId"`
+	Tools []McpConnectServerToolsInner `json:"tools"`
 	Transport string `json:"transport"`
 	UpdatedAt string `json:"updatedAt"`
 	Url NullableString `json:"url"`
@@ -46,7 +49,7 @@ type _McpConnectServer McpConnectServer
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMcpConnectServer(args []string, authentication string, command NullableString, connection McpConnectServerConnection, createdAt string, description NullableString, enabled bool, env map[string]string, hasOauthClientSecret bool, id string, name string, oauthClientId NullableString, organizationId string, projectId NullableString, transport string, updatedAt string, url NullableString) *McpConnectServer {
+func NewMcpConnectServer(args []string, authentication string, command NullableString, connection McpConnectServerConnection, createdAt string, description NullableString, disabledTools []string, enabled bool, env map[string]string, hasOauthClientSecret bool, id string, name string, oauthClientId NullableString, organizationId string, projectId NullableString, serviceAgentId NullableString, tools []McpConnectServerToolsInner, transport string, updatedAt string, url NullableString) *McpConnectServer {
 	this := McpConnectServer{}
 	this.Args = args
 	this.Authentication = authentication
@@ -54,6 +57,7 @@ func NewMcpConnectServer(args []string, authentication string, command NullableS
 	this.Connection = connection
 	this.CreatedAt = createdAt
 	this.Description = description
+	this.DisabledTools = disabledTools
 	this.Enabled = enabled
 	this.Env = env
 	this.HasOauthClientSecret = hasOauthClientSecret
@@ -62,6 +66,8 @@ func NewMcpConnectServer(args []string, authentication string, command NullableS
 	this.OauthClientId = oauthClientId
 	this.OrganizationId = organizationId
 	this.ProjectId = projectId
+	this.ServiceAgentId = serviceAgentId
+	this.Tools = tools
 	this.Transport = transport
 	this.UpdatedAt = updatedAt
 	this.Url = url
@@ -224,6 +230,30 @@ func (o *McpConnectServer) GetDescriptionOk() (*string, bool) {
 // SetDescription sets field value
 func (o *McpConnectServer) SetDescription(v string) {
 	o.Description.Set(&v)
+}
+
+// GetDisabledTools returns the DisabledTools field value
+func (o *McpConnectServer) GetDisabledTools() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.DisabledTools
+}
+
+// GetDisabledToolsOk returns a tuple with the DisabledTools field value
+// and a boolean to check if the value has been set.
+func (o *McpConnectServer) GetDisabledToolsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DisabledTools, true
+}
+
+// SetDisabledTools sets field value
+func (o *McpConnectServer) SetDisabledTools(v []string) {
+	o.DisabledTools = v
 }
 
 // GetEnabled returns the Enabled field value
@@ -424,6 +454,56 @@ func (o *McpConnectServer) SetProjectId(v string) {
 	o.ProjectId.Set(&v)
 }
 
+// GetServiceAgentId returns the ServiceAgentId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *McpConnectServer) GetServiceAgentId() string {
+	if o == nil || o.ServiceAgentId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.ServiceAgentId.Get()
+}
+
+// GetServiceAgentIdOk returns a tuple with the ServiceAgentId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *McpConnectServer) GetServiceAgentIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ServiceAgentId.Get(), o.ServiceAgentId.IsSet()
+}
+
+// SetServiceAgentId sets field value
+func (o *McpConnectServer) SetServiceAgentId(v string) {
+	o.ServiceAgentId.Set(&v)
+}
+
+// GetTools returns the Tools field value
+func (o *McpConnectServer) GetTools() []McpConnectServerToolsInner {
+	if o == nil {
+		var ret []McpConnectServerToolsInner
+		return ret
+	}
+
+	return o.Tools
+}
+
+// GetToolsOk returns a tuple with the Tools field value
+// and a boolean to check if the value has been set.
+func (o *McpConnectServer) GetToolsOk() ([]McpConnectServerToolsInner, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Tools, true
+}
+
+// SetTools sets field value
+func (o *McpConnectServer) SetTools(v []McpConnectServerToolsInner) {
+	o.Tools = v
+}
+
 // GetTransport returns the Transport field value
 func (o *McpConnectServer) GetTransport() string {
 	if o == nil {
@@ -516,6 +596,7 @@ func (o McpConnectServer) ToMap() (map[string]interface{}, error) {
 	toSerialize["connection"] = o.Connection
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["description"] = o.Description.Get()
+	toSerialize["disabledTools"] = o.DisabledTools
 	toSerialize["enabled"] = o.Enabled
 	if o.Env != nil {
 		toSerialize["env"] = o.Env
@@ -526,6 +607,8 @@ func (o McpConnectServer) ToMap() (map[string]interface{}, error) {
 	toSerialize["oauthClientId"] = o.OauthClientId.Get()
 	toSerialize["organizationId"] = o.OrganizationId
 	toSerialize["projectId"] = o.ProjectId.Get()
+	toSerialize["serviceAgentId"] = o.ServiceAgentId.Get()
+	toSerialize["tools"] = o.Tools
 	toSerialize["transport"] = o.Transport
 	toSerialize["updatedAt"] = o.UpdatedAt
 	toSerialize["url"] = o.Url.Get()
@@ -548,6 +631,7 @@ func (o *McpConnectServer) UnmarshalJSON(data []byte) (err error) {
 		"connection",
 		"createdAt",
 		"description",
+		"disabledTools",
 		"enabled",
 		"env",
 		"hasOauthClientSecret",
@@ -556,6 +640,8 @@ func (o *McpConnectServer) UnmarshalJSON(data []byte) (err error) {
 		"oauthClientId",
 		"organizationId",
 		"projectId",
+		"serviceAgentId",
+		"tools",
 		"transport",
 		"updatedAt",
 		"url",
@@ -594,6 +680,7 @@ func (o *McpConnectServer) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "connection")
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "description")
+		delete(additionalProperties, "disabledTools")
 		delete(additionalProperties, "enabled")
 		delete(additionalProperties, "env")
 		delete(additionalProperties, "hasOauthClientSecret")
@@ -602,6 +689,8 @@ func (o *McpConnectServer) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "oauthClientId")
 		delete(additionalProperties, "organizationId")
 		delete(additionalProperties, "projectId")
+		delete(additionalProperties, "serviceAgentId")
+		delete(additionalProperties, "tools")
 		delete(additionalProperties, "transport")
 		delete(additionalProperties, "updatedAt")
 		delete(additionalProperties, "url")

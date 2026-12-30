@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Content** | **string** |  |
 **Deliver** | Pointer to **bool** |  | [optional]
 **MessageId** | Pointer to **string** |  | [optional]
-**Urgent** | Pointer to **bool** |  | [optional]
+**Mode** | Pointer to **string** |  | [optional]
 
 ## Methods
 
@@ -158,30 +158,30 @@ SetMessageId sets MessageId field to given value.
 
 HasMessageId returns a boolean if a field has been set.
 
-### GetUrgent
+### GetMode
 
-`func (o *CycleMessage) GetUrgent() bool`
+`func (o *CycleMessage) GetMode() string`
 
-GetUrgent returns the Urgent field if non-nil, zero value otherwise.
+GetMode returns the Mode field if non-nil, zero value otherwise.
 
-### GetUrgentOk
+### GetModeOk
 
-`func (o *CycleMessage) GetUrgentOk() (*bool, bool)`
+`func (o *CycleMessage) GetModeOk() (*string, bool)`
 
-GetUrgentOk returns a tuple with the Urgent field if it's non-nil, zero value otherwise
+GetModeOk returns a tuple with the Mode field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetUrgent
+### SetMode
 
-`func (o *CycleMessage) SetUrgent(v bool)`
+`func (o *CycleMessage) SetMode(v string)`
 
-SetUrgent sets Urgent field to given value.
+SetMode sets Mode field to given value.
 
-### HasUrgent
+### HasMode
 
-`func (o *CycleMessage) HasUrgent() bool`
+`func (o *CycleMessage) HasMode() bool`
 
-HasUrgent returns a boolean if a field has been set.
+HasMode returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

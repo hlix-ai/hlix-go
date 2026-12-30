@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **AgentKind** | **string** |  |
 **BilledTo** | **NullableString** |  |
 **CoderAccountId** | **NullableString** |  |
-**CostMicros** | **NullableInt64** | What this run is priced at in micros (Hlix-funded runs at cost plus markup). In metered billing it is what the workspace is charged and what the meter is sent; in task billing the workspace pays per accepted task, so it is the price equivalent of the usage, not a charge. A run on the workspace&#39;s own key shows its own cost, flagged by billedTo; a run on a coding login has none. |
+**CostMicros** | **NullableInt64** | What this run is priced at in micros (Hlix-funded runs at cost plus markup). It is what the workspace is charged and what the meter is sent, in micros of Hlix Dollars (H$ 1 &#x3D; US$ 1). A run on the workspace&#39;s own key shows its own cost, flagged by billedTo; a run on a coding login has none. |
 **CredentialKind** | **NullableString** |  |
 **FundingMode** | **NullableString** |  |
 **Id** | **string** |  |

@@ -6,9 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CanMerge** | **bool** |  |
 **Journeys** | [**[]ProjectReviewJourneysInner**](ProjectReviewJourneysInner.md) |  |
+**ManualRequests** | Pointer to [**[]ProjectReviewManualRequestsInner**](ProjectReviewManualRequestsInner.md) |  | [optional]
 **PassedJourneys** | **int32** |  |
 **PullRequests** | [**[]ProjectReviewPullRequestsInner**](ProjectReviewPullRequestsInner.md) |  |
 **TotalJourneys** | **int32** |  |
+**Unavailable** | Pointer to [**[]ProjectReviewUnavailableInner**](ProjectReviewUnavailableInner.md) |  | [optional]
 **VerifiedCycles** | **int32** |  |
 
 ## Methods
@@ -67,6 +69,31 @@ and a boolean to check if the value has been set.
 
 SetJourneys sets Journeys field to given value.
 
+
+### GetManualRequests
+
+`func (o *ProjectReview) GetManualRequests() []ProjectReviewManualRequestsInner`
+
+GetManualRequests returns the ManualRequests field if non-nil, zero value otherwise.
+
+### GetManualRequestsOk
+
+`func (o *ProjectReview) GetManualRequestsOk() (*[]ProjectReviewManualRequestsInner, bool)`
+
+GetManualRequestsOk returns a tuple with the ManualRequests field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManualRequests
+
+`func (o *ProjectReview) SetManualRequests(v []ProjectReviewManualRequestsInner)`
+
+SetManualRequests sets ManualRequests field to given value.
+
+### HasManualRequests
+
+`func (o *ProjectReview) HasManualRequests() bool`
+
+HasManualRequests returns a boolean if a field has been set.
 
 ### GetPassedJourneys
 
@@ -127,6 +154,31 @@ and a boolean to check if the value has been set.
 
 SetTotalJourneys sets TotalJourneys field to given value.
 
+
+### GetUnavailable
+
+`func (o *ProjectReview) GetUnavailable() []ProjectReviewUnavailableInner`
+
+GetUnavailable returns the Unavailable field if non-nil, zero value otherwise.
+
+### GetUnavailableOk
+
+`func (o *ProjectReview) GetUnavailableOk() (*[]ProjectReviewUnavailableInner, bool)`
+
+GetUnavailableOk returns a tuple with the Unavailable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUnavailable
+
+`func (o *ProjectReview) SetUnavailable(v []ProjectReviewUnavailableInner)`
+
+SetUnavailable sets Unavailable field to given value.
+
+### HasUnavailable
+
+`func (o *ProjectReview) HasUnavailable() bool`
+
+HasUnavailable returns a boolean if a field has been set.
 
 ### GetVerifiedCycles
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,6 +20,7 @@ var _ MappedNullable = &StartEditBranch{}
 
 // StartEditBranch struct for StartEditBranch
 type StartEditBranch struct {
+	Cluster *string `json:"cluster,omitempty"`
 	From string `json:"from"`
 	FromSha string `json:"fromSha" validate:"regexp=^[0-9a-f]{40}$"`
 	Repo *string `json:"repo,omitempty"`
@@ -45,6 +46,38 @@ func NewStartEditBranch(from string, fromSha string) *StartEditBranch {
 func NewStartEditBranchWithDefaults() *StartEditBranch {
 	this := StartEditBranch{}
 	return &this
+}
+
+// GetCluster returns the Cluster field value if set, zero value otherwise.
+func (o *StartEditBranch) GetCluster() string {
+	if o == nil || IsNil(o.Cluster) {
+		var ret string
+		return ret
+	}
+	return *o.Cluster
+}
+
+// GetClusterOk returns a tuple with the Cluster field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *StartEditBranch) GetClusterOk() (*string, bool) {
+	if o == nil || IsNil(o.Cluster) {
+		return nil, false
+	}
+	return o.Cluster, true
+}
+
+// HasCluster returns a boolean if a field has been set.
+func (o *StartEditBranch) HasCluster() bool {
+	if o != nil && !IsNil(o.Cluster) {
+		return true
+	}
+
+	return false
+}
+
+// SetCluster gets a reference to the given string and assigns it to the Cluster field.
+func (o *StartEditBranch) SetCluster(v string) {
+	o.Cluster = &v
 }
 
 // GetFrom returns the From field value
@@ -137,6 +170,9 @@ func (o StartEditBranch) MarshalJSON() ([]byte, error) {
 
 func (o StartEditBranch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Cluster) {
+		toSerialize["cluster"] = o.Cluster
+	}
 	toSerialize["from"] = o.From
 	toSerialize["fromSha"] = o.FromSha
 	if !IsNil(o.Repo) {
@@ -186,6 +222,7 @@ func (o *StartEditBranch) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cluster")
 		delete(additionalProperties, "from")
 		delete(additionalProperties, "fromSha")
 		delete(additionalProperties, "repo")

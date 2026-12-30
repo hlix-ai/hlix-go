@@ -5,13 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Cycle** | [**ResolvedSettingsCycle**](ResolvedSettingsCycle.md) |  |
+**Media** | [**ResolvedSettingsMedia**](ResolvedSettingsMedia.md) |  |
 **ProjectManager** | [**ResolvedSettingsProjectManager**](ResolvedSettingsProjectManager.md) |  |
 
 ## Methods
 
 ### NewResolvedSettings
 
-`func NewResolvedSettings(cycle ResolvedSettingsCycle, projectManager ResolvedSettingsProjectManager, ) *ResolvedSettings`
+`func NewResolvedSettings(cycle ResolvedSettingsCycle, media ResolvedSettingsMedia, projectManager ResolvedSettingsProjectManager, ) *ResolvedSettings`
 
 NewResolvedSettings instantiates a new ResolvedSettings object
 This constructor sets required properties and applies declared defaults.
@@ -42,6 +43,26 @@ and a boolean to check if the value has been set.
 `func (o *ResolvedSettings) SetCycle(v ResolvedSettingsCycle)`
 
 SetCycle sets Cycle field to given value.
+
+
+### GetMedia
+
+`func (o *ResolvedSettings) GetMedia() ResolvedSettingsMedia`
+
+GetMedia returns the Media field if non-nil, zero value otherwise.
+
+### GetMediaOk
+
+`func (o *ResolvedSettings) GetMediaOk() (*ResolvedSettingsMedia, bool)`
+
+GetMediaOk returns a tuple with the Media field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMedia
+
+`func (o *ResolvedSettings) SetMedia(v ResolvedSettingsMedia)`
+
+SetMedia sets Media field to given value.
 
 
 ### GetProjectManager

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BuildCommand** | **string** |  |
-**BundleId** | **string** |  |
+**BundleId** | Pointer to **string** |  | [optional]
 **E2eTarget** | Pointer to **string** |  | [optional]
 **Framework** | **string** |  |
 **Id** | **string** |  |
@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 
 ### NewMobileTargetsInputTargetsInner
 
-`func NewMobileTargetsInputTargetsInner(buildCommand string, bundleId string, framework string, id string, name string, outputPath string, path string, platform string, repoId string, ) *MobileTargetsInputTargetsInner`
+`func NewMobileTargetsInputTargetsInner(buildCommand string, framework string, id string, name string, outputPath string, path string, platform string, repoId string, ) *MobileTargetsInputTargetsInner`
 
 NewMobileTargetsInputTargetsInner instantiates a new MobileTargetsInputTargetsInner object
 This constructor sets required properties and applies declared defaults.
@@ -72,6 +72,11 @@ and a boolean to check if the value has been set.
 
 SetBundleId sets BundleId field to given value.
 
+### HasBundleId
+
+`func (o *MobileTargetsInputTargetsInner) HasBundleId() bool`
+
+HasBundleId returns a boolean if a field has been set.
 
 ### GetE2eTarget
 

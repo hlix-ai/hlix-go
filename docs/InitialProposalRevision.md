@@ -12,14 +12,12 @@ Name | Type | Description | Notes
 **CreatedAt** | **time.Time** |  |
 **Error** | **NullableString** |  |
 **Id** | **string** |  |
-**InitialScopeCredits** | **NullableInt32** |  |
 **InputFingerprint** | **string** |  |
 **Instruction** | **NullableString** |  |
 **Kind** | **string** |  |
 **OrganizationId** | **string** |  |
 **ProjectId** | **string** |  |
 **ProposalId** | **string** |  |
-**QuoteComplete** | **bool** |  |
 **Revision** | **int32** |  |
 **Status** | **string** |  |
 
@@ -27,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewInitialProposalRevision
 
-`func NewInitialProposalRevision(baseRevisionId NullableString, completedAt NullableTime, content NullableInitialProposalDetailResponseRevisionContent, contentHash NullableString, createdAt time.Time, error_ NullableString, id string, initialScopeCredits NullableInt32, inputFingerprint string, instruction NullableString, kind string, organizationId string, projectId string, proposalId string, quoteComplete bool, revision int32, status string, ) *InitialProposalRevision`
+`func NewInitialProposalRevision(baseRevisionId NullableString, completedAt NullableTime, content NullableInitialProposalDetailResponseRevisionContent, contentHash NullableString, createdAt time.Time, error_ NullableString, id string, inputFingerprint string, instruction NullableString, kind string, organizationId string, projectId string, proposalId string, revision int32, status string, ) *InitialProposalRevision`
 
 NewInitialProposalRevision instantiates a new InitialProposalRevision object
 This constructor sets required properties and applies declared defaults.
@@ -265,36 +263,6 @@ and a boolean to check if the value has been set.
 SetId sets Id field to given value.
 
 
-### GetInitialScopeCredits
-
-`func (o *InitialProposalRevision) GetInitialScopeCredits() int32`
-
-GetInitialScopeCredits returns the InitialScopeCredits field if non-nil, zero value otherwise.
-
-### GetInitialScopeCreditsOk
-
-`func (o *InitialProposalRevision) GetInitialScopeCreditsOk() (*int32, bool)`
-
-GetInitialScopeCreditsOk returns a tuple with the InitialScopeCredits field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetInitialScopeCredits
-
-`func (o *InitialProposalRevision) SetInitialScopeCredits(v int32)`
-
-SetInitialScopeCredits sets InitialScopeCredits field to given value.
-
-
-### SetInitialScopeCreditsNil
-
-`func (o *InitialProposalRevision) SetInitialScopeCreditsNil(b bool)`
-
- SetInitialScopeCreditsNil sets the value for InitialScopeCredits to be an explicit nil
-
-### UnsetInitialScopeCredits
-`func (o *InitialProposalRevision) UnsetInitialScopeCredits()`
-
-UnsetInitialScopeCredits ensures that no value is present for InitialScopeCredits, not even an explicit nil
 ### GetInputFingerprint
 
 `func (o *InitialProposalRevision) GetInputFingerprint() string`
@@ -423,26 +391,6 @@ and a boolean to check if the value has been set.
 `func (o *InitialProposalRevision) SetProposalId(v string)`
 
 SetProposalId sets ProposalId field to given value.
-
-
-### GetQuoteComplete
-
-`func (o *InitialProposalRevision) GetQuoteComplete() bool`
-
-GetQuoteComplete returns the QuoteComplete field if non-nil, zero value otherwise.
-
-### GetQuoteCompleteOk
-
-`func (o *InitialProposalRevision) GetQuoteCompleteOk() (*bool, bool)`
-
-GetQuoteCompleteOk returns a tuple with the QuoteComplete field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetQuoteComplete
-
-`func (o *InitialProposalRevision) SetQuoteComplete(v bool)`
-
-SetQuoteComplete sets QuoteComplete field to given value.
 
 
 ### GetRevision

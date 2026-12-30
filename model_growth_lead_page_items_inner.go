@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,14 +20,15 @@ var _ MappedNullable = &GrowthLeadPageItemsInner{}
 
 // GrowthLeadPageItemsInner struct for GrowthLeadPageItemsInner
 type GrowthLeadPageItemsInner struct {
-	Company GrowthLeadPageItemsInnerCompany `json:"company"`
+	Company ClusterGrowthLeadsItemsInnerCompany `json:"company"`
 	CreatedAt string `json:"createdAt"`
-	Evidence []GrowthLeadPageItemsInnerEvidenceInner `json:"evidence"`
+	Evidence []ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner `json:"evidence"`
 	FitScore NullableInt32 `json:"fitScore"`
 	Id string `json:"id"`
-	Person GrowthLeadPageItemsInnerPerson `json:"person"`
+	Person ClusterGrowthLeadsItemsInnerPerson `json:"person"`
 	PlayId string `json:"playId"`
-	Provenance GrowthLeadPageItemsInnerProvenance `json:"provenance"`
+	Provenance ClusterGrowthLeadsItemsInnerProvenance `json:"provenance"`
+	State string `json:"state"`
 	Status string `json:"status"`
 	UpdatedAt string `json:"updatedAt"`
 	AdditionalProperties map[string]interface{}
@@ -39,7 +40,7 @@ type _GrowthLeadPageItemsInner GrowthLeadPageItemsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthLeadPageItemsInner(company GrowthLeadPageItemsInnerCompany, createdAt string, evidence []GrowthLeadPageItemsInnerEvidenceInner, fitScore NullableInt32, id string, person GrowthLeadPageItemsInnerPerson, playId string, provenance GrowthLeadPageItemsInnerProvenance, status string, updatedAt string) *GrowthLeadPageItemsInner {
+func NewGrowthLeadPageItemsInner(company ClusterGrowthLeadsItemsInnerCompany, createdAt string, evidence []ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner, fitScore NullableInt32, id string, person ClusterGrowthLeadsItemsInnerPerson, playId string, provenance ClusterGrowthLeadsItemsInnerProvenance, state string, status string, updatedAt string) *GrowthLeadPageItemsInner {
 	this := GrowthLeadPageItemsInner{}
 	this.Company = company
 	this.CreatedAt = createdAt
@@ -49,6 +50,7 @@ func NewGrowthLeadPageItemsInner(company GrowthLeadPageItemsInnerCompany, create
 	this.Person = person
 	this.PlayId = playId
 	this.Provenance = provenance
+	this.State = state
 	this.Status = status
 	this.UpdatedAt = updatedAt
 	return &this
@@ -63,9 +65,9 @@ func NewGrowthLeadPageItemsInnerWithDefaults() *GrowthLeadPageItemsInner {
 }
 
 // GetCompany returns the Company field value
-func (o *GrowthLeadPageItemsInner) GetCompany() GrowthLeadPageItemsInnerCompany {
+func (o *GrowthLeadPageItemsInner) GetCompany() ClusterGrowthLeadsItemsInnerCompany {
 	if o == nil {
-		var ret GrowthLeadPageItemsInnerCompany
+		var ret ClusterGrowthLeadsItemsInnerCompany
 		return ret
 	}
 
@@ -74,7 +76,7 @@ func (o *GrowthLeadPageItemsInner) GetCompany() GrowthLeadPageItemsInnerCompany 
 
 // GetCompanyOk returns a tuple with the Company field value
 // and a boolean to check if the value has been set.
-func (o *GrowthLeadPageItemsInner) GetCompanyOk() (*GrowthLeadPageItemsInnerCompany, bool) {
+func (o *GrowthLeadPageItemsInner) GetCompanyOk() (*ClusterGrowthLeadsItemsInnerCompany, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -82,7 +84,7 @@ func (o *GrowthLeadPageItemsInner) GetCompanyOk() (*GrowthLeadPageItemsInnerComp
 }
 
 // SetCompany sets field value
-func (o *GrowthLeadPageItemsInner) SetCompany(v GrowthLeadPageItemsInnerCompany) {
+func (o *GrowthLeadPageItemsInner) SetCompany(v ClusterGrowthLeadsItemsInnerCompany) {
 	o.Company = v
 }
 
@@ -111,9 +113,9 @@ func (o *GrowthLeadPageItemsInner) SetCreatedAt(v string) {
 }
 
 // GetEvidence returns the Evidence field value
-func (o *GrowthLeadPageItemsInner) GetEvidence() []GrowthLeadPageItemsInnerEvidenceInner {
+func (o *GrowthLeadPageItemsInner) GetEvidence() []ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner {
 	if o == nil {
-		var ret []GrowthLeadPageItemsInnerEvidenceInner
+		var ret []ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner
 		return ret
 	}
 
@@ -122,7 +124,7 @@ func (o *GrowthLeadPageItemsInner) GetEvidence() []GrowthLeadPageItemsInnerEvide
 
 // GetEvidenceOk returns a tuple with the Evidence field value
 // and a boolean to check if the value has been set.
-func (o *GrowthLeadPageItemsInner) GetEvidenceOk() ([]GrowthLeadPageItemsInnerEvidenceInner, bool) {
+func (o *GrowthLeadPageItemsInner) GetEvidenceOk() ([]ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -130,7 +132,7 @@ func (o *GrowthLeadPageItemsInner) GetEvidenceOk() ([]GrowthLeadPageItemsInnerEv
 }
 
 // SetEvidence sets field value
-func (o *GrowthLeadPageItemsInner) SetEvidence(v []GrowthLeadPageItemsInnerEvidenceInner) {
+func (o *GrowthLeadPageItemsInner) SetEvidence(v []ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner) {
 	o.Evidence = v
 }
 
@@ -185,9 +187,9 @@ func (o *GrowthLeadPageItemsInner) SetId(v string) {
 }
 
 // GetPerson returns the Person field value
-func (o *GrowthLeadPageItemsInner) GetPerson() GrowthLeadPageItemsInnerPerson {
+func (o *GrowthLeadPageItemsInner) GetPerson() ClusterGrowthLeadsItemsInnerPerson {
 	if o == nil {
-		var ret GrowthLeadPageItemsInnerPerson
+		var ret ClusterGrowthLeadsItemsInnerPerson
 		return ret
 	}
 
@@ -196,7 +198,7 @@ func (o *GrowthLeadPageItemsInner) GetPerson() GrowthLeadPageItemsInnerPerson {
 
 // GetPersonOk returns a tuple with the Person field value
 // and a boolean to check if the value has been set.
-func (o *GrowthLeadPageItemsInner) GetPersonOk() (*GrowthLeadPageItemsInnerPerson, bool) {
+func (o *GrowthLeadPageItemsInner) GetPersonOk() (*ClusterGrowthLeadsItemsInnerPerson, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -204,7 +206,7 @@ func (o *GrowthLeadPageItemsInner) GetPersonOk() (*GrowthLeadPageItemsInnerPerso
 }
 
 // SetPerson sets field value
-func (o *GrowthLeadPageItemsInner) SetPerson(v GrowthLeadPageItemsInnerPerson) {
+func (o *GrowthLeadPageItemsInner) SetPerson(v ClusterGrowthLeadsItemsInnerPerson) {
 	o.Person = v
 }
 
@@ -233,9 +235,9 @@ func (o *GrowthLeadPageItemsInner) SetPlayId(v string) {
 }
 
 // GetProvenance returns the Provenance field value
-func (o *GrowthLeadPageItemsInner) GetProvenance() GrowthLeadPageItemsInnerProvenance {
+func (o *GrowthLeadPageItemsInner) GetProvenance() ClusterGrowthLeadsItemsInnerProvenance {
 	if o == nil {
-		var ret GrowthLeadPageItemsInnerProvenance
+		var ret ClusterGrowthLeadsItemsInnerProvenance
 		return ret
 	}
 
@@ -244,7 +246,7 @@ func (o *GrowthLeadPageItemsInner) GetProvenance() GrowthLeadPageItemsInnerProve
 
 // GetProvenanceOk returns a tuple with the Provenance field value
 // and a boolean to check if the value has been set.
-func (o *GrowthLeadPageItemsInner) GetProvenanceOk() (*GrowthLeadPageItemsInnerProvenance, bool) {
+func (o *GrowthLeadPageItemsInner) GetProvenanceOk() (*ClusterGrowthLeadsItemsInnerProvenance, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -252,8 +254,32 @@ func (o *GrowthLeadPageItemsInner) GetProvenanceOk() (*GrowthLeadPageItemsInnerP
 }
 
 // SetProvenance sets field value
-func (o *GrowthLeadPageItemsInner) SetProvenance(v GrowthLeadPageItemsInnerProvenance) {
+func (o *GrowthLeadPageItemsInner) SetProvenance(v ClusterGrowthLeadsItemsInnerProvenance) {
 	o.Provenance = v
+}
+
+// GetState returns the State field value
+func (o *GrowthLeadPageItemsInner) GetState() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.State
+}
+
+// GetStateOk returns a tuple with the State field value
+// and a boolean to check if the value has been set.
+func (o *GrowthLeadPageItemsInner) GetStateOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.State, true
+}
+
+// SetState sets field value
+func (o *GrowthLeadPageItemsInner) SetState(v string) {
+	o.State = v
 }
 
 // GetStatus returns the Status field value
@@ -322,6 +348,7 @@ func (o GrowthLeadPageItemsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["person"] = o.Person
 	toSerialize["playId"] = o.PlayId
 	toSerialize["provenance"] = o.Provenance
+	toSerialize["state"] = o.State
 	toSerialize["status"] = o.Status
 	toSerialize["updatedAt"] = o.UpdatedAt
 
@@ -345,6 +372,7 @@ func (o *GrowthLeadPageItemsInner) UnmarshalJSON(data []byte) (err error) {
 		"person",
 		"playId",
 		"provenance",
+		"state",
 		"status",
 		"updatedAt",
 	}
@@ -384,6 +412,7 @@ func (o *GrowthLeadPageItemsInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "person")
 		delete(additionalProperties, "playId")
 		delete(additionalProperties, "provenance")
+		delete(additionalProperties, "state")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "updatedAt")
 		o.AdditionalProperties = additionalProperties

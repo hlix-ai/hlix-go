@@ -7,17 +7,27 @@ Name | Type | Description | Notes
 **AssignedUserId** | **NullableString** |  |
 **BaseRef** | **NullableString** |  |
 **BranchSlug** | **NullableString** |  |
+**ClusterId** | **NullableString** |  |
+**Cost** | Pointer to [**CycleDetailCost**](CycleDetailCost.md) |  | [optional]
 **CreatedAt** | **string** |  |
 **CreatedByRun** | [**NullableCycleDetailCreatedByRun**](CycleDetailCreatedByRun.md) |  |
 **CreatedByRunId** | **NullableString** |  |
 **DependsOn** | **[]string** |  |
 **Description** | **string** |  |
+**DeviceId** | **NullableString** |  |
+**DeviceName** | **NullableString** |  |
 **E2eVideoUrl** | **NullableString** |  |
+**EndedWithoutMerge** | Pointer to **bool** |  | [optional]
+**EstimateMicros** | Pointer to **int64** |  | [optional]
+**EstimateSamples** | Pointer to **int32** |  | [optional]
+**EstimateSource** | Pointer to **string** |  | [optional]
 **Handling** | **NullableString** |  |
 **Id** | **string** |  |
 **Kind** | **string** |  |
 **LinearIssueIdentifier** | **NullableString** |  |
 **LinearIssueUrl** | **NullableString** |  |
+**LocalActivity** | **NullableString** |  |
+**LocalActivityAt** | **NullableString** |  |
 **OrganizationId** | **string** |  |
 **OriginCycleId** | **NullableString** |  |
 **OutcomeSummary** | **NullableString** |  |
@@ -33,21 +43,26 @@ Name | Type | Description | Notes
 **Revision** | **int32** |  |
 **Role** | **NullableString** |  |
 **RunPin** | [**NullableCycleRunPin**](CycleRunPin.md) |  |
+**RunningMachines** | Pointer to [**[]CycleDetailRunningMachinesInner**](CycleDetailRunningMachinesInner.md) |  | [optional]
 **Source** | **NullableString** |  |
+**Stage** | **NullableString** |  |
+**StageColumn** | **NullableString** |  |
 **StageHistory** | [**[]CycleStageHistoryInner**](CycleStageHistoryInner.md) |  |
 **Status** | **string** |  |
+**Takeover** | [**NullableCycleTakeover**](CycleTakeover.md) |  |
 **TargetBranch** | **NullableString** |  |
 **TaskTimeoutMinutes** | **int32** |  |
 **Tasks** | [**[]CycleDetailTasksInner**](CycleDetailTasksInner.md) |  |
 **Title** | **string** |  |
 **TotalCostMicros** | **NullableInt64** |  |
 **UpdatedAt** | **string** |  |
+**UserDriven** | **NullableBool** |  |
 
 ## Methods
 
 ### NewCycleDetail
 
-`func NewCycleDetail(assignedUserId NullableString, baseRef NullableString, branchSlug NullableString, createdAt string, createdByRun NullableCycleDetailCreatedByRun, createdByRunId NullableString, dependsOn []string, description string, e2eVideoUrl NullableString, handling NullableString, id string, kind string, linearIssueIdentifier NullableString, linearIssueUrl NullableString, organizationId string, originCycleId NullableString, outcomeSummary NullableString, prUrl NullableString, previewBranch NullableString, previewUrl NullableString, priority int32, projectId string, refinedReqs NullableString, replannedThroughRun NullableInt32, repoId NullableString, requestedByUserId NullableString, revision int32, role NullableString, runPin NullableCycleRunPin, source NullableString, stageHistory []CycleStageHistoryInner, status string, targetBranch NullableString, taskTimeoutMinutes int32, tasks []CycleDetailTasksInner, title string, totalCostMicros NullableInt64, updatedAt string, ) *CycleDetail`
+`func NewCycleDetail(assignedUserId NullableString, baseRef NullableString, branchSlug NullableString, clusterId NullableString, createdAt string, createdByRun NullableCycleDetailCreatedByRun, createdByRunId NullableString, dependsOn []string, description string, deviceId NullableString, deviceName NullableString, e2eVideoUrl NullableString, handling NullableString, id string, kind string, linearIssueIdentifier NullableString, linearIssueUrl NullableString, localActivity NullableString, localActivityAt NullableString, organizationId string, originCycleId NullableString, outcomeSummary NullableString, prUrl NullableString, previewBranch NullableString, previewUrl NullableString, priority int32, projectId string, refinedReqs NullableString, replannedThroughRun NullableInt32, repoId NullableString, requestedByUserId NullableString, revision int32, role NullableString, runPin NullableCycleRunPin, source NullableString, stage NullableString, stageColumn NullableString, stageHistory []CycleStageHistoryInner, status string, takeover NullableCycleTakeover, targetBranch NullableString, taskTimeoutMinutes int32, tasks []CycleDetailTasksInner, title string, totalCostMicros NullableInt64, updatedAt string, userDriven NullableBool, ) *CycleDetail`
 
 NewCycleDetail instantiates a new CycleDetail object
 This constructor sets required properties and applies declared defaults.
@@ -150,6 +165,61 @@ SetBranchSlug sets BranchSlug field to given value.
 `func (o *CycleDetail) UnsetBranchSlug()`
 
 UnsetBranchSlug ensures that no value is present for BranchSlug, not even an explicit nil
+### GetClusterId
+
+`func (o *CycleDetail) GetClusterId() string`
+
+GetClusterId returns the ClusterId field if non-nil, zero value otherwise.
+
+### GetClusterIdOk
+
+`func (o *CycleDetail) GetClusterIdOk() (*string, bool)`
+
+GetClusterIdOk returns a tuple with the ClusterId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterId
+
+`func (o *CycleDetail) SetClusterId(v string)`
+
+SetClusterId sets ClusterId field to given value.
+
+
+### SetClusterIdNil
+
+`func (o *CycleDetail) SetClusterIdNil(b bool)`
+
+ SetClusterIdNil sets the value for ClusterId to be an explicit nil
+
+### UnsetClusterId
+`func (o *CycleDetail) UnsetClusterId()`
+
+UnsetClusterId ensures that no value is present for ClusterId, not even an explicit nil
+### GetCost
+
+`func (o *CycleDetail) GetCost() CycleDetailCost`
+
+GetCost returns the Cost field if non-nil, zero value otherwise.
+
+### GetCostOk
+
+`func (o *CycleDetail) GetCostOk() (*CycleDetailCost, bool)`
+
+GetCostOk returns a tuple with the Cost field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCost
+
+`func (o *CycleDetail) SetCost(v CycleDetailCost)`
+
+SetCost sets Cost field to given value.
+
+### HasCost
+
+`func (o *CycleDetail) HasCost() bool`
+
+HasCost returns a boolean if a field has been set.
+
 ### GetCreatedAt
 
 `func (o *CycleDetail) GetCreatedAt() string`
@@ -270,6 +340,66 @@ and a boolean to check if the value has been set.
 SetDescription sets Description field to given value.
 
 
+### GetDeviceId
+
+`func (o *CycleDetail) GetDeviceId() string`
+
+GetDeviceId returns the DeviceId field if non-nil, zero value otherwise.
+
+### GetDeviceIdOk
+
+`func (o *CycleDetail) GetDeviceIdOk() (*string, bool)`
+
+GetDeviceIdOk returns a tuple with the DeviceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceId
+
+`func (o *CycleDetail) SetDeviceId(v string)`
+
+SetDeviceId sets DeviceId field to given value.
+
+
+### SetDeviceIdNil
+
+`func (o *CycleDetail) SetDeviceIdNil(b bool)`
+
+ SetDeviceIdNil sets the value for DeviceId to be an explicit nil
+
+### UnsetDeviceId
+`func (o *CycleDetail) UnsetDeviceId()`
+
+UnsetDeviceId ensures that no value is present for DeviceId, not even an explicit nil
+### GetDeviceName
+
+`func (o *CycleDetail) GetDeviceName() string`
+
+GetDeviceName returns the DeviceName field if non-nil, zero value otherwise.
+
+### GetDeviceNameOk
+
+`func (o *CycleDetail) GetDeviceNameOk() (*string, bool)`
+
+GetDeviceNameOk returns a tuple with the DeviceName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceName
+
+`func (o *CycleDetail) SetDeviceName(v string)`
+
+SetDeviceName sets DeviceName field to given value.
+
+
+### SetDeviceNameNil
+
+`func (o *CycleDetail) SetDeviceNameNil(b bool)`
+
+ SetDeviceNameNil sets the value for DeviceName to be an explicit nil
+
+### UnsetDeviceName
+`func (o *CycleDetail) UnsetDeviceName()`
+
+UnsetDeviceName ensures that no value is present for DeviceName, not even an explicit nil
 ### GetE2eVideoUrl
 
 `func (o *CycleDetail) GetE2eVideoUrl() string`
@@ -300,6 +430,106 @@ SetE2eVideoUrl sets E2eVideoUrl field to given value.
 `func (o *CycleDetail) UnsetE2eVideoUrl()`
 
 UnsetE2eVideoUrl ensures that no value is present for E2eVideoUrl, not even an explicit nil
+### GetEndedWithoutMerge
+
+`func (o *CycleDetail) GetEndedWithoutMerge() bool`
+
+GetEndedWithoutMerge returns the EndedWithoutMerge field if non-nil, zero value otherwise.
+
+### GetEndedWithoutMergeOk
+
+`func (o *CycleDetail) GetEndedWithoutMergeOk() (*bool, bool)`
+
+GetEndedWithoutMergeOk returns a tuple with the EndedWithoutMerge field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEndedWithoutMerge
+
+`func (o *CycleDetail) SetEndedWithoutMerge(v bool)`
+
+SetEndedWithoutMerge sets EndedWithoutMerge field to given value.
+
+### HasEndedWithoutMerge
+
+`func (o *CycleDetail) HasEndedWithoutMerge() bool`
+
+HasEndedWithoutMerge returns a boolean if a field has been set.
+
+### GetEstimateMicros
+
+`func (o *CycleDetail) GetEstimateMicros() int64`
+
+GetEstimateMicros returns the EstimateMicros field if non-nil, zero value otherwise.
+
+### GetEstimateMicrosOk
+
+`func (o *CycleDetail) GetEstimateMicrosOk() (*int64, bool)`
+
+GetEstimateMicrosOk returns a tuple with the EstimateMicros field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEstimateMicros
+
+`func (o *CycleDetail) SetEstimateMicros(v int64)`
+
+SetEstimateMicros sets EstimateMicros field to given value.
+
+### HasEstimateMicros
+
+`func (o *CycleDetail) HasEstimateMicros() bool`
+
+HasEstimateMicros returns a boolean if a field has been set.
+
+### GetEstimateSamples
+
+`func (o *CycleDetail) GetEstimateSamples() int32`
+
+GetEstimateSamples returns the EstimateSamples field if non-nil, zero value otherwise.
+
+### GetEstimateSamplesOk
+
+`func (o *CycleDetail) GetEstimateSamplesOk() (*int32, bool)`
+
+GetEstimateSamplesOk returns a tuple with the EstimateSamples field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEstimateSamples
+
+`func (o *CycleDetail) SetEstimateSamples(v int32)`
+
+SetEstimateSamples sets EstimateSamples field to given value.
+
+### HasEstimateSamples
+
+`func (o *CycleDetail) HasEstimateSamples() bool`
+
+HasEstimateSamples returns a boolean if a field has been set.
+
+### GetEstimateSource
+
+`func (o *CycleDetail) GetEstimateSource() string`
+
+GetEstimateSource returns the EstimateSource field if non-nil, zero value otherwise.
+
+### GetEstimateSourceOk
+
+`func (o *CycleDetail) GetEstimateSourceOk() (*string, bool)`
+
+GetEstimateSourceOk returns a tuple with the EstimateSource field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEstimateSource
+
+`func (o *CycleDetail) SetEstimateSource(v string)`
+
+SetEstimateSource sets EstimateSource field to given value.
+
+### HasEstimateSource
+
+`func (o *CycleDetail) HasEstimateSource() bool`
+
+HasEstimateSource returns a boolean if a field has been set.
+
 ### GetHandling
 
 `func (o *CycleDetail) GetHandling() string`
@@ -430,6 +660,66 @@ SetLinearIssueUrl sets LinearIssueUrl field to given value.
 `func (o *CycleDetail) UnsetLinearIssueUrl()`
 
 UnsetLinearIssueUrl ensures that no value is present for LinearIssueUrl, not even an explicit nil
+### GetLocalActivity
+
+`func (o *CycleDetail) GetLocalActivity() string`
+
+GetLocalActivity returns the LocalActivity field if non-nil, zero value otherwise.
+
+### GetLocalActivityOk
+
+`func (o *CycleDetail) GetLocalActivityOk() (*string, bool)`
+
+GetLocalActivityOk returns a tuple with the LocalActivity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocalActivity
+
+`func (o *CycleDetail) SetLocalActivity(v string)`
+
+SetLocalActivity sets LocalActivity field to given value.
+
+
+### SetLocalActivityNil
+
+`func (o *CycleDetail) SetLocalActivityNil(b bool)`
+
+ SetLocalActivityNil sets the value for LocalActivity to be an explicit nil
+
+### UnsetLocalActivity
+`func (o *CycleDetail) UnsetLocalActivity()`
+
+UnsetLocalActivity ensures that no value is present for LocalActivity, not even an explicit nil
+### GetLocalActivityAt
+
+`func (o *CycleDetail) GetLocalActivityAt() string`
+
+GetLocalActivityAt returns the LocalActivityAt field if non-nil, zero value otherwise.
+
+### GetLocalActivityAtOk
+
+`func (o *CycleDetail) GetLocalActivityAtOk() (*string, bool)`
+
+GetLocalActivityAtOk returns a tuple with the LocalActivityAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocalActivityAt
+
+`func (o *CycleDetail) SetLocalActivityAt(v string)`
+
+SetLocalActivityAt sets LocalActivityAt field to given value.
+
+
+### SetLocalActivityAtNil
+
+`func (o *CycleDetail) SetLocalActivityAtNil(b bool)`
+
+ SetLocalActivityAtNil sets the value for LocalActivityAt to be an explicit nil
+
+### UnsetLocalActivityAt
+`func (o *CycleDetail) UnsetLocalActivityAt()`
+
+UnsetLocalActivityAt ensures that no value is present for LocalActivityAt, not even an explicit nil
 ### GetOrganizationId
 
 `func (o *CycleDetail) GetOrganizationId() string`
@@ -840,6 +1130,31 @@ SetRunPin sets RunPin field to given value.
 `func (o *CycleDetail) UnsetRunPin()`
 
 UnsetRunPin ensures that no value is present for RunPin, not even an explicit nil
+### GetRunningMachines
+
+`func (o *CycleDetail) GetRunningMachines() []CycleDetailRunningMachinesInner`
+
+GetRunningMachines returns the RunningMachines field if non-nil, zero value otherwise.
+
+### GetRunningMachinesOk
+
+`func (o *CycleDetail) GetRunningMachinesOk() (*[]CycleDetailRunningMachinesInner, bool)`
+
+GetRunningMachinesOk returns a tuple with the RunningMachines field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRunningMachines
+
+`func (o *CycleDetail) SetRunningMachines(v []CycleDetailRunningMachinesInner)`
+
+SetRunningMachines sets RunningMachines field to given value.
+
+### HasRunningMachines
+
+`func (o *CycleDetail) HasRunningMachines() bool`
+
+HasRunningMachines returns a boolean if a field has been set.
+
 ### GetSource
 
 `func (o *CycleDetail) GetSource() string`
@@ -870,6 +1185,66 @@ SetSource sets Source field to given value.
 `func (o *CycleDetail) UnsetSource()`
 
 UnsetSource ensures that no value is present for Source, not even an explicit nil
+### GetStage
+
+`func (o *CycleDetail) GetStage() string`
+
+GetStage returns the Stage field if non-nil, zero value otherwise.
+
+### GetStageOk
+
+`func (o *CycleDetail) GetStageOk() (*string, bool)`
+
+GetStageOk returns a tuple with the Stage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStage
+
+`func (o *CycleDetail) SetStage(v string)`
+
+SetStage sets Stage field to given value.
+
+
+### SetStageNil
+
+`func (o *CycleDetail) SetStageNil(b bool)`
+
+ SetStageNil sets the value for Stage to be an explicit nil
+
+### UnsetStage
+`func (o *CycleDetail) UnsetStage()`
+
+UnsetStage ensures that no value is present for Stage, not even an explicit nil
+### GetStageColumn
+
+`func (o *CycleDetail) GetStageColumn() string`
+
+GetStageColumn returns the StageColumn field if non-nil, zero value otherwise.
+
+### GetStageColumnOk
+
+`func (o *CycleDetail) GetStageColumnOk() (*string, bool)`
+
+GetStageColumnOk returns a tuple with the StageColumn field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStageColumn
+
+`func (o *CycleDetail) SetStageColumn(v string)`
+
+SetStageColumn sets StageColumn field to given value.
+
+
+### SetStageColumnNil
+
+`func (o *CycleDetail) SetStageColumnNil(b bool)`
+
+ SetStageColumnNil sets the value for StageColumn to be an explicit nil
+
+### UnsetStageColumn
+`func (o *CycleDetail) UnsetStageColumn()`
+
+UnsetStageColumn ensures that no value is present for StageColumn, not even an explicit nil
 ### GetStageHistory
 
 `func (o *CycleDetail) GetStageHistory() []CycleStageHistoryInner`
@@ -910,6 +1285,36 @@ and a boolean to check if the value has been set.
 SetStatus sets Status field to given value.
 
 
+### GetTakeover
+
+`func (o *CycleDetail) GetTakeover() CycleTakeover`
+
+GetTakeover returns the Takeover field if non-nil, zero value otherwise.
+
+### GetTakeoverOk
+
+`func (o *CycleDetail) GetTakeoverOk() (*CycleTakeover, bool)`
+
+GetTakeoverOk returns a tuple with the Takeover field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTakeover
+
+`func (o *CycleDetail) SetTakeover(v CycleTakeover)`
+
+SetTakeover sets Takeover field to given value.
+
+
+### SetTakeoverNil
+
+`func (o *CycleDetail) SetTakeoverNil(b bool)`
+
+ SetTakeoverNil sets the value for Takeover to be an explicit nil
+
+### UnsetTakeover
+`func (o *CycleDetail) UnsetTakeover()`
+
+UnsetTakeover ensures that no value is present for Takeover, not even an explicit nil
 ### GetTargetBranch
 
 `func (o *CycleDetail) GetTargetBranch() string`
@@ -1050,6 +1455,36 @@ and a boolean to check if the value has been set.
 SetUpdatedAt sets UpdatedAt field to given value.
 
 
+### GetUserDriven
+
+`func (o *CycleDetail) GetUserDriven() bool`
+
+GetUserDriven returns the UserDriven field if non-nil, zero value otherwise.
+
+### GetUserDrivenOk
+
+`func (o *CycleDetail) GetUserDrivenOk() (*bool, bool)`
+
+GetUserDrivenOk returns a tuple with the UserDriven field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUserDriven
+
+`func (o *CycleDetail) SetUserDriven(v bool)`
+
+SetUserDriven sets UserDriven field to given value.
+
+
+### SetUserDrivenNil
+
+`func (o *CycleDetail) SetUserDrivenNil(b bool)`
+
+ SetUserDrivenNil sets the value for UserDriven to be an explicit nil
+
+### UnsetUserDriven
+`func (o *CycleDetail) UnsetUserDriven()`
+
+UnsetUserDriven ensures that no value is present for UserDriven, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

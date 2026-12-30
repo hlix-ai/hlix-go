@@ -5,11 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BatchId** | Pointer to **string** |  | [optional]
+**CompanyId** | Pointer to **string** |  | [optional]
+**Country** | Pointer to **string** |  | [optional]
 **LeadId** | Pointer to **string** |  | [optional]
 **MinFit** | Pointer to **int32** |  | [optional]
 **PlayId** | Pointer to **string** |  | [optional]
 **Query** | Pointer to **string** |  | [optional]
+**Size** | Pointer to **string** |  | [optional]
 **Status** | Pointer to **string** |  | [optional]
+**Title** | Pointer to **string** |  | [optional]
 
 ## Methods
 
@@ -52,6 +56,56 @@ SetBatchId sets BatchId field to given value.
 `func (o *GrowthLeadExportFilters) HasBatchId() bool`
 
 HasBatchId returns a boolean if a field has been set.
+
+### GetCompanyId
+
+`func (o *GrowthLeadExportFilters) GetCompanyId() string`
+
+GetCompanyId returns the CompanyId field if non-nil, zero value otherwise.
+
+### GetCompanyIdOk
+
+`func (o *GrowthLeadExportFilters) GetCompanyIdOk() (*string, bool)`
+
+GetCompanyIdOk returns a tuple with the CompanyId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCompanyId
+
+`func (o *GrowthLeadExportFilters) SetCompanyId(v string)`
+
+SetCompanyId sets CompanyId field to given value.
+
+### HasCompanyId
+
+`func (o *GrowthLeadExportFilters) HasCompanyId() bool`
+
+HasCompanyId returns a boolean if a field has been set.
+
+### GetCountry
+
+`func (o *GrowthLeadExportFilters) GetCountry() string`
+
+GetCountry returns the Country field if non-nil, zero value otherwise.
+
+### GetCountryOk
+
+`func (o *GrowthLeadExportFilters) GetCountryOk() (*string, bool)`
+
+GetCountryOk returns a tuple with the Country field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCountry
+
+`func (o *GrowthLeadExportFilters) SetCountry(v string)`
+
+SetCountry sets Country field to given value.
+
+### HasCountry
+
+`func (o *GrowthLeadExportFilters) HasCountry() bool`
+
+HasCountry returns a boolean if a field has been set.
 
 ### GetLeadId
 
@@ -153,6 +207,31 @@ SetQuery sets Query field to given value.
 
 HasQuery returns a boolean if a field has been set.
 
+### GetSize
+
+`func (o *GrowthLeadExportFilters) GetSize() string`
+
+GetSize returns the Size field if non-nil, zero value otherwise.
+
+### GetSizeOk
+
+`func (o *GrowthLeadExportFilters) GetSizeOk() (*string, bool)`
+
+GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSize
+
+`func (o *GrowthLeadExportFilters) SetSize(v string)`
+
+SetSize sets Size field to given value.
+
+### HasSize
+
+`func (o *GrowthLeadExportFilters) HasSize() bool`
+
+HasSize returns a boolean if a field has been set.
+
 ### GetStatus
 
 `func (o *GrowthLeadExportFilters) GetStatus() string`
@@ -177,6 +256,31 @@ SetStatus sets Status field to given value.
 `func (o *GrowthLeadExportFilters) HasStatus() bool`
 
 HasStatus returns a boolean if a field has been set.
+
+### GetTitle
+
+`func (o *GrowthLeadExportFilters) GetTitle() string`
+
+GetTitle returns the Title field if non-nil, zero value otherwise.
+
+### GetTitleOk
+
+`func (o *GrowthLeadExportFilters) GetTitleOk() (*string, bool)`
+
+GetTitleOk returns a tuple with the Title field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTitle
+
+`func (o *GrowthLeadExportFilters) SetTitle(v string)`
+
+SetTitle sets Title field to given value.
+
+### HasTitle
+
+`func (o *GrowthLeadExportFilters) HasTitle() bool`
+
+HasTitle returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

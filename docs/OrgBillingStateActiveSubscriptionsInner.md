@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Currency** | **string** |  |
 **CurrentPeriodEnd** | **NullableString** |  |
 **Id** | **string** |  |
+**NextPlanSlug** | Pointer to **string** |  | [optional]
 **PlanSlug** | **NullableString** |  |
 **Product** | [**OrgBillingStateActiveSubscriptionsInnerProduct**](OrgBillingStateActiveSubscriptionsInnerProduct.md) |  |
 **RecurringInterval** | **NullableString** |  |
@@ -150,6 +151,31 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+
+### GetNextPlanSlug
+
+`func (o *OrgBillingStateActiveSubscriptionsInner) GetNextPlanSlug() string`
+
+GetNextPlanSlug returns the NextPlanSlug field if non-nil, zero value otherwise.
+
+### GetNextPlanSlugOk
+
+`func (o *OrgBillingStateActiveSubscriptionsInner) GetNextPlanSlugOk() (*string, bool)`
+
+GetNextPlanSlugOk returns a tuple with the NextPlanSlug field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNextPlanSlug
+
+`func (o *OrgBillingStateActiveSubscriptionsInner) SetNextPlanSlug(v string)`
+
+SetNextPlanSlug sets NextPlanSlug field to given value.
+
+### HasNextPlanSlug
+
+`func (o *OrgBillingStateActiveSubscriptionsInner) HasNextPlanSlug() bool`
+
+HasNextPlanSlug returns a boolean if a field has been set.
 
 ### GetPlanSlug
 

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CycleId** | Pointer to **string** |  | [optional]
 **HeadSha** | **string** |  |
 **RepoId** | **string** |  |
 
@@ -23,6 +24,31 @@ Its arguments change when the model's required properties change.
 
 NewMergeProjectReviewWithDefaults instantiates a new MergeProjectReview object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetCycleId
+
+`func (o *MergeProjectReview) GetCycleId() string`
+
+GetCycleId returns the CycleId field if non-nil, zero value otherwise.
+
+### GetCycleIdOk
+
+`func (o *MergeProjectReview) GetCycleIdOk() (*string, bool)`
+
+GetCycleIdOk returns a tuple with the CycleId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCycleId
+
+`func (o *MergeProjectReview) SetCycleId(v string)`
+
+SetCycleId sets CycleId field to given value.
+
+### HasCycleId
+
+`func (o *MergeProjectReview) HasCycleId() bool`
+
+HasCycleId returns a boolean if a field has been set.
 
 ### GetHeadSha
 

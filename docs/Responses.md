@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Input** | [**ResponsesInput**](ResponsesInput.md) |  |
-**Model** | Pointer to **string** | A model ID from the models endpoint, or &#x60;default&#x60; to use the workspace coder model. &#x60;hlix/default&#x60; and an omitted model field have the same effect. | [optional]
+**Model** | Pointer to **string** | A model ID from the models endpoint, or &#x60;default&#x60; to use the workspace default model. &#x60;hlix/default&#x60; and an omitted model field have the same effect. | [optional]
 **Stream** | Pointer to **bool** |  | [optional]
 
 ## Methods

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **CostMicros** | **NullableInt64** |  |
 **CreatedAt** | **string** |  |
 **Error** | **NullableString** |  |
+**FailureClass** | **NullableString** |  |
 **Id** | **string** |  |
 **IdempotencyKey** | **string** |  |
 **Kind** | **string** |  |
@@ -17,6 +18,7 @@ Name | Type | Description | Notes
 **OutputKey** | **NullableString** |  |
 **Params** | **map[string]interface{}** |  |
 **ProjectId** | **NullableString** |  |
+**Prompt** | **NullableString** |  |
 **PromptHash** | **string** |  |
 **PromptPolicyVersion** | **string** |  |
 **Provider** | **NullableString** |  |
@@ -29,7 +31,7 @@ Name | Type | Description | Notes
 
 ### NewAiMediaJobAcceptedJob
 
-`func NewAiMediaJobAcceptedJob(completedAt NullableString, correlationId string, costMicros NullableInt64, createdAt string, error_ NullableString, id string, idempotencyKey string, kind string, model string, organizationId string, outputKey NullableString, params map[string]interface{}, projectId NullableString, promptHash string, promptPolicyVersion string, provider NullableString, providerJobId NullableString, reviewState string, status string, submittedAt NullableString, ) *AiMediaJobAcceptedJob`
+`func NewAiMediaJobAcceptedJob(completedAt NullableString, correlationId string, costMicros NullableInt64, createdAt string, error_ NullableString, failureClass NullableString, id string, idempotencyKey string, kind string, model string, organizationId string, outputKey NullableString, params map[string]interface{}, projectId NullableString, prompt NullableString, promptHash string, promptPolicyVersion string, provider NullableString, providerJobId NullableString, reviewState string, status string, submittedAt NullableString, ) *AiMediaJobAcceptedJob`
 
 NewAiMediaJobAcceptedJob instantiates a new AiMediaJobAcceptedJob object
 This constructor sets required properties and applies declared defaults.
@@ -172,6 +174,36 @@ SetError sets Error field to given value.
 `func (o *AiMediaJobAcceptedJob) UnsetError()`
 
 UnsetError ensures that no value is present for Error, not even an explicit nil
+### GetFailureClass
+
+`func (o *AiMediaJobAcceptedJob) GetFailureClass() string`
+
+GetFailureClass returns the FailureClass field if non-nil, zero value otherwise.
+
+### GetFailureClassOk
+
+`func (o *AiMediaJobAcceptedJob) GetFailureClassOk() (*string, bool)`
+
+GetFailureClassOk returns a tuple with the FailureClass field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFailureClass
+
+`func (o *AiMediaJobAcceptedJob) SetFailureClass(v string)`
+
+SetFailureClass sets FailureClass field to given value.
+
+
+### SetFailureClassNil
+
+`func (o *AiMediaJobAcceptedJob) SetFailureClassNil(b bool)`
+
+ SetFailureClassNil sets the value for FailureClass to be an explicit nil
+
+### UnsetFailureClass
+`func (o *AiMediaJobAcceptedJob) UnsetFailureClass()`
+
+UnsetFailureClass ensures that no value is present for FailureClass, not even an explicit nil
 ### GetId
 
 `func (o *AiMediaJobAcceptedJob) GetId() string`
@@ -352,6 +384,36 @@ SetProjectId sets ProjectId field to given value.
 `func (o *AiMediaJobAcceptedJob) UnsetProjectId()`
 
 UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
+### GetPrompt
+
+`func (o *AiMediaJobAcceptedJob) GetPrompt() string`
+
+GetPrompt returns the Prompt field if non-nil, zero value otherwise.
+
+### GetPromptOk
+
+`func (o *AiMediaJobAcceptedJob) GetPromptOk() (*string, bool)`
+
+GetPromptOk returns a tuple with the Prompt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrompt
+
+`func (o *AiMediaJobAcceptedJob) SetPrompt(v string)`
+
+SetPrompt sets Prompt field to given value.
+
+
+### SetPromptNil
+
+`func (o *AiMediaJobAcceptedJob) SetPromptNil(b bool)`
+
+ SetPromptNil sets the value for Prompt to be an explicit nil
+
+### UnsetPrompt
+`func (o *AiMediaJobAcceptedJob) UnsetPrompt()`
+
+UnsetPrompt ensures that no value is present for Prompt, not even an explicit nil
 ### GetPromptHash
 
 `func (o *AiMediaJobAcceptedJob) GetPromptHash() string`

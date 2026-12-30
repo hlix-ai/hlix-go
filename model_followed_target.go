@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,8 +20,10 @@ var _ MappedNullable = &FollowedTarget{}
 
 // FollowedTarget struct for FollowedTarget
 type FollowedTarget struct {
+	Kind NullableString `json:"kind"`
 	Name string `json:"name"`
 	ProjectId string `json:"projectId"`
+	ProjectStatus NullableString `json:"projectStatus"`
 	Status NullableString `json:"status"`
 	AdditionalProperties map[string]interface{}
 }
@@ -32,10 +34,12 @@ type _FollowedTarget FollowedTarget
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFollowedTarget(name string, projectId string, status NullableString) *FollowedTarget {
+func NewFollowedTarget(kind NullableString, name string, projectId string, projectStatus NullableString, status NullableString) *FollowedTarget {
 	this := FollowedTarget{}
+	this.Kind = kind
 	this.Name = name
 	this.ProjectId = projectId
+	this.ProjectStatus = projectStatus
 	this.Status = status
 	return &this
 }
@@ -46,6 +50,32 @@ func NewFollowedTarget(name string, projectId string, status NullableString) *Fo
 func NewFollowedTargetWithDefaults() *FollowedTarget {
 	this := FollowedTarget{}
 	return &this
+}
+
+// GetKind returns the Kind field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *FollowedTarget) GetKind() string {
+	if o == nil || o.Kind.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Kind.Get()
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FollowedTarget) GetKindOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Kind.Get(), o.Kind.IsSet()
+}
+
+// SetKind sets field value
+func (o *FollowedTarget) SetKind(v string) {
+	o.Kind.Set(&v)
 }
 
 // GetName returns the Name field value
@@ -96,6 +126,32 @@ func (o *FollowedTarget) SetProjectId(v string) {
 	o.ProjectId = v
 }
 
+// GetProjectStatus returns the ProjectStatus field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *FollowedTarget) GetProjectStatus() string {
+	if o == nil || o.ProjectStatus.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.ProjectStatus.Get()
+}
+
+// GetProjectStatusOk returns a tuple with the ProjectStatus field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FollowedTarget) GetProjectStatusOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProjectStatus.Get(), o.ProjectStatus.IsSet()
+}
+
+// SetProjectStatus sets field value
+func (o *FollowedTarget) SetProjectStatus(v string) {
+	o.ProjectStatus.Set(&v)
+}
+
 // GetStatus returns the Status field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *FollowedTarget) GetStatus() string {
@@ -132,8 +188,10 @@ func (o FollowedTarget) MarshalJSON() ([]byte, error) {
 
 func (o FollowedTarget) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["kind"] = o.Kind.Get()
 	toSerialize["name"] = o.Name
 	toSerialize["projectId"] = o.ProjectId
+	toSerialize["projectStatus"] = o.ProjectStatus.Get()
 	toSerialize["status"] = o.Status.Get()
 
 	for key, value := range o.AdditionalProperties {
@@ -148,8 +206,10 @@ func (o *FollowedTarget) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"kind",
 		"name",
 		"projectId",
+		"projectStatus",
 		"status",
 	}
 
@@ -180,8 +240,10 @@ func (o *FollowedTarget) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "kind")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "projectId")
+		delete(additionalProperties, "projectStatus")
 		delete(additionalProperties, "status")
 		o.AdditionalProperties = additionalProperties
 	}

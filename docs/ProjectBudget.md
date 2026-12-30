@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**CostInsight** | Pointer to [**ProjectBudgetCostInsight**](ProjectBudgetCostInsight.md) |  | [optional]
 **Defaults** | [**ProjectBudgetDefaults**](ProjectBudgetDefaults.md) |  |
 **Effective** | [**ProjectBudgetEffective**](ProjectBudgetEffective.md) |  |
 **EstimatedCostRuns** | **int32** |  |
@@ -29,6 +30,31 @@ Its arguments change when the model's required properties change.
 
 NewProjectBudgetWithDefaults instantiates a new ProjectBudget object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetCostInsight
+
+`func (o *ProjectBudget) GetCostInsight() ProjectBudgetCostInsight`
+
+GetCostInsight returns the CostInsight field if non-nil, zero value otherwise.
+
+### GetCostInsightOk
+
+`func (o *ProjectBudget) GetCostInsightOk() (*ProjectBudgetCostInsight, bool)`
+
+GetCostInsightOk returns a tuple with the CostInsight field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCostInsight
+
+`func (o *ProjectBudget) SetCostInsight(v ProjectBudgetCostInsight)`
+
+SetCostInsight sets CostInsight field to given value.
+
+### HasCostInsight
+
+`func (o *ProjectBudget) HasCostInsight() bool`
+
+HasCostInsight returns a boolean if a field has been set.
 
 ### GetDefaults
 

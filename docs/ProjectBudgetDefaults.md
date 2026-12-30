@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CostCapMicros** | **int64** |  |
 **CycleCap** | **float32** |  |
 **MaxRevisions** | **float32** |  |
 
@@ -12,7 +11,7 @@ Name | Type | Description | Notes
 
 ### NewProjectBudgetDefaults
 
-`func NewProjectBudgetDefaults(costCapMicros int64, cycleCap float32, maxRevisions float32, ) *ProjectBudgetDefaults`
+`func NewProjectBudgetDefaults(cycleCap float32, maxRevisions float32, ) *ProjectBudgetDefaults`
 
 NewProjectBudgetDefaults instantiates a new ProjectBudgetDefaults object
 This constructor sets required properties and applies declared defaults.
@@ -24,26 +23,6 @@ Its arguments change when the model's required properties change.
 
 NewProjectBudgetDefaultsWithDefaults instantiates a new ProjectBudgetDefaults object
 This constructor applies declared defaults. It does not ensure required properties are set.
-
-### GetCostCapMicros
-
-`func (o *ProjectBudgetDefaults) GetCostCapMicros() int64`
-
-GetCostCapMicros returns the CostCapMicros field if non-nil, zero value otherwise.
-
-### GetCostCapMicrosOk
-
-`func (o *ProjectBudgetDefaults) GetCostCapMicrosOk() (*int64, bool)`
-
-GetCostCapMicrosOk returns a tuple with the CostCapMicros field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCostCapMicros
-
-`func (o *ProjectBudgetDefaults) SetCostCapMicros(v int64)`
-
-SetCostCapMicros sets CostCapMicros field to given value.
-
 
 ### GetCycleCap
 

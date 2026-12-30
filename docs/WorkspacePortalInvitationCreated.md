@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **ExpiresAt** | **string** |  |
 **Href** | **string** |  |
 **Id** | **string** |  |
+**InvitedAt** | **string** |  |
+**InvitedByName** | **NullableString** |  |
 **ProjectGrants** | [**[]CustomerAccessRemovedGrantsInner**](CustomerAccessRemovedGrantsInner.md) |  |
 **Status** | **string** |  |
 
@@ -19,7 +21,7 @@ Name | Type | Description | Notes
 
 ### NewWorkspacePortalInvitationCreated
 
-`func NewWorkspacePortalInvitationCreated(acceptUrl string, canCreateProjects NullableBool, clientAccountId NullableString, email string, emailSent bool, expiresAt string, href string, id string, projectGrants []CustomerAccessRemovedGrantsInner, status string, ) *WorkspacePortalInvitationCreated`
+`func NewWorkspacePortalInvitationCreated(acceptUrl string, canCreateProjects NullableBool, clientAccountId NullableString, email string, emailSent bool, expiresAt string, href string, id string, invitedAt string, invitedByName NullableString, projectGrants []CustomerAccessRemovedGrantsInner, status string, ) *WorkspacePortalInvitationCreated`
 
 NewWorkspacePortalInvitationCreated instantiates a new WorkspacePortalInvitationCreated object
 This constructor sets required properties and applies declared defaults.
@@ -212,6 +214,56 @@ and a boolean to check if the value has been set.
 SetId sets Id field to given value.
 
 
+### GetInvitedAt
+
+`func (o *WorkspacePortalInvitationCreated) GetInvitedAt() string`
+
+GetInvitedAt returns the InvitedAt field if non-nil, zero value otherwise.
+
+### GetInvitedAtOk
+
+`func (o *WorkspacePortalInvitationCreated) GetInvitedAtOk() (*string, bool)`
+
+GetInvitedAtOk returns a tuple with the InvitedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInvitedAt
+
+`func (o *WorkspacePortalInvitationCreated) SetInvitedAt(v string)`
+
+SetInvitedAt sets InvitedAt field to given value.
+
+
+### GetInvitedByName
+
+`func (o *WorkspacePortalInvitationCreated) GetInvitedByName() string`
+
+GetInvitedByName returns the InvitedByName field if non-nil, zero value otherwise.
+
+### GetInvitedByNameOk
+
+`func (o *WorkspacePortalInvitationCreated) GetInvitedByNameOk() (*string, bool)`
+
+GetInvitedByNameOk returns a tuple with the InvitedByName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInvitedByName
+
+`func (o *WorkspacePortalInvitationCreated) SetInvitedByName(v string)`
+
+SetInvitedByName sets InvitedByName field to given value.
+
+
+### SetInvitedByNameNil
+
+`func (o *WorkspacePortalInvitationCreated) SetInvitedByNameNil(b bool)`
+
+ SetInvitedByNameNil sets the value for InvitedByName to be an explicit nil
+
+### UnsetInvitedByName
+`func (o *WorkspacePortalInvitationCreated) UnsetInvitedByName()`
+
+UnsetInvitedByName ensures that no value is present for InvitedByName, not even an explicit nil
 ### GetProjectGrants
 
 `func (o *WorkspacePortalInvitationCreated) GetProjectGrants() []CustomerAccessRemovedGrantsInner`

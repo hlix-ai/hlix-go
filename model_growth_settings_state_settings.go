@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,7 +21,7 @@ var _ MappedNullable = &GrowthSettingsStateSettings{}
 // GrowthSettingsStateSettings struct for GrowthSettingsStateSettings
 type GrowthSettingsStateSettings struct {
 	BookingUrl NullableString `json:"bookingUrl"`
-	CountrySendingOverrides map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue `json:"countrySendingOverrides"`
+	CountrySendingOverrides map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue `json:"countrySendingOverrides"`
 	FollowUpDays []int32 `json:"followUpDays"`
 	MailboxDailyMax NullableInt32 `json:"mailboxDailyMax"`
 	MonthlyCapMicros NullableInt64 `json:"monthlyCapMicros"`
@@ -39,7 +39,7 @@ type _GrowthSettingsStateSettings GrowthSettingsStateSettings
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthSettingsStateSettings(bookingUrl NullableString, countrySendingOverrides map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue, followUpDays []int32, mailboxDailyMax NullableInt32, monthlyCapMicros NullableInt64, sendDays []int32, sendEndHour int32, sendStartHour int32, stopOnReply bool, timeZone NullableString) *GrowthSettingsStateSettings {
+func NewGrowthSettingsStateSettings(bookingUrl NullableString, countrySendingOverrides map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue, followUpDays []int32, mailboxDailyMax NullableInt32, monthlyCapMicros NullableInt64, sendDays []int32, sendEndHour int32, sendStartHour int32, stopOnReply bool, timeZone NullableString) *GrowthSettingsStateSettings {
 	this := GrowthSettingsStateSettings{}
 	this.BookingUrl = bookingUrl
 	this.CountrySendingOverrides = countrySendingOverrides
@@ -89,9 +89,9 @@ func (o *GrowthSettingsStateSettings) SetBookingUrl(v string) {
 }
 
 // GetCountrySendingOverrides returns the CountrySendingOverrides field value
-func (o *GrowthSettingsStateSettings) GetCountrySendingOverrides() map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue {
+func (o *GrowthSettingsStateSettings) GetCountrySendingOverrides() map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue {
 	if o == nil {
-		var ret map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue
+		var ret map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue
 		return ret
 	}
 
@@ -100,15 +100,15 @@ func (o *GrowthSettingsStateSettings) GetCountrySendingOverrides() map[string]Cr
 
 // GetCountrySendingOverridesOk returns a tuple with the CountrySendingOverrides field value
 // and a boolean to check if the value has been set.
-func (o *GrowthSettingsStateSettings) GetCountrySendingOverridesOk() (map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue, bool) {
+func (o *GrowthSettingsStateSettings) GetCountrySendingOverridesOk() (map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue, bool) {
 	if o == nil {
-		return map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue{}, false
+		return map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue{}, false
 	}
 	return o.CountrySendingOverrides, true
 }
 
 // SetCountrySendingOverrides sets field value
-func (o *GrowthSettingsStateSettings) SetCountrySendingOverrides(v map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue) {
+func (o *GrowthSettingsStateSettings) SetCountrySendingOverrides(v map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue) {
 	o.CountrySendingOverrides = v
 }
 

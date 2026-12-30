@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -26,7 +26,6 @@ type ManagedMailboxOrderListItemsInner struct {
 	CreatedAt time.Time `json:"createdAt"`
 	Id string `json:"id" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
 	IssueCode NullableString `json:"issueCode"`
-	ProviderCostMicros NullableInt64 `json:"providerCostMicros"`
 	Quote ManagedMailboxOrderQuote `json:"quote"`
 	ReservedMicros int64 `json:"reservedMicros"`
 	Resources []ManagedMailboxOrderResourcesInner `json:"resources"`
@@ -42,14 +41,13 @@ type _ManagedMailboxOrderListItemsInner ManagedMailboxOrderListItemsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedMailboxOrderListItemsInner(billedMicros NullableInt64, costStatus string, createdAt time.Time, id string, issueCode NullableString, providerCostMicros NullableInt64, quote ManagedMailboxOrderQuote, reservedMicros int64, resources []ManagedMailboxOrderResourcesInner, status string, updatedAt time.Time) *ManagedMailboxOrderListItemsInner {
+func NewManagedMailboxOrderListItemsInner(billedMicros NullableInt64, costStatus string, createdAt time.Time, id string, issueCode NullableString, quote ManagedMailboxOrderQuote, reservedMicros int64, resources []ManagedMailboxOrderResourcesInner, status string, updatedAt time.Time) *ManagedMailboxOrderListItemsInner {
 	this := ManagedMailboxOrderListItemsInner{}
 	this.BilledMicros = billedMicros
 	this.CostStatus = costStatus
 	this.CreatedAt = createdAt
 	this.Id = id
 	this.IssueCode = issueCode
-	this.ProviderCostMicros = providerCostMicros
 	this.Quote = quote
 	this.ReservedMicros = reservedMicros
 	this.Resources = resources
@@ -188,32 +186,6 @@ func (o *ManagedMailboxOrderListItemsInner) GetIssueCodeOk() (*string, bool) {
 // SetIssueCode sets field value
 func (o *ManagedMailboxOrderListItemsInner) SetIssueCode(v string) {
 	o.IssueCode.Set(&v)
-}
-
-// GetProviderCostMicros returns the ProviderCostMicros field value
-// If the value is explicit nil, the zero value for int64 will be returned
-func (o *ManagedMailboxOrderListItemsInner) GetProviderCostMicros() int64 {
-	if o == nil || o.ProviderCostMicros.Get() == nil {
-		var ret int64
-		return ret
-	}
-
-	return *o.ProviderCostMicros.Get()
-}
-
-// GetProviderCostMicrosOk returns a tuple with the ProviderCostMicros field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ManagedMailboxOrderListItemsInner) GetProviderCostMicrosOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.ProviderCostMicros.Get(), o.ProviderCostMicros.IsSet()
-}
-
-// SetProviderCostMicros sets field value
-func (o *ManagedMailboxOrderListItemsInner) SetProviderCostMicros(v int64) {
-	o.ProviderCostMicros.Set(&v)
 }
 
 // GetQuote returns the Quote field value
@@ -383,7 +355,6 @@ func (o ManagedMailboxOrderListItemsInner) ToMap() (map[string]interface{}, erro
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["id"] = o.Id
 	toSerialize["issueCode"] = o.IssueCode.Get()
-	toSerialize["providerCostMicros"] = o.ProviderCostMicros.Get()
 	toSerialize["quote"] = o.Quote
 	toSerialize["reservedMicros"] = o.ReservedMicros
 	toSerialize["resources"] = o.Resources
@@ -410,7 +381,6 @@ func (o *ManagedMailboxOrderListItemsInner) UnmarshalJSON(data []byte) (err erro
 		"createdAt",
 		"id",
 		"issueCode",
-		"providerCostMicros",
 		"quote",
 		"reservedMicros",
 		"resources",
@@ -450,7 +420,6 @@ func (o *ManagedMailboxOrderListItemsInner) UnmarshalJSON(data []byte) (err erro
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "issueCode")
-		delete(additionalProperties, "providerCostMicros")
 		delete(additionalProperties, "quote")
 		delete(additionalProperties, "reservedMicros")
 		delete(additionalProperties, "resources")

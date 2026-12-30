@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -25,9 +25,8 @@ type GrowthProjectCreatedProject struct {
 	CreatedAt string `json:"createdAt"`
 	GrowthAutopilot bool `json:"growthAutopilot"`
 	GrowthDailyBudgetMicros NullableInt64 `json:"growthDailyBudgetMicros"`
-	GrowthSendingSchedule NullableCreateGrowthPlaySendingSchedule `json:"growthSendingSchedule"`
+	GrowthSendingSchedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule `json:"growthSendingSchedule"`
 	Id string `json:"id"`
-	Kind string `json:"kind"`
 	Name string `json:"name"`
 	Slug string `json:"slug"`
 	AdditionalProperties map[string]interface{}
@@ -39,7 +38,7 @@ type _GrowthProjectCreatedProject GrowthProjectCreatedProject
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthProjectCreatedProject(archivedAt NullableString, clientAccountId NullableString, createdAt string, growthAutopilot bool, growthDailyBudgetMicros NullableInt64, growthSendingSchedule NullableCreateGrowthPlaySendingSchedule, id string, kind string, name string, slug string) *GrowthProjectCreatedProject {
+func NewGrowthProjectCreatedProject(archivedAt NullableString, clientAccountId NullableString, createdAt string, growthAutopilot bool, growthDailyBudgetMicros NullableInt64, growthSendingSchedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule, id string, name string, slug string) *GrowthProjectCreatedProject {
 	this := GrowthProjectCreatedProject{}
 	this.ArchivedAt = archivedAt
 	this.ClientAccountId = clientAccountId
@@ -48,7 +47,6 @@ func NewGrowthProjectCreatedProject(archivedAt NullableString, clientAccountId N
 	this.GrowthDailyBudgetMicros = growthDailyBudgetMicros
 	this.GrowthSendingSchedule = growthSendingSchedule
 	this.Id = id
-	this.Kind = kind
 	this.Name = name
 	this.Slug = slug
 	return &this
@@ -189,10 +187,10 @@ func (o *GrowthProjectCreatedProject) SetGrowthDailyBudgetMicros(v int64) {
 }
 
 // GetGrowthSendingSchedule returns the GrowthSendingSchedule field value
-// If the value is explicit nil, the zero value for CreateGrowthPlaySendingSchedule will be returned
-func (o *GrowthProjectCreatedProject) GetGrowthSendingSchedule() CreateGrowthPlaySendingSchedule {
+// If the value is explicit nil, the zero value for ClusterGrowthCampaignsCampaignsInnerSendingSchedule will be returned
+func (o *GrowthProjectCreatedProject) GetGrowthSendingSchedule() ClusterGrowthCampaignsCampaignsInnerSendingSchedule {
 	if o == nil || o.GrowthSendingSchedule.Get() == nil {
-		var ret CreateGrowthPlaySendingSchedule
+		var ret ClusterGrowthCampaignsCampaignsInnerSendingSchedule
 		return ret
 	}
 
@@ -202,7 +200,7 @@ func (o *GrowthProjectCreatedProject) GetGrowthSendingSchedule() CreateGrowthPla
 // GetGrowthSendingScheduleOk returns a tuple with the GrowthSendingSchedule field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GrowthProjectCreatedProject) GetGrowthSendingScheduleOk() (*CreateGrowthPlaySendingSchedule, bool) {
+func (o *GrowthProjectCreatedProject) GetGrowthSendingScheduleOk() (*ClusterGrowthCampaignsCampaignsInnerSendingSchedule, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -210,7 +208,7 @@ func (o *GrowthProjectCreatedProject) GetGrowthSendingScheduleOk() (*CreateGrowt
 }
 
 // SetGrowthSendingSchedule sets field value
-func (o *GrowthProjectCreatedProject) SetGrowthSendingSchedule(v CreateGrowthPlaySendingSchedule) {
+func (o *GrowthProjectCreatedProject) SetGrowthSendingSchedule(v ClusterGrowthCampaignsCampaignsInnerSendingSchedule) {
 	o.GrowthSendingSchedule.Set(&v)
 }
 
@@ -236,30 +234,6 @@ func (o *GrowthProjectCreatedProject) GetIdOk() (*string, bool) {
 // SetId sets field value
 func (o *GrowthProjectCreatedProject) SetId(v string) {
 	o.Id = v
-}
-
-// GetKind returns the Kind field value
-func (o *GrowthProjectCreatedProject) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *GrowthProjectCreatedProject) GetKindOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *GrowthProjectCreatedProject) SetKind(v string) {
-	o.Kind = v
 }
 
 // GetName returns the Name field value
@@ -327,7 +301,6 @@ func (o GrowthProjectCreatedProject) ToMap() (map[string]interface{}, error) {
 	toSerialize["growthDailyBudgetMicros"] = o.GrowthDailyBudgetMicros.Get()
 	toSerialize["growthSendingSchedule"] = o.GrowthSendingSchedule.Get()
 	toSerialize["id"] = o.Id
-	toSerialize["kind"] = o.Kind
 	toSerialize["name"] = o.Name
 	toSerialize["slug"] = o.Slug
 
@@ -350,7 +323,6 @@ func (o *GrowthProjectCreatedProject) UnmarshalJSON(data []byte) (err error) {
 		"growthDailyBudgetMicros",
 		"growthSendingSchedule",
 		"id",
-		"kind",
 		"name",
 		"slug",
 	}
@@ -389,7 +361,6 @@ func (o *GrowthProjectCreatedProject) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "growthDailyBudgetMicros")
 		delete(additionalProperties, "growthSendingSchedule")
 		delete(additionalProperties, "id")
-		delete(additionalProperties, "kind")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "slug")
 		o.AdditionalProperties = additionalProperties

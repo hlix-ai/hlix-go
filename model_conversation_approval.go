@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -12,7 +12,6 @@ package hlix
 
 import (
 	"encoding/json"
-	"bytes"
 	"fmt"
 )
 
@@ -21,9 +20,14 @@ var _ MappedNullable = &ConversationApproval{}
 
 // ConversationApproval struct for ConversationApproval
 type ConversationApproval struct {
+	Aloud *bool `json:"aloud,omitempty"`
+	Always *ConversationApprovalAlways `json:"always,omitempty"`
 	Approved bool `json:"approved"`
 	ChatId string `json:"chatId"`
+	CurrentFrame *ConversationApprovalCurrentFrame `json:"currentFrame,omitempty"`
 	Reason *string `json:"reason,omitempty"`
+	Spoken *string `json:"spoken,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ConversationApproval ConversationApproval
@@ -45,6 +49,70 @@ func NewConversationApproval(approved bool, chatId string) *ConversationApproval
 func NewConversationApprovalWithDefaults() *ConversationApproval {
 	this := ConversationApproval{}
 	return &this
+}
+
+// GetAloud returns the Aloud field value if set, zero value otherwise.
+func (o *ConversationApproval) GetAloud() bool {
+	if o == nil || IsNil(o.Aloud) {
+		var ret bool
+		return ret
+	}
+	return *o.Aloud
+}
+
+// GetAloudOk returns a tuple with the Aloud field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConversationApproval) GetAloudOk() (*bool, bool) {
+	if o == nil || IsNil(o.Aloud) {
+		return nil, false
+	}
+	return o.Aloud, true
+}
+
+// HasAloud returns a boolean if a field has been set.
+func (o *ConversationApproval) HasAloud() bool {
+	if o != nil && !IsNil(o.Aloud) {
+		return true
+	}
+
+	return false
+}
+
+// SetAloud gets a reference to the given bool and assigns it to the Aloud field.
+func (o *ConversationApproval) SetAloud(v bool) {
+	o.Aloud = &v
+}
+
+// GetAlways returns the Always field value if set, zero value otherwise.
+func (o *ConversationApproval) GetAlways() ConversationApprovalAlways {
+	if o == nil || IsNil(o.Always) {
+		var ret ConversationApprovalAlways
+		return ret
+	}
+	return *o.Always
+}
+
+// GetAlwaysOk returns a tuple with the Always field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConversationApproval) GetAlwaysOk() (*ConversationApprovalAlways, bool) {
+	if o == nil || IsNil(o.Always) {
+		return nil, false
+	}
+	return o.Always, true
+}
+
+// HasAlways returns a boolean if a field has been set.
+func (o *ConversationApproval) HasAlways() bool {
+	if o != nil && !IsNil(o.Always) {
+		return true
+	}
+
+	return false
+}
+
+// SetAlways gets a reference to the given ConversationApprovalAlways and assigns it to the Always field.
+func (o *ConversationApproval) SetAlways(v ConversationApprovalAlways) {
+	o.Always = &v
 }
 
 // GetApproved returns the Approved field value
@@ -95,6 +163,38 @@ func (o *ConversationApproval) SetChatId(v string) {
 	o.ChatId = v
 }
 
+// GetCurrentFrame returns the CurrentFrame field value if set, zero value otherwise.
+func (o *ConversationApproval) GetCurrentFrame() ConversationApprovalCurrentFrame {
+	if o == nil || IsNil(o.CurrentFrame) {
+		var ret ConversationApprovalCurrentFrame
+		return ret
+	}
+	return *o.CurrentFrame
+}
+
+// GetCurrentFrameOk returns a tuple with the CurrentFrame field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConversationApproval) GetCurrentFrameOk() (*ConversationApprovalCurrentFrame, bool) {
+	if o == nil || IsNil(o.CurrentFrame) {
+		return nil, false
+	}
+	return o.CurrentFrame, true
+}
+
+// HasCurrentFrame returns a boolean if a field has been set.
+func (o *ConversationApproval) HasCurrentFrame() bool {
+	if o != nil && !IsNil(o.CurrentFrame) {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrentFrame gets a reference to the given ConversationApprovalCurrentFrame and assigns it to the CurrentFrame field.
+func (o *ConversationApproval) SetCurrentFrame(v ConversationApprovalCurrentFrame) {
+	o.CurrentFrame = &v
+}
+
 // GetReason returns the Reason field value if set, zero value otherwise.
 func (o *ConversationApproval) GetReason() string {
 	if o == nil || IsNil(o.Reason) {
@@ -127,6 +227,38 @@ func (o *ConversationApproval) SetReason(v string) {
 	o.Reason = &v
 }
 
+// GetSpoken returns the Spoken field value if set, zero value otherwise.
+func (o *ConversationApproval) GetSpoken() string {
+	if o == nil || IsNil(o.Spoken) {
+		var ret string
+		return ret
+	}
+	return *o.Spoken
+}
+
+// GetSpokenOk returns a tuple with the Spoken field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConversationApproval) GetSpokenOk() (*string, bool) {
+	if o == nil || IsNil(o.Spoken) {
+		return nil, false
+	}
+	return o.Spoken, true
+}
+
+// HasSpoken returns a boolean if a field has been set.
+func (o *ConversationApproval) HasSpoken() bool {
+	if o != nil && !IsNil(o.Spoken) {
+		return true
+	}
+
+	return false
+}
+
+// SetSpoken gets a reference to the given string and assigns it to the Spoken field.
+func (o *ConversationApproval) SetSpoken(v string) {
+	o.Spoken = &v
+}
+
 func (o ConversationApproval) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -137,11 +269,28 @@ func (o ConversationApproval) MarshalJSON() ([]byte, error) {
 
 func (o ConversationApproval) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Aloud) {
+		toSerialize["aloud"] = o.Aloud
+	}
+	if !IsNil(o.Always) {
+		toSerialize["always"] = o.Always
+	}
 	toSerialize["approved"] = o.Approved
 	toSerialize["chatId"] = o.ChatId
+	if !IsNil(o.CurrentFrame) {
+		toSerialize["currentFrame"] = o.CurrentFrame
+	}
 	if !IsNil(o.Reason) {
 		toSerialize["reason"] = o.Reason
 	}
+	if !IsNil(o.Spoken) {
+		toSerialize["spoken"] = o.Spoken
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -170,15 +319,26 @@ func (o *ConversationApproval) UnmarshalJSON(data []byte) (err error) {
 
 	varConversationApproval := _ConversationApproval{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varConversationApproval)
+	err = json.Unmarshal(data, &varConversationApproval)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ConversationApproval(varConversationApproval)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "aloud")
+		delete(additionalProperties, "always")
+		delete(additionalProperties, "approved")
+		delete(additionalProperties, "chatId")
+		delete(additionalProperties, "currentFrame")
+		delete(additionalProperties, "reason")
+		delete(additionalProperties, "spoken")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

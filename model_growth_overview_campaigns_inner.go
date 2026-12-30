@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,13 +20,12 @@ var _ MappedNullable = &GrowthOverviewCampaignsInner{}
 
 // GrowthOverviewCampaignsInner struct for GrowthOverviewCampaignsInner
 type GrowthOverviewCampaignsInner struct {
-	BudgetPinned bool `json:"budgetPinned"`
-	DailyBudgetMicros int64 `json:"dailyBudgetMicros"`
-	EmailsPerDay int32 `json:"emailsPerDay"`
+	Contacted int32 `json:"contacted"`
+	FitLabel NullableString `json:"fitLabel"`
 	HotLeads int32 `json:"hotLeads"`
 	Name string `json:"name"`
 	PlayId string `json:"playId"`
-	Replies int32 `json:"replies"`
+	Replied int32 `json:"replied"`
 	Sent int32 `json:"sent"`
 	SpentMicros int64 `json:"spentMicros"`
 	Status string `json:"status"`
@@ -39,15 +38,14 @@ type _GrowthOverviewCampaignsInner GrowthOverviewCampaignsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthOverviewCampaignsInner(budgetPinned bool, dailyBudgetMicros int64, emailsPerDay int32, hotLeads int32, name string, playId string, replies int32, sent int32, spentMicros int64, status string) *GrowthOverviewCampaignsInner {
+func NewGrowthOverviewCampaignsInner(contacted int32, fitLabel NullableString, hotLeads int32, name string, playId string, replied int32, sent int32, spentMicros int64, status string) *GrowthOverviewCampaignsInner {
 	this := GrowthOverviewCampaignsInner{}
-	this.BudgetPinned = budgetPinned
-	this.DailyBudgetMicros = dailyBudgetMicros
-	this.EmailsPerDay = emailsPerDay
+	this.Contacted = contacted
+	this.FitLabel = fitLabel
 	this.HotLeads = hotLeads
 	this.Name = name
 	this.PlayId = playId
-	this.Replies = replies
+	this.Replied = replied
 	this.Sent = sent
 	this.SpentMicros = spentMicros
 	this.Status = status
@@ -62,76 +60,54 @@ func NewGrowthOverviewCampaignsInnerWithDefaults() *GrowthOverviewCampaignsInner
 	return &this
 }
 
-// GetBudgetPinned returns the BudgetPinned field value
-func (o *GrowthOverviewCampaignsInner) GetBudgetPinned() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.BudgetPinned
-}
-
-// GetBudgetPinnedOk returns a tuple with the BudgetPinned field value
-// and a boolean to check if the value has been set.
-func (o *GrowthOverviewCampaignsInner) GetBudgetPinnedOk() (*bool, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.BudgetPinned, true
-}
-
-// SetBudgetPinned sets field value
-func (o *GrowthOverviewCampaignsInner) SetBudgetPinned(v bool) {
-	o.BudgetPinned = v
-}
-
-// GetDailyBudgetMicros returns the DailyBudgetMicros field value
-func (o *GrowthOverviewCampaignsInner) GetDailyBudgetMicros() int64 {
-	if o == nil {
-		var ret int64
-		return ret
-	}
-
-	return o.DailyBudgetMicros
-}
-
-// GetDailyBudgetMicrosOk returns a tuple with the DailyBudgetMicros field value
-// and a boolean to check if the value has been set.
-func (o *GrowthOverviewCampaignsInner) GetDailyBudgetMicrosOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.DailyBudgetMicros, true
-}
-
-// SetDailyBudgetMicros sets field value
-func (o *GrowthOverviewCampaignsInner) SetDailyBudgetMicros(v int64) {
-	o.DailyBudgetMicros = v
-}
-
-// GetEmailsPerDay returns the EmailsPerDay field value
-func (o *GrowthOverviewCampaignsInner) GetEmailsPerDay() int32 {
+// GetContacted returns the Contacted field value
+func (o *GrowthOverviewCampaignsInner) GetContacted() int32 {
 	if o == nil {
 		var ret int32
 		return ret
 	}
 
-	return o.EmailsPerDay
+	return o.Contacted
 }
 
-// GetEmailsPerDayOk returns a tuple with the EmailsPerDay field value
+// GetContactedOk returns a tuple with the Contacted field value
 // and a boolean to check if the value has been set.
-func (o *GrowthOverviewCampaignsInner) GetEmailsPerDayOk() (*int32, bool) {
+func (o *GrowthOverviewCampaignsInner) GetContactedOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.EmailsPerDay, true
+	return &o.Contacted, true
 }
 
-// SetEmailsPerDay sets field value
-func (o *GrowthOverviewCampaignsInner) SetEmailsPerDay(v int32) {
-	o.EmailsPerDay = v
+// SetContacted sets field value
+func (o *GrowthOverviewCampaignsInner) SetContacted(v int32) {
+	o.Contacted = v
+}
+
+// GetFitLabel returns the FitLabel field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *GrowthOverviewCampaignsInner) GetFitLabel() string {
+	if o == nil || o.FitLabel.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.FitLabel.Get()
+}
+
+// GetFitLabelOk returns a tuple with the FitLabel field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GrowthOverviewCampaignsInner) GetFitLabelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FitLabel.Get(), o.FitLabel.IsSet()
+}
+
+// SetFitLabel sets field value
+func (o *GrowthOverviewCampaignsInner) SetFitLabel(v string) {
+	o.FitLabel.Set(&v)
 }
 
 // GetHotLeads returns the HotLeads field value
@@ -206,28 +182,28 @@ func (o *GrowthOverviewCampaignsInner) SetPlayId(v string) {
 	o.PlayId = v
 }
 
-// GetReplies returns the Replies field value
-func (o *GrowthOverviewCampaignsInner) GetReplies() int32 {
+// GetReplied returns the Replied field value
+func (o *GrowthOverviewCampaignsInner) GetReplied() int32 {
 	if o == nil {
 		var ret int32
 		return ret
 	}
 
-	return o.Replies
+	return o.Replied
 }
 
-// GetRepliesOk returns a tuple with the Replies field value
+// GetRepliedOk returns a tuple with the Replied field value
 // and a boolean to check if the value has been set.
-func (o *GrowthOverviewCampaignsInner) GetRepliesOk() (*int32, bool) {
+func (o *GrowthOverviewCampaignsInner) GetRepliedOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Replies, true
+	return &o.Replied, true
 }
 
-// SetReplies sets field value
-func (o *GrowthOverviewCampaignsInner) SetReplies(v int32) {
-	o.Replies = v
+// SetReplied sets field value
+func (o *GrowthOverviewCampaignsInner) SetReplied(v int32) {
+	o.Replied = v
 }
 
 // GetSent returns the Sent field value
@@ -312,13 +288,12 @@ func (o GrowthOverviewCampaignsInner) MarshalJSON() ([]byte, error) {
 
 func (o GrowthOverviewCampaignsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["budgetPinned"] = o.BudgetPinned
-	toSerialize["dailyBudgetMicros"] = o.DailyBudgetMicros
-	toSerialize["emailsPerDay"] = o.EmailsPerDay
+	toSerialize["contacted"] = o.Contacted
+	toSerialize["fitLabel"] = o.FitLabel.Get()
 	toSerialize["hotLeads"] = o.HotLeads
 	toSerialize["name"] = o.Name
 	toSerialize["playId"] = o.PlayId
-	toSerialize["replies"] = o.Replies
+	toSerialize["replied"] = o.Replied
 	toSerialize["sent"] = o.Sent
 	toSerialize["spentMicros"] = o.SpentMicros
 	toSerialize["status"] = o.Status
@@ -335,13 +310,12 @@ func (o *GrowthOverviewCampaignsInner) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"budgetPinned",
-		"dailyBudgetMicros",
-		"emailsPerDay",
+		"contacted",
+		"fitLabel",
 		"hotLeads",
 		"name",
 		"playId",
-		"replies",
+		"replied",
 		"sent",
 		"spentMicros",
 		"status",
@@ -374,13 +348,12 @@ func (o *GrowthOverviewCampaignsInner) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "budgetPinned")
-		delete(additionalProperties, "dailyBudgetMicros")
-		delete(additionalProperties, "emailsPerDay")
+		delete(additionalProperties, "contacted")
+		delete(additionalProperties, "fitLabel")
 		delete(additionalProperties, "hotLeads")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "playId")
-		delete(additionalProperties, "replies")
+		delete(additionalProperties, "replied")
 		delete(additionalProperties, "sent")
 		delete(additionalProperties, "spentMicros")
 		delete(additionalProperties, "status")

@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccountingSource** | **NullableString** |  |
 **AgentKind** | **string** |  |
+**BilledMicros** | **NullableInt64** |  |
 **BilledTo** | **NullableString** |  |
 **BillingMarkupBps** | **NullableInt32** |  |
 **BillingProjectKind** | **NullableString** |  |
@@ -16,6 +17,7 @@ Name | Type | Description | Notes
 **CycleId** | **NullableString** |  |
 **CycleRunId** | **NullableString** |  |
 **FundingMode** | **NullableString** |  |
+**FundingNote** | **NullableString** |  |
 **Id** | **string** |  |
 **InputSnapshot** | **NullableString** |  |
 **Iteration** | **NullableInt32** |  |
@@ -31,6 +33,7 @@ Name | Type | Description | Notes
 **TaskId** | **NullableString** |  |
 **TokensIn** | **NullableInt32** |  |
 **TokensOut** | **NullableInt32** |  |
+**ToolCallId** | **NullableString** |  |
 **TraceId** | **NullableString** |  |
 **UsageCompleteness** | **NullableString** |  |
 **UsageSequence** | **NullableInt32** |  |
@@ -39,7 +42,7 @@ Name | Type | Description | Notes
 
 ### NewAgentRun
 
-`func NewAgentRun(accountingSource NullableString, agentKind string, billedTo NullableString, billingMarkupBps NullableInt32, billingProjectKind NullableString, coderAccountId NullableString, completedAt NullableString, costMicros NullableInt64, credentialKind NullableString, cycleId NullableString, cycleRunId NullableString, fundingMode NullableString, id string, inputSnapshot NullableString, iteration NullableInt32, model string, organizationId string, outputSnapshot NullableString, parentRunId NullableString, projectId NullableString, promptKey NullableString, spanId NullableString, startedAt string, status string, taskId NullableString, tokensIn NullableInt32, tokensOut NullableInt32, traceId NullableString, usageCompleteness NullableString, usageSequence NullableInt32, ) *AgentRun`
+`func NewAgentRun(accountingSource NullableString, agentKind string, billedMicros NullableInt64, billedTo NullableString, billingMarkupBps NullableInt32, billingProjectKind NullableString, coderAccountId NullableString, completedAt NullableString, costMicros NullableInt64, credentialKind NullableString, cycleId NullableString, cycleRunId NullableString, fundingMode NullableString, fundingNote NullableString, id string, inputSnapshot NullableString, iteration NullableInt32, model string, organizationId string, outputSnapshot NullableString, parentRunId NullableString, projectId NullableString, promptKey NullableString, spanId NullableString, startedAt string, status string, taskId NullableString, tokensIn NullableInt32, tokensOut NullableInt32, toolCallId NullableString, traceId NullableString, usageCompleteness NullableString, usageSequence NullableInt32, ) *AgentRun`
 
 NewAgentRun instantiates a new AgentRun object
 This constructor sets required properties and applies declared defaults.
@@ -102,6 +105,36 @@ and a boolean to check if the value has been set.
 SetAgentKind sets AgentKind field to given value.
 
 
+### GetBilledMicros
+
+`func (o *AgentRun) GetBilledMicros() int64`
+
+GetBilledMicros returns the BilledMicros field if non-nil, zero value otherwise.
+
+### GetBilledMicrosOk
+
+`func (o *AgentRun) GetBilledMicrosOk() (*int64, bool)`
+
+GetBilledMicrosOk returns a tuple with the BilledMicros field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBilledMicros
+
+`func (o *AgentRun) SetBilledMicros(v int64)`
+
+SetBilledMicros sets BilledMicros field to given value.
+
+
+### SetBilledMicrosNil
+
+`func (o *AgentRun) SetBilledMicrosNil(b bool)`
+
+ SetBilledMicrosNil sets the value for BilledMicros to be an explicit nil
+
+### UnsetBilledMicros
+`func (o *AgentRun) UnsetBilledMicros()`
+
+UnsetBilledMicros ensures that no value is present for BilledMicros, not even an explicit nil
 ### GetBilledTo
 
 `func (o *AgentRun) GetBilledTo() string`
@@ -402,6 +435,36 @@ SetFundingMode sets FundingMode field to given value.
 `func (o *AgentRun) UnsetFundingMode()`
 
 UnsetFundingMode ensures that no value is present for FundingMode, not even an explicit nil
+### GetFundingNote
+
+`func (o *AgentRun) GetFundingNote() string`
+
+GetFundingNote returns the FundingNote field if non-nil, zero value otherwise.
+
+### GetFundingNoteOk
+
+`func (o *AgentRun) GetFundingNoteOk() (*string, bool)`
+
+GetFundingNoteOk returns a tuple with the FundingNote field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFundingNote
+
+`func (o *AgentRun) SetFundingNote(v string)`
+
+SetFundingNote sets FundingNote field to given value.
+
+
+### SetFundingNoteNil
+
+`func (o *AgentRun) SetFundingNoteNil(b bool)`
+
+ SetFundingNoteNil sets the value for FundingNote to be an explicit nil
+
+### UnsetFundingNote
+`func (o *AgentRun) UnsetFundingNote()`
+
+UnsetFundingNote ensures that no value is present for FundingNote, not even an explicit nil
 ### GetId
 
 `func (o *AgentRun) GetId() string`
@@ -802,6 +865,36 @@ SetTokensOut sets TokensOut field to given value.
 `func (o *AgentRun) UnsetTokensOut()`
 
 UnsetTokensOut ensures that no value is present for TokensOut, not even an explicit nil
+### GetToolCallId
+
+`func (o *AgentRun) GetToolCallId() string`
+
+GetToolCallId returns the ToolCallId field if non-nil, zero value otherwise.
+
+### GetToolCallIdOk
+
+`func (o *AgentRun) GetToolCallIdOk() (*string, bool)`
+
+GetToolCallIdOk returns a tuple with the ToolCallId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetToolCallId
+
+`func (o *AgentRun) SetToolCallId(v string)`
+
+SetToolCallId sets ToolCallId field to given value.
+
+
+### SetToolCallIdNil
+
+`func (o *AgentRun) SetToolCallIdNil(b bool)`
+
+ SetToolCallIdNil sets the value for ToolCallId to be an explicit nil
+
+### UnsetToolCallId
+`func (o *AgentRun) UnsetToolCallId()`
+
+UnsetToolCallId ensures that no value is present for ToolCallId, not even an explicit nil
 ### GetTraceId
 
 `func (o *AgentRun) GetTraceId() string`

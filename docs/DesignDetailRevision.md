@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ApprovedDirection** | Pointer to **NullableString** |  | [optional]
 **BuildRequestedAt** | **NullableString** |  |
 **ContentHash** | **string** |  |
 **Context** | [**DesignDetailRevisionContext**](DesignDetailRevisionContext.md) |  |
@@ -39,6 +40,41 @@ Its arguments change when the model's required properties change.
 NewDesignDetailRevisionWithDefaults instantiates a new DesignDetailRevision object
 This constructor applies declared defaults. It does not ensure required properties are set.
 
+### GetApprovedDirection
+
+`func (o *DesignDetailRevision) GetApprovedDirection() string`
+
+GetApprovedDirection returns the ApprovedDirection field if non-nil, zero value otherwise.
+
+### GetApprovedDirectionOk
+
+`func (o *DesignDetailRevision) GetApprovedDirectionOk() (*string, bool)`
+
+GetApprovedDirectionOk returns a tuple with the ApprovedDirection field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApprovedDirection
+
+`func (o *DesignDetailRevision) SetApprovedDirection(v string)`
+
+SetApprovedDirection sets ApprovedDirection field to given value.
+
+### HasApprovedDirection
+
+`func (o *DesignDetailRevision) HasApprovedDirection() bool`
+
+HasApprovedDirection returns a boolean if a field has been set.
+
+### SetApprovedDirectionNil
+
+`func (o *DesignDetailRevision) SetApprovedDirectionNil(b bool)`
+
+ SetApprovedDirectionNil sets the value for ApprovedDirection to be an explicit nil
+
+### UnsetApprovedDirection
+`func (o *DesignDetailRevision) UnsetApprovedDirection()`
+
+UnsetApprovedDirection ensures that no value is present for ApprovedDirection, not even an explicit nil
 ### GetBuildRequestedAt
 
 `func (o *DesignDetailRevision) GetBuildRequestedAt() string`

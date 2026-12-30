@@ -7,14 +7,16 @@ Name | Type | Description | Notes
 **AwaitingYourDecision** | **int32** |  |
 **OutstandingInvoices** | **int32** |  |
 **OverdueInvoices** | **int32** |  |
+**PlansApproved** | **int32** |  |
 **ProjectCount** | **int32** |  |
 **PublishedDeliverables** | **int32** |  |
+**Requests** | **int32** |  |
 
 ## Methods
 
 ### NewClientOverviewReportSummary
 
-`func NewClientOverviewReportSummary(awaitingYourDecision int32, outstandingInvoices int32, overdueInvoices int32, projectCount int32, publishedDeliverables int32, ) *ClientOverviewReportSummary`
+`func NewClientOverviewReportSummary(awaitingYourDecision int32, outstandingInvoices int32, overdueInvoices int32, plansApproved int32, projectCount int32, publishedDeliverables int32, requests int32, ) *ClientOverviewReportSummary`
 
 NewClientOverviewReportSummary instantiates a new ClientOverviewReportSummary object
 This constructor sets required properties and applies declared defaults.
@@ -87,6 +89,26 @@ and a boolean to check if the value has been set.
 SetOverdueInvoices sets OverdueInvoices field to given value.
 
 
+### GetPlansApproved
+
+`func (o *ClientOverviewReportSummary) GetPlansApproved() int32`
+
+GetPlansApproved returns the PlansApproved field if non-nil, zero value otherwise.
+
+### GetPlansApprovedOk
+
+`func (o *ClientOverviewReportSummary) GetPlansApprovedOk() (*int32, bool)`
+
+GetPlansApprovedOk returns a tuple with the PlansApproved field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPlansApproved
+
+`func (o *ClientOverviewReportSummary) SetPlansApproved(v int32)`
+
+SetPlansApproved sets PlansApproved field to given value.
+
+
 ### GetProjectCount
 
 `func (o *ClientOverviewReportSummary) GetProjectCount() int32`
@@ -125,6 +147,26 @@ and a boolean to check if the value has been set.
 `func (o *ClientOverviewReportSummary) SetPublishedDeliverables(v int32)`
 
 SetPublishedDeliverables sets PublishedDeliverables field to given value.
+
+
+### GetRequests
+
+`func (o *ClientOverviewReportSummary) GetRequests() int32`
+
+GetRequests returns the Requests field if non-nil, zero value otherwise.
+
+### GetRequestsOk
+
+`func (o *ClientOverviewReportSummary) GetRequestsOk() (*int32, bool)`
+
+GetRequestsOk returns a tuple with the Requests field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRequests
+
+`func (o *ClientOverviewReportSummary) SetRequests(v int32)`
+
+SetRequests sets Requests field to given value.
 
 
 

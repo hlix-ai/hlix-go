@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Days** | **float32** |  |
+**Days** | [**GrowthOverviewRangeDays**](GrowthOverviewRangeDays.md) |  |
 **From** | **string** |  |
 **To** | **string** |  |
 
@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewGrowthOverviewRange
 
-`func NewGrowthOverviewRange(days float32, from string, to string, ) *GrowthOverviewRange`
+`func NewGrowthOverviewRange(days GrowthOverviewRangeDays, from string, to string, ) *GrowthOverviewRange`
 
 NewGrowthOverviewRange instantiates a new GrowthOverviewRange object
 This constructor sets required properties and applies declared defaults.
@@ -27,20 +27,20 @@ This constructor applies declared defaults. It does not ensure required properti
 
 ### GetDays
 
-`func (o *GrowthOverviewRange) GetDays() float32`
+`func (o *GrowthOverviewRange) GetDays() GrowthOverviewRangeDays`
 
 GetDays returns the Days field if non-nil, zero value otherwise.
 
 ### GetDaysOk
 
-`func (o *GrowthOverviewRange) GetDaysOk() (*float32, bool)`
+`func (o *GrowthOverviewRange) GetDaysOk() (*GrowthOverviewRangeDays, bool)`
 
 GetDaysOk returns a tuple with the Days field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDays
 
-`func (o *GrowthOverviewRange) SetDays(v float32)`
+`func (o *GrowthOverviewRange) SetDays(v GrowthOverviewRangeDays)`
 
 SetDays sets Days field to given value.
 

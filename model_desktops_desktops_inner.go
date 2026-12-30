@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,6 +22,7 @@ var _ MappedNullable = &DesktopsDesktopsInner{}
 // DesktopsDesktopsInner struct for DesktopsDesktopsInner
 type DesktopsDesktopsInner struct {
 	ControlledBy NullableDesktopControlledBy `json:"controlledBy"`
+	CycleId NullableString `json:"cycleId"`
 	CycleTitle NullableString `json:"cycleTitle"`
 	HasReplay bool `json:"hasReplay"`
 	HasScreenshot bool `json:"hasScreenshot"`
@@ -42,9 +43,10 @@ type _DesktopsDesktopsInner DesktopsDesktopsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDesktopsDesktopsInner(controlledBy NullableDesktopControlledBy, cycleTitle NullableString, hasReplay bool, hasScreenshot bool, id string, kind string, lastActivityAt NullableTime, presence string, role NullableString, startedAt NullableTime, taskId NullableString, title NullableString) *DesktopsDesktopsInner {
+func NewDesktopsDesktopsInner(controlledBy NullableDesktopControlledBy, cycleId NullableString, cycleTitle NullableString, hasReplay bool, hasScreenshot bool, id string, kind string, lastActivityAt NullableTime, presence string, role NullableString, startedAt NullableTime, taskId NullableString, title NullableString) *DesktopsDesktopsInner {
 	this := DesktopsDesktopsInner{}
 	this.ControlledBy = controlledBy
+	this.CycleId = cycleId
 	this.CycleTitle = cycleTitle
 	this.HasReplay = hasReplay
 	this.HasScreenshot = hasScreenshot
@@ -91,6 +93,32 @@ func (o *DesktopsDesktopsInner) GetControlledByOk() (*DesktopControlledBy, bool)
 // SetControlledBy sets field value
 func (o *DesktopsDesktopsInner) SetControlledBy(v DesktopControlledBy) {
 	o.ControlledBy.Set(&v)
+}
+
+// GetCycleId returns the CycleId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *DesktopsDesktopsInner) GetCycleId() string {
+	if o == nil || o.CycleId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.CycleId.Get()
+}
+
+// GetCycleIdOk returns a tuple with the CycleId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DesktopsDesktopsInner) GetCycleIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CycleId.Get(), o.CycleId.IsSet()
+}
+
+// SetCycleId sets field value
+func (o *DesktopsDesktopsInner) SetCycleId(v string) {
+	o.CycleId.Set(&v)
 }
 
 // GetCycleTitle returns the CycleTitle field value
@@ -380,6 +408,7 @@ func (o DesktopsDesktopsInner) MarshalJSON() ([]byte, error) {
 func (o DesktopsDesktopsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["controlledBy"] = o.ControlledBy.Get()
+	toSerialize["cycleId"] = o.CycleId.Get()
 	toSerialize["cycleTitle"] = o.CycleTitle.Get()
 	toSerialize["hasReplay"] = o.HasReplay
 	toSerialize["hasScreenshot"] = o.HasScreenshot
@@ -405,6 +434,7 @@ func (o *DesktopsDesktopsInner) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"controlledBy",
+		"cycleId",
 		"cycleTitle",
 		"hasReplay",
 		"hasScreenshot",
@@ -446,6 +476,7 @@ func (o *DesktopsDesktopsInner) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "controlledBy")
+		delete(additionalProperties, "cycleId")
 		delete(additionalProperties, "cycleTitle")
 		delete(additionalProperties, "hasReplay")
 		delete(additionalProperties, "hasScreenshot")

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -25,6 +25,8 @@ type ProjectRepo struct {
 	CreatedAt string `json:"createdAt"`
 	DefaultBranch string `json:"defaultBranch"`
 	DetectedCommands NullableProjectDetectedCommands `json:"detectedCommands"`
+	// The repository's name: owner/name on GitHub, workspace/project (by slug) in HLIX Repos. `hlix repo clone` takes it.
+	FullName string `json:"fullName"`
 	GithubInstallationId NullableString `json:"githubInstallationId"`
 	GithubRepoId NullableInt32 `json:"githubRepoId"`
 	Id string `json:"id"`
@@ -38,6 +40,7 @@ type ProjectRepo struct {
 	ProjectId string `json:"projectId"`
 	Provider string `json:"provider"`
 	SetupCommand NullableString `json:"setupCommand"`
+	StarterCommit NullableString `json:"starterCommit"`
 	VerifyCommand NullableString `json:"verifyCommand"`
 	AdditionalProperties map[string]interface{}
 }
@@ -48,12 +51,13 @@ type _ProjectRepo ProjectRepo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewProjectRepo(cloneUrl string, createdAt string, defaultBranch string, detectedCommands NullableProjectDetectedCommands, githubInstallationId NullableString, githubRepoId NullableInt32, id string, isPrimary bool, label NullableString, name string, organizationId string, owner string, previewCommand NullableString, previewPort NullableInt32, projectId string, provider string, setupCommand NullableString, verifyCommand NullableString) *ProjectRepo {
+func NewProjectRepo(cloneUrl string, createdAt string, defaultBranch string, detectedCommands NullableProjectDetectedCommands, fullName string, githubInstallationId NullableString, githubRepoId NullableInt32, id string, isPrimary bool, label NullableString, name string, organizationId string, owner string, previewCommand NullableString, previewPort NullableInt32, projectId string, provider string, setupCommand NullableString, starterCommit NullableString, verifyCommand NullableString) *ProjectRepo {
 	this := ProjectRepo{}
 	this.CloneUrl = cloneUrl
 	this.CreatedAt = createdAt
 	this.DefaultBranch = defaultBranch
 	this.DetectedCommands = detectedCommands
+	this.FullName = fullName
 	this.GithubInstallationId = githubInstallationId
 	this.GithubRepoId = githubRepoId
 	this.Id = id
@@ -67,6 +71,7 @@ func NewProjectRepo(cloneUrl string, createdAt string, defaultBranch string, det
 	this.ProjectId = projectId
 	this.Provider = provider
 	this.SetupCommand = setupCommand
+	this.StarterCommit = starterCommit
 	this.VerifyCommand = verifyCommand
 	return &this
 }
@@ -207,6 +212,30 @@ func (o *ProjectRepo) GetDetectedCommandsOk() (*ProjectDetectedCommands, bool) {
 // SetDetectedCommands sets field value
 func (o *ProjectRepo) SetDetectedCommands(v ProjectDetectedCommands) {
 	o.DetectedCommands.Set(&v)
+}
+
+// GetFullName returns the FullName field value
+func (o *ProjectRepo) GetFullName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.FullName
+}
+
+// GetFullNameOk returns a tuple with the FullName field value
+// and a boolean to check if the value has been set.
+func (o *ProjectRepo) GetFullNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.FullName, true
+}
+
+// SetFullName sets field value
+func (o *ProjectRepo) SetFullName(v string) {
+	o.FullName = v
 }
 
 // GetGithubInstallationId returns the GithubInstallationId field value
@@ -533,6 +562,32 @@ func (o *ProjectRepo) SetSetupCommand(v string) {
 	o.SetupCommand.Set(&v)
 }
 
+// GetStarterCommit returns the StarterCommit field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ProjectRepo) GetStarterCommit() string {
+	if o == nil || o.StarterCommit.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.StarterCommit.Get()
+}
+
+// GetStarterCommitOk returns a tuple with the StarterCommit field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProjectRepo) GetStarterCommitOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StarterCommit.Get(), o.StarterCommit.IsSet()
+}
+
+// SetStarterCommit sets field value
+func (o *ProjectRepo) SetStarterCommit(v string) {
+	o.StarterCommit.Set(&v)
+}
+
 // GetVerifyCommand returns the VerifyCommand field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *ProjectRepo) GetVerifyCommand() string {
@@ -576,6 +631,7 @@ func (o ProjectRepo) ToMap() (map[string]interface{}, error) {
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["defaultBranch"] = o.DefaultBranch
 	toSerialize["detectedCommands"] = o.DetectedCommands.Get()
+	toSerialize["fullName"] = o.FullName
 	toSerialize["githubInstallationId"] = o.GithubInstallationId.Get()
 	toSerialize["githubRepoId"] = o.GithubRepoId.Get()
 	toSerialize["id"] = o.Id
@@ -589,6 +645,7 @@ func (o ProjectRepo) ToMap() (map[string]interface{}, error) {
 	toSerialize["projectId"] = o.ProjectId
 	toSerialize["provider"] = o.Provider
 	toSerialize["setupCommand"] = o.SetupCommand.Get()
+	toSerialize["starterCommit"] = o.StarterCommit.Get()
 	toSerialize["verifyCommand"] = o.VerifyCommand.Get()
 
 	for key, value := range o.AdditionalProperties {
@@ -607,6 +664,7 @@ func (o *ProjectRepo) UnmarshalJSON(data []byte) (err error) {
 		"createdAt",
 		"defaultBranch",
 		"detectedCommands",
+		"fullName",
 		"githubInstallationId",
 		"githubRepoId",
 		"id",
@@ -620,6 +678,7 @@ func (o *ProjectRepo) UnmarshalJSON(data []byte) (err error) {
 		"projectId",
 		"provider",
 		"setupCommand",
+		"starterCommit",
 		"verifyCommand",
 	}
 
@@ -655,6 +714,7 @@ func (o *ProjectRepo) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "defaultBranch")
 		delete(additionalProperties, "detectedCommands")
+		delete(additionalProperties, "fullName")
 		delete(additionalProperties, "githubInstallationId")
 		delete(additionalProperties, "githubRepoId")
 		delete(additionalProperties, "id")
@@ -668,6 +728,7 @@ func (o *ProjectRepo) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "provider")
 		delete(additionalProperties, "setupCommand")
+		delete(additionalProperties, "starterCommit")
 		delete(additionalProperties, "verifyCommand")
 		o.AdditionalProperties = additionalProperties
 	}

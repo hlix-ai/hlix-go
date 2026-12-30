@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Edges** | [**[]SequenceExplainerEdgesInner**](SequenceExplainerEdgesInner.md) |  |
+**Edges** | [**[]PreviewPagesEdgesInner**](PreviewPagesEdgesInner.md) |  |
 **Nodes** | [**[]SequenceExplainerNodesInner**](SequenceExplainerNodesInner.md) |  |
 
 ## Methods
 
 ### NewSequenceExplainer
 
-`func NewSequenceExplainer(edges []SequenceExplainerEdgesInner, nodes []SequenceExplainerNodesInner, ) *SequenceExplainer`
+`func NewSequenceExplainer(edges []PreviewPagesEdgesInner, nodes []SequenceExplainerNodesInner, ) *SequenceExplainer`
 
 NewSequenceExplainer instantiates a new SequenceExplainer object
 This constructor sets required properties and applies declared defaults.
@@ -26,20 +26,20 @@ This constructor applies declared defaults. It does not ensure required properti
 
 ### GetEdges
 
-`func (o *SequenceExplainer) GetEdges() []SequenceExplainerEdgesInner`
+`func (o *SequenceExplainer) GetEdges() []PreviewPagesEdgesInner`
 
 GetEdges returns the Edges field if non-nil, zero value otherwise.
 
 ### GetEdgesOk
 
-`func (o *SequenceExplainer) GetEdgesOk() (*[]SequenceExplainerEdgesInner, bool)`
+`func (o *SequenceExplainer) GetEdgesOk() (*[]PreviewPagesEdgesInner, bool)`
 
 GetEdgesOk returns a tuple with the Edges field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEdges
 
-`func (o *SequenceExplainer) SetEdges(v []SequenceExplainerEdgesInner)`
+`func (o *SequenceExplainer) SetEdges(v []PreviewPagesEdgesInner)`
 
 SetEdges sets Edges field to given value.
 

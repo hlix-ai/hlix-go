@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,8 +20,8 @@ var _ MappedNullable = &LinearCatalogResponse{}
 
 // LinearCatalogResponse struct for LinearCatalogResponse
 type LinearCatalogResponse struct {
-	Labels []HlixCodeModelsModelsInner `json:"labels"`
-	Projects []HlixCodeModelsModelsInner `json:"projects"`
+	Labels []ClockifyWorkspacesResponseWorkspacesInner `json:"labels"`
+	Projects []ClockifyWorkspacesResponseWorkspacesInner `json:"projects"`
 	Teams []LinearCatalogResponseTeamsInner `json:"teams"`
 	AdditionalProperties map[string]interface{}
 }
@@ -32,7 +32,7 @@ type _LinearCatalogResponse LinearCatalogResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLinearCatalogResponse(labels []HlixCodeModelsModelsInner, projects []HlixCodeModelsModelsInner, teams []LinearCatalogResponseTeamsInner) *LinearCatalogResponse {
+func NewLinearCatalogResponse(labels []ClockifyWorkspacesResponseWorkspacesInner, projects []ClockifyWorkspacesResponseWorkspacesInner, teams []LinearCatalogResponseTeamsInner) *LinearCatalogResponse {
 	this := LinearCatalogResponse{}
 	this.Labels = labels
 	this.Projects = projects
@@ -49,9 +49,9 @@ func NewLinearCatalogResponseWithDefaults() *LinearCatalogResponse {
 }
 
 // GetLabels returns the Labels field value
-func (o *LinearCatalogResponse) GetLabels() []HlixCodeModelsModelsInner {
+func (o *LinearCatalogResponse) GetLabels() []ClockifyWorkspacesResponseWorkspacesInner {
 	if o == nil {
-		var ret []HlixCodeModelsModelsInner
+		var ret []ClockifyWorkspacesResponseWorkspacesInner
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *LinearCatalogResponse) GetLabels() []HlixCodeModelsModelsInner {
 
 // GetLabelsOk returns a tuple with the Labels field value
 // and a boolean to check if the value has been set.
-func (o *LinearCatalogResponse) GetLabelsOk() ([]HlixCodeModelsModelsInner, bool) {
+func (o *LinearCatalogResponse) GetLabelsOk() ([]ClockifyWorkspacesResponseWorkspacesInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *LinearCatalogResponse) GetLabelsOk() ([]HlixCodeModelsModelsInner, bool
 }
 
 // SetLabels sets field value
-func (o *LinearCatalogResponse) SetLabels(v []HlixCodeModelsModelsInner) {
+func (o *LinearCatalogResponse) SetLabels(v []ClockifyWorkspacesResponseWorkspacesInner) {
 	o.Labels = v
 }
 
 // GetProjects returns the Projects field value
-func (o *LinearCatalogResponse) GetProjects() []HlixCodeModelsModelsInner {
+func (o *LinearCatalogResponse) GetProjects() []ClockifyWorkspacesResponseWorkspacesInner {
 	if o == nil {
-		var ret []HlixCodeModelsModelsInner
+		var ret []ClockifyWorkspacesResponseWorkspacesInner
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *LinearCatalogResponse) GetProjects() []HlixCodeModelsModelsInner {
 
 // GetProjectsOk returns a tuple with the Projects field value
 // and a boolean to check if the value has been set.
-func (o *LinearCatalogResponse) GetProjectsOk() ([]HlixCodeModelsModelsInner, bool) {
+func (o *LinearCatalogResponse) GetProjectsOk() ([]ClockifyWorkspacesResponseWorkspacesInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *LinearCatalogResponse) GetProjectsOk() ([]HlixCodeModelsModelsInner, bo
 }
 
 // SetProjects sets field value
-func (o *LinearCatalogResponse) SetProjects(v []HlixCodeModelsModelsInner) {
+func (o *LinearCatalogResponse) SetProjects(v []ClockifyWorkspacesResponseWorkspacesInner) {
 	o.Projects = v
 }
 

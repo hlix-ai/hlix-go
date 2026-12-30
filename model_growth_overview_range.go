@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,7 +20,7 @@ var _ MappedNullable = &GrowthOverviewRange{}
 
 // GrowthOverviewRange struct for GrowthOverviewRange
 type GrowthOverviewRange struct {
-	Days float32 `json:"days"`
+	Days GrowthOverviewRangeDays `json:"days"`
 	From string `json:"from"`
 	To string `json:"to"`
 	AdditionalProperties map[string]interface{}
@@ -32,7 +32,7 @@ type _GrowthOverviewRange GrowthOverviewRange
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthOverviewRange(days float32, from string, to string) *GrowthOverviewRange {
+func NewGrowthOverviewRange(days GrowthOverviewRangeDays, from string, to string) *GrowthOverviewRange {
 	this := GrowthOverviewRange{}
 	this.Days = days
 	this.From = from
@@ -49,9 +49,9 @@ func NewGrowthOverviewRangeWithDefaults() *GrowthOverviewRange {
 }
 
 // GetDays returns the Days field value
-func (o *GrowthOverviewRange) GetDays() float32 {
+func (o *GrowthOverviewRange) GetDays() GrowthOverviewRangeDays {
 	if o == nil {
-		var ret float32
+		var ret GrowthOverviewRangeDays
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *GrowthOverviewRange) GetDays() float32 {
 
 // GetDaysOk returns a tuple with the Days field value
 // and a boolean to check if the value has been set.
-func (o *GrowthOverviewRange) GetDaysOk() (*float32, bool) {
+func (o *GrowthOverviewRange) GetDaysOk() (*GrowthOverviewRangeDays, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *GrowthOverviewRange) GetDaysOk() (*float32, bool) {
 }
 
 // SetDays sets field value
-func (o *GrowthOverviewRange) SetDays(v float32) {
+func (o *GrowthOverviewRange) SetDays(v GrowthOverviewRangeDays) {
 	o.Days = v
 }
 

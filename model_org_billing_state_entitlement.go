@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,7 +22,6 @@ type OrgBillingStateEntitlement struct {
 	OrgBillingStateEntitlementAnyOf1 *OrgBillingStateEntitlementAnyOf1
 	OrgBillingStateEntitlementAnyOf2 *OrgBillingStateEntitlementAnyOf2
 	OrgBillingStateEntitlementAnyOf3 *OrgBillingStateEntitlementAnyOf3
-	OrgBillingStateEntitlementAnyOf4 *OrgBillingStateEntitlementAnyOf4
 }
 
 // Unmarshal JSON data into any of the pointers in the struct
@@ -80,19 +79,6 @@ func (dst *OrgBillingStateEntitlement) UnmarshalJSON(data []byte) error {
 		dst.OrgBillingStateEntitlementAnyOf3 = nil
 	}
 
-	// try to unmarshal JSON data into OrgBillingStateEntitlementAnyOf4
-	err = json.Unmarshal(data, &dst.OrgBillingStateEntitlementAnyOf4);
-	if err == nil {
-		jsonOrgBillingStateEntitlementAnyOf4, _ := json.Marshal(dst.OrgBillingStateEntitlementAnyOf4)
-		if string(jsonOrgBillingStateEntitlementAnyOf4) == "{}" { // empty struct
-			dst.OrgBillingStateEntitlementAnyOf4 = nil
-		} else {
-			return nil // data stored in dst.OrgBillingStateEntitlementAnyOf4, return on the first match
-		}
-	} else {
-		dst.OrgBillingStateEntitlementAnyOf4 = nil
-	}
-
 	return fmt.Errorf("data failed to match schemas in anyOf(OrgBillingStateEntitlement)")
 }
 
@@ -112,10 +98,6 @@ func (src OrgBillingStateEntitlement) MarshalJSON() ([]byte, error) {
 
 	if src.OrgBillingStateEntitlementAnyOf3 != nil {
 		return json.Marshal(&src.OrgBillingStateEntitlementAnyOf3)
-	}
-
-	if src.OrgBillingStateEntitlementAnyOf4 != nil {
-		return json.Marshal(&src.OrgBillingStateEntitlementAnyOf4)
 	}
 
 	return nil, nil // no data in anyOf schemas

@@ -16,8 +16,10 @@ Name | Type | Description | Notes
 **Kind** | **string** |  |
 **LastAccessedAt** | **NullableString** |  |
 **OrganizationId** | **string** |  |
+**Pages** | [**NullableDeploymentPages**](DeploymentPages.md) |  |
 **ProjectId** | **string** |  |
 **Region** | **string** |  |
+**RepairRequestedAt** | **NullableString** |  |
 **Revision** | **NullableString** |  |
 **ServiceName** | **string** |  |
 **Slug** | **string** |  |
@@ -29,7 +31,7 @@ Name | Type | Description | Notes
 
 ### NewDeployment
 
-`func NewDeployment(buildId NullableString, createdAt string, cycleId NullableString, errorMessage NullableString, expiresAt NullableString, gitBranch NullableString, gitSha NullableString, id string, imageUri NullableString, kind string, lastAccessedAt NullableString, organizationId string, projectId string, region string, revision NullableString, serviceName string, slug string, status string, updatedAt string, url NullableString, ) *Deployment`
+`func NewDeployment(buildId NullableString, createdAt string, cycleId NullableString, errorMessage NullableString, expiresAt NullableString, gitBranch NullableString, gitSha NullableString, id string, imageUri NullableString, kind string, lastAccessedAt NullableString, organizationId string, pages NullableDeploymentPages, projectId string, region string, repairRequestedAt NullableString, revision NullableString, serviceName string, slug string, status string, updatedAt string, url NullableString, ) *Deployment`
 
 NewDeployment instantiates a new Deployment object
 This constructor sets required properties and applies declared defaults.
@@ -362,6 +364,36 @@ and a boolean to check if the value has been set.
 SetOrganizationId sets OrganizationId field to given value.
 
 
+### GetPages
+
+`func (o *Deployment) GetPages() DeploymentPages`
+
+GetPages returns the Pages field if non-nil, zero value otherwise.
+
+### GetPagesOk
+
+`func (o *Deployment) GetPagesOk() (*DeploymentPages, bool)`
+
+GetPagesOk returns a tuple with the Pages field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPages
+
+`func (o *Deployment) SetPages(v DeploymentPages)`
+
+SetPages sets Pages field to given value.
+
+
+### SetPagesNil
+
+`func (o *Deployment) SetPagesNil(b bool)`
+
+ SetPagesNil sets the value for Pages to be an explicit nil
+
+### UnsetPages
+`func (o *Deployment) UnsetPages()`
+
+UnsetPages ensures that no value is present for Pages, not even an explicit nil
 ### GetProjectId
 
 `func (o *Deployment) GetProjectId() string`
@@ -402,6 +434,36 @@ and a boolean to check if the value has been set.
 SetRegion sets Region field to given value.
 
 
+### GetRepairRequestedAt
+
+`func (o *Deployment) GetRepairRequestedAt() string`
+
+GetRepairRequestedAt returns the RepairRequestedAt field if non-nil, zero value otherwise.
+
+### GetRepairRequestedAtOk
+
+`func (o *Deployment) GetRepairRequestedAtOk() (*string, bool)`
+
+GetRepairRequestedAtOk returns a tuple with the RepairRequestedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRepairRequestedAt
+
+`func (o *Deployment) SetRepairRequestedAt(v string)`
+
+SetRepairRequestedAt sets RepairRequestedAt field to given value.
+
+
+### SetRepairRequestedAtNil
+
+`func (o *Deployment) SetRepairRequestedAtNil(b bool)`
+
+ SetRepairRequestedAtNil sets the value for RepairRequestedAt to be an explicit nil
+
+### UnsetRepairRequestedAt
+`func (o *Deployment) UnsetRepairRequestedAt()`
+
+UnsetRepairRequestedAt ensures that no value is present for RepairRequestedAt, not even an explicit nil
 ### GetRevision
 
 `func (o *Deployment) GetRevision() string`

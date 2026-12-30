@@ -4,8 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AsOf** | **string** |  |
 **CountsByKind** | [**AttentionSummaryCountsByKind**](AttentionSummaryCountsByKind.md) |  |
 **Items** | [**[]AttentionSummaryItemsInner**](AttentionSummaryItemsInner.md) |  |
+**NextChangeAt** | **NullableString** |  |
 **Total** | **int32** |  |
 **Truncated** | **bool** |  |
 
@@ -13,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewAttentionSummary
 
-`func NewAttentionSummary(countsByKind AttentionSummaryCountsByKind, items []AttentionSummaryItemsInner, total int32, truncated bool, ) *AttentionSummary`
+`func NewAttentionSummary(asOf string, countsByKind AttentionSummaryCountsByKind, items []AttentionSummaryItemsInner, nextChangeAt NullableString, total int32, truncated bool, ) *AttentionSummary`
 
 NewAttentionSummary instantiates a new AttentionSummary object
 This constructor sets required properties and applies declared defaults.
@@ -25,6 +27,26 @@ Its arguments change when the model's required properties change.
 
 NewAttentionSummaryWithDefaults instantiates a new AttentionSummary object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetAsOf
+
+`func (o *AttentionSummary) GetAsOf() string`
+
+GetAsOf returns the AsOf field if non-nil, zero value otherwise.
+
+### GetAsOfOk
+
+`func (o *AttentionSummary) GetAsOfOk() (*string, bool)`
+
+GetAsOfOk returns a tuple with the AsOf field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAsOf
+
+`func (o *AttentionSummary) SetAsOf(v string)`
+
+SetAsOf sets AsOf field to given value.
+
 
 ### GetCountsByKind
 
@@ -66,6 +88,36 @@ and a boolean to check if the value has been set.
 SetItems sets Items field to given value.
 
 
+### GetNextChangeAt
+
+`func (o *AttentionSummary) GetNextChangeAt() string`
+
+GetNextChangeAt returns the NextChangeAt field if non-nil, zero value otherwise.
+
+### GetNextChangeAtOk
+
+`func (o *AttentionSummary) GetNextChangeAtOk() (*string, bool)`
+
+GetNextChangeAtOk returns a tuple with the NextChangeAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNextChangeAt
+
+`func (o *AttentionSummary) SetNextChangeAt(v string)`
+
+SetNextChangeAt sets NextChangeAt field to given value.
+
+
+### SetNextChangeAtNil
+
+`func (o *AttentionSummary) SetNextChangeAtNil(b bool)`
+
+ SetNextChangeAtNil sets the value for NextChangeAt to be an explicit nil
+
+### UnsetNextChangeAt
+`func (o *AttentionSummary) UnsetNextChangeAt()`
+
+UnsetNextChangeAt ensures that no value is present for NextChangeAt, not even an explicit nil
 ### GetTotal
 
 `func (o *AttentionSummary) GetTotal() int32`

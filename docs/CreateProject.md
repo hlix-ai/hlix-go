@@ -7,6 +7,9 @@ Name | Type | Description | Notes
 **Attachments** | Pointer to [**[]AnalyzeMediaSourceAnyOf1**](AnalyzeMediaSourceAnyOf1.md) |  | [optional]
 **Brief** | Pointer to **string** |  | [optional]
 **ClaudeMd** | Pointer to **string** |  | [optional]
+**Clusters** | Pointer to **[]string** | Names of the clusters to attach when the project is created (a workspace cluster or a built-in one). Omitted: hlix picks from the repository once it has been read. | [optional]
+**DeliveryMode** | Pointer to **string** | Who directs Cloud cycles. New projects default to &#x60;manual&#x60; with a separate branch and pull request per cycle. Choose &#x60;autopilot&#x60; to delegate planning, building and review and combine the selected cycles in one pull request. | [optional]
+**DesignFirst** | Pointer to **bool** | Make two or three clickable design directions first and start nothing else until a person approves one. Defaults to false. | [optional]
 **GithubRepository** | Pointer to **string** |  | [optional]
 **InitialProposalRequired** | Pointer to **bool** | Hold the first build until a person approves the plan. Defaults to false: hlix starts by itself. | [optional]
 **Name** | Pointer to **string** |  | [optional]
@@ -15,6 +18,7 @@ Name | Type | Description | Notes
 **Stack** | Pointer to **string** |  | [optional]
 **Tier** | Pointer to **string** |  | [optional]
 **UseWorkspaceBrand** | Pointer to **bool** |  | [optional]
+**Visibility** | Pointer to **string** | Who in the workspace can see this project (&#x60;workspace&#x60; for all workspace members; &#x60;private&#x60; for workspace owners and explicitly added members). Defaults to the workspace&#39;s default project visibility setting. | [optional]
 
 ## Methods
 
@@ -107,6 +111,81 @@ SetClaudeMd sets ClaudeMd field to given value.
 `func (o *CreateProject) HasClaudeMd() bool`
 
 HasClaudeMd returns a boolean if a field has been set.
+
+### GetClusters
+
+`func (o *CreateProject) GetClusters() []string`
+
+GetClusters returns the Clusters field if non-nil, zero value otherwise.
+
+### GetClustersOk
+
+`func (o *CreateProject) GetClustersOk() (*[]string, bool)`
+
+GetClustersOk returns a tuple with the Clusters field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusters
+
+`func (o *CreateProject) SetClusters(v []string)`
+
+SetClusters sets Clusters field to given value.
+
+### HasClusters
+
+`func (o *CreateProject) HasClusters() bool`
+
+HasClusters returns a boolean if a field has been set.
+
+### GetDeliveryMode
+
+`func (o *CreateProject) GetDeliveryMode() string`
+
+GetDeliveryMode returns the DeliveryMode field if non-nil, zero value otherwise.
+
+### GetDeliveryModeOk
+
+`func (o *CreateProject) GetDeliveryModeOk() (*string, bool)`
+
+GetDeliveryModeOk returns a tuple with the DeliveryMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeliveryMode
+
+`func (o *CreateProject) SetDeliveryMode(v string)`
+
+SetDeliveryMode sets DeliveryMode field to given value.
+
+### HasDeliveryMode
+
+`func (o *CreateProject) HasDeliveryMode() bool`
+
+HasDeliveryMode returns a boolean if a field has been set.
+
+### GetDesignFirst
+
+`func (o *CreateProject) GetDesignFirst() bool`
+
+GetDesignFirst returns the DesignFirst field if non-nil, zero value otherwise.
+
+### GetDesignFirstOk
+
+`func (o *CreateProject) GetDesignFirstOk() (*bool, bool)`
+
+GetDesignFirstOk returns a tuple with the DesignFirst field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDesignFirst
+
+`func (o *CreateProject) SetDesignFirst(v bool)`
+
+SetDesignFirst sets DesignFirst field to given value.
+
+### HasDesignFirst
+
+`func (o *CreateProject) HasDesignFirst() bool`
+
+HasDesignFirst returns a boolean if a field has been set.
 
 ### GetGithubRepository
 
@@ -307,6 +386,31 @@ SetUseWorkspaceBrand sets UseWorkspaceBrand field to given value.
 `func (o *CreateProject) HasUseWorkspaceBrand() bool`
 
 HasUseWorkspaceBrand returns a boolean if a field has been set.
+
+### GetVisibility
+
+`func (o *CreateProject) GetVisibility() string`
+
+GetVisibility returns the Visibility field if non-nil, zero value otherwise.
+
+### GetVisibilityOk
+
+`func (o *CreateProject) GetVisibilityOk() (*string, bool)`
+
+GetVisibilityOk returns a tuple with the Visibility field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVisibility
+
+`func (o *CreateProject) SetVisibility(v string)`
+
+SetVisibility sets Visibility field to given value.
+
+### HasVisibility
+
+`func (o *CreateProject) HasVisibility() bool`
+
+HasVisibility returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

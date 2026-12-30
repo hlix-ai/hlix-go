@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,6 +22,7 @@ var _ MappedNullable = &RequestSubmitted{}
 type RequestSubmitted struct {
 	Adopted bool `json:"adopted"`
 	CycleId NullableString `json:"cycleId"`
+	ProjectId string `json:"projectId"`
 	RequestId NullableString `json:"requestId"`
 	Submitted bool `json:"submitted"`
 	AdditionalProperties map[string]interface{}
@@ -33,10 +34,11 @@ type _RequestSubmitted RequestSubmitted
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRequestSubmitted(adopted bool, cycleId NullableString, requestId NullableString, submitted bool) *RequestSubmitted {
+func NewRequestSubmitted(adopted bool, cycleId NullableString, projectId string, requestId NullableString, submitted bool) *RequestSubmitted {
 	this := RequestSubmitted{}
 	this.Adopted = adopted
 	this.CycleId = cycleId
+	this.ProjectId = projectId
 	this.RequestId = requestId
 	this.Submitted = submitted
 	return &this
@@ -102,6 +104,30 @@ func (o *RequestSubmitted) SetCycleId(v string) {
 	o.CycleId.Set(&v)
 }
 
+// GetProjectId returns the ProjectId field value
+func (o *RequestSubmitted) GetProjectId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ProjectId
+}
+
+// GetProjectIdOk returns a tuple with the ProjectId field value
+// and a boolean to check if the value has been set.
+func (o *RequestSubmitted) GetProjectIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ProjectId, true
+}
+
+// SetProjectId sets field value
+func (o *RequestSubmitted) SetProjectId(v string) {
+	o.ProjectId = v
+}
+
 // GetRequestId returns the RequestId field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *RequestSubmitted) GetRequestId() string {
@@ -164,6 +190,7 @@ func (o RequestSubmitted) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["adopted"] = o.Adopted
 	toSerialize["cycleId"] = o.CycleId.Get()
+	toSerialize["projectId"] = o.ProjectId
 	toSerialize["requestId"] = o.RequestId.Get()
 	toSerialize["submitted"] = o.Submitted
 
@@ -181,6 +208,7 @@ func (o *RequestSubmitted) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"adopted",
 		"cycleId",
+		"projectId",
 		"requestId",
 		"submitted",
 	}
@@ -214,6 +242,7 @@ func (o *RequestSubmitted) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "adopted")
 		delete(additionalProperties, "cycleId")
+		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "requestId")
 		delete(additionalProperties, "submitted")
 		o.AdditionalProperties = additionalProperties

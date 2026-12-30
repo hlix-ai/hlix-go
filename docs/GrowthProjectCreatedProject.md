@@ -9,9 +9,8 @@ Name | Type | Description | Notes
 **CreatedAt** | **string** |  |
 **GrowthAutopilot** | **bool** |  |
 **GrowthDailyBudgetMicros** | **NullableInt64** |  |
-**GrowthSendingSchedule** | [**NullableCreateGrowthPlaySendingSchedule**](CreateGrowthPlaySendingSchedule.md) |  |
+**GrowthSendingSchedule** | [**NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule**](ClusterGrowthCampaignsCampaignsInnerSendingSchedule.md) |  |
 **Id** | **string** |  |
-**Kind** | **string** |  |
 **Name** | **string** |  |
 **Slug** | **string** |  |
 
@@ -19,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewGrowthProjectCreatedProject
 
-`func NewGrowthProjectCreatedProject(archivedAt NullableString, clientAccountId NullableString, createdAt string, growthAutopilot bool, growthDailyBudgetMicros NullableInt64, growthSendingSchedule NullableCreateGrowthPlaySendingSchedule, id string, kind string, name string, slug string, ) *GrowthProjectCreatedProject`
+`func NewGrowthProjectCreatedProject(archivedAt NullableString, clientAccountId NullableString, createdAt string, growthAutopilot bool, growthDailyBudgetMicros NullableInt64, growthSendingSchedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule, id string, name string, slug string, ) *GrowthProjectCreatedProject`
 
 NewGrowthProjectCreatedProject instantiates a new GrowthProjectCreatedProject object
 This constructor sets required properties and applies declared defaults.
@@ -164,20 +163,20 @@ SetGrowthDailyBudgetMicros sets GrowthDailyBudgetMicros field to given value.
 UnsetGrowthDailyBudgetMicros ensures that no value is present for GrowthDailyBudgetMicros, not even an explicit nil
 ### GetGrowthSendingSchedule
 
-`func (o *GrowthProjectCreatedProject) GetGrowthSendingSchedule() CreateGrowthPlaySendingSchedule`
+`func (o *GrowthProjectCreatedProject) GetGrowthSendingSchedule() ClusterGrowthCampaignsCampaignsInnerSendingSchedule`
 
 GetGrowthSendingSchedule returns the GrowthSendingSchedule field if non-nil, zero value otherwise.
 
 ### GetGrowthSendingScheduleOk
 
-`func (o *GrowthProjectCreatedProject) GetGrowthSendingScheduleOk() (*CreateGrowthPlaySendingSchedule, bool)`
+`func (o *GrowthProjectCreatedProject) GetGrowthSendingScheduleOk() (*ClusterGrowthCampaignsCampaignsInnerSendingSchedule, bool)`
 
 GetGrowthSendingScheduleOk returns a tuple with the GrowthSendingSchedule field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGrowthSendingSchedule
 
-`func (o *GrowthProjectCreatedProject) SetGrowthSendingSchedule(v CreateGrowthPlaySendingSchedule)`
+`func (o *GrowthProjectCreatedProject) SetGrowthSendingSchedule(v ClusterGrowthCampaignsCampaignsInnerSendingSchedule)`
 
 SetGrowthSendingSchedule sets GrowthSendingSchedule field to given value.
 
@@ -210,26 +209,6 @@ and a boolean to check if the value has been set.
 `func (o *GrowthProjectCreatedProject) SetId(v string)`
 
 SetId sets Id field to given value.
-
-
-### GetKind
-
-`func (o *GrowthProjectCreatedProject) GetKind() string`
-
-GetKind returns the Kind field if non-nil, zero value otherwise.
-
-### GetKindOk
-
-`func (o *GrowthProjectCreatedProject) GetKindOk() (*string, bool)`
-
-GetKindOk returns a tuple with the Kind field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetKind
-
-`func (o *GrowthProjectCreatedProject) SetKind(v string)`
-
-SetKind sets Kind field to given value.
 
 
 ### GetName

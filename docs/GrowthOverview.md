@@ -6,21 +6,22 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Autopilot** | [**GrowthOverviewAutopilot**](GrowthOverviewAutopilot.md) |  |
 **Budget** | [**GrowthOverviewBudget**](GrowthOverviewBudget.md) |  |
-**CampaignId** | **NullableString** |  |
 **Campaigns** | [**[]GrowthOverviewCampaignsInner**](GrowthOverviewCampaignsInner.md) |  |
+**CostPerEmailMicros** | **NullableInt64** |  |
 **Days** | [**[]GrowthOverviewDaysInner**](GrowthOverviewDaysInner.md) |  |
-**Previous** | [**GrowthOverviewPrevious**](GrowthOverviewPrevious.md) |  |
+**Failed** | **int32** |  |
+**LastReplies** | [**[]GrowthOverviewLastRepliesInner**](GrowthOverviewLastRepliesInner.md) |  |
+**ModelsMicros** | **int64** |  |
+**Previous** | [**NullableGrowthOverviewPrevious**](GrowthOverviewPrevious.md) |  |
 **Range** | [**GrowthOverviewRange**](GrowthOverviewRange.md) |  |
-**Threads** | [**GrowthOverviewThreads**](GrowthOverviewThreads.md) |  |
-**Totals** | [**GrowthOverviewPrevious**](GrowthOverviewPrevious.md) |  |
-**UnansweredHotLeads** | **int32** |  |
-**Week** | [**GrowthOverviewWeek**](GrowthOverviewWeek.md) |  |
+**Totals** | [**GrowthOverviewTotals**](GrowthOverviewTotals.md) |  |
+**Waiting** | [**GrowthOverviewWaiting**](GrowthOverviewWaiting.md) |  |
 
 ## Methods
 
 ### NewGrowthOverview
 
-`func NewGrowthOverview(autopilot GrowthOverviewAutopilot, budget GrowthOverviewBudget, campaignId NullableString, campaigns []GrowthOverviewCampaignsInner, days []GrowthOverviewDaysInner, previous GrowthOverviewPrevious, range_ GrowthOverviewRange, threads GrowthOverviewThreads, totals GrowthOverviewPrevious, unansweredHotLeads int32, week GrowthOverviewWeek, ) *GrowthOverview`
+`func NewGrowthOverview(autopilot GrowthOverviewAutopilot, budget GrowthOverviewBudget, campaigns []GrowthOverviewCampaignsInner, costPerEmailMicros NullableInt64, days []GrowthOverviewDaysInner, failed int32, lastReplies []GrowthOverviewLastRepliesInner, modelsMicros int64, previous NullableGrowthOverviewPrevious, range_ GrowthOverviewRange, totals GrowthOverviewTotals, waiting GrowthOverviewWaiting, ) *GrowthOverview`
 
 NewGrowthOverview instantiates a new GrowthOverview object
 This constructor sets required properties and applies declared defaults.
@@ -73,36 +74,6 @@ and a boolean to check if the value has been set.
 SetBudget sets Budget field to given value.
 
 
-### GetCampaignId
-
-`func (o *GrowthOverview) GetCampaignId() string`
-
-GetCampaignId returns the CampaignId field if non-nil, zero value otherwise.
-
-### GetCampaignIdOk
-
-`func (o *GrowthOverview) GetCampaignIdOk() (*string, bool)`
-
-GetCampaignIdOk returns a tuple with the CampaignId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCampaignId
-
-`func (o *GrowthOverview) SetCampaignId(v string)`
-
-SetCampaignId sets CampaignId field to given value.
-
-
-### SetCampaignIdNil
-
-`func (o *GrowthOverview) SetCampaignIdNil(b bool)`
-
- SetCampaignIdNil sets the value for CampaignId to be an explicit nil
-
-### UnsetCampaignId
-`func (o *GrowthOverview) UnsetCampaignId()`
-
-UnsetCampaignId ensures that no value is present for CampaignId, not even an explicit nil
 ### GetCampaigns
 
 `func (o *GrowthOverview) GetCampaigns() []GrowthOverviewCampaignsInner`
@@ -123,6 +94,36 @@ and a boolean to check if the value has been set.
 SetCampaigns sets Campaigns field to given value.
 
 
+### GetCostPerEmailMicros
+
+`func (o *GrowthOverview) GetCostPerEmailMicros() int64`
+
+GetCostPerEmailMicros returns the CostPerEmailMicros field if non-nil, zero value otherwise.
+
+### GetCostPerEmailMicrosOk
+
+`func (o *GrowthOverview) GetCostPerEmailMicrosOk() (*int64, bool)`
+
+GetCostPerEmailMicrosOk returns a tuple with the CostPerEmailMicros field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCostPerEmailMicros
+
+`func (o *GrowthOverview) SetCostPerEmailMicros(v int64)`
+
+SetCostPerEmailMicros sets CostPerEmailMicros field to given value.
+
+
+### SetCostPerEmailMicrosNil
+
+`func (o *GrowthOverview) SetCostPerEmailMicrosNil(b bool)`
+
+ SetCostPerEmailMicrosNil sets the value for CostPerEmailMicros to be an explicit nil
+
+### UnsetCostPerEmailMicros
+`func (o *GrowthOverview) UnsetCostPerEmailMicros()`
+
+UnsetCostPerEmailMicros ensures that no value is present for CostPerEmailMicros, not even an explicit nil
 ### GetDays
 
 `func (o *GrowthOverview) GetDays() []GrowthOverviewDaysInner`
@@ -141,6 +142,66 @@ and a boolean to check if the value has been set.
 `func (o *GrowthOverview) SetDays(v []GrowthOverviewDaysInner)`
 
 SetDays sets Days field to given value.
+
+
+### GetFailed
+
+`func (o *GrowthOverview) GetFailed() int32`
+
+GetFailed returns the Failed field if non-nil, zero value otherwise.
+
+### GetFailedOk
+
+`func (o *GrowthOverview) GetFailedOk() (*int32, bool)`
+
+GetFailedOk returns a tuple with the Failed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFailed
+
+`func (o *GrowthOverview) SetFailed(v int32)`
+
+SetFailed sets Failed field to given value.
+
+
+### GetLastReplies
+
+`func (o *GrowthOverview) GetLastReplies() []GrowthOverviewLastRepliesInner`
+
+GetLastReplies returns the LastReplies field if non-nil, zero value otherwise.
+
+### GetLastRepliesOk
+
+`func (o *GrowthOverview) GetLastRepliesOk() (*[]GrowthOverviewLastRepliesInner, bool)`
+
+GetLastRepliesOk returns a tuple with the LastReplies field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLastReplies
+
+`func (o *GrowthOverview) SetLastReplies(v []GrowthOverviewLastRepliesInner)`
+
+SetLastReplies sets LastReplies field to given value.
+
+
+### GetModelsMicros
+
+`func (o *GrowthOverview) GetModelsMicros() int64`
+
+GetModelsMicros returns the ModelsMicros field if non-nil, zero value otherwise.
+
+### GetModelsMicrosOk
+
+`func (o *GrowthOverview) GetModelsMicrosOk() (*int64, bool)`
+
+GetModelsMicrosOk returns a tuple with the ModelsMicros field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModelsMicros
+
+`func (o *GrowthOverview) SetModelsMicros(v int64)`
+
+SetModelsMicros sets ModelsMicros field to given value.
 
 
 ### GetPrevious
@@ -163,6 +224,16 @@ and a boolean to check if the value has been set.
 SetPrevious sets Previous field to given value.
 
 
+### SetPreviousNil
+
+`func (o *GrowthOverview) SetPreviousNil(b bool)`
+
+ SetPreviousNil sets the value for Previous to be an explicit nil
+
+### UnsetPrevious
+`func (o *GrowthOverview) UnsetPrevious()`
+
+UnsetPrevious ensures that no value is present for Previous, not even an explicit nil
 ### GetRange
 
 `func (o *GrowthOverview) GetRange() GrowthOverviewRange`
@@ -183,84 +254,44 @@ and a boolean to check if the value has been set.
 SetRange sets Range field to given value.
 
 
-### GetThreads
-
-`func (o *GrowthOverview) GetThreads() GrowthOverviewThreads`
-
-GetThreads returns the Threads field if non-nil, zero value otherwise.
-
-### GetThreadsOk
-
-`func (o *GrowthOverview) GetThreadsOk() (*GrowthOverviewThreads, bool)`
-
-GetThreadsOk returns a tuple with the Threads field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetThreads
-
-`func (o *GrowthOverview) SetThreads(v GrowthOverviewThreads)`
-
-SetThreads sets Threads field to given value.
-
-
 ### GetTotals
 
-`func (o *GrowthOverview) GetTotals() GrowthOverviewPrevious`
+`func (o *GrowthOverview) GetTotals() GrowthOverviewTotals`
 
 GetTotals returns the Totals field if non-nil, zero value otherwise.
 
 ### GetTotalsOk
 
-`func (o *GrowthOverview) GetTotalsOk() (*GrowthOverviewPrevious, bool)`
+`func (o *GrowthOverview) GetTotalsOk() (*GrowthOverviewTotals, bool)`
 
 GetTotalsOk returns a tuple with the Totals field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotals
 
-`func (o *GrowthOverview) SetTotals(v GrowthOverviewPrevious)`
+`func (o *GrowthOverview) SetTotals(v GrowthOverviewTotals)`
 
 SetTotals sets Totals field to given value.
 
 
-### GetUnansweredHotLeads
+### GetWaiting
 
-`func (o *GrowthOverview) GetUnansweredHotLeads() int32`
+`func (o *GrowthOverview) GetWaiting() GrowthOverviewWaiting`
 
-GetUnansweredHotLeads returns the UnansweredHotLeads field if non-nil, zero value otherwise.
+GetWaiting returns the Waiting field if non-nil, zero value otherwise.
 
-### GetUnansweredHotLeadsOk
+### GetWaitingOk
 
-`func (o *GrowthOverview) GetUnansweredHotLeadsOk() (*int32, bool)`
+`func (o *GrowthOverview) GetWaitingOk() (*GrowthOverviewWaiting, bool)`
 
-GetUnansweredHotLeadsOk returns a tuple with the UnansweredHotLeads field if it's non-nil, zero value otherwise
+GetWaitingOk returns a tuple with the Waiting field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetUnansweredHotLeads
+### SetWaiting
 
-`func (o *GrowthOverview) SetUnansweredHotLeads(v int32)`
+`func (o *GrowthOverview) SetWaiting(v GrowthOverviewWaiting)`
 
-SetUnansweredHotLeads sets UnansweredHotLeads field to given value.
-
-
-### GetWeek
-
-`func (o *GrowthOverview) GetWeek() GrowthOverviewWeek`
-
-GetWeek returns the Week field if non-nil, zero value otherwise.
-
-### GetWeekOk
-
-`func (o *GrowthOverview) GetWeekOk() (*GrowthOverviewWeek, bool)`
-
-GetWeekOk returns a tuple with the Week field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetWeek
-
-`func (o *GrowthOverview) SetWeek(v GrowthOverviewWeek)`
-
-SetWeek sets Week field to given value.
+SetWaiting sets Waiting field to given value.
 
 
 

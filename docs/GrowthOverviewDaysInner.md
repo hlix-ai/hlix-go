@@ -4,11 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Bounced** | **int32** |  |
 **Date** | **string** |  |
-**Delivered** | **int32** |  |
-**EmailsCharged** | **int32** |  |
 **HotLeads** | **int32** |  |
+**Replies** | **int32** |  |
 **SentFirst** | **int32** |  |
 **SentFollowUp** | **int32** |  |
 **SpentMicros** | **int64** |  |
@@ -17,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewGrowthOverviewDaysInner
 
-`func NewGrowthOverviewDaysInner(bounced int32, date string, delivered int32, emailsCharged int32, hotLeads int32, sentFirst int32, sentFollowUp int32, spentMicros int64, ) *GrowthOverviewDaysInner`
+`func NewGrowthOverviewDaysInner(date string, hotLeads int32, replies int32, sentFirst int32, sentFollowUp int32, spentMicros int64, ) *GrowthOverviewDaysInner`
 
 NewGrowthOverviewDaysInner instantiates a new GrowthOverviewDaysInner object
 This constructor sets required properties and applies declared defaults.
@@ -29,26 +27,6 @@ Its arguments change when the model's required properties change.
 
 NewGrowthOverviewDaysInnerWithDefaults instantiates a new GrowthOverviewDaysInner object
 This constructor applies declared defaults. It does not ensure required properties are set.
-
-### GetBounced
-
-`func (o *GrowthOverviewDaysInner) GetBounced() int32`
-
-GetBounced returns the Bounced field if non-nil, zero value otherwise.
-
-### GetBouncedOk
-
-`func (o *GrowthOverviewDaysInner) GetBouncedOk() (*int32, bool)`
-
-GetBouncedOk returns a tuple with the Bounced field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBounced
-
-`func (o *GrowthOverviewDaysInner) SetBounced(v int32)`
-
-SetBounced sets Bounced field to given value.
-
 
 ### GetDate
 
@@ -70,46 +48,6 @@ and a boolean to check if the value has been set.
 SetDate sets Date field to given value.
 
 
-### GetDelivered
-
-`func (o *GrowthOverviewDaysInner) GetDelivered() int32`
-
-GetDelivered returns the Delivered field if non-nil, zero value otherwise.
-
-### GetDeliveredOk
-
-`func (o *GrowthOverviewDaysInner) GetDeliveredOk() (*int32, bool)`
-
-GetDeliveredOk returns a tuple with the Delivered field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDelivered
-
-`func (o *GrowthOverviewDaysInner) SetDelivered(v int32)`
-
-SetDelivered sets Delivered field to given value.
-
-
-### GetEmailsCharged
-
-`func (o *GrowthOverviewDaysInner) GetEmailsCharged() int32`
-
-GetEmailsCharged returns the EmailsCharged field if non-nil, zero value otherwise.
-
-### GetEmailsChargedOk
-
-`func (o *GrowthOverviewDaysInner) GetEmailsChargedOk() (*int32, bool)`
-
-GetEmailsChargedOk returns a tuple with the EmailsCharged field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEmailsCharged
-
-`func (o *GrowthOverviewDaysInner) SetEmailsCharged(v int32)`
-
-SetEmailsCharged sets EmailsCharged field to given value.
-
-
 ### GetHotLeads
 
 `func (o *GrowthOverviewDaysInner) GetHotLeads() int32`
@@ -128,6 +66,26 @@ and a boolean to check if the value has been set.
 `func (o *GrowthOverviewDaysInner) SetHotLeads(v int32)`
 
 SetHotLeads sets HotLeads field to given value.
+
+
+### GetReplies
+
+`func (o *GrowthOverviewDaysInner) GetReplies() int32`
+
+GetReplies returns the Replies field if non-nil, zero value otherwise.
+
+### GetRepliesOk
+
+`func (o *GrowthOverviewDaysInner) GetRepliesOk() (*int32, bool)`
+
+GetRepliesOk returns a tuple with the Replies field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReplies
+
+`func (o *GrowthOverviewDaysInner) SetReplies(v int32)`
+
+SetReplies sets Replies field to given value.
 
 
 ### GetSentFirst

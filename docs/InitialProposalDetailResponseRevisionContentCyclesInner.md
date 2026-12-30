@@ -6,7 +6,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CycleId** | **string** |  |
 **DependsOnCycleIds** | **[]string** |  |
-**InitialScopeCredits** | **NullableInt32** |  |
 **Summary** | **string** |  |
 **Tasks** | [**[]InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner**](InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner.md) |  |
 **Title** | **string** |  |
@@ -15,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewInitialProposalDetailResponseRevisionContentCyclesInner
 
-`func NewInitialProposalDetailResponseRevisionContentCyclesInner(cycleId string, dependsOnCycleIds []string, initialScopeCredits NullableInt32, summary string, tasks []InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner, title string, ) *InitialProposalDetailResponseRevisionContentCyclesInner`
+`func NewInitialProposalDetailResponseRevisionContentCyclesInner(cycleId string, dependsOnCycleIds []string, summary string, tasks []InitialProposalDetailResponseRevisionContentCyclesInnerTasksInner, title string, ) *InitialProposalDetailResponseRevisionContentCyclesInner`
 
 NewInitialProposalDetailResponseRevisionContentCyclesInner instantiates a new InitialProposalDetailResponseRevisionContentCyclesInner object
 This constructor sets required properties and applies declared defaults.
@@ -68,36 +67,6 @@ and a boolean to check if the value has been set.
 SetDependsOnCycleIds sets DependsOnCycleIds field to given value.
 
 
-### GetInitialScopeCredits
-
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInner) GetInitialScopeCredits() int32`
-
-GetInitialScopeCredits returns the InitialScopeCredits field if non-nil, zero value otherwise.
-
-### GetInitialScopeCreditsOk
-
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInner) GetInitialScopeCreditsOk() (*int32, bool)`
-
-GetInitialScopeCreditsOk returns a tuple with the InitialScopeCredits field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetInitialScopeCredits
-
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInner) SetInitialScopeCredits(v int32)`
-
-SetInitialScopeCredits sets InitialScopeCredits field to given value.
-
-
-### SetInitialScopeCreditsNil
-
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInner) SetInitialScopeCreditsNil(b bool)`
-
- SetInitialScopeCreditsNil sets the value for InitialScopeCredits to be an explicit nil
-
-### UnsetInitialScopeCredits
-`func (o *InitialProposalDetailResponseRevisionContentCyclesInner) UnsetInitialScopeCredits()`
-
-UnsetInitialScopeCredits ensures that no value is present for InitialScopeCredits, not even an explicit nil
 ### GetSummary
 
 `func (o *InitialProposalDetailResponseRevisionContentCyclesInner) GetSummary() string`

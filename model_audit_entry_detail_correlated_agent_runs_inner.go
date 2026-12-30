@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,6 +22,7 @@ var _ MappedNullable = &AuditEntryDetailCorrelatedAgentRunsInner{}
 type AuditEntryDetailCorrelatedAgentRunsInner struct {
 	AccountingSource NullableString `json:"accountingSource"`
 	AgentKind string `json:"agentKind"`
+	BilledMicros NullableInt64 `json:"billedMicros"`
 	BilledTo NullableString `json:"billedTo"`
 	BillingMarkupBps NullableInt32 `json:"billingMarkupBps"`
 	BillingProjectKind NullableString `json:"billingProjectKind"`
@@ -32,6 +33,7 @@ type AuditEntryDetailCorrelatedAgentRunsInner struct {
 	CycleId NullableString `json:"cycleId"`
 	CycleRunId NullableString `json:"cycleRunId"`
 	FundingMode NullableString `json:"fundingMode"`
+	FundingNote NullableString `json:"fundingNote"`
 	Id string `json:"id"`
 	InputSnapshot NullableString `json:"inputSnapshot"`
 	Iteration NullableInt32 `json:"iteration"`
@@ -47,6 +49,7 @@ type AuditEntryDetailCorrelatedAgentRunsInner struct {
 	TaskId NullableString `json:"taskId"`
 	TokensIn NullableInt32 `json:"tokensIn"`
 	TokensOut NullableInt32 `json:"tokensOut"`
+	ToolCallId NullableString `json:"toolCallId"`
 	TraceId NullableString `json:"traceId"`
 	UsageCompleteness NullableString `json:"usageCompleteness"`
 	UsageSequence NullableInt32 `json:"usageSequence"`
@@ -59,10 +62,11 @@ type _AuditEntryDetailCorrelatedAgentRunsInner AuditEntryDetailCorrelatedAgentRu
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAuditEntryDetailCorrelatedAgentRunsInner(accountingSource NullableString, agentKind string, billedTo NullableString, billingMarkupBps NullableInt32, billingProjectKind NullableString, coderAccountId NullableString, completedAt NullableString, costMicros NullableInt64, credentialKind NullableString, cycleId NullableString, cycleRunId NullableString, fundingMode NullableString, id string, inputSnapshot NullableString, iteration NullableInt32, model string, organizationId string, outputSnapshot NullableString, parentRunId NullableString, projectId NullableString, promptKey NullableString, spanId NullableString, startedAt string, status string, taskId NullableString, tokensIn NullableInt32, tokensOut NullableInt32, traceId NullableString, usageCompleteness NullableString, usageSequence NullableInt32) *AuditEntryDetailCorrelatedAgentRunsInner {
+func NewAuditEntryDetailCorrelatedAgentRunsInner(accountingSource NullableString, agentKind string, billedMicros NullableInt64, billedTo NullableString, billingMarkupBps NullableInt32, billingProjectKind NullableString, coderAccountId NullableString, completedAt NullableString, costMicros NullableInt64, credentialKind NullableString, cycleId NullableString, cycleRunId NullableString, fundingMode NullableString, fundingNote NullableString, id string, inputSnapshot NullableString, iteration NullableInt32, model string, organizationId string, outputSnapshot NullableString, parentRunId NullableString, projectId NullableString, promptKey NullableString, spanId NullableString, startedAt string, status string, taskId NullableString, tokensIn NullableInt32, tokensOut NullableInt32, toolCallId NullableString, traceId NullableString, usageCompleteness NullableString, usageSequence NullableInt32) *AuditEntryDetailCorrelatedAgentRunsInner {
 	this := AuditEntryDetailCorrelatedAgentRunsInner{}
 	this.AccountingSource = accountingSource
 	this.AgentKind = agentKind
+	this.BilledMicros = billedMicros
 	this.BilledTo = billedTo
 	this.BillingMarkupBps = billingMarkupBps
 	this.BillingProjectKind = billingProjectKind
@@ -73,6 +77,7 @@ func NewAuditEntryDetailCorrelatedAgentRunsInner(accountingSource NullableString
 	this.CycleId = cycleId
 	this.CycleRunId = cycleRunId
 	this.FundingMode = fundingMode
+	this.FundingNote = fundingNote
 	this.Id = id
 	this.InputSnapshot = inputSnapshot
 	this.Iteration = iteration
@@ -88,6 +93,7 @@ func NewAuditEntryDetailCorrelatedAgentRunsInner(accountingSource NullableString
 	this.TaskId = taskId
 	this.TokensIn = tokensIn
 	this.TokensOut = tokensOut
+	this.ToolCallId = toolCallId
 	this.TraceId = traceId
 	this.UsageCompleteness = usageCompleteness
 	this.UsageSequence = usageSequence
@@ -150,6 +156,32 @@ func (o *AuditEntryDetailCorrelatedAgentRunsInner) GetAgentKindOk() (*string, bo
 // SetAgentKind sets field value
 func (o *AuditEntryDetailCorrelatedAgentRunsInner) SetAgentKind(v string) {
 	o.AgentKind = v
+}
+
+// GetBilledMicros returns the BilledMicros field value
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AuditEntryDetailCorrelatedAgentRunsInner) GetBilledMicros() int64 {
+	if o == nil || o.BilledMicros.Get() == nil {
+		var ret int64
+		return ret
+	}
+
+	return *o.BilledMicros.Get()
+}
+
+// GetBilledMicrosOk returns a tuple with the BilledMicros field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AuditEntryDetailCorrelatedAgentRunsInner) GetBilledMicrosOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BilledMicros.Get(), o.BilledMicros.IsSet()
+}
+
+// SetBilledMicros sets field value
+func (o *AuditEntryDetailCorrelatedAgentRunsInner) SetBilledMicros(v int64) {
+	o.BilledMicros.Set(&v)
 }
 
 // GetBilledTo returns the BilledTo field value
@@ -410,6 +442,32 @@ func (o *AuditEntryDetailCorrelatedAgentRunsInner) GetFundingModeOk() (*string, 
 // SetFundingMode sets field value
 func (o *AuditEntryDetailCorrelatedAgentRunsInner) SetFundingMode(v string) {
 	o.FundingMode.Set(&v)
+}
+
+// GetFundingNote returns the FundingNote field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AuditEntryDetailCorrelatedAgentRunsInner) GetFundingNote() string {
+	if o == nil || o.FundingNote.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.FundingNote.Get()
+}
+
+// GetFundingNoteOk returns a tuple with the FundingNote field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AuditEntryDetailCorrelatedAgentRunsInner) GetFundingNoteOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FundingNote.Get(), o.FundingNote.IsSet()
+}
+
+// SetFundingNote sets field value
+func (o *AuditEntryDetailCorrelatedAgentRunsInner) SetFundingNote(v string) {
+	o.FundingNote.Set(&v)
 }
 
 // GetId returns the Id field value
@@ -792,6 +850,32 @@ func (o *AuditEntryDetailCorrelatedAgentRunsInner) SetTokensOut(v int32) {
 	o.TokensOut.Set(&v)
 }
 
+// GetToolCallId returns the ToolCallId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AuditEntryDetailCorrelatedAgentRunsInner) GetToolCallId() string {
+	if o == nil || o.ToolCallId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.ToolCallId.Get()
+}
+
+// GetToolCallIdOk returns a tuple with the ToolCallId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AuditEntryDetailCorrelatedAgentRunsInner) GetToolCallIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ToolCallId.Get(), o.ToolCallId.IsSet()
+}
+
+// SetToolCallId sets field value
+func (o *AuditEntryDetailCorrelatedAgentRunsInner) SetToolCallId(v string) {
+	o.ToolCallId.Set(&v)
+}
+
 // GetTraceId returns the TraceId field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *AuditEntryDetailCorrelatedAgentRunsInner) GetTraceId() string {
@@ -882,6 +966,7 @@ func (o AuditEntryDetailCorrelatedAgentRunsInner) ToMap() (map[string]interface{
 	toSerialize := map[string]interface{}{}
 	toSerialize["accountingSource"] = o.AccountingSource.Get()
 	toSerialize["agentKind"] = o.AgentKind
+	toSerialize["billedMicros"] = o.BilledMicros.Get()
 	toSerialize["billedTo"] = o.BilledTo.Get()
 	toSerialize["billingMarkupBps"] = o.BillingMarkupBps.Get()
 	toSerialize["billingProjectKind"] = o.BillingProjectKind.Get()
@@ -892,6 +977,7 @@ func (o AuditEntryDetailCorrelatedAgentRunsInner) ToMap() (map[string]interface{
 	toSerialize["cycleId"] = o.CycleId.Get()
 	toSerialize["cycleRunId"] = o.CycleRunId.Get()
 	toSerialize["fundingMode"] = o.FundingMode.Get()
+	toSerialize["fundingNote"] = o.FundingNote.Get()
 	toSerialize["id"] = o.Id
 	toSerialize["inputSnapshot"] = o.InputSnapshot.Get()
 	toSerialize["iteration"] = o.Iteration.Get()
@@ -907,6 +993,7 @@ func (o AuditEntryDetailCorrelatedAgentRunsInner) ToMap() (map[string]interface{
 	toSerialize["taskId"] = o.TaskId.Get()
 	toSerialize["tokensIn"] = o.TokensIn.Get()
 	toSerialize["tokensOut"] = o.TokensOut.Get()
+	toSerialize["toolCallId"] = o.ToolCallId.Get()
 	toSerialize["traceId"] = o.TraceId.Get()
 	toSerialize["usageCompleteness"] = o.UsageCompleteness.Get()
 	toSerialize["usageSequence"] = o.UsageSequence.Get()
@@ -925,6 +1012,7 @@ func (o *AuditEntryDetailCorrelatedAgentRunsInner) UnmarshalJSON(data []byte) (e
 	requiredProperties := []string{
 		"accountingSource",
 		"agentKind",
+		"billedMicros",
 		"billedTo",
 		"billingMarkupBps",
 		"billingProjectKind",
@@ -935,6 +1023,7 @@ func (o *AuditEntryDetailCorrelatedAgentRunsInner) UnmarshalJSON(data []byte) (e
 		"cycleId",
 		"cycleRunId",
 		"fundingMode",
+		"fundingNote",
 		"id",
 		"inputSnapshot",
 		"iteration",
@@ -950,6 +1039,7 @@ func (o *AuditEntryDetailCorrelatedAgentRunsInner) UnmarshalJSON(data []byte) (e
 		"taskId",
 		"tokensIn",
 		"tokensOut",
+		"toolCallId",
 		"traceId",
 		"usageCompleteness",
 		"usageSequence",
@@ -984,6 +1074,7 @@ func (o *AuditEntryDetailCorrelatedAgentRunsInner) UnmarshalJSON(data []byte) (e
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "accountingSource")
 		delete(additionalProperties, "agentKind")
+		delete(additionalProperties, "billedMicros")
 		delete(additionalProperties, "billedTo")
 		delete(additionalProperties, "billingMarkupBps")
 		delete(additionalProperties, "billingProjectKind")
@@ -994,6 +1085,7 @@ func (o *AuditEntryDetailCorrelatedAgentRunsInner) UnmarshalJSON(data []byte) (e
 		delete(additionalProperties, "cycleId")
 		delete(additionalProperties, "cycleRunId")
 		delete(additionalProperties, "fundingMode")
+		delete(additionalProperties, "fundingNote")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "inputSnapshot")
 		delete(additionalProperties, "iteration")
@@ -1009,6 +1101,7 @@ func (o *AuditEntryDetailCorrelatedAgentRunsInner) UnmarshalJSON(data []byte) (e
 		delete(additionalProperties, "taskId")
 		delete(additionalProperties, "tokensIn")
 		delete(additionalProperties, "tokensOut")
+		delete(additionalProperties, "toolCallId")
 		delete(additionalProperties, "traceId")
 		delete(additionalProperties, "usageCompleteness")
 		delete(additionalProperties, "usageSequence")

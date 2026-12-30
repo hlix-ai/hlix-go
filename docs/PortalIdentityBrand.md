@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Colors** | [**InitialProposalDetailResponseRevisionContentBrandKitColors**](InitialProposalDetailResponseRevisionContentBrandKitColors.md) |  |
+**Dark** | Pointer to [**InitialProposalDetailResponseRevisionContentBrandKitDark**](InitialProposalDetailResponseRevisionContentBrandKitDark.md) |  | [optional]
 **HeaderMode** | Pointer to **string** |  | [optional]
 **IconTone** | Pointer to **NullableString** |  | [optional]
 **IconUrl** | Pointer to **NullableString** |  | [optional]
@@ -50,6 +51,31 @@ and a boolean to check if the value has been set.
 
 SetColors sets Colors field to given value.
 
+
+### GetDark
+
+`func (o *PortalIdentityBrand) GetDark() InitialProposalDetailResponseRevisionContentBrandKitDark`
+
+GetDark returns the Dark field if non-nil, zero value otherwise.
+
+### GetDarkOk
+
+`func (o *PortalIdentityBrand) GetDarkOk() (*InitialProposalDetailResponseRevisionContentBrandKitDark, bool)`
+
+GetDarkOk returns a tuple with the Dark field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDark
+
+`func (o *PortalIdentityBrand) SetDark(v InitialProposalDetailResponseRevisionContentBrandKitDark)`
+
+SetDark sets Dark field to given value.
+
+### HasDark
+
+`func (o *PortalIdentityBrand) HasDark() bool`
+
+HasDark returns a boolean if a field has been set.
 
 ### GetHeaderMode
 

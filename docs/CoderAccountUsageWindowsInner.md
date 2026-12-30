@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **ResetsAt** | Pointer to **string** |  | [optional]
 **UsedPercent** | **float32** |  |
 **Window** | **string** |  |
+**WindowMinutes** | Pointer to **float32** |  | [optional]
 
 ## Methods
 
@@ -89,6 +90,31 @@ and a boolean to check if the value has been set.
 
 SetWindow sets Window field to given value.
 
+
+### GetWindowMinutes
+
+`func (o *CoderAccountUsageWindowsInner) GetWindowMinutes() float32`
+
+GetWindowMinutes returns the WindowMinutes field if non-nil, zero value otherwise.
+
+### GetWindowMinutesOk
+
+`func (o *CoderAccountUsageWindowsInner) GetWindowMinutesOk() (*float32, bool)`
+
+GetWindowMinutesOk returns a tuple with the WindowMinutes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWindowMinutes
+
+`func (o *CoderAccountUsageWindowsInner) SetWindowMinutes(v float32)`
+
+SetWindowMinutes sets WindowMinutes field to given value.
+
+### HasWindowMinutes
+
+`func (o *CoderAccountUsageWindowsInner) HasWindowMinutes() bool`
+
+HasWindowMinutes returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

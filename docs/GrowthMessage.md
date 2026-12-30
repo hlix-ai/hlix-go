@@ -14,8 +14,7 @@ Name | Type | Description | Notes
 **DeliveryUnknown** | **bool** |  |
 **Direction** | **string** |  |
 **DueAt** | **NullableString** |  |
-**Error** | **NullableString** |  |
-**Facts** | [**[]GrowthMessageFactsInner**](GrowthMessageFactsInner.md) |  |
+**Facts** | [**[]GrowthEmailScreenLeadsInnerEmailsInnerFactsInner**](GrowthEmailScreenLeadsInnerEmailsInnerFactsInner.md) |  |
 **FromEmail** | **NullableString** |  |
 **HeldReason** | **NullableString** |  |
 **Id** | **string** |  |
@@ -23,18 +22,22 @@ Name | Type | Description | Notes
 **LeadId** | **NullableString** |  |
 **MailboxId** | **NullableString** |  |
 **OrganizationId** | **string** |  |
+**Problems** | [**[]GrowthMessageProblemsInner**](GrowthMessageProblemsInner.md) |  |
 **ProviderMessageId** | **NullableString** |  |
+**SenderAddress** | Pointer to **NullableString** |  | [optional]
 **SentAt** | **NullableString** |  |
 **Status** | **string** |  |
 **Step** | **NullableInt32** |  |
 **Subject** | **NullableString** |  |
 **ThreadRef** | **NullableString** |  |
+**Variant** | **NullableString** |  |
+**WrittenWith** | **NullableString** |  |
 
 ## Methods
 
 ### NewGrowthMessage
 
-`func NewGrowthMessage(approvedAt NullableString, approvedByUserId NullableString, body string, chargeMicros NullableInt64, claimedAt NullableString, classification NullableString, createdAt string, deliveryUnknown bool, direction string, dueAt NullableString, error_ NullableString, facts []GrowthMessageFactsInner, fromEmail NullableString, heldReason NullableString, id string, internetMessageId NullableString, leadId NullableString, mailboxId NullableString, organizationId string, providerMessageId NullableString, sentAt NullableString, status string, step NullableInt32, subject NullableString, threadRef NullableString, ) *GrowthMessage`
+`func NewGrowthMessage(approvedAt NullableString, approvedByUserId NullableString, body string, chargeMicros NullableInt64, claimedAt NullableString, classification NullableString, createdAt string, deliveryUnknown bool, direction string, dueAt NullableString, facts []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner, fromEmail NullableString, heldReason NullableString, id string, internetMessageId NullableString, leadId NullableString, mailboxId NullableString, organizationId string, problems []GrowthMessageProblemsInner, providerMessageId NullableString, sentAt NullableString, status string, step NullableInt32, subject NullableString, threadRef NullableString, variant NullableString, writtenWith NullableString, ) *GrowthMessage`
 
 NewGrowthMessage instantiates a new GrowthMessage object
 This constructor sets required properties and applies declared defaults.
@@ -307,52 +310,22 @@ SetDueAt sets DueAt field to given value.
 `func (o *GrowthMessage) UnsetDueAt()`
 
 UnsetDueAt ensures that no value is present for DueAt, not even an explicit nil
-### GetError
-
-`func (o *GrowthMessage) GetError() string`
-
-GetError returns the Error field if non-nil, zero value otherwise.
-
-### GetErrorOk
-
-`func (o *GrowthMessage) GetErrorOk() (*string, bool)`
-
-GetErrorOk returns a tuple with the Error field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetError
-
-`func (o *GrowthMessage) SetError(v string)`
-
-SetError sets Error field to given value.
-
-
-### SetErrorNil
-
-`func (o *GrowthMessage) SetErrorNil(b bool)`
-
- SetErrorNil sets the value for Error to be an explicit nil
-
-### UnsetError
-`func (o *GrowthMessage) UnsetError()`
-
-UnsetError ensures that no value is present for Error, not even an explicit nil
 ### GetFacts
 
-`func (o *GrowthMessage) GetFacts() []GrowthMessageFactsInner`
+`func (o *GrowthMessage) GetFacts() []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner`
 
 GetFacts returns the Facts field if non-nil, zero value otherwise.
 
 ### GetFactsOk
 
-`func (o *GrowthMessage) GetFactsOk() (*[]GrowthMessageFactsInner, bool)`
+`func (o *GrowthMessage) GetFactsOk() (*[]GrowthEmailScreenLeadsInnerEmailsInnerFactsInner, bool)`
 
 GetFactsOk returns a tuple with the Facts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFacts
 
-`func (o *GrowthMessage) SetFacts(v []GrowthMessageFactsInner)`
+`func (o *GrowthMessage) SetFacts(v []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner)`
 
 SetFacts sets Facts field to given value.
 
@@ -547,6 +520,26 @@ and a boolean to check if the value has been set.
 SetOrganizationId sets OrganizationId field to given value.
 
 
+### GetProblems
+
+`func (o *GrowthMessage) GetProblems() []GrowthMessageProblemsInner`
+
+GetProblems returns the Problems field if non-nil, zero value otherwise.
+
+### GetProblemsOk
+
+`func (o *GrowthMessage) GetProblemsOk() (*[]GrowthMessageProblemsInner, bool)`
+
+GetProblemsOk returns a tuple with the Problems field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProblems
+
+`func (o *GrowthMessage) SetProblems(v []GrowthMessageProblemsInner)`
+
+SetProblems sets Problems field to given value.
+
+
 ### GetProviderMessageId
 
 `func (o *GrowthMessage) GetProviderMessageId() string`
@@ -577,6 +570,41 @@ SetProviderMessageId sets ProviderMessageId field to given value.
 `func (o *GrowthMessage) UnsetProviderMessageId()`
 
 UnsetProviderMessageId ensures that no value is present for ProviderMessageId, not even an explicit nil
+### GetSenderAddress
+
+`func (o *GrowthMessage) GetSenderAddress() string`
+
+GetSenderAddress returns the SenderAddress field if non-nil, zero value otherwise.
+
+### GetSenderAddressOk
+
+`func (o *GrowthMessage) GetSenderAddressOk() (*string, bool)`
+
+GetSenderAddressOk returns a tuple with the SenderAddress field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSenderAddress
+
+`func (o *GrowthMessage) SetSenderAddress(v string)`
+
+SetSenderAddress sets SenderAddress field to given value.
+
+### HasSenderAddress
+
+`func (o *GrowthMessage) HasSenderAddress() bool`
+
+HasSenderAddress returns a boolean if a field has been set.
+
+### SetSenderAddressNil
+
+`func (o *GrowthMessage) SetSenderAddressNil(b bool)`
+
+ SetSenderAddressNil sets the value for SenderAddress to be an explicit nil
+
+### UnsetSenderAddress
+`func (o *GrowthMessage) UnsetSenderAddress()`
+
+UnsetSenderAddress ensures that no value is present for SenderAddress, not even an explicit nil
 ### GetSentAt
 
 `func (o *GrowthMessage) GetSentAt() string`
@@ -717,6 +745,66 @@ SetThreadRef sets ThreadRef field to given value.
 `func (o *GrowthMessage) UnsetThreadRef()`
 
 UnsetThreadRef ensures that no value is present for ThreadRef, not even an explicit nil
+### GetVariant
+
+`func (o *GrowthMessage) GetVariant() string`
+
+GetVariant returns the Variant field if non-nil, zero value otherwise.
+
+### GetVariantOk
+
+`func (o *GrowthMessage) GetVariantOk() (*string, bool)`
+
+GetVariantOk returns a tuple with the Variant field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVariant
+
+`func (o *GrowthMessage) SetVariant(v string)`
+
+SetVariant sets Variant field to given value.
+
+
+### SetVariantNil
+
+`func (o *GrowthMessage) SetVariantNil(b bool)`
+
+ SetVariantNil sets the value for Variant to be an explicit nil
+
+### UnsetVariant
+`func (o *GrowthMessage) UnsetVariant()`
+
+UnsetVariant ensures that no value is present for Variant, not even an explicit nil
+### GetWrittenWith
+
+`func (o *GrowthMessage) GetWrittenWith() string`
+
+GetWrittenWith returns the WrittenWith field if non-nil, zero value otherwise.
+
+### GetWrittenWithOk
+
+`func (o *GrowthMessage) GetWrittenWithOk() (*string, bool)`
+
+GetWrittenWithOk returns a tuple with the WrittenWith field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWrittenWith
+
+`func (o *GrowthMessage) SetWrittenWith(v string)`
+
+SetWrittenWith sets WrittenWith field to given value.
+
+
+### SetWrittenWithNil
+
+`func (o *GrowthMessage) SetWrittenWithNil(b bool)`
+
+ SetWrittenWithNil sets the value for WrittenWith to be an explicit nil
+
+### UnsetWrittenWith
+`func (o *GrowthMessage) UnsetWrittenWith()`
+
+UnsetWrittenWith ensures that no value is present for WrittenWith, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

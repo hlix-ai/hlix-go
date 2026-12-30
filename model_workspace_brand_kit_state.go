@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,9 +21,9 @@ var _ MappedNullable = &WorkspaceBrandKitState{}
 // WorkspaceBrandKitState struct for WorkspaceBrandKitState
 type WorkspaceBrandKitState struct {
 	Draft NullableInitialProposalDetailResponseRevisionContentBrandKit `json:"draft"`
-	PortalEnabled bool `json:"portalEnabled"`
 	Published NullableInitialProposalDetailResponseRevisionContentBrandKit `json:"published"`
 	PublishedAt NullableString `json:"publishedAt"`
+	Reading NullableWorkspaceBrandKitStateReading `json:"reading"`
 	Revision int32 `json:"revision"`
 	AdditionalProperties map[string]interface{}
 }
@@ -34,12 +34,12 @@ type _WorkspaceBrandKitState WorkspaceBrandKitState
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkspaceBrandKitState(draft NullableInitialProposalDetailResponseRevisionContentBrandKit, portalEnabled bool, published NullableInitialProposalDetailResponseRevisionContentBrandKit, publishedAt NullableString, revision int32) *WorkspaceBrandKitState {
+func NewWorkspaceBrandKitState(draft NullableInitialProposalDetailResponseRevisionContentBrandKit, published NullableInitialProposalDetailResponseRevisionContentBrandKit, publishedAt NullableString, reading NullableWorkspaceBrandKitStateReading, revision int32) *WorkspaceBrandKitState {
 	this := WorkspaceBrandKitState{}
 	this.Draft = draft
-	this.PortalEnabled = portalEnabled
 	this.Published = published
 	this.PublishedAt = publishedAt
+	this.Reading = reading
 	this.Revision = revision
 	return &this
 }
@@ -76,30 +76,6 @@ func (o *WorkspaceBrandKitState) GetDraftOk() (*InitialProposalDetailResponseRev
 // SetDraft sets field value
 func (o *WorkspaceBrandKitState) SetDraft(v InitialProposalDetailResponseRevisionContentBrandKit) {
 	o.Draft.Set(&v)
-}
-
-// GetPortalEnabled returns the PortalEnabled field value
-func (o *WorkspaceBrandKitState) GetPortalEnabled() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.PortalEnabled
-}
-
-// GetPortalEnabledOk returns a tuple with the PortalEnabled field value
-// and a boolean to check if the value has been set.
-func (o *WorkspaceBrandKitState) GetPortalEnabledOk() (*bool, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.PortalEnabled, true
-}
-
-// SetPortalEnabled sets field value
-func (o *WorkspaceBrandKitState) SetPortalEnabled(v bool) {
-	o.PortalEnabled = v
 }
 
 // GetPublished returns the Published field value
@@ -154,6 +130,32 @@ func (o *WorkspaceBrandKitState) SetPublishedAt(v string) {
 	o.PublishedAt.Set(&v)
 }
 
+// GetReading returns the Reading field value
+// If the value is explicit nil, the zero value for WorkspaceBrandKitStateReading will be returned
+func (o *WorkspaceBrandKitState) GetReading() WorkspaceBrandKitStateReading {
+	if o == nil || o.Reading.Get() == nil {
+		var ret WorkspaceBrandKitStateReading
+		return ret
+	}
+
+	return *o.Reading.Get()
+}
+
+// GetReadingOk returns a tuple with the Reading field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkspaceBrandKitState) GetReadingOk() (*WorkspaceBrandKitStateReading, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Reading.Get(), o.Reading.IsSet()
+}
+
+// SetReading sets field value
+func (o *WorkspaceBrandKitState) SetReading(v WorkspaceBrandKitStateReading) {
+	o.Reading.Set(&v)
+}
+
 // GetRevision returns the Revision field value
 func (o *WorkspaceBrandKitState) GetRevision() int32 {
 	if o == nil {
@@ -189,9 +191,9 @@ func (o WorkspaceBrandKitState) MarshalJSON() ([]byte, error) {
 func (o WorkspaceBrandKitState) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["draft"] = o.Draft.Get()
-	toSerialize["portalEnabled"] = o.PortalEnabled
 	toSerialize["published"] = o.Published.Get()
 	toSerialize["publishedAt"] = o.PublishedAt.Get()
+	toSerialize["reading"] = o.Reading.Get()
 	toSerialize["revision"] = o.Revision
 
 	for key, value := range o.AdditionalProperties {
@@ -207,9 +209,9 @@ func (o *WorkspaceBrandKitState) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"draft",
-		"portalEnabled",
 		"published",
 		"publishedAt",
+		"reading",
 		"revision",
 	}
 
@@ -241,9 +243,9 @@ func (o *WorkspaceBrandKitState) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "draft")
-		delete(additionalProperties, "portalEnabled")
 		delete(additionalProperties, "published")
 		delete(additionalProperties, "publishedAt")
+		delete(additionalProperties, "reading")
 		delete(additionalProperties, "revision")
 		o.AdditionalProperties = additionalProperties
 	}

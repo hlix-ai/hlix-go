@@ -4,10 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Actor** | [**ClientActivityItemActor**](ClientActivityItemActor.md) |  |
 **Detail** | **NullableString** |  |
 **Id** | **string** |  |
+**Invoice** | Pointer to [**ClientActionItemInvoice**](ClientActionItemInvoice.md) |  | [optional]
 **OccurredAt** | **string** |  |
-**ProjectId** | **string** |  |
+**ProjectId** | **NullableString** |  |
 **Source** | [**ClientActivityItemSource**](ClientActivityItemSource.md) |  |
 **Title** | **string** |  |
 **Type** | **string** |  |
@@ -16,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewClientActivityItem
 
-`func NewClientActivityItem(detail NullableString, id string, occurredAt string, projectId string, source ClientActivityItemSource, title string, type_ string, ) *ClientActivityItem`
+`func NewClientActivityItem(actor ClientActivityItemActor, detail NullableString, id string, occurredAt string, projectId NullableString, source ClientActivityItemSource, title string, type_ string, ) *ClientActivityItem`
 
 NewClientActivityItem instantiates a new ClientActivityItem object
 This constructor sets required properties and applies declared defaults.
@@ -28,6 +30,26 @@ Its arguments change when the model's required properties change.
 
 NewClientActivityItemWithDefaults instantiates a new ClientActivityItem object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetActor
+
+`func (o *ClientActivityItem) GetActor() ClientActivityItemActor`
+
+GetActor returns the Actor field if non-nil, zero value otherwise.
+
+### GetActorOk
+
+`func (o *ClientActivityItem) GetActorOk() (*ClientActivityItemActor, bool)`
+
+GetActorOk returns a tuple with the Actor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActor
+
+`func (o *ClientActivityItem) SetActor(v ClientActivityItemActor)`
+
+SetActor sets Actor field to given value.
+
 
 ### GetDetail
 
@@ -79,6 +101,31 @@ and a boolean to check if the value has been set.
 SetId sets Id field to given value.
 
 
+### GetInvoice
+
+`func (o *ClientActivityItem) GetInvoice() ClientActionItemInvoice`
+
+GetInvoice returns the Invoice field if non-nil, zero value otherwise.
+
+### GetInvoiceOk
+
+`func (o *ClientActivityItem) GetInvoiceOk() (*ClientActionItemInvoice, bool)`
+
+GetInvoiceOk returns a tuple with the Invoice field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInvoice
+
+`func (o *ClientActivityItem) SetInvoice(v ClientActionItemInvoice)`
+
+SetInvoice sets Invoice field to given value.
+
+### HasInvoice
+
+`func (o *ClientActivityItem) HasInvoice() bool`
+
+HasInvoice returns a boolean if a field has been set.
+
 ### GetOccurredAt
 
 `func (o *ClientActivityItem) GetOccurredAt() string`
@@ -119,6 +166,16 @@ and a boolean to check if the value has been set.
 SetProjectId sets ProjectId field to given value.
 
 
+### SetProjectIdNil
+
+`func (o *ClientActivityItem) SetProjectIdNil(b bool)`
+
+ SetProjectIdNil sets the value for ProjectId to be an explicit nil
+
+### UnsetProjectId
+`func (o *ClientActivityItem) UnsetProjectId()`
+
+UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
 ### GetSource
 
 `func (o *ClientActivityItem) GetSource() ClientActivityItemSource`

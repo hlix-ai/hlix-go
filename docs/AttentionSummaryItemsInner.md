@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Kind** | **string** |  |
 **LeadId** | Pointer to **string** |  | [optional]
 **OccurredAt** | **string** |  |
+**ProjectAttention** | Pointer to [**AgencyOverviewReportAttentionInnerAttentionItem**](AgencyOverviewReportAttentionInnerAttentionItem.md) |  | [optional]
 **ProjectId** | **NullableString** |  |
 **ProjectName** | **NullableString** |  |
 **Source** | [**AttentionSummaryItemsInnerSource**](AttentionSummaryItemsInnerSource.md) |  |
@@ -180,6 +181,31 @@ and a boolean to check if the value has been set.
 
 SetOccurredAt sets OccurredAt field to given value.
 
+
+### GetProjectAttention
+
+`func (o *AttentionSummaryItemsInner) GetProjectAttention() AgencyOverviewReportAttentionInnerAttentionItem`
+
+GetProjectAttention returns the ProjectAttention field if non-nil, zero value otherwise.
+
+### GetProjectAttentionOk
+
+`func (o *AttentionSummaryItemsInner) GetProjectAttentionOk() (*AgencyOverviewReportAttentionInnerAttentionItem, bool)`
+
+GetProjectAttentionOk returns a tuple with the ProjectAttention field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjectAttention
+
+`func (o *AttentionSummaryItemsInner) SetProjectAttention(v AgencyOverviewReportAttentionInnerAttentionItem)`
+
+SetProjectAttention sets ProjectAttention field to given value.
+
+### HasProjectAttention
+
+`func (o *AttentionSummaryItemsInner) HasProjectAttention() bool`
+
+HasProjectAttention returns a boolean if a field has been set.
 
 ### GetProjectId
 

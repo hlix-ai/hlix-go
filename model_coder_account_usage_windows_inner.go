@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,6 +23,7 @@ type CoderAccountUsageWindowsInner struct {
 	ResetsAt *string `json:"resetsAt,omitempty"`
 	UsedPercent float32 `json:"usedPercent"`
 	Window string `json:"window"`
+	WindowMinutes *float32 `json:"windowMinutes,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -127,6 +128,38 @@ func (o *CoderAccountUsageWindowsInner) SetWindow(v string) {
 	o.Window = v
 }
 
+// GetWindowMinutes returns the WindowMinutes field value if set, zero value otherwise.
+func (o *CoderAccountUsageWindowsInner) GetWindowMinutes() float32 {
+	if o == nil || IsNil(o.WindowMinutes) {
+		var ret float32
+		return ret
+	}
+	return *o.WindowMinutes
+}
+
+// GetWindowMinutesOk returns a tuple with the WindowMinutes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CoderAccountUsageWindowsInner) GetWindowMinutesOk() (*float32, bool) {
+	if o == nil || IsNil(o.WindowMinutes) {
+		return nil, false
+	}
+	return o.WindowMinutes, true
+}
+
+// HasWindowMinutes returns a boolean if a field has been set.
+func (o *CoderAccountUsageWindowsInner) HasWindowMinutes() bool {
+	if o != nil && !IsNil(o.WindowMinutes) {
+		return true
+	}
+
+	return false
+}
+
+// SetWindowMinutes gets a reference to the given float32 and assigns it to the WindowMinutes field.
+func (o *CoderAccountUsageWindowsInner) SetWindowMinutes(v float32) {
+	o.WindowMinutes = &v
+}
+
 func (o CoderAccountUsageWindowsInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -142,6 +175,9 @@ func (o CoderAccountUsageWindowsInner) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["usedPercent"] = o.UsedPercent
 	toSerialize["window"] = o.Window
+	if !IsNil(o.WindowMinutes) {
+		toSerialize["windowMinutes"] = o.WindowMinutes
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -189,6 +225,7 @@ func (o *CoderAccountUsageWindowsInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "resetsAt")
 		delete(additionalProperties, "usedPercent")
 		delete(additionalProperties, "window")
+		delete(additionalProperties, "windowMinutes")
 		o.AdditionalProperties = additionalProperties
 	}
 

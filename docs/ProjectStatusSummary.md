@@ -16,14 +16,14 @@ Name | Type | Description | Notes
 **PendingProposals** | **float32** |  |
 **PreviewUrl** | **NullableString** |  |
 **Progress** | [**ProjectStatusSummaryProgress**](ProjectStatusSummaryProgress.md) |  |
-**Project** | [**HlixCodeModelsModelsInner**](HlixCodeModelsModelsInner.md) |  |
+**Project** | [**ClockifyWorkspacesResponseWorkspacesInner**](ClockifyWorkspacesResponseWorkspacesInner.md) |  |
 **Status** | **string** |  |
 
 ## Methods
 
 ### NewProjectStatusSummary
 
-`func NewProjectStatusSummary(attention []AgencyOverviewReportAttentionInnerAttentionItem, currentCycle NullableProjectStatusSummaryCurrentCycle, cycles []ProjectStatusSummaryCyclesInner, declined []ProjectStatusSummaryDeclinedInner, delivery ProjectStatusSummaryDelivery, lastActivityAt NullableString, needsYou []ProjectStatusSummaryNeedsYouInner, pauseReason NullableString, pausedReason NullableString, pendingProposals float32, previewUrl NullableString, progress ProjectStatusSummaryProgress, project HlixCodeModelsModelsInner, status string, ) *ProjectStatusSummary`
+`func NewProjectStatusSummary(attention []AgencyOverviewReportAttentionInnerAttentionItem, currentCycle NullableProjectStatusSummaryCurrentCycle, cycles []ProjectStatusSummaryCyclesInner, declined []ProjectStatusSummaryDeclinedInner, delivery ProjectStatusSummaryDelivery, lastActivityAt NullableString, needsYou []ProjectStatusSummaryNeedsYouInner, pauseReason NullableString, pausedReason NullableString, pendingProposals float32, previewUrl NullableString, progress ProjectStatusSummaryProgress, project ClockifyWorkspacesResponseWorkspacesInner, status string, ) *ProjectStatusSummary`
 
 NewProjectStatusSummary instantiates a new ProjectStatusSummary object
 This constructor sets required properties and applies declared defaults.
@@ -328,20 +328,20 @@ SetProgress sets Progress field to given value.
 
 ### GetProject
 
-`func (o *ProjectStatusSummary) GetProject() HlixCodeModelsModelsInner`
+`func (o *ProjectStatusSummary) GetProject() ClockifyWorkspacesResponseWorkspacesInner`
 
 GetProject returns the Project field if non-nil, zero value otherwise.
 
 ### GetProjectOk
 
-`func (o *ProjectStatusSummary) GetProjectOk() (*HlixCodeModelsModelsInner, bool)`
+`func (o *ProjectStatusSummary) GetProjectOk() (*ClockifyWorkspacesResponseWorkspacesInner, bool)`
 
 GetProjectOk returns a tuple with the Project field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProject
 
-`func (o *ProjectStatusSummary) SetProject(v HlixCodeModelsModelsInner)`
+`func (o *ProjectStatusSummary) SetProject(v ClockifyWorkspacesResponseWorkspacesInner)`
 
 SetProject sets Project field to given value.
 

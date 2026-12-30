@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ClusterId** | Pointer to **string** | The cluster this work runs under: a &#x60;clusterId&#x60; of the project&#39;s clusters that delivers cycles. Without it hlix picks one. | [optional]
 **Description** | **string** |  |
 **ProjectId** | **string** |  |
 **Title** | **string** |  |
@@ -24,6 +25,31 @@ Its arguments change when the model's required properties change.
 
 NewDirectCycleWithDefaults instantiates a new DirectCycle object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetClusterId
+
+`func (o *DirectCycle) GetClusterId() string`
+
+GetClusterId returns the ClusterId field if non-nil, zero value otherwise.
+
+### GetClusterIdOk
+
+`func (o *DirectCycle) GetClusterIdOk() (*string, bool)`
+
+GetClusterIdOk returns a tuple with the ClusterId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterId
+
+`func (o *DirectCycle) SetClusterId(v string)`
+
+SetClusterId sets ClusterId field to given value.
+
+### HasClusterId
+
+`func (o *DirectCycle) HasClusterId() bool`
+
+HasClusterId returns a boolean if a field has been set.
 
 ### GetDescription
 

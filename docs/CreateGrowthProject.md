@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **ExcludeDe** | Pointer to **bool** |  | [optional]
 **ExcludeEu** | Pointer to **bool** |  | [optional]
 **Name** | Pointer to **string** |  | [optional]
+**OperationId** | Pointer to **string** |  | [optional]
 **Website** | Pointer to **string** |  | [optional]
 
 ## Methods
@@ -178,6 +179,31 @@ SetName sets Name field to given value.
 `func (o *CreateGrowthProject) HasName() bool`
 
 HasName returns a boolean if a field has been set.
+
+### GetOperationId
+
+`func (o *CreateGrowthProject) GetOperationId() string`
+
+GetOperationId returns the OperationId field if non-nil, zero value otherwise.
+
+### GetOperationIdOk
+
+`func (o *CreateGrowthProject) GetOperationIdOk() (*string, bool)`
+
+GetOperationIdOk returns a tuple with the OperationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOperationId
+
+`func (o *CreateGrowthProject) SetOperationId(v string)`
+
+SetOperationId sets OperationId field to given value.
+
+### HasOperationId
+
+`func (o *CreateGrowthProject) HasOperationId() bool`
+
+HasOperationId returns a boolean if a field has been set.
 
 ### GetWebsite
 

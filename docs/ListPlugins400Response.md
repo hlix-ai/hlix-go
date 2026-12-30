@@ -6,8 +6,8 @@ This model accepts at least one of the alternatives below. Required JSON propert
 
 | Alternative | Required JSON properties |
 | --- | --- |
-| [ApiError](ApiError.md) | `error` |
-| [ValidationError](ValidationError.md) | `error`, `success` |
+| [ApiError](ApiError.md) | `code`, `error` |
+| [ValidationError](ValidationError.md) | `code`, `error`, `success` |
 
 Construct a branch model and assign its pointer field below, or use a wrapping function when one is listed. Use `encoding/json` for JSON serialization.
 

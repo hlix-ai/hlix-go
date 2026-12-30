@@ -6,7 +6,7 @@ This model accepts at least one of the alternatives below. Required JSON propert
 
 | Alternative | Required JSON properties |
 | --- | --- |
-| [ApiError](ApiError.md) | `error` |
+| [ApiError](ApiError.md) | `code`, `error` |
 | [OpenAiError](OpenAiError.md) | `error` |
 
 Construct a branch model and assign its pointer field below, or use a wrapping function when one is listed. Use `encoding/json` for JSON serialization.

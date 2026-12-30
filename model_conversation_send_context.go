@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,7 +22,9 @@ type ConversationSendContext struct {
 	Cycle *string `json:"cycle,omitempty"`
 	File *string `json:"file,omitempty"`
 	Line *int32 `json:"line,omitempty"`
+	ProjectId *string `json:"projectId,omitempty" validate:"regexp=^[\\\\w-]{1,128}$"`
 	Selection *string `json:"selection,omitempty"`
+	Surface *string `json:"surface,omitempty"`
 	Tab *string `json:"tab,omitempty"`
 }
 
@@ -139,6 +141,38 @@ func (o *ConversationSendContext) SetLine(v int32) {
 	o.Line = &v
 }
 
+// GetProjectId returns the ProjectId field value if set, zero value otherwise.
+func (o *ConversationSendContext) GetProjectId() string {
+	if o == nil || IsNil(o.ProjectId) {
+		var ret string
+		return ret
+	}
+	return *o.ProjectId
+}
+
+// GetProjectIdOk returns a tuple with the ProjectId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConversationSendContext) GetProjectIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ProjectId) {
+		return nil, false
+	}
+	return o.ProjectId, true
+}
+
+// HasProjectId returns a boolean if a field has been set.
+func (o *ConversationSendContext) HasProjectId() bool {
+	if o != nil && !IsNil(o.ProjectId) {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectId gets a reference to the given string and assigns it to the ProjectId field.
+func (o *ConversationSendContext) SetProjectId(v string) {
+	o.ProjectId = &v
+}
+
 // GetSelection returns the Selection field value if set, zero value otherwise.
 func (o *ConversationSendContext) GetSelection() string {
 	if o == nil || IsNil(o.Selection) {
@@ -169,6 +203,38 @@ func (o *ConversationSendContext) HasSelection() bool {
 // SetSelection gets a reference to the given string and assigns it to the Selection field.
 func (o *ConversationSendContext) SetSelection(v string) {
 	o.Selection = &v
+}
+
+// GetSurface returns the Surface field value if set, zero value otherwise.
+func (o *ConversationSendContext) GetSurface() string {
+	if o == nil || IsNil(o.Surface) {
+		var ret string
+		return ret
+	}
+	return *o.Surface
+}
+
+// GetSurfaceOk returns a tuple with the Surface field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConversationSendContext) GetSurfaceOk() (*string, bool) {
+	if o == nil || IsNil(o.Surface) {
+		return nil, false
+	}
+	return o.Surface, true
+}
+
+// HasSurface returns a boolean if a field has been set.
+func (o *ConversationSendContext) HasSurface() bool {
+	if o != nil && !IsNil(o.Surface) {
+		return true
+	}
+
+	return false
+}
+
+// SetSurface gets a reference to the given string and assigns it to the Surface field.
+func (o *ConversationSendContext) SetSurface(v string) {
+	o.Surface = &v
 }
 
 // GetTab returns the Tab field value if set, zero value otherwise.
@@ -222,8 +288,14 @@ func (o ConversationSendContext) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Line) {
 		toSerialize["line"] = o.Line
 	}
+	if !IsNil(o.ProjectId) {
+		toSerialize["projectId"] = o.ProjectId
+	}
 	if !IsNil(o.Selection) {
 		toSerialize["selection"] = o.Selection
+	}
+	if !IsNil(o.Surface) {
+		toSerialize["surface"] = o.Surface
 	}
 	if !IsNil(o.Tab) {
 		toSerialize["tab"] = o.Tab

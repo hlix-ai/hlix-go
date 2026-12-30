@@ -4,9 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AvatarColor** | **NullableString** |  |
 **AvatarImageKey** | **NullableString** |  |
 **AvatarKey** | **NullableString** |  |
 **AvatarUrl** | **NullableString** |  |
+**BasedOnRole** | **NullableString** |  |
+**Capabilities** | [**AgentCapabilities**](AgentCapabilities.md) |  |
 **Coder** | **NullableString** |  |
 **ContextOverlay** | **interface{}** |  |
 **CreatedAt** | **string** |  |
@@ -19,10 +22,15 @@ Name | Type | Description | Notes
 **ModelOverride** | **NullableString** |  |
 **Name** | **string** |  |
 **OrganizationId** | **string** |  |
+**PackNames** | **[]string** |  |
 **PreRunHooks** | **interface{}** |  |
 **ProjectId** | **NullableString** |  |
 **ReviewSet** | **string** |  |
+**RouteAccountId** | **NullableString** |  |
+**RouteMode** | **NullableString** |  |
+**RouteProviderId** | **NullableString** |  |
 **RuntimeVersion** | **NullableString** |  |
+**SkillIds** | **[]string** |  |
 **ToolConfig** | **interface{}** |  |
 **UpdatedAt** | **string** |  |
 
@@ -30,7 +38,7 @@ Name | Type | Description | Notes
 
 ### NewAgent
 
-`func NewAgent(avatarImageKey NullableString, avatarKey NullableString, avatarUrl NullableString, coder NullableString, contextOverlay interface{}, createdAt string, createdByUserId NullableString, description NullableString, duty string, id string, instructions NullableString, isActive bool, modelOverride NullableString, name string, organizationId string, preRunHooks interface{}, projectId NullableString, reviewSet string, runtimeVersion NullableString, toolConfig interface{}, updatedAt string, ) *Agent`
+`func NewAgent(avatarColor NullableString, avatarImageKey NullableString, avatarKey NullableString, avatarUrl NullableString, basedOnRole NullableString, capabilities AgentCapabilities, coder NullableString, contextOverlay interface{}, createdAt string, createdByUserId NullableString, description NullableString, duty string, id string, instructions NullableString, isActive bool, modelOverride NullableString, name string, organizationId string, packNames []string, preRunHooks interface{}, projectId NullableString, reviewSet string, routeAccountId NullableString, routeMode NullableString, routeProviderId NullableString, runtimeVersion NullableString, skillIds []string, toolConfig interface{}, updatedAt string, ) *Agent`
 
 NewAgent instantiates a new Agent object
 This constructor sets required properties and applies declared defaults.
@@ -43,6 +51,36 @@ Its arguments change when the model's required properties change.
 NewAgentWithDefaults instantiates a new Agent object
 This constructor applies declared defaults. It does not ensure required properties are set.
 
+### GetAvatarColor
+
+`func (o *Agent) GetAvatarColor() string`
+
+GetAvatarColor returns the AvatarColor field if non-nil, zero value otherwise.
+
+### GetAvatarColorOk
+
+`func (o *Agent) GetAvatarColorOk() (*string, bool)`
+
+GetAvatarColorOk returns a tuple with the AvatarColor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAvatarColor
+
+`func (o *Agent) SetAvatarColor(v string)`
+
+SetAvatarColor sets AvatarColor field to given value.
+
+
+### SetAvatarColorNil
+
+`func (o *Agent) SetAvatarColorNil(b bool)`
+
+ SetAvatarColorNil sets the value for AvatarColor to be an explicit nil
+
+### UnsetAvatarColor
+`func (o *Agent) UnsetAvatarColor()`
+
+UnsetAvatarColor ensures that no value is present for AvatarColor, not even an explicit nil
 ### GetAvatarImageKey
 
 `func (o *Agent) GetAvatarImageKey() string`
@@ -133,6 +171,56 @@ SetAvatarUrl sets AvatarUrl field to given value.
 `func (o *Agent) UnsetAvatarUrl()`
 
 UnsetAvatarUrl ensures that no value is present for AvatarUrl, not even an explicit nil
+### GetBasedOnRole
+
+`func (o *Agent) GetBasedOnRole() string`
+
+GetBasedOnRole returns the BasedOnRole field if non-nil, zero value otherwise.
+
+### GetBasedOnRoleOk
+
+`func (o *Agent) GetBasedOnRoleOk() (*string, bool)`
+
+GetBasedOnRoleOk returns a tuple with the BasedOnRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBasedOnRole
+
+`func (o *Agent) SetBasedOnRole(v string)`
+
+SetBasedOnRole sets BasedOnRole field to given value.
+
+
+### SetBasedOnRoleNil
+
+`func (o *Agent) SetBasedOnRoleNil(b bool)`
+
+ SetBasedOnRoleNil sets the value for BasedOnRole to be an explicit nil
+
+### UnsetBasedOnRole
+`func (o *Agent) UnsetBasedOnRole()`
+
+UnsetBasedOnRole ensures that no value is present for BasedOnRole, not even an explicit nil
+### GetCapabilities
+
+`func (o *Agent) GetCapabilities() AgentCapabilities`
+
+GetCapabilities returns the Capabilities field if non-nil, zero value otherwise.
+
+### GetCapabilitiesOk
+
+`func (o *Agent) GetCapabilitiesOk() (*AgentCapabilities, bool)`
+
+GetCapabilitiesOk returns a tuple with the Capabilities field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCapabilities
+
+`func (o *Agent) SetCapabilities(v AgentCapabilities)`
+
+SetCapabilities sets Capabilities field to given value.
+
+
 ### GetCoder
 
 `func (o *Agent) GetCoder() string`
@@ -433,6 +521,36 @@ and a boolean to check if the value has been set.
 SetOrganizationId sets OrganizationId field to given value.
 
 
+### GetPackNames
+
+`func (o *Agent) GetPackNames() []string`
+
+GetPackNames returns the PackNames field if non-nil, zero value otherwise.
+
+### GetPackNamesOk
+
+`func (o *Agent) GetPackNamesOk() (*[]string, bool)`
+
+GetPackNamesOk returns a tuple with the PackNames field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPackNames
+
+`func (o *Agent) SetPackNames(v []string)`
+
+SetPackNames sets PackNames field to given value.
+
+
+### SetPackNamesNil
+
+`func (o *Agent) SetPackNamesNil(b bool)`
+
+ SetPackNamesNil sets the value for PackNames to be an explicit nil
+
+### UnsetPackNames
+`func (o *Agent) UnsetPackNames()`
+
+UnsetPackNames ensures that no value is present for PackNames, not even an explicit nil
 ### GetPreRunHooks
 
 `func (o *Agent) GetPreRunHooks() interface{}`
@@ -513,6 +631,96 @@ and a boolean to check if the value has been set.
 SetReviewSet sets ReviewSet field to given value.
 
 
+### GetRouteAccountId
+
+`func (o *Agent) GetRouteAccountId() string`
+
+GetRouteAccountId returns the RouteAccountId field if non-nil, zero value otherwise.
+
+### GetRouteAccountIdOk
+
+`func (o *Agent) GetRouteAccountIdOk() (*string, bool)`
+
+GetRouteAccountIdOk returns a tuple with the RouteAccountId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRouteAccountId
+
+`func (o *Agent) SetRouteAccountId(v string)`
+
+SetRouteAccountId sets RouteAccountId field to given value.
+
+
+### SetRouteAccountIdNil
+
+`func (o *Agent) SetRouteAccountIdNil(b bool)`
+
+ SetRouteAccountIdNil sets the value for RouteAccountId to be an explicit nil
+
+### UnsetRouteAccountId
+`func (o *Agent) UnsetRouteAccountId()`
+
+UnsetRouteAccountId ensures that no value is present for RouteAccountId, not even an explicit nil
+### GetRouteMode
+
+`func (o *Agent) GetRouteMode() string`
+
+GetRouteMode returns the RouteMode field if non-nil, zero value otherwise.
+
+### GetRouteModeOk
+
+`func (o *Agent) GetRouteModeOk() (*string, bool)`
+
+GetRouteModeOk returns a tuple with the RouteMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRouteMode
+
+`func (o *Agent) SetRouteMode(v string)`
+
+SetRouteMode sets RouteMode field to given value.
+
+
+### SetRouteModeNil
+
+`func (o *Agent) SetRouteModeNil(b bool)`
+
+ SetRouteModeNil sets the value for RouteMode to be an explicit nil
+
+### UnsetRouteMode
+`func (o *Agent) UnsetRouteMode()`
+
+UnsetRouteMode ensures that no value is present for RouteMode, not even an explicit nil
+### GetRouteProviderId
+
+`func (o *Agent) GetRouteProviderId() string`
+
+GetRouteProviderId returns the RouteProviderId field if non-nil, zero value otherwise.
+
+### GetRouteProviderIdOk
+
+`func (o *Agent) GetRouteProviderIdOk() (*string, bool)`
+
+GetRouteProviderIdOk returns a tuple with the RouteProviderId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRouteProviderId
+
+`func (o *Agent) SetRouteProviderId(v string)`
+
+SetRouteProviderId sets RouteProviderId field to given value.
+
+
+### SetRouteProviderIdNil
+
+`func (o *Agent) SetRouteProviderIdNil(b bool)`
+
+ SetRouteProviderIdNil sets the value for RouteProviderId to be an explicit nil
+
+### UnsetRouteProviderId
+`func (o *Agent) UnsetRouteProviderId()`
+
+UnsetRouteProviderId ensures that no value is present for RouteProviderId, not even an explicit nil
 ### GetRuntimeVersion
 
 `func (o *Agent) GetRuntimeVersion() string`
@@ -543,6 +751,36 @@ SetRuntimeVersion sets RuntimeVersion field to given value.
 `func (o *Agent) UnsetRuntimeVersion()`
 
 UnsetRuntimeVersion ensures that no value is present for RuntimeVersion, not even an explicit nil
+### GetSkillIds
+
+`func (o *Agent) GetSkillIds() []string`
+
+GetSkillIds returns the SkillIds field if non-nil, zero value otherwise.
+
+### GetSkillIdsOk
+
+`func (o *Agent) GetSkillIdsOk() (*[]string, bool)`
+
+GetSkillIdsOk returns a tuple with the SkillIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSkillIds
+
+`func (o *Agent) SetSkillIds(v []string)`
+
+SetSkillIds sets SkillIds field to given value.
+
+
+### SetSkillIdsNil
+
+`func (o *Agent) SetSkillIdsNil(b bool)`
+
+ SetSkillIdsNil sets the value for SkillIds to be an explicit nil
+
+### UnsetSkillIds
+`func (o *Agent) UnsetSkillIds()`
+
+UnsetSkillIds ensures that no value is present for SkillIds, not even an explicit nil
 ### GetToolConfig
 
 `func (o *Agent) GetToolConfig() interface{}`

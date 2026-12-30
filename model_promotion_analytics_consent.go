@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,6 +22,7 @@ var _ MappedNullable = &PromotionAnalyticsConsent{}
 // PromotionAnalyticsConsent struct for PromotionAnalyticsConsent
 type PromotionAnalyticsConsent struct {
 	Granted bool `json:"granted"`
+	Purpose *string `json:"purpose,omitempty"`
 }
 
 type _PromotionAnalyticsConsent PromotionAnalyticsConsent
@@ -70,6 +71,38 @@ func (o *PromotionAnalyticsConsent) SetGranted(v bool) {
 	o.Granted = v
 }
 
+// GetPurpose returns the Purpose field value if set, zero value otherwise.
+func (o *PromotionAnalyticsConsent) GetPurpose() string {
+	if o == nil || IsNil(o.Purpose) {
+		var ret string
+		return ret
+	}
+	return *o.Purpose
+}
+
+// GetPurposeOk returns a tuple with the Purpose field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PromotionAnalyticsConsent) GetPurposeOk() (*string, bool) {
+	if o == nil || IsNil(o.Purpose) {
+		return nil, false
+	}
+	return o.Purpose, true
+}
+
+// HasPurpose returns a boolean if a field has been set.
+func (o *PromotionAnalyticsConsent) HasPurpose() bool {
+	if o != nil && !IsNil(o.Purpose) {
+		return true
+	}
+
+	return false
+}
+
+// SetPurpose gets a reference to the given string and assigns it to the Purpose field.
+func (o *PromotionAnalyticsConsent) SetPurpose(v string) {
+	o.Purpose = &v
+}
+
 func (o PromotionAnalyticsConsent) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -81,6 +114,9 @@ func (o PromotionAnalyticsConsent) MarshalJSON() ([]byte, error) {
 func (o PromotionAnalyticsConsent) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["granted"] = o.Granted
+	if !IsNil(o.Purpose) {
+		toSerialize["purpose"] = o.Purpose
+	}
 	return toSerialize, nil
 }
 

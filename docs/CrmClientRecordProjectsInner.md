@@ -6,15 +6,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ArchivedAt** | **NullableString** |  |
 **CreatedAt** | **string** |  |
+**DeliversCycles** | **bool** |  |
+**HasCampaigns** | **bool** |  |
 **Id** | **string** |  |
-**Kind** | **string** |  |
 **Name** | **string** |  |
 
 ## Methods
 
 ### NewCrmClientRecordProjectsInner
 
-`func NewCrmClientRecordProjectsInner(archivedAt NullableString, createdAt string, id string, kind string, name string, ) *CrmClientRecordProjectsInner`
+`func NewCrmClientRecordProjectsInner(archivedAt NullableString, createdAt string, deliversCycles bool, hasCampaigns bool, id string, name string, ) *CrmClientRecordProjectsInner`
 
 NewCrmClientRecordProjectsInner instantiates a new CrmClientRecordProjectsInner object
 This constructor sets required properties and applies declared defaults.
@@ -77,6 +78,46 @@ and a boolean to check if the value has been set.
 SetCreatedAt sets CreatedAt field to given value.
 
 
+### GetDeliversCycles
+
+`func (o *CrmClientRecordProjectsInner) GetDeliversCycles() bool`
+
+GetDeliversCycles returns the DeliversCycles field if non-nil, zero value otherwise.
+
+### GetDeliversCyclesOk
+
+`func (o *CrmClientRecordProjectsInner) GetDeliversCyclesOk() (*bool, bool)`
+
+GetDeliversCyclesOk returns a tuple with the DeliversCycles field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeliversCycles
+
+`func (o *CrmClientRecordProjectsInner) SetDeliversCycles(v bool)`
+
+SetDeliversCycles sets DeliversCycles field to given value.
+
+
+### GetHasCampaigns
+
+`func (o *CrmClientRecordProjectsInner) GetHasCampaigns() bool`
+
+GetHasCampaigns returns the HasCampaigns field if non-nil, zero value otherwise.
+
+### GetHasCampaignsOk
+
+`func (o *CrmClientRecordProjectsInner) GetHasCampaignsOk() (*bool, bool)`
+
+GetHasCampaignsOk returns a tuple with the HasCampaigns field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHasCampaigns
+
+`func (o *CrmClientRecordProjectsInner) SetHasCampaigns(v bool)`
+
+SetHasCampaigns sets HasCampaigns field to given value.
+
+
 ### GetId
 
 `func (o *CrmClientRecordProjectsInner) GetId() string`
@@ -95,26 +136,6 @@ and a boolean to check if the value has been set.
 `func (o *CrmClientRecordProjectsInner) SetId(v string)`
 
 SetId sets Id field to given value.
-
-
-### GetKind
-
-`func (o *CrmClientRecordProjectsInner) GetKind() string`
-
-GetKind returns the Kind field if non-nil, zero value otherwise.
-
-### GetKindOk
-
-`func (o *CrmClientRecordProjectsInner) GetKindOk() (*string, bool)`
-
-GetKindOk returns a tuple with the Kind field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetKind
-
-`func (o *CrmClientRecordProjectsInner) SetKind(v string)`
-
-SetKind sets Kind field to given value.
 
 
 ### GetName

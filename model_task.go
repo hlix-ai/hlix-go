@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,14 +21,13 @@ var _ MappedNullable = &Task{}
 // Task struct for Task
 type Task struct {
 	AgentId NullableString `json:"agentId"`
-	BillableCostMicros NullableInt64 `json:"billableCostMicros"`
-	CostMicros NullableInt64 `json:"costMicros"`
 	CreatedAt string `json:"createdAt"`
 	CurrentStage NullableString `json:"currentStage"`
 	CycleId NullableString `json:"cycleId"`
 	DeliveryEvidence *CycleDetailTasksInnerDeliveryEvidence `json:"deliveryEvidence,omitempty"`
 	Description string `json:"description"`
 	DoingSince NullableString `json:"doingSince"`
+	DoneAt NullableString `json:"doneAt"`
 	DoneWhen NullableString `json:"doneWhen"`
 	HeadSha NullableString `json:"headSha"`
 	Id string `json:"id"`
@@ -57,16 +56,15 @@ type _Task Task
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTask(agentId NullableString, billableCostMicros NullableInt64, costMicros NullableInt64, createdAt string, currentStage NullableString, cycleId NullableString, description string, doingSince NullableString, doneWhen NullableString, headSha NullableString, id string, implementationPlan NullableString, iteration int32, metadata interface{}, note NullableString, organizationId string, pipeline interface{}, projectId string, repoId NullableString, requirementsSummary NullableString, reviewFeedback NullableString, reviewRounds int32, sortOrder int32, source string, status string, title NullableString, updatedAt string) *Task {
+func NewTask(agentId NullableString, createdAt string, currentStage NullableString, cycleId NullableString, description string, doingSince NullableString, doneAt NullableString, doneWhen NullableString, headSha NullableString, id string, implementationPlan NullableString, iteration int32, metadata interface{}, note NullableString, organizationId string, pipeline interface{}, projectId string, repoId NullableString, requirementsSummary NullableString, reviewFeedback NullableString, reviewRounds int32, sortOrder int32, source string, status string, title NullableString, updatedAt string) *Task {
 	this := Task{}
 	this.AgentId = agentId
-	this.BillableCostMicros = billableCostMicros
-	this.CostMicros = costMicros
 	this.CreatedAt = createdAt
 	this.CurrentStage = currentStage
 	this.CycleId = cycleId
 	this.Description = description
 	this.DoingSince = doingSince
+	this.DoneAt = doneAt
 	this.DoneWhen = doneWhen
 	this.HeadSha = headSha
 	this.Id = id
@@ -121,58 +119,6 @@ func (o *Task) GetAgentIdOk() (*string, bool) {
 // SetAgentId sets field value
 func (o *Task) SetAgentId(v string) {
 	o.AgentId.Set(&v)
-}
-
-// GetBillableCostMicros returns the BillableCostMicros field value
-// If the value is explicit nil, the zero value for int64 will be returned
-func (o *Task) GetBillableCostMicros() int64 {
-	if o == nil || o.BillableCostMicros.Get() == nil {
-		var ret int64
-		return ret
-	}
-
-	return *o.BillableCostMicros.Get()
-}
-
-// GetBillableCostMicrosOk returns a tuple with the BillableCostMicros field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Task) GetBillableCostMicrosOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.BillableCostMicros.Get(), o.BillableCostMicros.IsSet()
-}
-
-// SetBillableCostMicros sets field value
-func (o *Task) SetBillableCostMicros(v int64) {
-	o.BillableCostMicros.Set(&v)
-}
-
-// GetCostMicros returns the CostMicros field value
-// If the value is explicit nil, the zero value for int64 will be returned
-func (o *Task) GetCostMicros() int64 {
-	if o == nil || o.CostMicros.Get() == nil {
-		var ret int64
-		return ret
-	}
-
-	return *o.CostMicros.Get()
-}
-
-// GetCostMicrosOk returns a tuple with the CostMicros field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Task) GetCostMicrosOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.CostMicros.Get(), o.CostMicros.IsSet()
-}
-
-// SetCostMicros sets field value
-func (o *Task) SetCostMicros(v int64) {
-	o.CostMicros.Set(&v)
 }
 
 // GetCreatedAt returns the CreatedAt field value
@@ -331,6 +277,32 @@ func (o *Task) GetDoingSinceOk() (*string, bool) {
 // SetDoingSince sets field value
 func (o *Task) SetDoingSince(v string) {
 	o.DoingSince.Set(&v)
+}
+
+// GetDoneAt returns the DoneAt field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Task) GetDoneAt() string {
+	if o == nil || o.DoneAt.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.DoneAt.Get()
+}
+
+// GetDoneAtOk returns a tuple with the DoneAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Task) GetDoneAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DoneAt.Get(), o.DoneAt.IsSet()
+}
+
+// SetDoneAt sets field value
+func (o *Task) SetDoneAt(v string) {
+	o.DoneAt.Set(&v)
 }
 
 // GetDoneWhen returns the DoneWhen field value
@@ -820,8 +792,6 @@ func (o Task) MarshalJSON() ([]byte, error) {
 func (o Task) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["agentId"] = o.AgentId.Get()
-	toSerialize["billableCostMicros"] = o.BillableCostMicros.Get()
-	toSerialize["costMicros"] = o.CostMicros.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["currentStage"] = o.CurrentStage.Get()
 	toSerialize["cycleId"] = o.CycleId.Get()
@@ -830,6 +800,7 @@ func (o Task) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["description"] = o.Description
 	toSerialize["doingSince"] = o.DoingSince.Get()
+	toSerialize["doneAt"] = o.DoneAt.Get()
 	toSerialize["doneWhen"] = o.DoneWhen.Get()
 	toSerialize["headSha"] = o.HeadSha.Get()
 	toSerialize["id"] = o.Id
@@ -867,13 +838,12 @@ func (o *Task) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"agentId",
-		"billableCostMicros",
-		"costMicros",
 		"createdAt",
 		"currentStage",
 		"cycleId",
 		"description",
 		"doingSince",
+		"doneAt",
 		"doneWhen",
 		"headSha",
 		"id",
@@ -923,14 +893,13 @@ func (o *Task) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "agentId")
-		delete(additionalProperties, "billableCostMicros")
-		delete(additionalProperties, "costMicros")
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "currentStage")
 		delete(additionalProperties, "cycleId")
 		delete(additionalProperties, "deliveryEvidence")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "doingSince")
+		delete(additionalProperties, "doneAt")
 		delete(additionalProperties, "doneWhen")
 		delete(additionalProperties, "headSha")
 		delete(additionalProperties, "id")

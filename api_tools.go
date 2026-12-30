@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -619,7 +619,7 @@ func (r ApiGetToolConnectionRequest) Execute() (*ToolConnection, *http.Response,
 }
 
 /*
-GetToolConnection Read safe Treg connection state
+GetToolConnection Read the state of the tool catalog connection
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetToolConnectionRequest
@@ -646,7 +646,7 @@ func (a *ToolsAPIService) GetToolConnectionExecute(r ApiGetToolConnectionRequest
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/v1/api/tools/connections/treg"
+	localVarPath := localBasePath + "/v1/api/tools/connections/catalog"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1005,7 +1005,7 @@ func (r ApiRemoveToolConnectionRequest) Execute() (*ToolConnection, *http.Respon
 }
 
 /*
-RemoveToolConnection Remove a workspace Treg connection
+RemoveToolConnection Remove the workspace's own tool catalog connection
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiRemoveToolConnectionRequest
@@ -1032,7 +1032,7 @@ func (a *ToolsAPIService) RemoveToolConnectionExecute(r ApiRemoveToolConnectionR
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/v1/api/tools/connections/treg"
+	localVarPath := localBasePath + "/v1/api/tools/connections/catalog"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1189,7 +1189,7 @@ func (r ApiSaveToolConnectionRequest) Execute() (*ToolConnection, *http.Response
 }
 
 /*
-SaveToolConnection Save a workspace Treg connection
+SaveToolConnection Save the workspace's own tool catalog connection
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiSaveToolConnectionRequest
@@ -1216,7 +1216,7 @@ func (a *ToolsAPIService) SaveToolConnectionExecute(r ApiSaveToolConnectionReque
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/v1/api/tools/connections/treg"
+	localVarPath := localBasePath + "/v1/api/tools/connections/catalog"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

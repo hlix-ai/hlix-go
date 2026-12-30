@@ -7,15 +7,20 @@ Name | Type | Description | Notes
 **AssignedUserId** | **NullableString** |  |
 **BaseRef** | **NullableString** |  |
 **BranchSlug** | **NullableString** |  |
+**ClusterId** | **NullableString** |  |
 **CreatedAt** | **string** |  |
 **CreatedByRunId** | **NullableString** |  |
 **DependsOn** | **[]string** |  |
 **Description** | **string** |  |
+**DeviceId** | **NullableString** |  |
+**DeviceName** | **NullableString** |  |
 **E2eVideoUrl** | **NullableString** |  |
 **Handling** | **NullableString** |  |
 **Id** | **string** |  |
 **Kind** | **string** |  |
 **LinearIssueIdentifier** | **NullableString** |  |
+**LocalActivity** | **NullableString** |  |
+**LocalActivityAt** | **NullableString** |  |
 **OrganizationId** | **string** |  |
 **OriginCycleId** | **NullableString** |  |
 **OutcomeSummary** | **NullableString** |  |
@@ -31,19 +36,23 @@ Name | Type | Description | Notes
 **Role** | **NullableString** |  |
 **RunPin** | [**NullableCycleRunPin**](CycleRunPin.md) |  |
 **Source** | **NullableString** |  |
+**Stage** | **NullableString** |  |
+**StageColumn** | **NullableString** |  |
 **StageHistory** | [**[]CycleStageHistoryInner**](CycleStageHistoryInner.md) |  |
 **Status** | **string** |  |
+**Takeover** | [**NullableCycleTakeover**](CycleTakeover.md) |  |
 **TargetBranch** | **NullableString** |  |
 **TaskTimeoutMinutes** | **int32** |  |
 **Title** | **string** |  |
 **TotalCostMicros** | **NullableInt64** |  |
 **UpdatedAt** | **string** |  |
+**UserDriven** | **bool** |  |
 
 ## Methods
 
 ### NewCycle
 
-`func NewCycle(assignedUserId NullableString, baseRef NullableString, branchSlug NullableString, createdAt string, createdByRunId NullableString, dependsOn []string, description string, e2eVideoUrl NullableString, handling NullableString, id string, kind string, linearIssueIdentifier NullableString, organizationId string, originCycleId NullableString, outcomeSummary NullableString, prUrl NullableString, previewBranch NullableString, priority int32, projectId string, refinedReqs NullableString, replannedThroughRun NullableInt32, repoId NullableString, requestedByUserId NullableString, revision int32, role NullableString, runPin NullableCycleRunPin, source NullableString, stageHistory []CycleStageHistoryInner, status string, targetBranch NullableString, taskTimeoutMinutes int32, title string, totalCostMicros NullableInt64, updatedAt string, ) *Cycle`
+`func NewCycle(assignedUserId NullableString, baseRef NullableString, branchSlug NullableString, clusterId NullableString, createdAt string, createdByRunId NullableString, dependsOn []string, description string, deviceId NullableString, deviceName NullableString, e2eVideoUrl NullableString, handling NullableString, id string, kind string, linearIssueIdentifier NullableString, localActivity NullableString, localActivityAt NullableString, organizationId string, originCycleId NullableString, outcomeSummary NullableString, prUrl NullableString, previewBranch NullableString, priority int32, projectId string, refinedReqs NullableString, replannedThroughRun NullableInt32, repoId NullableString, requestedByUserId NullableString, revision int32, role NullableString, runPin NullableCycleRunPin, source NullableString, stage NullableString, stageColumn NullableString, stageHistory []CycleStageHistoryInner, status string, takeover NullableCycleTakeover, targetBranch NullableString, taskTimeoutMinutes int32, title string, totalCostMicros NullableInt64, updatedAt string, userDriven bool, ) *Cycle`
 
 NewCycle instantiates a new Cycle object
 This constructor sets required properties and applies declared defaults.
@@ -146,6 +155,36 @@ SetBranchSlug sets BranchSlug field to given value.
 `func (o *Cycle) UnsetBranchSlug()`
 
 UnsetBranchSlug ensures that no value is present for BranchSlug, not even an explicit nil
+### GetClusterId
+
+`func (o *Cycle) GetClusterId() string`
+
+GetClusterId returns the ClusterId field if non-nil, zero value otherwise.
+
+### GetClusterIdOk
+
+`func (o *Cycle) GetClusterIdOk() (*string, bool)`
+
+GetClusterIdOk returns a tuple with the ClusterId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterId
+
+`func (o *Cycle) SetClusterId(v string)`
+
+SetClusterId sets ClusterId field to given value.
+
+
+### SetClusterIdNil
+
+`func (o *Cycle) SetClusterIdNil(b bool)`
+
+ SetClusterIdNil sets the value for ClusterId to be an explicit nil
+
+### UnsetClusterId
+`func (o *Cycle) UnsetClusterId()`
+
+UnsetClusterId ensures that no value is present for ClusterId, not even an explicit nil
 ### GetCreatedAt
 
 `func (o *Cycle) GetCreatedAt() string`
@@ -236,6 +275,66 @@ and a boolean to check if the value has been set.
 SetDescription sets Description field to given value.
 
 
+### GetDeviceId
+
+`func (o *Cycle) GetDeviceId() string`
+
+GetDeviceId returns the DeviceId field if non-nil, zero value otherwise.
+
+### GetDeviceIdOk
+
+`func (o *Cycle) GetDeviceIdOk() (*string, bool)`
+
+GetDeviceIdOk returns a tuple with the DeviceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceId
+
+`func (o *Cycle) SetDeviceId(v string)`
+
+SetDeviceId sets DeviceId field to given value.
+
+
+### SetDeviceIdNil
+
+`func (o *Cycle) SetDeviceIdNil(b bool)`
+
+ SetDeviceIdNil sets the value for DeviceId to be an explicit nil
+
+### UnsetDeviceId
+`func (o *Cycle) UnsetDeviceId()`
+
+UnsetDeviceId ensures that no value is present for DeviceId, not even an explicit nil
+### GetDeviceName
+
+`func (o *Cycle) GetDeviceName() string`
+
+GetDeviceName returns the DeviceName field if non-nil, zero value otherwise.
+
+### GetDeviceNameOk
+
+`func (o *Cycle) GetDeviceNameOk() (*string, bool)`
+
+GetDeviceNameOk returns a tuple with the DeviceName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceName
+
+`func (o *Cycle) SetDeviceName(v string)`
+
+SetDeviceName sets DeviceName field to given value.
+
+
+### SetDeviceNameNil
+
+`func (o *Cycle) SetDeviceNameNil(b bool)`
+
+ SetDeviceNameNil sets the value for DeviceName to be an explicit nil
+
+### UnsetDeviceName
+`func (o *Cycle) UnsetDeviceName()`
+
+UnsetDeviceName ensures that no value is present for DeviceName, not even an explicit nil
 ### GetE2eVideoUrl
 
 `func (o *Cycle) GetE2eVideoUrl() string`
@@ -366,6 +465,66 @@ SetLinearIssueIdentifier sets LinearIssueIdentifier field to given value.
 `func (o *Cycle) UnsetLinearIssueIdentifier()`
 
 UnsetLinearIssueIdentifier ensures that no value is present for LinearIssueIdentifier, not even an explicit nil
+### GetLocalActivity
+
+`func (o *Cycle) GetLocalActivity() string`
+
+GetLocalActivity returns the LocalActivity field if non-nil, zero value otherwise.
+
+### GetLocalActivityOk
+
+`func (o *Cycle) GetLocalActivityOk() (*string, bool)`
+
+GetLocalActivityOk returns a tuple with the LocalActivity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocalActivity
+
+`func (o *Cycle) SetLocalActivity(v string)`
+
+SetLocalActivity sets LocalActivity field to given value.
+
+
+### SetLocalActivityNil
+
+`func (o *Cycle) SetLocalActivityNil(b bool)`
+
+ SetLocalActivityNil sets the value for LocalActivity to be an explicit nil
+
+### UnsetLocalActivity
+`func (o *Cycle) UnsetLocalActivity()`
+
+UnsetLocalActivity ensures that no value is present for LocalActivity, not even an explicit nil
+### GetLocalActivityAt
+
+`func (o *Cycle) GetLocalActivityAt() string`
+
+GetLocalActivityAt returns the LocalActivityAt field if non-nil, zero value otherwise.
+
+### GetLocalActivityAtOk
+
+`func (o *Cycle) GetLocalActivityAtOk() (*string, bool)`
+
+GetLocalActivityAtOk returns a tuple with the LocalActivityAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocalActivityAt
+
+`func (o *Cycle) SetLocalActivityAt(v string)`
+
+SetLocalActivityAt sets LocalActivityAt field to given value.
+
+
+### SetLocalActivityAtNil
+
+`func (o *Cycle) SetLocalActivityAtNil(b bool)`
+
+ SetLocalActivityAtNil sets the value for LocalActivityAt to be an explicit nil
+
+### UnsetLocalActivityAt
+`func (o *Cycle) UnsetLocalActivityAt()`
+
+UnsetLocalActivityAt ensures that no value is present for LocalActivityAt, not even an explicit nil
 ### GetOrganizationId
 
 `func (o *Cycle) GetOrganizationId() string`
@@ -776,6 +935,66 @@ SetSource sets Source field to given value.
 `func (o *Cycle) UnsetSource()`
 
 UnsetSource ensures that no value is present for Source, not even an explicit nil
+### GetStage
+
+`func (o *Cycle) GetStage() string`
+
+GetStage returns the Stage field if non-nil, zero value otherwise.
+
+### GetStageOk
+
+`func (o *Cycle) GetStageOk() (*string, bool)`
+
+GetStageOk returns a tuple with the Stage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStage
+
+`func (o *Cycle) SetStage(v string)`
+
+SetStage sets Stage field to given value.
+
+
+### SetStageNil
+
+`func (o *Cycle) SetStageNil(b bool)`
+
+ SetStageNil sets the value for Stage to be an explicit nil
+
+### UnsetStage
+`func (o *Cycle) UnsetStage()`
+
+UnsetStage ensures that no value is present for Stage, not even an explicit nil
+### GetStageColumn
+
+`func (o *Cycle) GetStageColumn() string`
+
+GetStageColumn returns the StageColumn field if non-nil, zero value otherwise.
+
+### GetStageColumnOk
+
+`func (o *Cycle) GetStageColumnOk() (*string, bool)`
+
+GetStageColumnOk returns a tuple with the StageColumn field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStageColumn
+
+`func (o *Cycle) SetStageColumn(v string)`
+
+SetStageColumn sets StageColumn field to given value.
+
+
+### SetStageColumnNil
+
+`func (o *Cycle) SetStageColumnNil(b bool)`
+
+ SetStageColumnNil sets the value for StageColumn to be an explicit nil
+
+### UnsetStageColumn
+`func (o *Cycle) UnsetStageColumn()`
+
+UnsetStageColumn ensures that no value is present for StageColumn, not even an explicit nil
 ### GetStageHistory
 
 `func (o *Cycle) GetStageHistory() []CycleStageHistoryInner`
@@ -816,6 +1035,36 @@ and a boolean to check if the value has been set.
 SetStatus sets Status field to given value.
 
 
+### GetTakeover
+
+`func (o *Cycle) GetTakeover() CycleTakeover`
+
+GetTakeover returns the Takeover field if non-nil, zero value otherwise.
+
+### GetTakeoverOk
+
+`func (o *Cycle) GetTakeoverOk() (*CycleTakeover, bool)`
+
+GetTakeoverOk returns a tuple with the Takeover field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTakeover
+
+`func (o *Cycle) SetTakeover(v CycleTakeover)`
+
+SetTakeover sets Takeover field to given value.
+
+
+### SetTakeoverNil
+
+`func (o *Cycle) SetTakeoverNil(b bool)`
+
+ SetTakeoverNil sets the value for Takeover to be an explicit nil
+
+### UnsetTakeover
+`func (o *Cycle) UnsetTakeover()`
+
+UnsetTakeover ensures that no value is present for Takeover, not even an explicit nil
 ### GetTargetBranch
 
 `func (o *Cycle) GetTargetBranch() string`
@@ -934,6 +1183,26 @@ and a boolean to check if the value has been set.
 `func (o *Cycle) SetUpdatedAt(v string)`
 
 SetUpdatedAt sets UpdatedAt field to given value.
+
+
+### GetUserDriven
+
+`func (o *Cycle) GetUserDriven() bool`
+
+GetUserDriven returns the UserDriven field if non-nil, zero value otherwise.
+
+### GetUserDrivenOk
+
+`func (o *Cycle) GetUserDrivenOk() (*bool, bool)`
+
+GetUserDrivenOk returns a tuple with the UserDriven field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUserDriven
+
+`func (o *Cycle) SetUserDriven(v bool)`
+
+SetUserDriven sets UserDriven field to given value.
 
 
 

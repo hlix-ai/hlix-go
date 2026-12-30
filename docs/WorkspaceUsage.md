@@ -7,16 +7,19 @@ Name | Type | Description | Notes
 **ByDay** | [**[]WorkspaceUsageByDayInner**](WorkspaceUsageByDayInner.md) |  |
 **ByModel** | [**[]WorkspaceUsageByModelInner**](WorkspaceUsageByModelInner.md) |  |
 **ByProject** | [**[]WorkspaceUsageByProjectInner**](WorkspaceUsageByProjectInner.md) |  |
+**Credit** | [**NullableOrgBillingStateCredit**](OrgBillingStateCredit.md) |  |
 **Entitlement** | [**OrgBillingStateEntitlement**](OrgBillingStateEntitlement.md) |  |
-**EnvironmentRuntimeCostMicros** | **NullableInt64** | The price in micros of machine time and environment storage in the window (cost plus markup). In metered billing it is what the workspace is charged and what the meter is sent; in task billing the workspace pays per accepted task, so it is the price equivalent of the usage, not a charge. |
 **Runs** | [**[]WorkspaceUsageRunsInner**](WorkspaceUsageRunsInner.md) |  |
+**Since** | **string** |  |
 **Totals** | [**WorkspaceUsageTotals**](WorkspaceUsageTotals.md) |  |
+**Vectors** | [**WorkspaceUsageVectors**](WorkspaceUsageVectors.md) |  |
+**WalletRefusal** | **NullableString** | The code the billing guard would refuse a cloud start with now, from the same rule: &#x60;card_required&#x60; (no card), &#x60;prepaid_credit_used&#x60; (no credit left) or &#x60;usage_limit&#x60; (the workspace&#39;s own monthly cap is reached). Null when it would take the work, and for an internal workspace or an entitlement that could not be read. |
 
 ## Methods
 
 ### NewWorkspaceUsage
 
-`func NewWorkspaceUsage(byDay []WorkspaceUsageByDayInner, byModel []WorkspaceUsageByModelInner, byProject []WorkspaceUsageByProjectInner, entitlement OrgBillingStateEntitlement, environmentRuntimeCostMicros NullableInt64, runs []WorkspaceUsageRunsInner, totals WorkspaceUsageTotals, ) *WorkspaceUsage`
+`func NewWorkspaceUsage(byDay []WorkspaceUsageByDayInner, byModel []WorkspaceUsageByModelInner, byProject []WorkspaceUsageByProjectInner, credit NullableOrgBillingStateCredit, entitlement OrgBillingStateEntitlement, runs []WorkspaceUsageRunsInner, since string, totals WorkspaceUsageTotals, vectors WorkspaceUsageVectors, walletRefusal NullableString, ) *WorkspaceUsage`
 
 NewWorkspaceUsage instantiates a new WorkspaceUsage object
 This constructor sets required properties and applies declared defaults.
@@ -89,6 +92,36 @@ and a boolean to check if the value has been set.
 SetByProject sets ByProject field to given value.
 
 
+### GetCredit
+
+`func (o *WorkspaceUsage) GetCredit() OrgBillingStateCredit`
+
+GetCredit returns the Credit field if non-nil, zero value otherwise.
+
+### GetCreditOk
+
+`func (o *WorkspaceUsage) GetCreditOk() (*OrgBillingStateCredit, bool)`
+
+GetCreditOk returns a tuple with the Credit field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCredit
+
+`func (o *WorkspaceUsage) SetCredit(v OrgBillingStateCredit)`
+
+SetCredit sets Credit field to given value.
+
+
+### SetCreditNil
+
+`func (o *WorkspaceUsage) SetCreditNil(b bool)`
+
+ SetCreditNil sets the value for Credit to be an explicit nil
+
+### UnsetCredit
+`func (o *WorkspaceUsage) UnsetCredit()`
+
+UnsetCredit ensures that no value is present for Credit, not even an explicit nil
 ### GetEntitlement
 
 `func (o *WorkspaceUsage) GetEntitlement() OrgBillingStateEntitlement`
@@ -109,36 +142,6 @@ and a boolean to check if the value has been set.
 SetEntitlement sets Entitlement field to given value.
 
 
-### GetEnvironmentRuntimeCostMicros
-
-`func (o *WorkspaceUsage) GetEnvironmentRuntimeCostMicros() int64`
-
-GetEnvironmentRuntimeCostMicros returns the EnvironmentRuntimeCostMicros field if non-nil, zero value otherwise.
-
-### GetEnvironmentRuntimeCostMicrosOk
-
-`func (o *WorkspaceUsage) GetEnvironmentRuntimeCostMicrosOk() (*int64, bool)`
-
-GetEnvironmentRuntimeCostMicrosOk returns a tuple with the EnvironmentRuntimeCostMicros field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEnvironmentRuntimeCostMicros
-
-`func (o *WorkspaceUsage) SetEnvironmentRuntimeCostMicros(v int64)`
-
-SetEnvironmentRuntimeCostMicros sets EnvironmentRuntimeCostMicros field to given value.
-
-
-### SetEnvironmentRuntimeCostMicrosNil
-
-`func (o *WorkspaceUsage) SetEnvironmentRuntimeCostMicrosNil(b bool)`
-
- SetEnvironmentRuntimeCostMicrosNil sets the value for EnvironmentRuntimeCostMicros to be an explicit nil
-
-### UnsetEnvironmentRuntimeCostMicros
-`func (o *WorkspaceUsage) UnsetEnvironmentRuntimeCostMicros()`
-
-UnsetEnvironmentRuntimeCostMicros ensures that no value is present for EnvironmentRuntimeCostMicros, not even an explicit nil
 ### GetRuns
 
 `func (o *WorkspaceUsage) GetRuns() []WorkspaceUsageRunsInner`
@@ -157,6 +160,26 @@ and a boolean to check if the value has been set.
 `func (o *WorkspaceUsage) SetRuns(v []WorkspaceUsageRunsInner)`
 
 SetRuns sets Runs field to given value.
+
+
+### GetSince
+
+`func (o *WorkspaceUsage) GetSince() string`
+
+GetSince returns the Since field if non-nil, zero value otherwise.
+
+### GetSinceOk
+
+`func (o *WorkspaceUsage) GetSinceOk() (*string, bool)`
+
+GetSinceOk returns a tuple with the Since field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSince
+
+`func (o *WorkspaceUsage) SetSince(v string)`
+
+SetSince sets Since field to given value.
 
 
 ### GetTotals
@@ -179,6 +202,56 @@ and a boolean to check if the value has been set.
 SetTotals sets Totals field to given value.
 
 
+### GetVectors
+
+`func (o *WorkspaceUsage) GetVectors() WorkspaceUsageVectors`
+
+GetVectors returns the Vectors field if non-nil, zero value otherwise.
+
+### GetVectorsOk
+
+`func (o *WorkspaceUsage) GetVectorsOk() (*WorkspaceUsageVectors, bool)`
+
+GetVectorsOk returns a tuple with the Vectors field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVectors
+
+`func (o *WorkspaceUsage) SetVectors(v WorkspaceUsageVectors)`
+
+SetVectors sets Vectors field to given value.
+
+
+### GetWalletRefusal
+
+`func (o *WorkspaceUsage) GetWalletRefusal() string`
+
+GetWalletRefusal returns the WalletRefusal field if non-nil, zero value otherwise.
+
+### GetWalletRefusalOk
+
+`func (o *WorkspaceUsage) GetWalletRefusalOk() (*string, bool)`
+
+GetWalletRefusalOk returns a tuple with the WalletRefusal field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWalletRefusal
+
+`func (o *WorkspaceUsage) SetWalletRefusal(v string)`
+
+SetWalletRefusal sets WalletRefusal field to given value.
+
+
+### SetWalletRefusalNil
+
+`func (o *WorkspaceUsage) SetWalletRefusalNil(b bool)`
+
+ SetWalletRefusalNil sets the value for WalletRefusal to be an explicit nil
+
+### UnsetWalletRefusal
+`func (o *WorkspaceUsage) UnsetWalletRefusal()`
+
+UnsetWalletRefusal ensures that no value is present for WalletRefusal, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

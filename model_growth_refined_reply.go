@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,7 +21,7 @@ var _ MappedNullable = &GrowthRefinedReply{}
 // GrowthRefinedReply struct for GrowthRefinedReply
 type GrowthRefinedReply struct {
 	Body string `json:"body"`
-	Facts []GrowthMessageFactsInner `json:"facts"`
+	Facts []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner `json:"facts"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _GrowthRefinedReply GrowthRefinedReply
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthRefinedReply(body string, facts []GrowthMessageFactsInner) *GrowthRefinedReply {
+func NewGrowthRefinedReply(body string, facts []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner) *GrowthRefinedReply {
 	this := GrowthRefinedReply{}
 	this.Body = body
 	this.Facts = facts
@@ -71,9 +71,9 @@ func (o *GrowthRefinedReply) SetBody(v string) {
 }
 
 // GetFacts returns the Facts field value
-func (o *GrowthRefinedReply) GetFacts() []GrowthMessageFactsInner {
+func (o *GrowthRefinedReply) GetFacts() []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner {
 	if o == nil {
-		var ret []GrowthMessageFactsInner
+		var ret []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *GrowthRefinedReply) GetFacts() []GrowthMessageFactsInner {
 
 // GetFactsOk returns a tuple with the Facts field value
 // and a boolean to check if the value has been set.
-func (o *GrowthRefinedReply) GetFactsOk() ([]GrowthMessageFactsInner, bool) {
+func (o *GrowthRefinedReply) GetFactsOk() ([]GrowthEmailScreenLeadsInnerEmailsInnerFactsInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *GrowthRefinedReply) GetFactsOk() ([]GrowthMessageFactsInner, bool) {
 }
 
 // SetFacts sets field value
-func (o *GrowthRefinedReply) SetFacts(v []GrowthMessageFactsInner) {
+func (o *GrowthRefinedReply) SetFacts(v []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner) {
 	o.Facts = v
 }
 

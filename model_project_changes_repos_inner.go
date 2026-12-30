@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,6 +23,8 @@ type ProjectChangesReposInner struct {
 	Additions float32 `json:"additions"`
 	Base FileContentRef `json:"base"`
 	Commits []ProjectChangesReposInnerCommitsInner `json:"commits"`
+	CommitsAhead int32 `json:"commitsAhead"`
+	CommitsTruncated bool `json:"commitsTruncated"`
 	Deletions float32 `json:"deletions"`
 	Files []ProjectChangesInFlightInnerFilesInner `json:"files"`
 	FilesChanged float32 `json:"filesChanged"`
@@ -41,11 +43,13 @@ type _ProjectChangesReposInner ProjectChangesReposInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewProjectChangesReposInner(additions float32, base FileContentRef, commits []ProjectChangesReposInnerCommitsInner, deletions float32, files []ProjectChangesInFlightInnerFilesInner, filesChanged float32, filesTruncated bool, head FileContentRef, label string, repoKey string, unavailable NullableString) *ProjectChangesReposInner {
+func NewProjectChangesReposInner(additions float32, base FileContentRef, commits []ProjectChangesReposInnerCommitsInner, commitsAhead int32, commitsTruncated bool, deletions float32, files []ProjectChangesInFlightInnerFilesInner, filesChanged float32, filesTruncated bool, head FileContentRef, label string, repoKey string, unavailable NullableString) *ProjectChangesReposInner {
 	this := ProjectChangesReposInner{}
 	this.Additions = additions
 	this.Base = base
 	this.Commits = commits
+	this.CommitsAhead = commitsAhead
+	this.CommitsTruncated = commitsTruncated
 	this.Deletions = deletions
 	this.Files = files
 	this.FilesChanged = filesChanged
@@ -135,6 +139,54 @@ func (o *ProjectChangesReposInner) GetCommitsOk() ([]ProjectChangesReposInnerCom
 // SetCommits sets field value
 func (o *ProjectChangesReposInner) SetCommits(v []ProjectChangesReposInnerCommitsInner) {
 	o.Commits = v
+}
+
+// GetCommitsAhead returns the CommitsAhead field value
+func (o *ProjectChangesReposInner) GetCommitsAhead() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.CommitsAhead
+}
+
+// GetCommitsAheadOk returns a tuple with the CommitsAhead field value
+// and a boolean to check if the value has been set.
+func (o *ProjectChangesReposInner) GetCommitsAheadOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CommitsAhead, true
+}
+
+// SetCommitsAhead sets field value
+func (o *ProjectChangesReposInner) SetCommitsAhead(v int32) {
+	o.CommitsAhead = v
+}
+
+// GetCommitsTruncated returns the CommitsTruncated field value
+func (o *ProjectChangesReposInner) GetCommitsTruncated() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CommitsTruncated
+}
+
+// GetCommitsTruncatedOk returns a tuple with the CommitsTruncated field value
+// and a boolean to check if the value has been set.
+func (o *ProjectChangesReposInner) GetCommitsTruncatedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CommitsTruncated, true
+}
+
+// SetCommitsTruncated sets field value
+func (o *ProjectChangesReposInner) SetCommitsTruncated(v bool) {
+	o.CommitsTruncated = v
 }
 
 // GetDeletions returns the Deletions field value
@@ -386,6 +438,8 @@ func (o ProjectChangesReposInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["additions"] = o.Additions
 	toSerialize["base"] = o.Base
 	toSerialize["commits"] = o.Commits
+	toSerialize["commitsAhead"] = o.CommitsAhead
+	toSerialize["commitsTruncated"] = o.CommitsTruncated
 	toSerialize["deletions"] = o.Deletions
 	toSerialize["files"] = o.Files
 	toSerialize["filesChanged"] = o.FilesChanged
@@ -413,6 +467,8 @@ func (o *ProjectChangesReposInner) UnmarshalJSON(data []byte) (err error) {
 		"additions",
 		"base",
 		"commits",
+		"commitsAhead",
+		"commitsTruncated",
 		"deletions",
 		"files",
 		"filesChanged",
@@ -453,6 +509,8 @@ func (o *ProjectChangesReposInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "additions")
 		delete(additionalProperties, "base")
 		delete(additionalProperties, "commits")
+		delete(additionalProperties, "commitsAhead")
+		delete(additionalProperties, "commitsTruncated")
 		delete(additionalProperties, "deletions")
 		delete(additionalProperties, "files")
 		delete(additionalProperties, "filesChanged")

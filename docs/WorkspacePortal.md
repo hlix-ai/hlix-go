@@ -7,7 +7,9 @@ Name | Type | Description | Notes
 **AgencyName** | **string** |  |
 **AgencySlug** | **string** |  |
 **CanCreateProjects** | **bool** |  |
+**ClientReports** | [**WorkspacePortalClientReports**](WorkspacePortalClientReports.md) |  |
 **Href** | **string** |  |
+**InvitedAt** | **NullableString** | When the agency invited this person, for an invitation not opened yet (entering the portal accepts it); null once they are in |
 **Logo** | **NullableString** |  |
 **OrganizationId** | **string** |  |
 **Role** | **string** |  |
@@ -16,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewWorkspacePortal
 
-`func NewWorkspacePortal(agencyName string, agencySlug string, canCreateProjects bool, href string, logo NullableString, organizationId string, role string, ) *WorkspacePortal`
+`func NewWorkspacePortal(agencyName string, agencySlug string, canCreateProjects bool, clientReports WorkspacePortalClientReports, href string, invitedAt NullableString, logo NullableString, organizationId string, role string, ) *WorkspacePortal`
 
 NewWorkspacePortal instantiates a new WorkspacePortal object
 This constructor sets required properties and applies declared defaults.
@@ -89,6 +91,26 @@ and a boolean to check if the value has been set.
 SetCanCreateProjects sets CanCreateProjects field to given value.
 
 
+### GetClientReports
+
+`func (o *WorkspacePortal) GetClientReports() WorkspacePortalClientReports`
+
+GetClientReports returns the ClientReports field if non-nil, zero value otherwise.
+
+### GetClientReportsOk
+
+`func (o *WorkspacePortal) GetClientReportsOk() (*WorkspacePortalClientReports, bool)`
+
+GetClientReportsOk returns a tuple with the ClientReports field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClientReports
+
+`func (o *WorkspacePortal) SetClientReports(v WorkspacePortalClientReports)`
+
+SetClientReports sets ClientReports field to given value.
+
+
 ### GetHref
 
 `func (o *WorkspacePortal) GetHref() string`
@@ -109,6 +131,36 @@ and a boolean to check if the value has been set.
 SetHref sets Href field to given value.
 
 
+### GetInvitedAt
+
+`func (o *WorkspacePortal) GetInvitedAt() string`
+
+GetInvitedAt returns the InvitedAt field if non-nil, zero value otherwise.
+
+### GetInvitedAtOk
+
+`func (o *WorkspacePortal) GetInvitedAtOk() (*string, bool)`
+
+GetInvitedAtOk returns a tuple with the InvitedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInvitedAt
+
+`func (o *WorkspacePortal) SetInvitedAt(v string)`
+
+SetInvitedAt sets InvitedAt field to given value.
+
+
+### SetInvitedAtNil
+
+`func (o *WorkspacePortal) SetInvitedAtNil(b bool)`
+
+ SetInvitedAtNil sets the value for InvitedAt to be an explicit nil
+
+### UnsetInvitedAt
+`func (o *WorkspacePortal) UnsetInvitedAt()`
+
+UnsetInvitedAt ensures that no value is present for InvitedAt, not even an explicit nil
 ### GetLogo
 
 `func (o *WorkspacePortal) GetLogo() string`

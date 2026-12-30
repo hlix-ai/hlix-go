@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,9 +20,12 @@ var _ MappedNullable = &Agent{}
 
 // Agent struct for Agent
 type Agent struct {
+	AvatarColor NullableString `json:"avatarColor"`
 	AvatarImageKey NullableString `json:"avatarImageKey"`
 	AvatarKey NullableString `json:"avatarKey"`
 	AvatarUrl NullableString `json:"avatarUrl"`
+	BasedOnRole NullableString `json:"basedOnRole"`
+	Capabilities AgentCapabilities `json:"capabilities"`
 	Coder NullableString `json:"coder"`
 	ContextOverlay interface{} `json:"contextOverlay"`
 	CreatedAt string `json:"createdAt"`
@@ -35,10 +38,15 @@ type Agent struct {
 	ModelOverride NullableString `json:"modelOverride"`
 	Name string `json:"name"`
 	OrganizationId string `json:"organizationId"`
+	PackNames []string `json:"packNames"`
 	PreRunHooks interface{} `json:"preRunHooks"`
 	ProjectId NullableString `json:"projectId"`
 	ReviewSet string `json:"reviewSet"`
+	RouteAccountId NullableString `json:"routeAccountId"`
+	RouteMode NullableString `json:"routeMode"`
+	RouteProviderId NullableString `json:"routeProviderId"`
 	RuntimeVersion NullableString `json:"runtimeVersion"`
+	SkillIds []string `json:"skillIds"`
 	ToolConfig interface{} `json:"toolConfig"`
 	UpdatedAt string `json:"updatedAt"`
 	AdditionalProperties map[string]interface{}
@@ -50,11 +58,14 @@ type _Agent Agent
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAgent(avatarImageKey NullableString, avatarKey NullableString, avatarUrl NullableString, coder NullableString, contextOverlay interface{}, createdAt string, createdByUserId NullableString, description NullableString, duty string, id string, instructions NullableString, isActive bool, modelOverride NullableString, name string, organizationId string, preRunHooks interface{}, projectId NullableString, reviewSet string, runtimeVersion NullableString, toolConfig interface{}, updatedAt string) *Agent {
+func NewAgent(avatarColor NullableString, avatarImageKey NullableString, avatarKey NullableString, avatarUrl NullableString, basedOnRole NullableString, capabilities AgentCapabilities, coder NullableString, contextOverlay interface{}, createdAt string, createdByUserId NullableString, description NullableString, duty string, id string, instructions NullableString, isActive bool, modelOverride NullableString, name string, organizationId string, packNames []string, preRunHooks interface{}, projectId NullableString, reviewSet string, routeAccountId NullableString, routeMode NullableString, routeProviderId NullableString, runtimeVersion NullableString, skillIds []string, toolConfig interface{}, updatedAt string) *Agent {
 	this := Agent{}
+	this.AvatarColor = avatarColor
 	this.AvatarImageKey = avatarImageKey
 	this.AvatarKey = avatarKey
 	this.AvatarUrl = avatarUrl
+	this.BasedOnRole = basedOnRole
+	this.Capabilities = capabilities
 	this.Coder = coder
 	this.ContextOverlay = contextOverlay
 	this.CreatedAt = createdAt
@@ -67,10 +78,15 @@ func NewAgent(avatarImageKey NullableString, avatarKey NullableString, avatarUrl
 	this.ModelOverride = modelOverride
 	this.Name = name
 	this.OrganizationId = organizationId
+	this.PackNames = packNames
 	this.PreRunHooks = preRunHooks
 	this.ProjectId = projectId
 	this.ReviewSet = reviewSet
+	this.RouteAccountId = routeAccountId
+	this.RouteMode = routeMode
+	this.RouteProviderId = routeProviderId
 	this.RuntimeVersion = runtimeVersion
+	this.SkillIds = skillIds
 	this.ToolConfig = toolConfig
 	this.UpdatedAt = updatedAt
 	return &this
@@ -82,6 +98,32 @@ func NewAgent(avatarImageKey NullableString, avatarKey NullableString, avatarUrl
 func NewAgentWithDefaults() *Agent {
 	this := Agent{}
 	return &this
+}
+
+// GetAvatarColor returns the AvatarColor field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Agent) GetAvatarColor() string {
+	if o == nil || o.AvatarColor.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.AvatarColor.Get()
+}
+
+// GetAvatarColorOk returns a tuple with the AvatarColor field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Agent) GetAvatarColorOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AvatarColor.Get(), o.AvatarColor.IsSet()
+}
+
+// SetAvatarColor sets field value
+func (o *Agent) SetAvatarColor(v string) {
+	o.AvatarColor.Set(&v)
 }
 
 // GetAvatarImageKey returns the AvatarImageKey field value
@@ -160,6 +202,56 @@ func (o *Agent) GetAvatarUrlOk() (*string, bool) {
 // SetAvatarUrl sets field value
 func (o *Agent) SetAvatarUrl(v string) {
 	o.AvatarUrl.Set(&v)
+}
+
+// GetBasedOnRole returns the BasedOnRole field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Agent) GetBasedOnRole() string {
+	if o == nil || o.BasedOnRole.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.BasedOnRole.Get()
+}
+
+// GetBasedOnRoleOk returns a tuple with the BasedOnRole field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Agent) GetBasedOnRoleOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BasedOnRole.Get(), o.BasedOnRole.IsSet()
+}
+
+// SetBasedOnRole sets field value
+func (o *Agent) SetBasedOnRole(v string) {
+	o.BasedOnRole.Set(&v)
+}
+
+// GetCapabilities returns the Capabilities field value
+func (o *Agent) GetCapabilities() AgentCapabilities {
+	if o == nil {
+		var ret AgentCapabilities
+		return ret
+	}
+
+	return o.Capabilities
+}
+
+// GetCapabilitiesOk returns a tuple with the Capabilities field value
+// and a boolean to check if the value has been set.
+func (o *Agent) GetCapabilitiesOk() (*AgentCapabilities, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Capabilities, true
+}
+
+// SetCapabilities sets field value
+func (o *Agent) SetCapabilities(v AgentCapabilities) {
+	o.Capabilities = v
 }
 
 // GetCoder returns the Coder field value
@@ -462,6 +554,32 @@ func (o *Agent) SetOrganizationId(v string) {
 	o.OrganizationId = v
 }
 
+// GetPackNames returns the PackNames field value
+// If the value is explicit nil, the zero value for []string will be returned
+func (o *Agent) GetPackNames() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.PackNames
+}
+
+// GetPackNamesOk returns a tuple with the PackNames field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Agent) GetPackNamesOk() ([]string, bool) {
+	if o == nil || IsNil(o.PackNames) {
+		return nil, false
+	}
+	return o.PackNames, true
+}
+
+// SetPackNames sets field value
+func (o *Agent) SetPackNames(v []string) {
+	o.PackNames = v
+}
+
 // GetPreRunHooks returns the PreRunHooks field value
 // If the value is explicit nil, the zero value for interface{} will be returned
 func (o *Agent) GetPreRunHooks() interface{} {
@@ -538,6 +656,84 @@ func (o *Agent) SetReviewSet(v string) {
 	o.ReviewSet = v
 }
 
+// GetRouteAccountId returns the RouteAccountId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Agent) GetRouteAccountId() string {
+	if o == nil || o.RouteAccountId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.RouteAccountId.Get()
+}
+
+// GetRouteAccountIdOk returns a tuple with the RouteAccountId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Agent) GetRouteAccountIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RouteAccountId.Get(), o.RouteAccountId.IsSet()
+}
+
+// SetRouteAccountId sets field value
+func (o *Agent) SetRouteAccountId(v string) {
+	o.RouteAccountId.Set(&v)
+}
+
+// GetRouteMode returns the RouteMode field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Agent) GetRouteMode() string {
+	if o == nil || o.RouteMode.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.RouteMode.Get()
+}
+
+// GetRouteModeOk returns a tuple with the RouteMode field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Agent) GetRouteModeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RouteMode.Get(), o.RouteMode.IsSet()
+}
+
+// SetRouteMode sets field value
+func (o *Agent) SetRouteMode(v string) {
+	o.RouteMode.Set(&v)
+}
+
+// GetRouteProviderId returns the RouteProviderId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Agent) GetRouteProviderId() string {
+	if o == nil || o.RouteProviderId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.RouteProviderId.Get()
+}
+
+// GetRouteProviderIdOk returns a tuple with the RouteProviderId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Agent) GetRouteProviderIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RouteProviderId.Get(), o.RouteProviderId.IsSet()
+}
+
+// SetRouteProviderId sets field value
+func (o *Agent) SetRouteProviderId(v string) {
+	o.RouteProviderId.Set(&v)
+}
+
 // GetRuntimeVersion returns the RuntimeVersion field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *Agent) GetRuntimeVersion() string {
@@ -562,6 +758,32 @@ func (o *Agent) GetRuntimeVersionOk() (*string, bool) {
 // SetRuntimeVersion sets field value
 func (o *Agent) SetRuntimeVersion(v string) {
 	o.RuntimeVersion.Set(&v)
+}
+
+// GetSkillIds returns the SkillIds field value
+// If the value is explicit nil, the zero value for []string will be returned
+func (o *Agent) GetSkillIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.SkillIds
+}
+
+// GetSkillIdsOk returns a tuple with the SkillIds field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Agent) GetSkillIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.SkillIds) {
+		return nil, false
+	}
+	return o.SkillIds, true
+}
+
+// SetSkillIds sets field value
+func (o *Agent) SetSkillIds(v []string) {
+	o.SkillIds = v
 }
 
 // GetToolConfig returns the ToolConfig field value
@@ -624,9 +846,12 @@ func (o Agent) MarshalJSON() ([]byte, error) {
 
 func (o Agent) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["avatarColor"] = o.AvatarColor.Get()
 	toSerialize["avatarImageKey"] = o.AvatarImageKey.Get()
 	toSerialize["avatarKey"] = o.AvatarKey.Get()
 	toSerialize["avatarUrl"] = o.AvatarUrl.Get()
+	toSerialize["basedOnRole"] = o.BasedOnRole.Get()
+	toSerialize["capabilities"] = o.Capabilities
 	toSerialize["coder"] = o.Coder.Get()
 	if o.ContextOverlay != nil {
 		toSerialize["contextOverlay"] = o.ContextOverlay
@@ -641,12 +866,21 @@ func (o Agent) ToMap() (map[string]interface{}, error) {
 	toSerialize["modelOverride"] = o.ModelOverride.Get()
 	toSerialize["name"] = o.Name
 	toSerialize["organizationId"] = o.OrganizationId
+	if o.PackNames != nil {
+		toSerialize["packNames"] = o.PackNames
+	}
 	if o.PreRunHooks != nil {
 		toSerialize["preRunHooks"] = o.PreRunHooks
 	}
 	toSerialize["projectId"] = o.ProjectId.Get()
 	toSerialize["reviewSet"] = o.ReviewSet
+	toSerialize["routeAccountId"] = o.RouteAccountId.Get()
+	toSerialize["routeMode"] = o.RouteMode.Get()
+	toSerialize["routeProviderId"] = o.RouteProviderId.Get()
 	toSerialize["runtimeVersion"] = o.RuntimeVersion.Get()
+	if o.SkillIds != nil {
+		toSerialize["skillIds"] = o.SkillIds
+	}
 	if o.ToolConfig != nil {
 		toSerialize["toolConfig"] = o.ToolConfig
 	}
@@ -664,9 +898,12 @@ func (o *Agent) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"avatarColor",
 		"avatarImageKey",
 		"avatarKey",
 		"avatarUrl",
+		"basedOnRole",
+		"capabilities",
 		"coder",
 		"contextOverlay",
 		"createdAt",
@@ -679,10 +916,15 @@ func (o *Agent) UnmarshalJSON(data []byte) (err error) {
 		"modelOverride",
 		"name",
 		"organizationId",
+		"packNames",
 		"preRunHooks",
 		"projectId",
 		"reviewSet",
+		"routeAccountId",
+		"routeMode",
+		"routeProviderId",
 		"runtimeVersion",
+		"skillIds",
 		"toolConfig",
 		"updatedAt",
 	}
@@ -714,9 +956,12 @@ func (o *Agent) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "avatarColor")
 		delete(additionalProperties, "avatarImageKey")
 		delete(additionalProperties, "avatarKey")
 		delete(additionalProperties, "avatarUrl")
+		delete(additionalProperties, "basedOnRole")
+		delete(additionalProperties, "capabilities")
 		delete(additionalProperties, "coder")
 		delete(additionalProperties, "contextOverlay")
 		delete(additionalProperties, "createdAt")
@@ -729,10 +974,15 @@ func (o *Agent) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "modelOverride")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "organizationId")
+		delete(additionalProperties, "packNames")
 		delete(additionalProperties, "preRunHooks")
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "reviewSet")
+		delete(additionalProperties, "routeAccountId")
+		delete(additionalProperties, "routeMode")
+		delete(additionalProperties, "routeProviderId")
 		delete(additionalProperties, "runtimeVersion")
+		delete(additionalProperties, "skillIds")
 		delete(additionalProperties, "toolConfig")
 		delete(additionalProperties, "updatedAt")
 		o.AdditionalProperties = additionalProperties

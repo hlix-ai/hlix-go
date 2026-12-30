@@ -11,7 +11,7 @@ Method | HTTP request | Description
 [**ListLinearBindings**](LinearAPI.md#listlinearbindings) | **Get** /v1/api/integrations/linear/bindings | List workspace Linear sources
 [**ListProjectLinearIssues**](LinearAPI.md#listprojectlinearissues) | **Get** /v1/api/integrations/linear/projects/{projectId}/issues | List imported Linear issues and their work links
 [**SaveProjectLinearBinding**](LinearAPI.md#saveprojectlinearbinding) | **Put** /v1/api/integrations/linear/projects/{projectId} | Save source filters and automatic or manual start behavior
-[**StartProjectLinearIssue**](LinearAPI.md#startprojectlinearissue) | **Post** /v1/api/integrations/linear/projects/{projectId}/issues/{issueId}/start | Refresh an issue and send it to the project manager
+[**StartProjectLinearIssue**](LinearAPI.md#startprojectlinearissue) | **Post** /v1/api/integrations/linear/projects/{projectId}/issues/{issueId}/start | Refresh an issue and send it to Hlix Autopilot
 [**SyncProjectLinearIssues**](LinearAPI.md#syncprojectlinearissues) | **Post** /v1/api/integrations/linear/projects/{projectId}/sync | Import current matching open issues
 
 
@@ -552,7 +552,7 @@ Name | Type | Description  | Notes
 
 > LinearStartResponse StartProjectLinearIssue(ctx, projectId, issueId).XOrganizationId(xOrganizationId).XClientPortal(xClientPortal).Execute()
 
-Refresh an issue and send it to the project manager
+Refresh an issue and send it to Hlix Autopilot
 
 ### Example
 

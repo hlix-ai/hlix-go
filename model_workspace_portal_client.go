@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -25,6 +25,7 @@ type WorkspacePortalClient struct {
 	ClientAccountIds []string `json:"clientAccountIds"`
 	Email string `json:"email"`
 	Image NullableString `json:"image"`
+	JoinedAt string `json:"joinedAt"`
 	Name string `json:"name"`
 	ProjectGrants []CustomerAccessRemovedGrantsInner `json:"projectGrants"`
 	Role string `json:"role"`
@@ -38,13 +39,14 @@ type _WorkspacePortalClient WorkspacePortalClient
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkspacePortalClient(canCreateProjects bool, canCreateProjectsOverride NullableBool, clientAccountIds []string, email string, image NullableString, name string, projectGrants []CustomerAccessRemovedGrantsInner, role string, userId string) *WorkspacePortalClient {
+func NewWorkspacePortalClient(canCreateProjects bool, canCreateProjectsOverride NullableBool, clientAccountIds []string, email string, image NullableString, joinedAt string, name string, projectGrants []CustomerAccessRemovedGrantsInner, role string, userId string) *WorkspacePortalClient {
 	this := WorkspacePortalClient{}
 	this.CanCreateProjects = canCreateProjects
 	this.CanCreateProjectsOverride = canCreateProjectsOverride
 	this.ClientAccountIds = clientAccountIds
 	this.Email = email
 	this.Image = image
+	this.JoinedAt = joinedAt
 	this.Name = name
 	this.ProjectGrants = projectGrants
 	this.Role = role
@@ -184,6 +186,30 @@ func (o *WorkspacePortalClient) SetImage(v string) {
 	o.Image.Set(&v)
 }
 
+// GetJoinedAt returns the JoinedAt field value
+func (o *WorkspacePortalClient) GetJoinedAt() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.JoinedAt
+}
+
+// GetJoinedAtOk returns a tuple with the JoinedAt field value
+// and a boolean to check if the value has been set.
+func (o *WorkspacePortalClient) GetJoinedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.JoinedAt, true
+}
+
+// SetJoinedAt sets field value
+func (o *WorkspacePortalClient) SetJoinedAt(v string) {
+	o.JoinedAt = v
+}
+
 // GetName returns the Name field value
 func (o *WorkspacePortalClient) GetName() string {
 	if o == nil {
@@ -295,6 +321,7 @@ func (o WorkspacePortalClient) ToMap() (map[string]interface{}, error) {
 	toSerialize["clientAccountIds"] = o.ClientAccountIds
 	toSerialize["email"] = o.Email
 	toSerialize["image"] = o.Image.Get()
+	toSerialize["joinedAt"] = o.JoinedAt
 	toSerialize["name"] = o.Name
 	toSerialize["projectGrants"] = o.ProjectGrants
 	toSerialize["role"] = o.Role
@@ -317,6 +344,7 @@ func (o *WorkspacePortalClient) UnmarshalJSON(data []byte) (err error) {
 		"clientAccountIds",
 		"email",
 		"image",
+		"joinedAt",
 		"name",
 		"projectGrants",
 		"role",
@@ -355,6 +383,7 @@ func (o *WorkspacePortalClient) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "clientAccountIds")
 		delete(additionalProperties, "email")
 		delete(additionalProperties, "image")
+		delete(additionalProperties, "joinedAt")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "projectGrants")
 		delete(additionalProperties, "role")

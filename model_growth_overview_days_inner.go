@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,11 +20,9 @@ var _ MappedNullable = &GrowthOverviewDaysInner{}
 
 // GrowthOverviewDaysInner struct for GrowthOverviewDaysInner
 type GrowthOverviewDaysInner struct {
-	Bounced int32 `json:"bounced"`
 	Date string `json:"date"`
-	Delivered int32 `json:"delivered"`
-	EmailsCharged int32 `json:"emailsCharged"`
 	HotLeads int32 `json:"hotLeads"`
+	Replies int32 `json:"replies"`
 	SentFirst int32 `json:"sentFirst"`
 	SentFollowUp int32 `json:"sentFollowUp"`
 	SpentMicros int64 `json:"spentMicros"`
@@ -37,13 +35,11 @@ type _GrowthOverviewDaysInner GrowthOverviewDaysInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthOverviewDaysInner(bounced int32, date string, delivered int32, emailsCharged int32, hotLeads int32, sentFirst int32, sentFollowUp int32, spentMicros int64) *GrowthOverviewDaysInner {
+func NewGrowthOverviewDaysInner(date string, hotLeads int32, replies int32, sentFirst int32, sentFollowUp int32, spentMicros int64) *GrowthOverviewDaysInner {
 	this := GrowthOverviewDaysInner{}
-	this.Bounced = bounced
 	this.Date = date
-	this.Delivered = delivered
-	this.EmailsCharged = emailsCharged
 	this.HotLeads = hotLeads
+	this.Replies = replies
 	this.SentFirst = sentFirst
 	this.SentFollowUp = sentFollowUp
 	this.SpentMicros = spentMicros
@@ -56,30 +52,6 @@ func NewGrowthOverviewDaysInner(bounced int32, date string, delivered int32, ema
 func NewGrowthOverviewDaysInnerWithDefaults() *GrowthOverviewDaysInner {
 	this := GrowthOverviewDaysInner{}
 	return &this
-}
-
-// GetBounced returns the Bounced field value
-func (o *GrowthOverviewDaysInner) GetBounced() int32 {
-	if o == nil {
-		var ret int32
-		return ret
-	}
-
-	return o.Bounced
-}
-
-// GetBouncedOk returns a tuple with the Bounced field value
-// and a boolean to check if the value has been set.
-func (o *GrowthOverviewDaysInner) GetBouncedOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Bounced, true
-}
-
-// SetBounced sets field value
-func (o *GrowthOverviewDaysInner) SetBounced(v int32) {
-	o.Bounced = v
 }
 
 // GetDate returns the Date field value
@@ -106,54 +78,6 @@ func (o *GrowthOverviewDaysInner) SetDate(v string) {
 	o.Date = v
 }
 
-// GetDelivered returns the Delivered field value
-func (o *GrowthOverviewDaysInner) GetDelivered() int32 {
-	if o == nil {
-		var ret int32
-		return ret
-	}
-
-	return o.Delivered
-}
-
-// GetDeliveredOk returns a tuple with the Delivered field value
-// and a boolean to check if the value has been set.
-func (o *GrowthOverviewDaysInner) GetDeliveredOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Delivered, true
-}
-
-// SetDelivered sets field value
-func (o *GrowthOverviewDaysInner) SetDelivered(v int32) {
-	o.Delivered = v
-}
-
-// GetEmailsCharged returns the EmailsCharged field value
-func (o *GrowthOverviewDaysInner) GetEmailsCharged() int32 {
-	if o == nil {
-		var ret int32
-		return ret
-	}
-
-	return o.EmailsCharged
-}
-
-// GetEmailsChargedOk returns a tuple with the EmailsCharged field value
-// and a boolean to check if the value has been set.
-func (o *GrowthOverviewDaysInner) GetEmailsChargedOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.EmailsCharged, true
-}
-
-// SetEmailsCharged sets field value
-func (o *GrowthOverviewDaysInner) SetEmailsCharged(v int32) {
-	o.EmailsCharged = v
-}
-
 // GetHotLeads returns the HotLeads field value
 func (o *GrowthOverviewDaysInner) GetHotLeads() int32 {
 	if o == nil {
@@ -176,6 +100,30 @@ func (o *GrowthOverviewDaysInner) GetHotLeadsOk() (*int32, bool) {
 // SetHotLeads sets field value
 func (o *GrowthOverviewDaysInner) SetHotLeads(v int32) {
 	o.HotLeads = v
+}
+
+// GetReplies returns the Replies field value
+func (o *GrowthOverviewDaysInner) GetReplies() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Replies
+}
+
+// GetRepliesOk returns a tuple with the Replies field value
+// and a boolean to check if the value has been set.
+func (o *GrowthOverviewDaysInner) GetRepliesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Replies, true
+}
+
+// SetReplies sets field value
+func (o *GrowthOverviewDaysInner) SetReplies(v int32) {
+	o.Replies = v
 }
 
 // GetSentFirst returns the SentFirst field value
@@ -260,11 +208,9 @@ func (o GrowthOverviewDaysInner) MarshalJSON() ([]byte, error) {
 
 func (o GrowthOverviewDaysInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["bounced"] = o.Bounced
 	toSerialize["date"] = o.Date
-	toSerialize["delivered"] = o.Delivered
-	toSerialize["emailsCharged"] = o.EmailsCharged
 	toSerialize["hotLeads"] = o.HotLeads
+	toSerialize["replies"] = o.Replies
 	toSerialize["sentFirst"] = o.SentFirst
 	toSerialize["sentFollowUp"] = o.SentFollowUp
 	toSerialize["spentMicros"] = o.SpentMicros
@@ -281,11 +227,9 @@ func (o *GrowthOverviewDaysInner) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"bounced",
 		"date",
-		"delivered",
-		"emailsCharged",
 		"hotLeads",
+		"replies",
 		"sentFirst",
 		"sentFollowUp",
 		"spentMicros",
@@ -318,11 +262,9 @@ func (o *GrowthOverviewDaysInner) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "bounced")
 		delete(additionalProperties, "date")
-		delete(additionalProperties, "delivered")
-		delete(additionalProperties, "emailsCharged")
 		delete(additionalProperties, "hotLeads")
+		delete(additionalProperties, "replies")
 		delete(additionalProperties, "sentFirst")
 		delete(additionalProperties, "sentFollowUp")
 		delete(additionalProperties, "spentMicros")

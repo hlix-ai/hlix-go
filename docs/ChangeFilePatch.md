@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Binary** | **bool** |  |
+**HeadSha** | Pointer to **NullableString** |  | [optional]
 **Patch** | **NullableString** |  |
 **PatchTruncated** | **bool** |  |
 **Path** | **string** |  |
@@ -47,6 +48,41 @@ and a boolean to check if the value has been set.
 SetBinary sets Binary field to given value.
 
 
+### GetHeadSha
+
+`func (o *ChangeFilePatch) GetHeadSha() string`
+
+GetHeadSha returns the HeadSha field if non-nil, zero value otherwise.
+
+### GetHeadShaOk
+
+`func (o *ChangeFilePatch) GetHeadShaOk() (*string, bool)`
+
+GetHeadShaOk returns a tuple with the HeadSha field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHeadSha
+
+`func (o *ChangeFilePatch) SetHeadSha(v string)`
+
+SetHeadSha sets HeadSha field to given value.
+
+### HasHeadSha
+
+`func (o *ChangeFilePatch) HasHeadSha() bool`
+
+HasHeadSha returns a boolean if a field has been set.
+
+### SetHeadShaNil
+
+`func (o *ChangeFilePatch) SetHeadShaNil(b bool)`
+
+ SetHeadShaNil sets the value for HeadSha to be an explicit nil
+
+### UnsetHeadSha
+`func (o *ChangeFilePatch) UnsetHeadSha()`
+
+UnsetHeadSha ensures that no value is present for HeadSha, not even an explicit nil
 ### GetPatch
 
 `func (o *ChangeFilePatch) GetPatch() string`

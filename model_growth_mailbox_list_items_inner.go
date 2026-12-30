@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -25,7 +25,6 @@ type GrowthMailboxListItemsInner struct {
 	CreatedAt string `json:"createdAt"`
 	DailyLimit int32 `json:"dailyLimit"`
 	Id string `json:"id"`
-	LastError NullableString `json:"lastError"`
 	Provider string `json:"provider"`
 	RampStartedAt NullableString `json:"rampStartedAt"`
 	SentToday int32 `json:"sentToday"`
@@ -39,14 +38,13 @@ type _GrowthMailboxListItemsInner GrowthMailboxListItemsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthMailboxListItemsInner(address string, allowanceToday int32, createdAt string, dailyLimit int32, id string, lastError NullableString, provider string, rampStartedAt NullableString, sentToday int32, status string) *GrowthMailboxListItemsInner {
+func NewGrowthMailboxListItemsInner(address string, allowanceToday int32, createdAt string, dailyLimit int32, id string, provider string, rampStartedAt NullableString, sentToday int32, status string) *GrowthMailboxListItemsInner {
 	this := GrowthMailboxListItemsInner{}
 	this.Address = address
 	this.AllowanceToday = allowanceToday
 	this.CreatedAt = createdAt
 	this.DailyLimit = dailyLimit
 	this.Id = id
-	this.LastError = lastError
 	this.Provider = provider
 	this.RampStartedAt = rampStartedAt
 	this.SentToday = sentToday
@@ -182,32 +180,6 @@ func (o *GrowthMailboxListItemsInner) SetId(v string) {
 	o.Id = v
 }
 
-// GetLastError returns the LastError field value
-// If the value is explicit nil, the zero value for string will be returned
-func (o *GrowthMailboxListItemsInner) GetLastError() string {
-	if o == nil || o.LastError.Get() == nil {
-		var ret string
-		return ret
-	}
-
-	return *o.LastError.Get()
-}
-
-// GetLastErrorOk returns a tuple with the LastError field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GrowthMailboxListItemsInner) GetLastErrorOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.LastError.Get(), o.LastError.IsSet()
-}
-
-// SetLastError sets field value
-func (o *GrowthMailboxListItemsInner) SetLastError(v string) {
-	o.LastError.Set(&v)
-}
-
 // GetProvider returns the Provider field value
 func (o *GrowthMailboxListItemsInner) GetProvider() string {
 	if o == nil {
@@ -321,7 +293,6 @@ func (o GrowthMailboxListItemsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["dailyLimit"] = o.DailyLimit
 	toSerialize["id"] = o.Id
-	toSerialize["lastError"] = o.LastError.Get()
 	toSerialize["provider"] = o.Provider
 	toSerialize["rampStartedAt"] = o.RampStartedAt.Get()
 	toSerialize["sentToday"] = o.SentToday
@@ -344,7 +315,6 @@ func (o *GrowthMailboxListItemsInner) UnmarshalJSON(data []byte) (err error) {
 		"createdAt",
 		"dailyLimit",
 		"id",
-		"lastError",
 		"provider",
 		"rampStartedAt",
 		"sentToday",
@@ -383,7 +353,6 @@ func (o *GrowthMailboxListItemsInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "dailyLimit")
 		delete(additionalProperties, "id")
-		delete(additionalProperties, "lastError")
 		delete(additionalProperties, "provider")
 		delete(additionalProperties, "rampStartedAt")
 		delete(additionalProperties, "sentToday")

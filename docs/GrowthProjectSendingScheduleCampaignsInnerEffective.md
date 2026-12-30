@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CountryOverrides** | [**map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue**](CreateGrowthPlaySendingScheduleCountryOverridesValue.md) |  |
+**CountryOverrides** | [**map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue**](ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue.md) |  |
 **SendDays** | **[]int32** |  |
 **SendEndHour** | **int32** |  |
 **SendStartHour** | **int32** |  |
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewGrowthProjectSendingScheduleCampaignsInnerEffective
 
-`func NewGrowthProjectSendingScheduleCampaignsInnerEffective(countryOverrides map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue, sendDays []int32, sendEndHour int32, sendStartHour int32, timeZone NullableString, ) *GrowthProjectSendingScheduleCampaignsInnerEffective`
+`func NewGrowthProjectSendingScheduleCampaignsInnerEffective(countryOverrides map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue, sendDays []int32, sendEndHour int32, sendStartHour int32, timeZone NullableString, ) *GrowthProjectSendingScheduleCampaignsInnerEffective`
 
 NewGrowthProjectSendingScheduleCampaignsInnerEffective instantiates a new GrowthProjectSendingScheduleCampaignsInnerEffective object
 This constructor sets required properties and applies declared defaults.
@@ -29,20 +29,20 @@ This constructor applies declared defaults. It does not ensure required properti
 
 ### GetCountryOverrides
 
-`func (o *GrowthProjectSendingScheduleCampaignsInnerEffective) GetCountryOverrides() map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue`
+`func (o *GrowthProjectSendingScheduleCampaignsInnerEffective) GetCountryOverrides() map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue`
 
 GetCountryOverrides returns the CountryOverrides field if non-nil, zero value otherwise.
 
 ### GetCountryOverridesOk
 
-`func (o *GrowthProjectSendingScheduleCampaignsInnerEffective) GetCountryOverridesOk() (*map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue, bool)`
+`func (o *GrowthProjectSendingScheduleCampaignsInnerEffective) GetCountryOverridesOk() (*map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue, bool)`
 
 GetCountryOverridesOk returns a tuple with the CountryOverrides field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCountryOverrides
 
-`func (o *GrowthProjectSendingScheduleCampaignsInnerEffective) SetCountryOverrides(v map[string]CreateGrowthPlaySendingScheduleCountryOverridesValue)`
+`func (o *GrowthProjectSendingScheduleCampaignsInnerEffective) SetCountryOverrides(v map[string]ClusterGrowthCampaignsCampaignsInnerSendingScheduleCountryOverridesValue)`
 
 SetCountryOverrides sets CountryOverrides field to given value.
 

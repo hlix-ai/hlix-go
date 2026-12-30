@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -32,8 +32,10 @@ type Deployment struct {
 	Kind string `json:"kind"`
 	LastAccessedAt NullableString `json:"lastAccessedAt"`
 	OrganizationId string `json:"organizationId"`
+	Pages NullableDeploymentPages `json:"pages"`
 	ProjectId string `json:"projectId"`
 	Region string `json:"region"`
+	RepairRequestedAt NullableString `json:"repairRequestedAt"`
 	Revision NullableString `json:"revision"`
 	ServiceName string `json:"serviceName"`
 	Slug string `json:"slug"`
@@ -49,7 +51,7 @@ type _Deployment Deployment
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDeployment(buildId NullableString, createdAt string, cycleId NullableString, errorMessage NullableString, expiresAt NullableString, gitBranch NullableString, gitSha NullableString, id string, imageUri NullableString, kind string, lastAccessedAt NullableString, organizationId string, projectId string, region string, revision NullableString, serviceName string, slug string, status string, updatedAt string, url NullableString) *Deployment {
+func NewDeployment(buildId NullableString, createdAt string, cycleId NullableString, errorMessage NullableString, expiresAt NullableString, gitBranch NullableString, gitSha NullableString, id string, imageUri NullableString, kind string, lastAccessedAt NullableString, organizationId string, pages NullableDeploymentPages, projectId string, region string, repairRequestedAt NullableString, revision NullableString, serviceName string, slug string, status string, updatedAt string, url NullableString) *Deployment {
 	this := Deployment{}
 	this.BuildId = buildId
 	this.CreatedAt = createdAt
@@ -63,8 +65,10 @@ func NewDeployment(buildId NullableString, createdAt string, cycleId NullableStr
 	this.Kind = kind
 	this.LastAccessedAt = lastAccessedAt
 	this.OrganizationId = organizationId
+	this.Pages = pages
 	this.ProjectId = projectId
 	this.Region = region
+	this.RepairRequestedAt = repairRequestedAt
 	this.Revision = revision
 	this.ServiceName = serviceName
 	this.Slug = slug
@@ -386,6 +390,32 @@ func (o *Deployment) SetOrganizationId(v string) {
 	o.OrganizationId = v
 }
 
+// GetPages returns the Pages field value
+// If the value is explicit nil, the zero value for DeploymentPages will be returned
+func (o *Deployment) GetPages() DeploymentPages {
+	if o == nil || o.Pages.Get() == nil {
+		var ret DeploymentPages
+		return ret
+	}
+
+	return *o.Pages.Get()
+}
+
+// GetPagesOk returns a tuple with the Pages field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Deployment) GetPagesOk() (*DeploymentPages, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Pages.Get(), o.Pages.IsSet()
+}
+
+// SetPages sets field value
+func (o *Deployment) SetPages(v DeploymentPages) {
+	o.Pages.Set(&v)
+}
+
 // GetProjectId returns the ProjectId field value
 func (o *Deployment) GetProjectId() string {
 	if o == nil {
@@ -432,6 +462,32 @@ func (o *Deployment) GetRegionOk() (*string, bool) {
 // SetRegion sets field value
 func (o *Deployment) SetRegion(v string) {
 	o.Region = v
+}
+
+// GetRepairRequestedAt returns the RepairRequestedAt field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Deployment) GetRepairRequestedAt() string {
+	if o == nil || o.RepairRequestedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.RepairRequestedAt.Get()
+}
+
+// GetRepairRequestedAtOk returns a tuple with the RepairRequestedAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Deployment) GetRepairRequestedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RepairRequestedAt.Get(), o.RepairRequestedAt.IsSet()
+}
+
+// SetRepairRequestedAt sets field value
+func (o *Deployment) SetRepairRequestedAt(v string) {
+	o.RepairRequestedAt.Set(&v)
 }
 
 // GetRevision returns the Revision field value
@@ -604,8 +660,10 @@ func (o Deployment) ToMap() (map[string]interface{}, error) {
 	toSerialize["kind"] = o.Kind
 	toSerialize["lastAccessedAt"] = o.LastAccessedAt.Get()
 	toSerialize["organizationId"] = o.OrganizationId
+	toSerialize["pages"] = o.Pages.Get()
 	toSerialize["projectId"] = o.ProjectId
 	toSerialize["region"] = o.Region
+	toSerialize["repairRequestedAt"] = o.RepairRequestedAt.Get()
 	toSerialize["revision"] = o.Revision.Get()
 	toSerialize["serviceName"] = o.ServiceName
 	toSerialize["slug"] = o.Slug
@@ -637,8 +695,10 @@ func (o *Deployment) UnmarshalJSON(data []byte) (err error) {
 		"kind",
 		"lastAccessedAt",
 		"organizationId",
+		"pages",
 		"projectId",
 		"region",
+		"repairRequestedAt",
 		"revision",
 		"serviceName",
 		"slug",
@@ -686,8 +746,10 @@ func (o *Deployment) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "kind")
 		delete(additionalProperties, "lastAccessedAt")
 		delete(additionalProperties, "organizationId")
+		delete(additionalProperties, "pages")
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "region")
+		delete(additionalProperties, "repairRequestedAt")
 		delete(additionalProperties, "revision")
 		delete(additionalProperties, "serviceName")
 		delete(additionalProperties, "slug")

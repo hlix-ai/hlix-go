@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,6 +20,7 @@ var _ MappedNullable = &CommitEdits{}
 
 // CommitEdits struct for CommitEdits
 type CommitEdits struct {
+	Cluster *string `json:"cluster,omitempty"`
 	Files []CommitEditsFilesInner `json:"files"`
 	HeadSha string `json:"headSha" validate:"regexp=^[0-9a-f]{40}$"`
 	Message string `json:"message"`
@@ -49,6 +50,38 @@ func NewCommitEdits(files []CommitEditsFilesInner, headSha string, message strin
 func NewCommitEditsWithDefaults() *CommitEdits {
 	this := CommitEdits{}
 	return &this
+}
+
+// GetCluster returns the Cluster field value if set, zero value otherwise.
+func (o *CommitEdits) GetCluster() string {
+	if o == nil || IsNil(o.Cluster) {
+		var ret string
+		return ret
+	}
+	return *o.Cluster
+}
+
+// GetClusterOk returns a tuple with the Cluster field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CommitEdits) GetClusterOk() (*string, bool) {
+	if o == nil || IsNil(o.Cluster) {
+		return nil, false
+	}
+	return o.Cluster, true
+}
+
+// HasCluster returns a boolean if a field has been set.
+func (o *CommitEdits) HasCluster() bool {
+	if o != nil && !IsNil(o.Cluster) {
+		return true
+	}
+
+	return false
+}
+
+// SetCluster gets a reference to the given string and assigns it to the Cluster field.
+func (o *CommitEdits) SetCluster(v string) {
+	o.Cluster = &v
 }
 
 // GetFiles returns the Files field value
@@ -189,6 +222,9 @@ func (o CommitEdits) MarshalJSON() ([]byte, error) {
 
 func (o CommitEdits) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Cluster) {
+		toSerialize["cluster"] = o.Cluster
+	}
 	toSerialize["files"] = o.Files
 	toSerialize["headSha"] = o.HeadSha
 	toSerialize["message"] = o.Message
@@ -242,6 +278,7 @@ func (o *CommitEdits) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cluster")
 		delete(additionalProperties, "files")
 		delete(additionalProperties, "headSha")
 		delete(additionalProperties, "message")

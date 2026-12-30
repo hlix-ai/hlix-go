@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -25,6 +25,7 @@ type AiMediaJobAcceptedJob struct {
 	CostMicros NullableInt64 `json:"costMicros"`
 	CreatedAt string `json:"createdAt"`
 	Error NullableString `json:"error"`
+	FailureClass NullableString `json:"failureClass"`
 	Id string `json:"id"`
 	IdempotencyKey string `json:"idempotencyKey"`
 	Kind string `json:"kind"`
@@ -33,6 +34,7 @@ type AiMediaJobAcceptedJob struct {
 	OutputKey NullableString `json:"outputKey"`
 	Params map[string]interface{} `json:"params"`
 	ProjectId NullableString `json:"projectId"`
+	Prompt NullableString `json:"prompt"`
 	PromptHash string `json:"promptHash"`
 	PromptPolicyVersion string `json:"promptPolicyVersion"`
 	Provider NullableString `json:"provider"`
@@ -49,13 +51,14 @@ type _AiMediaJobAcceptedJob AiMediaJobAcceptedJob
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAiMediaJobAcceptedJob(completedAt NullableString, correlationId string, costMicros NullableInt64, createdAt string, error_ NullableString, id string, idempotencyKey string, kind string, model string, organizationId string, outputKey NullableString, params map[string]interface{}, projectId NullableString, promptHash string, promptPolicyVersion string, provider NullableString, providerJobId NullableString, reviewState string, status string, submittedAt NullableString) *AiMediaJobAcceptedJob {
+func NewAiMediaJobAcceptedJob(completedAt NullableString, correlationId string, costMicros NullableInt64, createdAt string, error_ NullableString, failureClass NullableString, id string, idempotencyKey string, kind string, model string, organizationId string, outputKey NullableString, params map[string]interface{}, projectId NullableString, prompt NullableString, promptHash string, promptPolicyVersion string, provider NullableString, providerJobId NullableString, reviewState string, status string, submittedAt NullableString) *AiMediaJobAcceptedJob {
 	this := AiMediaJobAcceptedJob{}
 	this.CompletedAt = completedAt
 	this.CorrelationId = correlationId
 	this.CostMicros = costMicros
 	this.CreatedAt = createdAt
 	this.Error = error_
+	this.FailureClass = failureClass
 	this.Id = id
 	this.IdempotencyKey = idempotencyKey
 	this.Kind = kind
@@ -64,6 +67,7 @@ func NewAiMediaJobAcceptedJob(completedAt NullableString, correlationId string, 
 	this.OutputKey = outputKey
 	this.Params = params
 	this.ProjectId = projectId
+	this.Prompt = prompt
 	this.PromptHash = promptHash
 	this.PromptPolicyVersion = promptPolicyVersion
 	this.Provider = provider
@@ -206,6 +210,32 @@ func (o *AiMediaJobAcceptedJob) GetErrorOk() (*string, bool) {
 // SetError sets field value
 func (o *AiMediaJobAcceptedJob) SetError(v string) {
 	o.Error.Set(&v)
+}
+
+// GetFailureClass returns the FailureClass field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AiMediaJobAcceptedJob) GetFailureClass() string {
+	if o == nil || o.FailureClass.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.FailureClass.Get()
+}
+
+// GetFailureClassOk returns a tuple with the FailureClass field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AiMediaJobAcceptedJob) GetFailureClassOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FailureClass.Get(), o.FailureClass.IsSet()
+}
+
+// SetFailureClass sets field value
+func (o *AiMediaJobAcceptedJob) SetFailureClass(v string) {
+	o.FailureClass.Set(&v)
 }
 
 // GetId returns the Id field value
@@ -404,6 +434,32 @@ func (o *AiMediaJobAcceptedJob) SetProjectId(v string) {
 	o.ProjectId.Set(&v)
 }
 
+// GetPrompt returns the Prompt field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AiMediaJobAcceptedJob) GetPrompt() string {
+	if o == nil || o.Prompt.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Prompt.Get()
+}
+
+// GetPromptOk returns a tuple with the Prompt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AiMediaJobAcceptedJob) GetPromptOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Prompt.Get(), o.Prompt.IsSet()
+}
+
+// SetPrompt sets field value
+func (o *AiMediaJobAcceptedJob) SetPrompt(v string) {
+	o.Prompt.Set(&v)
+}
+
 // GetPromptHash returns the PromptHash field value
 func (o *AiMediaJobAcceptedJob) GetPromptHash() string {
 	if o == nil {
@@ -593,6 +649,7 @@ func (o AiMediaJobAcceptedJob) ToMap() (map[string]interface{}, error) {
 	toSerialize["costMicros"] = o.CostMicros.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["error"] = o.Error.Get()
+	toSerialize["failureClass"] = o.FailureClass.Get()
 	toSerialize["id"] = o.Id
 	toSerialize["idempotencyKey"] = o.IdempotencyKey
 	toSerialize["kind"] = o.Kind
@@ -601,6 +658,7 @@ func (o AiMediaJobAcceptedJob) ToMap() (map[string]interface{}, error) {
 	toSerialize["outputKey"] = o.OutputKey.Get()
 	toSerialize["params"] = o.Params
 	toSerialize["projectId"] = o.ProjectId.Get()
+	toSerialize["prompt"] = o.Prompt.Get()
 	toSerialize["promptHash"] = o.PromptHash
 	toSerialize["promptPolicyVersion"] = o.PromptPolicyVersion
 	toSerialize["provider"] = o.Provider.Get()
@@ -626,6 +684,7 @@ func (o *AiMediaJobAcceptedJob) UnmarshalJSON(data []byte) (err error) {
 		"costMicros",
 		"createdAt",
 		"error",
+		"failureClass",
 		"id",
 		"idempotencyKey",
 		"kind",
@@ -634,6 +693,7 @@ func (o *AiMediaJobAcceptedJob) UnmarshalJSON(data []byte) (err error) {
 		"outputKey",
 		"params",
 		"projectId",
+		"prompt",
 		"promptHash",
 		"promptPolicyVersion",
 		"provider",
@@ -675,6 +735,7 @@ func (o *AiMediaJobAcceptedJob) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "costMicros")
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "error")
+		delete(additionalProperties, "failureClass")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "idempotencyKey")
 		delete(additionalProperties, "kind")
@@ -683,6 +744,7 @@ func (o *AiMediaJobAcceptedJob) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "outputKey")
 		delete(additionalProperties, "params")
 		delete(additionalProperties, "projectId")
+		delete(additionalProperties, "prompt")
 		delete(additionalProperties, "promptHash")
 		delete(additionalProperties, "promptPolicyVersion")
 		delete(additionalProperties, "provider")

@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **AheadBy** | **NullableFloat32** |  |
 **Branch** | **string** |  |
 **DefaultBranch** | **string** |  |
+**FullName** | **string** | The repository&#39;s name: owner/name on GitHub, workspace/project (by slug) in HLIX Repos. |
 **Id** | **string** |  |
 **Name** | **string** |  |
 **PrOpen** | **NullableBool** |  |
@@ -16,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewProjectCanvasRepositoriesInner
 
-`func NewProjectCanvasRepositoriesInner(aheadBy NullableFloat32, branch string, defaultBranch string, id string, name string, prOpen NullableBool, prUrl NullableString, ) *ProjectCanvasRepositoriesInner`
+`func NewProjectCanvasRepositoriesInner(aheadBy NullableFloat32, branch string, defaultBranch string, fullName string, id string, name string, prOpen NullableBool, prUrl NullableString, ) *ProjectCanvasRepositoriesInner`
 
 NewProjectCanvasRepositoriesInner instantiates a new ProjectCanvasRepositoriesInner object
 This constructor sets required properties and applies declared defaults.
@@ -97,6 +98,26 @@ and a boolean to check if the value has been set.
 `func (o *ProjectCanvasRepositoriesInner) SetDefaultBranch(v string)`
 
 SetDefaultBranch sets DefaultBranch field to given value.
+
+
+### GetFullName
+
+`func (o *ProjectCanvasRepositoriesInner) GetFullName() string`
+
+GetFullName returns the FullName field if non-nil, zero value otherwise.
+
+### GetFullNameOk
+
+`func (o *ProjectCanvasRepositoriesInner) GetFullNameOk() (*string, bool)`
+
+GetFullNameOk returns a tuple with the FullName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFullName
+
+`func (o *ProjectCanvasRepositoriesInner) SetFullName(v string)`
+
+SetFullName sets FullName field to given value.
 
 
 ### GetId

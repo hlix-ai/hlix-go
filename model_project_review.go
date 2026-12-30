@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,9 +22,11 @@ var _ MappedNullable = &ProjectReview{}
 type ProjectReview struct {
 	CanMerge bool `json:"canMerge"`
 	Journeys []ProjectReviewJourneysInner `json:"journeys"`
+	ManualRequests []ProjectReviewManualRequestsInner `json:"manualRequests,omitempty"`
 	PassedJourneys int32 `json:"passedJourneys"`
 	PullRequests []ProjectReviewPullRequestsInner `json:"pullRequests"`
 	TotalJourneys int32 `json:"totalJourneys"`
+	Unavailable []ProjectReviewUnavailableInner `json:"unavailable,omitempty"`
 	VerifiedCycles int32 `json:"verifiedCycles"`
 	AdditionalProperties map[string]interface{}
 }
@@ -102,6 +104,38 @@ func (o *ProjectReview) SetJourneys(v []ProjectReviewJourneysInner) {
 	o.Journeys = v
 }
 
+// GetManualRequests returns the ManualRequests field value if set, zero value otherwise.
+func (o *ProjectReview) GetManualRequests() []ProjectReviewManualRequestsInner {
+	if o == nil || IsNil(o.ManualRequests) {
+		var ret []ProjectReviewManualRequestsInner
+		return ret
+	}
+	return o.ManualRequests
+}
+
+// GetManualRequestsOk returns a tuple with the ManualRequests field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProjectReview) GetManualRequestsOk() ([]ProjectReviewManualRequestsInner, bool) {
+	if o == nil || IsNil(o.ManualRequests) {
+		return nil, false
+	}
+	return o.ManualRequests, true
+}
+
+// HasManualRequests returns a boolean if a field has been set.
+func (o *ProjectReview) HasManualRequests() bool {
+	if o != nil && !IsNil(o.ManualRequests) {
+		return true
+	}
+
+	return false
+}
+
+// SetManualRequests gets a reference to the given []ProjectReviewManualRequestsInner and assigns it to the ManualRequests field.
+func (o *ProjectReview) SetManualRequests(v []ProjectReviewManualRequestsInner) {
+	o.ManualRequests = v
+}
+
 // GetPassedJourneys returns the PassedJourneys field value
 func (o *ProjectReview) GetPassedJourneys() int32 {
 	if o == nil {
@@ -174,6 +208,38 @@ func (o *ProjectReview) SetTotalJourneys(v int32) {
 	o.TotalJourneys = v
 }
 
+// GetUnavailable returns the Unavailable field value if set, zero value otherwise.
+func (o *ProjectReview) GetUnavailable() []ProjectReviewUnavailableInner {
+	if o == nil || IsNil(o.Unavailable) {
+		var ret []ProjectReviewUnavailableInner
+		return ret
+	}
+	return o.Unavailable
+}
+
+// GetUnavailableOk returns a tuple with the Unavailable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProjectReview) GetUnavailableOk() ([]ProjectReviewUnavailableInner, bool) {
+	if o == nil || IsNil(o.Unavailable) {
+		return nil, false
+	}
+	return o.Unavailable, true
+}
+
+// HasUnavailable returns a boolean if a field has been set.
+func (o *ProjectReview) HasUnavailable() bool {
+	if o != nil && !IsNil(o.Unavailable) {
+		return true
+	}
+
+	return false
+}
+
+// SetUnavailable gets a reference to the given []ProjectReviewUnavailableInner and assigns it to the Unavailable field.
+func (o *ProjectReview) SetUnavailable(v []ProjectReviewUnavailableInner) {
+	o.Unavailable = v
+}
+
 // GetVerifiedCycles returns the VerifiedCycles field value
 func (o *ProjectReview) GetVerifiedCycles() int32 {
 	if o == nil {
@@ -210,9 +276,15 @@ func (o ProjectReview) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["canMerge"] = o.CanMerge
 	toSerialize["journeys"] = o.Journeys
+	if !IsNil(o.ManualRequests) {
+		toSerialize["manualRequests"] = o.ManualRequests
+	}
 	toSerialize["passedJourneys"] = o.PassedJourneys
 	toSerialize["pullRequests"] = o.PullRequests
 	toSerialize["totalJourneys"] = o.TotalJourneys
+	if !IsNil(o.Unavailable) {
+		toSerialize["unavailable"] = o.Unavailable
+	}
 	toSerialize["verifiedCycles"] = o.VerifiedCycles
 
 	for key, value := range o.AdditionalProperties {
@@ -264,9 +336,11 @@ func (o *ProjectReview) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "canMerge")
 		delete(additionalProperties, "journeys")
+		delete(additionalProperties, "manualRequests")
 		delete(additionalProperties, "passedJourneys")
 		delete(additionalProperties, "pullRequests")
 		delete(additionalProperties, "totalJourneys")
+		delete(additionalProperties, "unavailable")
 		delete(additionalProperties, "verifiedCycles")
 		o.AdditionalProperties = additionalProperties
 	}

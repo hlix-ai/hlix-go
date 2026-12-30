@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -27,6 +27,7 @@ type InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2 struct {
 	Nodes []InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2NodesInner `json:"nodes"`
 	Summary string `json:"summary"`
 	Title string `json:"title"`
+	Walkthrough []ClientRequestDetailCurrentPlanPlanWalkthroughInner `json:"walkthrough,omitempty"`
 }
 
 type _InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2 InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2
@@ -198,6 +199,38 @@ func (o *InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2) SetTitle
 	o.Title = v
 }
 
+// GetWalkthrough returns the Walkthrough field value if set, zero value otherwise.
+func (o *InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2) GetWalkthrough() []ClientRequestDetailCurrentPlanPlanWalkthroughInner {
+	if o == nil || IsNil(o.Walkthrough) {
+		var ret []ClientRequestDetailCurrentPlanPlanWalkthroughInner
+		return ret
+	}
+	return o.Walkthrough
+}
+
+// GetWalkthroughOk returns a tuple with the Walkthrough field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2) GetWalkthroughOk() ([]ClientRequestDetailCurrentPlanPlanWalkthroughInner, bool) {
+	if o == nil || IsNil(o.Walkthrough) {
+		return nil, false
+	}
+	return o.Walkthrough, true
+}
+
+// HasWalkthrough returns a boolean if a field has been set.
+func (o *InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2) HasWalkthrough() bool {
+	if o != nil && !IsNil(o.Walkthrough) {
+		return true
+	}
+
+	return false
+}
+
+// SetWalkthrough gets a reference to the given []ClientRequestDetailCurrentPlanPlanWalkthroughInner and assigns it to the Walkthrough field.
+func (o *InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2) SetWalkthrough(v []ClientRequestDetailCurrentPlanPlanWalkthroughInner) {
+	o.Walkthrough = v
+}
+
 func (o InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -214,6 +247,9 @@ func (o InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2) ToMap() (
 	toSerialize["nodes"] = o.Nodes
 	toSerialize["summary"] = o.Summary
 	toSerialize["title"] = o.Title
+	if !IsNil(o.Walkthrough) {
+		toSerialize["walkthrough"] = o.Walkthrough
+	}
 	return toSerialize, nil
 }
 

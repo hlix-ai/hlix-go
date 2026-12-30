@@ -6,14 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Accepted** | **bool** |  | [default to true]
 **Kind** | **string** |  |
-**Repo** | [**DeploymentAcceptedRepo**](DeploymentAcceptedRepo.md) |  |
+**Repo** | [**AdhocPreviewAcceptedRepo**](AdhocPreviewAcceptedRepo.md) |  |
 **SelectedBy** | **string** |  |
 
 ## Methods
 
 ### NewDeploymentAccepted
 
-`func NewDeploymentAccepted(accepted bool, kind string, repo DeploymentAcceptedRepo, selectedBy string, ) *DeploymentAccepted`
+`func NewDeploymentAccepted(accepted bool, kind string, repo AdhocPreviewAcceptedRepo, selectedBy string, ) *DeploymentAccepted`
 
 NewDeploymentAccepted instantiates a new DeploymentAccepted object
 This constructor sets required properties and applies declared defaults.
@@ -68,20 +68,20 @@ SetKind sets Kind field to given value.
 
 ### GetRepo
 
-`func (o *DeploymentAccepted) GetRepo() DeploymentAcceptedRepo`
+`func (o *DeploymentAccepted) GetRepo() AdhocPreviewAcceptedRepo`
 
 GetRepo returns the Repo field if non-nil, zero value otherwise.
 
 ### GetRepoOk
 
-`func (o *DeploymentAccepted) GetRepoOk() (*DeploymentAcceptedRepo, bool)`
+`func (o *DeploymentAccepted) GetRepoOk() (*AdhocPreviewAcceptedRepo, bool)`
 
 GetRepoOk returns a tuple with the Repo field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRepo
 
-`func (o *DeploymentAccepted) SetRepo(v DeploymentAcceptedRepo)`
+`func (o *DeploymentAccepted) SetRepo(v AdhocPreviewAcceptedRepo)`
 
 SetRepo sets Repo field to given value.
 

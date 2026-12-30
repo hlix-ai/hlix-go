@@ -7,25 +7,30 @@ Name | Type | Description | Notes
 **ApprovedRevision** | **NullableInt32** |  |
 **Attachments** | [**[]ClientRequestDetailAttachmentsInner**](ClientRequestDetailAttachmentsInner.md) |  |
 **CanApprove** | **bool** |  |
+**CanPost** | **bool** |  |
 **CanRespond** | **bool** |  |
 **CreatedAt** | **string** |  |
 **CurrentPlan** | [**NullableClientRequestDetailCurrentPlan**](ClientRequestDetailCurrentPlan.md) |  |
 **CycleId** | **NullableString** |  |
+**DeliverableId** | **NullableString** | The delivery made for the request&#39;s cycle, when the caller may open it |
+**History** | [**[]ClientRequestDetailHistoryInner**](ClientRequestDetailHistoryInner.md) | The statuses the request went through and when, oldest first |
 **Id** | **string** |  |
 **Messages** | [**[]ClientRequestDetailMessagesInner**](ClientRequestDetailMessagesInner.md) |  |
 **ProjectId** | **string** |  |
 **RequestId** | **NullableString** |  |
 **RequesterUserId** | **string** |  |
 **Status** | **string** |  |
+**StatusNote** | **NullableString** | The agency&#39;s note to the client, only while the request is paused or rejected |
 **Title** | **string** |  |
 **TurnPending** | **bool** |  |
+**Unread** | **bool** | The assistant replied after the requester last opened the request; always false for anyone else |
 **UpdatedAt** | **string** |  |
 
 ## Methods
 
 ### NewClientRequestDetail
 
-`func NewClientRequestDetail(approvedRevision NullableInt32, attachments []ClientRequestDetailAttachmentsInner, canApprove bool, canRespond bool, createdAt string, currentPlan NullableClientRequestDetailCurrentPlan, cycleId NullableString, id string, messages []ClientRequestDetailMessagesInner, projectId string, requestId NullableString, requesterUserId string, status string, title string, turnPending bool, updatedAt string, ) *ClientRequestDetail`
+`func NewClientRequestDetail(approvedRevision NullableInt32, attachments []ClientRequestDetailAttachmentsInner, canApprove bool, canPost bool, canRespond bool, createdAt string, currentPlan NullableClientRequestDetailCurrentPlan, cycleId NullableString, deliverableId NullableString, history []ClientRequestDetailHistoryInner, id string, messages []ClientRequestDetailMessagesInner, projectId string, requestId NullableString, requesterUserId string, status string, statusNote NullableString, title string, turnPending bool, unread bool, updatedAt string, ) *ClientRequestDetail`
 
 NewClientRequestDetail instantiates a new ClientRequestDetail object
 This constructor sets required properties and applies declared defaults.
@@ -106,6 +111,26 @@ and a boolean to check if the value has been set.
 `func (o *ClientRequestDetail) SetCanApprove(v bool)`
 
 SetCanApprove sets CanApprove field to given value.
+
+
+### GetCanPost
+
+`func (o *ClientRequestDetail) GetCanPost() bool`
+
+GetCanPost returns the CanPost field if non-nil, zero value otherwise.
+
+### GetCanPostOk
+
+`func (o *ClientRequestDetail) GetCanPostOk() (*bool, bool)`
+
+GetCanPostOk returns a tuple with the CanPost field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCanPost
+
+`func (o *ClientRequestDetail) SetCanPost(v bool)`
+
+SetCanPost sets CanPost field to given value.
 
 
 ### GetCanRespond
@@ -208,6 +233,56 @@ SetCycleId sets CycleId field to given value.
 `func (o *ClientRequestDetail) UnsetCycleId()`
 
 UnsetCycleId ensures that no value is present for CycleId, not even an explicit nil
+### GetDeliverableId
+
+`func (o *ClientRequestDetail) GetDeliverableId() string`
+
+GetDeliverableId returns the DeliverableId field if non-nil, zero value otherwise.
+
+### GetDeliverableIdOk
+
+`func (o *ClientRequestDetail) GetDeliverableIdOk() (*string, bool)`
+
+GetDeliverableIdOk returns a tuple with the DeliverableId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeliverableId
+
+`func (o *ClientRequestDetail) SetDeliverableId(v string)`
+
+SetDeliverableId sets DeliverableId field to given value.
+
+
+### SetDeliverableIdNil
+
+`func (o *ClientRequestDetail) SetDeliverableIdNil(b bool)`
+
+ SetDeliverableIdNil sets the value for DeliverableId to be an explicit nil
+
+### UnsetDeliverableId
+`func (o *ClientRequestDetail) UnsetDeliverableId()`
+
+UnsetDeliverableId ensures that no value is present for DeliverableId, not even an explicit nil
+### GetHistory
+
+`func (o *ClientRequestDetail) GetHistory() []ClientRequestDetailHistoryInner`
+
+GetHistory returns the History field if non-nil, zero value otherwise.
+
+### GetHistoryOk
+
+`func (o *ClientRequestDetail) GetHistoryOk() (*[]ClientRequestDetailHistoryInner, bool)`
+
+GetHistoryOk returns a tuple with the History field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHistory
+
+`func (o *ClientRequestDetail) SetHistory(v []ClientRequestDetailHistoryInner)`
+
+SetHistory sets History field to given value.
+
+
 ### GetId
 
 `func (o *ClientRequestDetail) GetId() string`
@@ -338,6 +413,36 @@ and a boolean to check if the value has been set.
 SetStatus sets Status field to given value.
 
 
+### GetStatusNote
+
+`func (o *ClientRequestDetail) GetStatusNote() string`
+
+GetStatusNote returns the StatusNote field if non-nil, zero value otherwise.
+
+### GetStatusNoteOk
+
+`func (o *ClientRequestDetail) GetStatusNoteOk() (*string, bool)`
+
+GetStatusNoteOk returns a tuple with the StatusNote field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatusNote
+
+`func (o *ClientRequestDetail) SetStatusNote(v string)`
+
+SetStatusNote sets StatusNote field to given value.
+
+
+### SetStatusNoteNil
+
+`func (o *ClientRequestDetail) SetStatusNoteNil(b bool)`
+
+ SetStatusNoteNil sets the value for StatusNote to be an explicit nil
+
+### UnsetStatusNote
+`func (o *ClientRequestDetail) UnsetStatusNote()`
+
+UnsetStatusNote ensures that no value is present for StatusNote, not even an explicit nil
 ### GetTitle
 
 `func (o *ClientRequestDetail) GetTitle() string`
@@ -376,6 +481,26 @@ and a boolean to check if the value has been set.
 `func (o *ClientRequestDetail) SetTurnPending(v bool)`
 
 SetTurnPending sets TurnPending field to given value.
+
+
+### GetUnread
+
+`func (o *ClientRequestDetail) GetUnread() bool`
+
+GetUnread returns the Unread field if non-nil, zero value otherwise.
+
+### GetUnreadOk
+
+`func (o *ClientRequestDetail) GetUnreadOk() (*bool, bool)`
+
+GetUnreadOk returns a tuple with the Unread field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUnread
+
+`func (o *ClientRequestDetail) SetUnread(v bool)`
+
+SetUnread sets Unread field to given value.
 
 
 ### GetUpdatedAt

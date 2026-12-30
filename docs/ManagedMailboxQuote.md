@@ -14,13 +14,12 @@ Name | Type | Description | Notes
 **QuoteId** | **string** |  |
 **Recurring** | [**[]ManagedMailboxOrderQuoteItemsInner**](ManagedMailboxOrderQuoteItemsInner.md) |  |
 **UpfrontBilledMicros** | **int64** |  |
-**UpfrontCostMicros** | **int64** |  |
 
 ## Methods
 
 ### NewManagedMailboxQuote
 
-`func NewManagedMailboxQuote(available bool, currency string, domains []ManagedMailboxOrderQuoteDomainsInner, expiresAt time.Time, items []ManagedMailboxOrderQuoteItemsInner, locked bool, observedAt time.Time, quoteId string, recurring []ManagedMailboxOrderQuoteItemsInner, upfrontBilledMicros int64, upfrontCostMicros int64, ) *ManagedMailboxQuote`
+`func NewManagedMailboxQuote(available bool, currency string, domains []ManagedMailboxOrderQuoteDomainsInner, expiresAt time.Time, items []ManagedMailboxOrderQuoteItemsInner, locked bool, observedAt time.Time, quoteId string, recurring []ManagedMailboxOrderQuoteItemsInner, upfrontBilledMicros int64, ) *ManagedMailboxQuote`
 
 NewManagedMailboxQuote instantiates a new ManagedMailboxQuote object
 This constructor sets required properties and applies declared defaults.
@@ -231,26 +230,6 @@ and a boolean to check if the value has been set.
 `func (o *ManagedMailboxQuote) SetUpfrontBilledMicros(v int64)`
 
 SetUpfrontBilledMicros sets UpfrontBilledMicros field to given value.
-
-
-### GetUpfrontCostMicros
-
-`func (o *ManagedMailboxQuote) GetUpfrontCostMicros() int64`
-
-GetUpfrontCostMicros returns the UpfrontCostMicros field if non-nil, zero value otherwise.
-
-### GetUpfrontCostMicrosOk
-
-`func (o *ManagedMailboxQuote) GetUpfrontCostMicrosOk() (*int64, bool)`
-
-GetUpfrontCostMicrosOk returns a tuple with the UpfrontCostMicros field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUpfrontCostMicros
-
-`func (o *ManagedMailboxQuote) SetUpfrontCostMicros(v int64)`
-
-SetUpfrontCostMicros sets UpfrontCostMicros field to given value.
 
 
 

@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Agents** | [**[]HlixCodeModelsModelsInner**](HlixCodeModelsModelsInner.md) |  |
+**Agents** | [**[]ClockifyWorkspacesResponseWorkspacesInner**](ClockifyWorkspacesResponseWorkspacesInner.md) |  |
 **Users** | [**[]MentionRosterUsersInner**](MentionRosterUsersInner.md) |  |
 
 ## Methods
 
 ### NewMentionRoster
 
-`func NewMentionRoster(agents []HlixCodeModelsModelsInner, users []MentionRosterUsersInner, ) *MentionRoster`
+`func NewMentionRoster(agents []ClockifyWorkspacesResponseWorkspacesInner, users []MentionRosterUsersInner, ) *MentionRoster`
 
 NewMentionRoster instantiates a new MentionRoster object
 This constructor sets required properties and applies declared defaults.
@@ -26,20 +26,20 @@ This constructor applies declared defaults. It does not ensure required properti
 
 ### GetAgents
 
-`func (o *MentionRoster) GetAgents() []HlixCodeModelsModelsInner`
+`func (o *MentionRoster) GetAgents() []ClockifyWorkspacesResponseWorkspacesInner`
 
 GetAgents returns the Agents field if non-nil, zero value otherwise.
 
 ### GetAgentsOk
 
-`func (o *MentionRoster) GetAgentsOk() (*[]HlixCodeModelsModelsInner, bool)`
+`func (o *MentionRoster) GetAgentsOk() (*[]ClockifyWorkspacesResponseWorkspacesInner, bool)`
 
 GetAgentsOk returns a tuple with the Agents field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAgents
 
-`func (o *MentionRoster) SetAgents(v []HlixCodeModelsModelsInner)`
+`func (o *MentionRoster) SetAgents(v []ClockifyWorkspacesResponseWorkspacesInner)`
 
 SetAgents sets Agents field to given value.
 

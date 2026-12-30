@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CycleId** | **NullableString** |  |
 **Id** | **NullableString** |  |
+**Keys** | **[]string** |  |
 **Kind** | **string** |  |
 **Name** | **NullableString** |  |
 **Reason** | **NullableString** |  |
@@ -14,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewAgencyOverviewReportAttentionInnerAttentionItem
 
-`func NewAgencyOverviewReportAttentionInnerAttentionItem(cycleId NullableString, id NullableString, kind string, name NullableString, reason NullableString, ) *AgencyOverviewReportAttentionInnerAttentionItem`
+`func NewAgencyOverviewReportAttentionInnerAttentionItem(cycleId NullableString, id NullableString, keys []string, kind string, name NullableString, reason NullableString, ) *AgencyOverviewReportAttentionInnerAttentionItem`
 
 NewAgencyOverviewReportAttentionInnerAttentionItem instantiates a new AgencyOverviewReportAttentionInnerAttentionItem object
 This constructor sets required properties and applies declared defaults.
@@ -87,6 +88,36 @@ SetId sets Id field to given value.
 `func (o *AgencyOverviewReportAttentionInnerAttentionItem) UnsetId()`
 
 UnsetId ensures that no value is present for Id, not even an explicit nil
+### GetKeys
+
+`func (o *AgencyOverviewReportAttentionInnerAttentionItem) GetKeys() []string`
+
+GetKeys returns the Keys field if non-nil, zero value otherwise.
+
+### GetKeysOk
+
+`func (o *AgencyOverviewReportAttentionInnerAttentionItem) GetKeysOk() (*[]string, bool)`
+
+GetKeysOk returns a tuple with the Keys field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKeys
+
+`func (o *AgencyOverviewReportAttentionInnerAttentionItem) SetKeys(v []string)`
+
+SetKeys sets Keys field to given value.
+
+
+### SetKeysNil
+
+`func (o *AgencyOverviewReportAttentionInnerAttentionItem) SetKeysNil(b bool)`
+
+ SetKeysNil sets the value for Keys to be an explicit nil
+
+### UnsetKeys
+`func (o *AgencyOverviewReportAttentionInnerAttentionItem) UnsetKeys()`
+
+UnsetKeys ensures that no value is present for Keys, not even an explicit nil
 ### GetKind
 
 `func (o *AgencyOverviewReportAttentionInnerAttentionItem) GetKind() string`

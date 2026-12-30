@@ -4,13 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BudgetPinned** | **bool** |  |
-**DailyBudgetMicros** | **int64** |  |
-**EmailsPerDay** | **int32** |  |
+**Contacted** | **int32** |  |
+**FitLabel** | **NullableString** |  |
 **HotLeads** | **int32** |  |
 **Name** | **string** |  |
 **PlayId** | **string** |  |
-**Replies** | **int32** |  |
+**Replied** | **int32** |  |
 **Sent** | **int32** |  |
 **SpentMicros** | **int64** |  |
 **Status** | **string** |  |
@@ -19,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewGrowthOverviewCampaignsInner
 
-`func NewGrowthOverviewCampaignsInner(budgetPinned bool, dailyBudgetMicros int64, emailsPerDay int32, hotLeads int32, name string, playId string, replies int32, sent int32, spentMicros int64, status string, ) *GrowthOverviewCampaignsInner`
+`func NewGrowthOverviewCampaignsInner(contacted int32, fitLabel NullableString, hotLeads int32, name string, playId string, replied int32, sent int32, spentMicros int64, status string, ) *GrowthOverviewCampaignsInner`
 
 NewGrowthOverviewCampaignsInner instantiates a new GrowthOverviewCampaignsInner object
 This constructor sets required properties and applies declared defaults.
@@ -32,66 +31,56 @@ Its arguments change when the model's required properties change.
 NewGrowthOverviewCampaignsInnerWithDefaults instantiates a new GrowthOverviewCampaignsInner object
 This constructor applies declared defaults. It does not ensure required properties are set.
 
-### GetBudgetPinned
+### GetContacted
 
-`func (o *GrowthOverviewCampaignsInner) GetBudgetPinned() bool`
+`func (o *GrowthOverviewCampaignsInner) GetContacted() int32`
 
-GetBudgetPinned returns the BudgetPinned field if non-nil, zero value otherwise.
+GetContacted returns the Contacted field if non-nil, zero value otherwise.
 
-### GetBudgetPinnedOk
+### GetContactedOk
 
-`func (o *GrowthOverviewCampaignsInner) GetBudgetPinnedOk() (*bool, bool)`
+`func (o *GrowthOverviewCampaignsInner) GetContactedOk() (*int32, bool)`
 
-GetBudgetPinnedOk returns a tuple with the BudgetPinned field if it's non-nil, zero value otherwise
+GetContactedOk returns a tuple with the Contacted field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetBudgetPinned
+### SetContacted
 
-`func (o *GrowthOverviewCampaignsInner) SetBudgetPinned(v bool)`
+`func (o *GrowthOverviewCampaignsInner) SetContacted(v int32)`
 
-SetBudgetPinned sets BudgetPinned field to given value.
+SetContacted sets Contacted field to given value.
 
 
-### GetDailyBudgetMicros
+### GetFitLabel
 
-`func (o *GrowthOverviewCampaignsInner) GetDailyBudgetMicros() int64`
+`func (o *GrowthOverviewCampaignsInner) GetFitLabel() string`
 
-GetDailyBudgetMicros returns the DailyBudgetMicros field if non-nil, zero value otherwise.
+GetFitLabel returns the FitLabel field if non-nil, zero value otherwise.
 
-### GetDailyBudgetMicrosOk
+### GetFitLabelOk
 
-`func (o *GrowthOverviewCampaignsInner) GetDailyBudgetMicrosOk() (*int64, bool)`
+`func (o *GrowthOverviewCampaignsInner) GetFitLabelOk() (*string, bool)`
 
-GetDailyBudgetMicrosOk returns a tuple with the DailyBudgetMicros field if it's non-nil, zero value otherwise
+GetFitLabelOk returns a tuple with the FitLabel field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetDailyBudgetMicros
+### SetFitLabel
 
-`func (o *GrowthOverviewCampaignsInner) SetDailyBudgetMicros(v int64)`
+`func (o *GrowthOverviewCampaignsInner) SetFitLabel(v string)`
 
-SetDailyBudgetMicros sets DailyBudgetMicros field to given value.
-
-
-### GetEmailsPerDay
-
-`func (o *GrowthOverviewCampaignsInner) GetEmailsPerDay() int32`
-
-GetEmailsPerDay returns the EmailsPerDay field if non-nil, zero value otherwise.
-
-### GetEmailsPerDayOk
-
-`func (o *GrowthOverviewCampaignsInner) GetEmailsPerDayOk() (*int32, bool)`
-
-GetEmailsPerDayOk returns a tuple with the EmailsPerDay field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEmailsPerDay
-
-`func (o *GrowthOverviewCampaignsInner) SetEmailsPerDay(v int32)`
-
-SetEmailsPerDay sets EmailsPerDay field to given value.
+SetFitLabel sets FitLabel field to given value.
 
 
+### SetFitLabelNil
+
+`func (o *GrowthOverviewCampaignsInner) SetFitLabelNil(b bool)`
+
+ SetFitLabelNil sets the value for FitLabel to be an explicit nil
+
+### UnsetFitLabel
+`func (o *GrowthOverviewCampaignsInner) UnsetFitLabel()`
+
+UnsetFitLabel ensures that no value is present for FitLabel, not even an explicit nil
 ### GetHotLeads
 
 `func (o *GrowthOverviewCampaignsInner) GetHotLeads() int32`
@@ -152,24 +141,24 @@ and a boolean to check if the value has been set.
 SetPlayId sets PlayId field to given value.
 
 
-### GetReplies
+### GetReplied
 
-`func (o *GrowthOverviewCampaignsInner) GetReplies() int32`
+`func (o *GrowthOverviewCampaignsInner) GetReplied() int32`
 
-GetReplies returns the Replies field if non-nil, zero value otherwise.
+GetReplied returns the Replied field if non-nil, zero value otherwise.
 
-### GetRepliesOk
+### GetRepliedOk
 
-`func (o *GrowthOverviewCampaignsInner) GetRepliesOk() (*int32, bool)`
+`func (o *GrowthOverviewCampaignsInner) GetRepliedOk() (*int32, bool)`
 
-GetRepliesOk returns a tuple with the Replies field if it's non-nil, zero value otherwise
+GetRepliedOk returns a tuple with the Replied field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetReplies
+### SetReplied
 
-`func (o *GrowthOverviewCampaignsInner) SetReplies(v int32)`
+`func (o *GrowthOverviewCampaignsInner) SetReplied(v int32)`
 
-SetReplies sets Replies field to given value.
+SetReplied sets Replied field to given value.
 
 
 ### GetSent

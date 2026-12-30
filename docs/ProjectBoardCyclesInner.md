@@ -5,9 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ActiveRun** | [**NullableProjectBoardCyclesInnerActiveRun**](ProjectBoardCyclesInnerActiveRun.md) |  |
+**Coder** | Pointer to **NullableString** |  | [optional]
 **DependsOn** | **[]string** |  |
+**DeviceId** | Pointer to **NullableString** |  | [optional]
+**DeviceName** | Pointer to **NullableString** |  | [optional]
 **Id** | **string** |  |
 **Kind** | Pointer to **string** |  | [optional]
+**LiveRun** | Pointer to [**NullableProjectBoardCyclesInnerLiveRun**](ProjectBoardCyclesInnerLiveRun.md) |  | [optional]
+**LocalActivity** | Pointer to **NullableString** |  | [optional]
+**LocalActivityAt** | Pointer to **NullableString** |  | [optional]
 **Role** | **NullableString** |  |
 **Stage** | **string** |  |
 **Status** | **string** |  |
@@ -60,6 +66,41 @@ SetActiveRun sets ActiveRun field to given value.
 `func (o *ProjectBoardCyclesInner) UnsetActiveRun()`
 
 UnsetActiveRun ensures that no value is present for ActiveRun, not even an explicit nil
+### GetCoder
+
+`func (o *ProjectBoardCyclesInner) GetCoder() string`
+
+GetCoder returns the Coder field if non-nil, zero value otherwise.
+
+### GetCoderOk
+
+`func (o *ProjectBoardCyclesInner) GetCoderOk() (*string, bool)`
+
+GetCoderOk returns a tuple with the Coder field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoder
+
+`func (o *ProjectBoardCyclesInner) SetCoder(v string)`
+
+SetCoder sets Coder field to given value.
+
+### HasCoder
+
+`func (o *ProjectBoardCyclesInner) HasCoder() bool`
+
+HasCoder returns a boolean if a field has been set.
+
+### SetCoderNil
+
+`func (o *ProjectBoardCyclesInner) SetCoderNil(b bool)`
+
+ SetCoderNil sets the value for Coder to be an explicit nil
+
+### UnsetCoder
+`func (o *ProjectBoardCyclesInner) UnsetCoder()`
+
+UnsetCoder ensures that no value is present for Coder, not even an explicit nil
 ### GetDependsOn
 
 `func (o *ProjectBoardCyclesInner) GetDependsOn() []string`
@@ -80,6 +121,76 @@ and a boolean to check if the value has been set.
 SetDependsOn sets DependsOn field to given value.
 
 
+### GetDeviceId
+
+`func (o *ProjectBoardCyclesInner) GetDeviceId() string`
+
+GetDeviceId returns the DeviceId field if non-nil, zero value otherwise.
+
+### GetDeviceIdOk
+
+`func (o *ProjectBoardCyclesInner) GetDeviceIdOk() (*string, bool)`
+
+GetDeviceIdOk returns a tuple with the DeviceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceId
+
+`func (o *ProjectBoardCyclesInner) SetDeviceId(v string)`
+
+SetDeviceId sets DeviceId field to given value.
+
+### HasDeviceId
+
+`func (o *ProjectBoardCyclesInner) HasDeviceId() bool`
+
+HasDeviceId returns a boolean if a field has been set.
+
+### SetDeviceIdNil
+
+`func (o *ProjectBoardCyclesInner) SetDeviceIdNil(b bool)`
+
+ SetDeviceIdNil sets the value for DeviceId to be an explicit nil
+
+### UnsetDeviceId
+`func (o *ProjectBoardCyclesInner) UnsetDeviceId()`
+
+UnsetDeviceId ensures that no value is present for DeviceId, not even an explicit nil
+### GetDeviceName
+
+`func (o *ProjectBoardCyclesInner) GetDeviceName() string`
+
+GetDeviceName returns the DeviceName field if non-nil, zero value otherwise.
+
+### GetDeviceNameOk
+
+`func (o *ProjectBoardCyclesInner) GetDeviceNameOk() (*string, bool)`
+
+GetDeviceNameOk returns a tuple with the DeviceName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceName
+
+`func (o *ProjectBoardCyclesInner) SetDeviceName(v string)`
+
+SetDeviceName sets DeviceName field to given value.
+
+### HasDeviceName
+
+`func (o *ProjectBoardCyclesInner) HasDeviceName() bool`
+
+HasDeviceName returns a boolean if a field has been set.
+
+### SetDeviceNameNil
+
+`func (o *ProjectBoardCyclesInner) SetDeviceNameNil(b bool)`
+
+ SetDeviceNameNil sets the value for DeviceName to be an explicit nil
+
+### UnsetDeviceName
+`func (o *ProjectBoardCyclesInner) UnsetDeviceName()`
+
+UnsetDeviceName ensures that no value is present for DeviceName, not even an explicit nil
 ### GetId
 
 `func (o *ProjectBoardCyclesInner) GetId() string`
@@ -125,6 +236,111 @@ SetKind sets Kind field to given value.
 
 HasKind returns a boolean if a field has been set.
 
+### GetLiveRun
+
+`func (o *ProjectBoardCyclesInner) GetLiveRun() ProjectBoardCyclesInnerLiveRun`
+
+GetLiveRun returns the LiveRun field if non-nil, zero value otherwise.
+
+### GetLiveRunOk
+
+`func (o *ProjectBoardCyclesInner) GetLiveRunOk() (*ProjectBoardCyclesInnerLiveRun, bool)`
+
+GetLiveRunOk returns a tuple with the LiveRun field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLiveRun
+
+`func (o *ProjectBoardCyclesInner) SetLiveRun(v ProjectBoardCyclesInnerLiveRun)`
+
+SetLiveRun sets LiveRun field to given value.
+
+### HasLiveRun
+
+`func (o *ProjectBoardCyclesInner) HasLiveRun() bool`
+
+HasLiveRun returns a boolean if a field has been set.
+
+### SetLiveRunNil
+
+`func (o *ProjectBoardCyclesInner) SetLiveRunNil(b bool)`
+
+ SetLiveRunNil sets the value for LiveRun to be an explicit nil
+
+### UnsetLiveRun
+`func (o *ProjectBoardCyclesInner) UnsetLiveRun()`
+
+UnsetLiveRun ensures that no value is present for LiveRun, not even an explicit nil
+### GetLocalActivity
+
+`func (o *ProjectBoardCyclesInner) GetLocalActivity() string`
+
+GetLocalActivity returns the LocalActivity field if non-nil, zero value otherwise.
+
+### GetLocalActivityOk
+
+`func (o *ProjectBoardCyclesInner) GetLocalActivityOk() (*string, bool)`
+
+GetLocalActivityOk returns a tuple with the LocalActivity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocalActivity
+
+`func (o *ProjectBoardCyclesInner) SetLocalActivity(v string)`
+
+SetLocalActivity sets LocalActivity field to given value.
+
+### HasLocalActivity
+
+`func (o *ProjectBoardCyclesInner) HasLocalActivity() bool`
+
+HasLocalActivity returns a boolean if a field has been set.
+
+### SetLocalActivityNil
+
+`func (o *ProjectBoardCyclesInner) SetLocalActivityNil(b bool)`
+
+ SetLocalActivityNil sets the value for LocalActivity to be an explicit nil
+
+### UnsetLocalActivity
+`func (o *ProjectBoardCyclesInner) UnsetLocalActivity()`
+
+UnsetLocalActivity ensures that no value is present for LocalActivity, not even an explicit nil
+### GetLocalActivityAt
+
+`func (o *ProjectBoardCyclesInner) GetLocalActivityAt() string`
+
+GetLocalActivityAt returns the LocalActivityAt field if non-nil, zero value otherwise.
+
+### GetLocalActivityAtOk
+
+`func (o *ProjectBoardCyclesInner) GetLocalActivityAtOk() (*string, bool)`
+
+GetLocalActivityAtOk returns a tuple with the LocalActivityAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLocalActivityAt
+
+`func (o *ProjectBoardCyclesInner) SetLocalActivityAt(v string)`
+
+SetLocalActivityAt sets LocalActivityAt field to given value.
+
+### HasLocalActivityAt
+
+`func (o *ProjectBoardCyclesInner) HasLocalActivityAt() bool`
+
+HasLocalActivityAt returns a boolean if a field has been set.
+
+### SetLocalActivityAtNil
+
+`func (o *ProjectBoardCyclesInner) SetLocalActivityAtNil(b bool)`
+
+ SetLocalActivityAtNil sets the value for LocalActivityAt to be an explicit nil
+
+### UnsetLocalActivityAt
+`func (o *ProjectBoardCyclesInner) UnsetLocalActivityAt()`
+
+UnsetLocalActivityAt ensures that no value is present for LocalActivityAt, not even an explicit nil
 ### GetRole
 
 `func (o *ProjectBoardCyclesInner) GetRole() string`

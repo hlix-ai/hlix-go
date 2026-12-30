@@ -12,15 +12,12 @@ Name | Type | Description | Notes
 **Kind** | **string** |  |
 **Quantity** | **int32** |  |
 **RenewalBilledMicros** | **NullableInt64** |  |
-**RenewalCostMicros** | **NullableInt64** |  |
-**TotalCostMicros** | **int64** |  |
-**UnitCostMicros** | **int64** |  |
 
 ## Methods
 
 ### NewManagedMailboxOrderQuoteItemsInner
 
-`func NewManagedMailboxOrderQuoteItemsInner(address NullableString, billedMicros int64, billingCycle string, billingSource string, domain string, kind string, quantity int32, renewalBilledMicros NullableInt64, renewalCostMicros NullableInt64, totalCostMicros int64, unitCostMicros int64, ) *ManagedMailboxOrderQuoteItemsInner`
+`func NewManagedMailboxOrderQuoteItemsInner(address NullableString, billedMicros int64, billingCycle string, billingSource string, domain string, kind string, quantity int32, renewalBilledMicros NullableInt64, ) *ManagedMailboxOrderQuoteItemsInner`
 
 NewManagedMailboxOrderQuoteItemsInner instantiates a new ManagedMailboxOrderQuoteItemsInner object
 This constructor sets required properties and applies declared defaults.
@@ -213,76 +210,6 @@ SetRenewalBilledMicros sets RenewalBilledMicros field to given value.
 `func (o *ManagedMailboxOrderQuoteItemsInner) UnsetRenewalBilledMicros()`
 
 UnsetRenewalBilledMicros ensures that no value is present for RenewalBilledMicros, not even an explicit nil
-### GetRenewalCostMicros
-
-`func (o *ManagedMailboxOrderQuoteItemsInner) GetRenewalCostMicros() int64`
-
-GetRenewalCostMicros returns the RenewalCostMicros field if non-nil, zero value otherwise.
-
-### GetRenewalCostMicrosOk
-
-`func (o *ManagedMailboxOrderQuoteItemsInner) GetRenewalCostMicrosOk() (*int64, bool)`
-
-GetRenewalCostMicrosOk returns a tuple with the RenewalCostMicros field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRenewalCostMicros
-
-`func (o *ManagedMailboxOrderQuoteItemsInner) SetRenewalCostMicros(v int64)`
-
-SetRenewalCostMicros sets RenewalCostMicros field to given value.
-
-
-### SetRenewalCostMicrosNil
-
-`func (o *ManagedMailboxOrderQuoteItemsInner) SetRenewalCostMicrosNil(b bool)`
-
- SetRenewalCostMicrosNil sets the value for RenewalCostMicros to be an explicit nil
-
-### UnsetRenewalCostMicros
-`func (o *ManagedMailboxOrderQuoteItemsInner) UnsetRenewalCostMicros()`
-
-UnsetRenewalCostMicros ensures that no value is present for RenewalCostMicros, not even an explicit nil
-### GetTotalCostMicros
-
-`func (o *ManagedMailboxOrderQuoteItemsInner) GetTotalCostMicros() int64`
-
-GetTotalCostMicros returns the TotalCostMicros field if non-nil, zero value otherwise.
-
-### GetTotalCostMicrosOk
-
-`func (o *ManagedMailboxOrderQuoteItemsInner) GetTotalCostMicrosOk() (*int64, bool)`
-
-GetTotalCostMicrosOk returns a tuple with the TotalCostMicros field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTotalCostMicros
-
-`func (o *ManagedMailboxOrderQuoteItemsInner) SetTotalCostMicros(v int64)`
-
-SetTotalCostMicros sets TotalCostMicros field to given value.
-
-
-### GetUnitCostMicros
-
-`func (o *ManagedMailboxOrderQuoteItemsInner) GetUnitCostMicros() int64`
-
-GetUnitCostMicros returns the UnitCostMicros field if non-nil, zero value otherwise.
-
-### GetUnitCostMicrosOk
-
-`func (o *ManagedMailboxOrderQuoteItemsInner) GetUnitCostMicrosOk() (*int64, bool)`
-
-GetUnitCostMicrosOk returns a tuple with the UnitCostMicros field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUnitCostMicros
-
-`func (o *ManagedMailboxOrderQuoteItemsInner) SetUnitCostMicros(v int64)`
-
-SetUnitCostMicros sets UnitCostMicros field to given value.
-
-
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

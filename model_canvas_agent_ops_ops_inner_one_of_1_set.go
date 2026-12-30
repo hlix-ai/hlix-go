@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -29,6 +29,8 @@ type CanvasAgentOpsOpsInnerOneOf1Set struct {
 	ParentId NullableString `json:"parentId,omitempty" validate:"regexp=^[\\\\w-]{1,64}$"`
 	Route NullableString `json:"route,omitempty"`
 	Shape NullableString `json:"shape,omitempty"`
+	Sketch NullableCanvasAgentOpsOpsInnerOneOf1SetSketch `json:"sketch,omitempty"`
+	Source NullableString `json:"source,omitempty"`
 	Template NullableString `json:"template,omitempty" validate:"regexp=^[\\\\w:-]{1,80}$"`
 	Text NullableString `json:"text,omitempty"`
 	To NullableCanvasAgentOpsOpsInnerOneOfElementTo `json:"to,omitempty"`
@@ -476,6 +478,90 @@ func (o *CanvasAgentOpsOpsInnerOneOf1Set) UnsetShape() {
 	o.Shape.Unset()
 }
 
+// GetSketch returns the Sketch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) GetSketch() CanvasAgentOpsOpsInnerOneOf1SetSketch {
+	if o == nil || IsNil(o.Sketch.Get()) {
+		var ret CanvasAgentOpsOpsInnerOneOf1SetSketch
+		return ret
+	}
+	return *o.Sketch.Get()
+}
+
+// GetSketchOk returns a tuple with the Sketch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) GetSketchOk() (*CanvasAgentOpsOpsInnerOneOf1SetSketch, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Sketch.Get(), o.Sketch.IsSet()
+}
+
+// HasSketch returns a boolean if a field has been set.
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) HasSketch() bool {
+	if o != nil && o.Sketch.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSketch gets a reference to the given NullableCanvasAgentOpsOpsInnerOneOf1SetSketch and assigns it to the Sketch field.
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) SetSketch(v CanvasAgentOpsOpsInnerOneOf1SetSketch) {
+	o.Sketch.Set(&v)
+}
+// SetSketchNil sets the value for Sketch to be an explicit nil
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) SetSketchNil() {
+	o.Sketch.Set(nil)
+}
+
+// UnsetSketch ensures that no value is present for Sketch, not even an explicit nil
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) UnsetSketch() {
+	o.Sketch.Unset()
+}
+
+// GetSource returns the Source field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) GetSource() string {
+	if o == nil || IsNil(o.Source.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Source.Get()
+}
+
+// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) GetSourceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Source.Get(), o.Source.IsSet()
+}
+
+// HasSource returns a boolean if a field has been set.
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) HasSource() bool {
+	if o != nil && o.Source.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSource gets a reference to the given NullableString and assigns it to the Source field.
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) SetSource(v string) {
+	o.Source.Set(&v)
+}
+// SetSourceNil sets the value for Source to be an explicit nil
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) SetSourceNil() {
+	o.Source.Set(nil)
+}
+
+// UnsetSource ensures that no value is present for Source, not even an explicit nil
+func (o *CanvasAgentOpsOpsInnerOneOf1Set) UnsetSource() {
+	o.Source.Unset()
+}
+
 // GetTemplate returns the Template field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CanvasAgentOpsOpsInnerOneOf1Set) GetTemplate() string {
 	if o == nil || IsNil(o.Template.Get()) {
@@ -851,6 +937,12 @@ func (o CanvasAgentOpsOpsInnerOneOf1Set) ToMap() (map[string]interface{}, error)
 	}
 	if o.Shape.IsSet() {
 		toSerialize["shape"] = o.Shape.Get()
+	}
+	if o.Sketch.IsSet() {
+		toSerialize["sketch"] = o.Sketch.Get()
+	}
+	if o.Source.IsSet() {
+		toSerialize["source"] = o.Source.Get()
 	}
 	if o.Template.IsSet() {
 		toSerialize["template"] = o.Template.Get()

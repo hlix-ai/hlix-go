@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **ParentId** | Pointer to **NullableString** |  | [optional]
 **Route** | Pointer to **string** |  | [optional]
 **Shape** | Pointer to **string** |  | [optional]
+**Sketch** | Pointer to [**CanvasAgentOpsOpsInnerOneOfElementSketch**](CanvasAgentOpsOpsInnerOneOfElementSketch.md) |  | [optional]
+**Source** | Pointer to **string** |  | [optional]
 **Template** | Pointer to **string** |  | [optional]
 **Text** | Pointer to **string** |  | [optional]
 **To** | Pointer to [**NullableCanvasAgentOpsOpsInnerOneOfElementTo**](CanvasAgentOpsOpsInnerOneOfElementTo.md) |  | [optional]
@@ -336,6 +338,56 @@ SetShape sets Shape field to given value.
 `func (o *CanvasAgentOpsOpsInnerOneOfElement) HasShape() bool`
 
 HasShape returns a boolean if a field has been set.
+
+### GetSketch
+
+`func (o *CanvasAgentOpsOpsInnerOneOfElement) GetSketch() CanvasAgentOpsOpsInnerOneOfElementSketch`
+
+GetSketch returns the Sketch field if non-nil, zero value otherwise.
+
+### GetSketchOk
+
+`func (o *CanvasAgentOpsOpsInnerOneOfElement) GetSketchOk() (*CanvasAgentOpsOpsInnerOneOfElementSketch, bool)`
+
+GetSketchOk returns a tuple with the Sketch field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSketch
+
+`func (o *CanvasAgentOpsOpsInnerOneOfElement) SetSketch(v CanvasAgentOpsOpsInnerOneOfElementSketch)`
+
+SetSketch sets Sketch field to given value.
+
+### HasSketch
+
+`func (o *CanvasAgentOpsOpsInnerOneOfElement) HasSketch() bool`
+
+HasSketch returns a boolean if a field has been set.
+
+### GetSource
+
+`func (o *CanvasAgentOpsOpsInnerOneOfElement) GetSource() string`
+
+GetSource returns the Source field if non-nil, zero value otherwise.
+
+### GetSourceOk
+
+`func (o *CanvasAgentOpsOpsInnerOneOfElement) GetSourceOk() (*string, bool)`
+
+GetSourceOk returns a tuple with the Source field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSource
+
+`func (o *CanvasAgentOpsOpsInnerOneOfElement) SetSource(v string)`
+
+SetSource sets Source field to given value.
+
+### HasSource
+
+`func (o *CanvasAgentOpsOpsInnerOneOfElement) HasSource() bool`
+
+HasSource returns a boolean if a field has been set.
 
 ### GetTemplate
 

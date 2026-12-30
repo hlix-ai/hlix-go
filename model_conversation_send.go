@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -27,6 +27,7 @@ type ConversationSend struct {
 	Message string `json:"message"`
 	MessageId *string `json:"messageId,omitempty" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
 	Mode *string `json:"mode,omitempty"`
+	Spoken *string `json:"spoken,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -259,6 +260,38 @@ func (o *ConversationSend) SetMode(v string) {
 	o.Mode = &v
 }
 
+// GetSpoken returns the Spoken field value if set, zero value otherwise.
+func (o *ConversationSend) GetSpoken() string {
+	if o == nil || IsNil(o.Spoken) {
+		var ret string
+		return ret
+	}
+	return *o.Spoken
+}
+
+// GetSpokenOk returns a tuple with the Spoken field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ConversationSend) GetSpokenOk() (*string, bool) {
+	if o == nil || IsNil(o.Spoken) {
+		return nil, false
+	}
+	return o.Spoken, true
+}
+
+// HasSpoken returns a boolean if a field has been set.
+func (o *ConversationSend) HasSpoken() bool {
+	if o != nil && !IsNil(o.Spoken) {
+		return true
+	}
+
+	return false
+}
+
+// SetSpoken gets a reference to the given string and assigns it to the Spoken field.
+func (o *ConversationSend) SetSpoken(v string) {
+	o.Spoken = &v
+}
+
 func (o ConversationSend) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -285,6 +318,9 @@ func (o ConversationSend) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Mode) {
 		toSerialize["mode"] = o.Mode
+	}
+	if !IsNil(o.Spoken) {
+		toSerialize["spoken"] = o.Spoken
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -337,6 +373,7 @@ func (o *ConversationSend) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "message")
 		delete(additionalProperties, "messageId")
 		delete(additionalProperties, "mode")
+		delete(additionalProperties, "spoken")
 		o.AdditionalProperties = additionalProperties
 	}
 

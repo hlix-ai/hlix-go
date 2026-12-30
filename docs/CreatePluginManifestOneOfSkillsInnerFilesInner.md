@@ -1,0 +1,96 @@
+# CreatePluginManifestOneOfSkillsInnerFilesInner
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Content** | **string** |  |
+**Executable** | Pointer to **bool** |  | [optional]
+**Path** | **string** |  |
+
+## Methods
+
+### NewCreatePluginManifestOneOfSkillsInnerFilesInner
+
+`func NewCreatePluginManifestOneOfSkillsInnerFilesInner(content string, path string, ) *CreatePluginManifestOneOfSkillsInnerFilesInner`
+
+NewCreatePluginManifestOneOfSkillsInnerFilesInner instantiates a new CreatePluginManifestOneOfSkillsInnerFilesInner object
+This constructor sets required properties and applies declared defaults.
+Its arguments change when the model's required properties change.
+
+### NewCreatePluginManifestOneOfSkillsInnerFilesInnerWithDefaults
+
+`func NewCreatePluginManifestOneOfSkillsInnerFilesInnerWithDefaults() *CreatePluginManifestOneOfSkillsInnerFilesInner`
+
+NewCreatePluginManifestOneOfSkillsInnerFilesInnerWithDefaults instantiates a new CreatePluginManifestOneOfSkillsInnerFilesInner object
+This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetContent
+
+`func (o *CreatePluginManifestOneOfSkillsInnerFilesInner) GetContent() string`
+
+GetContent returns the Content field if non-nil, zero value otherwise.
+
+### GetContentOk
+
+`func (o *CreatePluginManifestOneOfSkillsInnerFilesInner) GetContentOk() (*string, bool)`
+
+GetContentOk returns a tuple with the Content field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContent
+
+`func (o *CreatePluginManifestOneOfSkillsInnerFilesInner) SetContent(v string)`
+
+SetContent sets Content field to given value.
+
+
+### GetExecutable
+
+`func (o *CreatePluginManifestOneOfSkillsInnerFilesInner) GetExecutable() bool`
+
+GetExecutable returns the Executable field if non-nil, zero value otherwise.
+
+### GetExecutableOk
+
+`func (o *CreatePluginManifestOneOfSkillsInnerFilesInner) GetExecutableOk() (*bool, bool)`
+
+GetExecutableOk returns a tuple with the Executable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExecutable
+
+`func (o *CreatePluginManifestOneOfSkillsInnerFilesInner) SetExecutable(v bool)`
+
+SetExecutable sets Executable field to given value.
+
+### HasExecutable
+
+`func (o *CreatePluginManifestOneOfSkillsInnerFilesInner) HasExecutable() bool`
+
+HasExecutable returns a boolean if a field has been set.
+
+### GetPath
+
+`func (o *CreatePluginManifestOneOfSkillsInnerFilesInner) GetPath() string`
+
+GetPath returns the Path field if non-nil, zero value otherwise.
+
+### GetPathOk
+
+`func (o *CreatePluginManifestOneOfSkillsInnerFilesInner) GetPathOk() (*string, bool)`
+
+GetPathOk returns a tuple with the Path field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPath
+
+`func (o *CreatePluginManifestOneOfSkillsInnerFilesInner) SetPath(v string)`
+
+SetPath sets Path field to given value.
+
+
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

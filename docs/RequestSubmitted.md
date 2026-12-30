@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Adopted** | **bool** |  |
 **CycleId** | **NullableString** |  |
+**ProjectId** | **string** |  |
 **RequestId** | **NullableString** |  |
 **Submitted** | **bool** |  | [default to true]
 
@@ -13,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewRequestSubmitted
 
-`func NewRequestSubmitted(adopted bool, cycleId NullableString, requestId NullableString, submitted bool, ) *RequestSubmitted`
+`func NewRequestSubmitted(adopted bool, cycleId NullableString, projectId string, requestId NullableString, submitted bool, ) *RequestSubmitted`
 
 NewRequestSubmitted instantiates a new RequestSubmitted object
 This constructor sets required properties and applies declared defaults.
@@ -76,6 +77,26 @@ SetCycleId sets CycleId field to given value.
 `func (o *RequestSubmitted) UnsetCycleId()`
 
 UnsetCycleId ensures that no value is present for CycleId, not even an explicit nil
+### GetProjectId
+
+`func (o *RequestSubmitted) GetProjectId() string`
+
+GetProjectId returns the ProjectId field if non-nil, zero value otherwise.
+
+### GetProjectIdOk
+
+`func (o *RequestSubmitted) GetProjectIdOk() (*string, bool)`
+
+GetProjectIdOk returns a tuple with the ProjectId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjectId
+
+`func (o *RequestSubmitted) SetProjectId(v string)`
+
+SetProjectId sets ProjectId field to given value.
+
+
 ### GetRequestId
 
 `func (o *RequestSubmitted) GetRequestId() string`

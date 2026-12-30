@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -12,6 +12,7 @@ package hlix
 
 import (
 	"encoding/json"
+	"bytes"
 	"fmt"
 )
 
@@ -25,8 +26,7 @@ type CycleMessage struct {
 	Content string `json:"content"`
 	Deliver *bool `json:"deliver,omitempty"`
 	MessageId *string `json:"messageId,omitempty" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
-	Urgent *bool `json:"urgent,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Mode *string `json:"mode,omitempty"`
 }
 
 type _CycleMessage CycleMessage
@@ -211,36 +211,36 @@ func (o *CycleMessage) SetMessageId(v string) {
 	o.MessageId = &v
 }
 
-// GetUrgent returns the Urgent field value if set, zero value otherwise.
-func (o *CycleMessage) GetUrgent() bool {
-	if o == nil || IsNil(o.Urgent) {
-		var ret bool
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *CycleMessage) GetMode() string {
+	if o == nil || IsNil(o.Mode) {
+		var ret string
 		return ret
 	}
-	return *o.Urgent
+	return *o.Mode
 }
 
-// GetUrgentOk returns a tuple with the Urgent field value if set, nil otherwise
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CycleMessage) GetUrgentOk() (*bool, bool) {
-	if o == nil || IsNil(o.Urgent) {
+func (o *CycleMessage) GetModeOk() (*string, bool) {
+	if o == nil || IsNil(o.Mode) {
 		return nil, false
 	}
-	return o.Urgent, true
+	return o.Mode, true
 }
 
-// HasUrgent returns a boolean if a field has been set.
-func (o *CycleMessage) HasUrgent() bool {
-	if o != nil && !IsNil(o.Urgent) {
+// HasMode returns a boolean if a field has been set.
+func (o *CycleMessage) HasMode() bool {
+	if o != nil && !IsNil(o.Mode) {
 		return true
 	}
 
 	return false
 }
 
-// SetUrgent gets a reference to the given bool and assigns it to the Urgent field.
-func (o *CycleMessage) SetUrgent(v bool) {
-	o.Urgent = &v
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *CycleMessage) SetMode(v string) {
+	o.Mode = &v
 }
 
 func (o CycleMessage) MarshalJSON() ([]byte, error) {
@@ -266,14 +266,9 @@ func (o CycleMessage) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MessageId) {
 		toSerialize["messageId"] = o.MessageId
 	}
-	if !IsNil(o.Urgent) {
-		toSerialize["urgent"] = o.Urgent
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
 	}
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
 	return toSerialize, nil
 }
 
@@ -301,25 +296,15 @@ func (o *CycleMessage) UnmarshalJSON(data []byte) (err error) {
 
 	varCycleMessage := _CycleMessage{}
 
-	err = json.Unmarshal(data, &varCycleMessage)
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varCycleMessage)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CycleMessage(varCycleMessage)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "agentId")
-		delete(additionalProperties, "attachments")
-		delete(additionalProperties, "content")
-		delete(additionalProperties, "deliver")
-		delete(additionalProperties, "messageId")
-		delete(additionalProperties, "urgent")
-		o.AdditionalProperties = additionalProperties
-	}
 
 	return err
 }

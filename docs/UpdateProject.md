@@ -4,11 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AutopilotName** | Pointer to **NullableString** | Display name for Hlix Autopilot in this project. Set to null to restore the default. | [optional]
 **BranchPrefix** | Pointer to **NullableString** |  | [optional]
 **Brief** | Pointer to **NullableString** |  | [optional]
 **ClaudeMd** | Pointer to **string** |  | [optional]
 **CostCapMicros** | Pointer to **NullableInt64** |  | [optional]
 **CycleCap** | Pointer to **NullableInt32** |  | [optional]
+**DeliveryMode** | Pointer to **string** |  | [optional]
+**DesignFirst** | Pointer to **bool** |  | [optional]
 **InitialProposalRequired** | Pointer to **bool** |  | [optional]
 **MachineSize** | Pointer to **NullableString** |  | [optional]
 **MaxRevisions** | Pointer to **NullableInt32** |  | [optional]
@@ -21,6 +24,7 @@ Name | Type | Description | Notes
 **Tier** | Pointer to **NullableString** |  | [optional]
 **UseWorkspaceBrand** | Pointer to **bool** |  | [optional]
 **VerifyCommand** | Pointer to **NullableString** |  | [optional]
+**Visibility** | Pointer to **string** |  | [optional]
 
 ## Methods
 
@@ -39,6 +43,41 @@ Its arguments change when the model's required properties change.
 NewUpdateProjectWithDefaults instantiates a new UpdateProject object
 This constructor applies declared defaults. It does not ensure required properties are set.
 
+### GetAutopilotName
+
+`func (o *UpdateProject) GetAutopilotName() string`
+
+GetAutopilotName returns the AutopilotName field if non-nil, zero value otherwise.
+
+### GetAutopilotNameOk
+
+`func (o *UpdateProject) GetAutopilotNameOk() (*string, bool)`
+
+GetAutopilotNameOk returns a tuple with the AutopilotName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutopilotName
+
+`func (o *UpdateProject) SetAutopilotName(v string)`
+
+SetAutopilotName sets AutopilotName field to given value.
+
+### HasAutopilotName
+
+`func (o *UpdateProject) HasAutopilotName() bool`
+
+HasAutopilotName returns a boolean if a field has been set.
+
+### SetAutopilotNameNil
+
+`func (o *UpdateProject) SetAutopilotNameNil(b bool)`
+
+ SetAutopilotNameNil sets the value for AutopilotName to be an explicit nil
+
+### UnsetAutopilotName
+`func (o *UpdateProject) UnsetAutopilotName()`
+
+UnsetAutopilotName ensures that no value is present for AutopilotName, not even an explicit nil
 ### GetBranchPrefix
 
 `func (o *UpdateProject) GetBranchPrefix() string`
@@ -204,6 +243,56 @@ HasCycleCap returns a boolean if a field has been set.
 `func (o *UpdateProject) UnsetCycleCap()`
 
 UnsetCycleCap ensures that no value is present for CycleCap, not even an explicit nil
+### GetDeliveryMode
+
+`func (o *UpdateProject) GetDeliveryMode() string`
+
+GetDeliveryMode returns the DeliveryMode field if non-nil, zero value otherwise.
+
+### GetDeliveryModeOk
+
+`func (o *UpdateProject) GetDeliveryModeOk() (*string, bool)`
+
+GetDeliveryModeOk returns a tuple with the DeliveryMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeliveryMode
+
+`func (o *UpdateProject) SetDeliveryMode(v string)`
+
+SetDeliveryMode sets DeliveryMode field to given value.
+
+### HasDeliveryMode
+
+`func (o *UpdateProject) HasDeliveryMode() bool`
+
+HasDeliveryMode returns a boolean if a field has been set.
+
+### GetDesignFirst
+
+`func (o *UpdateProject) GetDesignFirst() bool`
+
+GetDesignFirst returns the DesignFirst field if non-nil, zero value otherwise.
+
+### GetDesignFirstOk
+
+`func (o *UpdateProject) GetDesignFirstOk() (*bool, bool)`
+
+GetDesignFirstOk returns a tuple with the DesignFirst field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDesignFirst
+
+`func (o *UpdateProject) SetDesignFirst(v bool)`
+
+SetDesignFirst sets DesignFirst field to given value.
+
+### HasDesignFirst
+
+`func (o *UpdateProject) HasDesignFirst() bool`
+
+HasDesignFirst returns a boolean if a field has been set.
+
 ### GetInitialProposalRequired
 
 `func (o *UpdateProject) GetInitialProposalRequired() bool`
@@ -564,6 +653,31 @@ HasVerifyCommand returns a boolean if a field has been set.
 `func (o *UpdateProject) UnsetVerifyCommand()`
 
 UnsetVerifyCommand ensures that no value is present for VerifyCommand, not even an explicit nil
+### GetVisibility
+
+`func (o *UpdateProject) GetVisibility() string`
+
+GetVisibility returns the Visibility field if non-nil, zero value otherwise.
+
+### GetVisibilityOk
+
+`func (o *UpdateProject) GetVisibilityOk() (*string, bool)`
+
+GetVisibilityOk returns a tuple with the Visibility field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVisibility
+
+`func (o *UpdateProject) SetVisibility(v string)`
+
+SetVisibility sets Visibility field to given value.
+
+### HasVisibility
+
+`func (o *UpdateProject) HasVisibility() bool`
+
+HasVisibility returns a boolean if a field has been set.
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

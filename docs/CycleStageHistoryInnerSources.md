@@ -6,10 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Complexity** | **string** |  |
 **Direct** | Pointer to **bool** |  | [optional]
-**FixOfTaskId** | Pointer to **string** |  | [optional]
 **Provenance** | **string** |  |
 **Quick** | Pointer to **bool** |  | [optional]
-**RequestKind** | Pointer to **string** |  | [optional]
 **Risk** | **string** |  |
 
 ## Methods
@@ -74,31 +72,6 @@ SetDirect sets Direct field to given value.
 
 HasDirect returns a boolean if a field has been set.
 
-### GetFixOfTaskId
-
-`func (o *CycleStageHistoryInnerSources) GetFixOfTaskId() string`
-
-GetFixOfTaskId returns the FixOfTaskId field if non-nil, zero value otherwise.
-
-### GetFixOfTaskIdOk
-
-`func (o *CycleStageHistoryInnerSources) GetFixOfTaskIdOk() (*string, bool)`
-
-GetFixOfTaskIdOk returns a tuple with the FixOfTaskId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetFixOfTaskId
-
-`func (o *CycleStageHistoryInnerSources) SetFixOfTaskId(v string)`
-
-SetFixOfTaskId sets FixOfTaskId field to given value.
-
-### HasFixOfTaskId
-
-`func (o *CycleStageHistoryInnerSources) HasFixOfTaskId() bool`
-
-HasFixOfTaskId returns a boolean if a field has been set.
-
 ### GetProvenance
 
 `func (o *CycleStageHistoryInnerSources) GetProvenance() string`
@@ -143,31 +116,6 @@ SetQuick sets Quick field to given value.
 `func (o *CycleStageHistoryInnerSources) HasQuick() bool`
 
 HasQuick returns a boolean if a field has been set.
-
-### GetRequestKind
-
-`func (o *CycleStageHistoryInnerSources) GetRequestKind() string`
-
-GetRequestKind returns the RequestKind field if non-nil, zero value otherwise.
-
-### GetRequestKindOk
-
-`func (o *CycleStageHistoryInnerSources) GetRequestKindOk() (*string, bool)`
-
-GetRequestKindOk returns a tuple with the RequestKind field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRequestKind
-
-`func (o *CycleStageHistoryInnerSources) SetRequestKind(v string)`
-
-SetRequestKind sets RequestKind field to given value.
-
-### HasRequestKind
-
-`func (o *CycleStageHistoryInnerSources) HasRequestKind() bool`
-
-HasRequestKind returns a boolean if a field has been set.
 
 ### GetRisk
 

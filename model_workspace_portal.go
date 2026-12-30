@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,7 +23,10 @@ type WorkspacePortal struct {
 	AgencyName string `json:"agencyName"`
 	AgencySlug string `json:"agencySlug"`
 	CanCreateProjects bool `json:"canCreateProjects"`
+	ClientReports WorkspacePortalClientReports `json:"clientReports"`
 	Href string `json:"href"`
+	// When the agency invited this person, for an invitation not opened yet (entering the portal accepts it); null once they are in
+	InvitedAt NullableString `json:"invitedAt"`
 	Logo NullableString `json:"logo"`
 	OrganizationId string `json:"organizationId"`
 	Role string `json:"role"`
@@ -36,12 +39,14 @@ type _WorkspacePortal WorkspacePortal
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkspacePortal(agencyName string, agencySlug string, canCreateProjects bool, href string, logo NullableString, organizationId string, role string) *WorkspacePortal {
+func NewWorkspacePortal(agencyName string, agencySlug string, canCreateProjects bool, clientReports WorkspacePortalClientReports, href string, invitedAt NullableString, logo NullableString, organizationId string, role string) *WorkspacePortal {
 	this := WorkspacePortal{}
 	this.AgencyName = agencyName
 	this.AgencySlug = agencySlug
 	this.CanCreateProjects = canCreateProjects
+	this.ClientReports = clientReports
 	this.Href = href
+	this.InvitedAt = invitedAt
 	this.Logo = logo
 	this.OrganizationId = organizationId
 	this.Role = role
@@ -128,6 +133,30 @@ func (o *WorkspacePortal) SetCanCreateProjects(v bool) {
 	o.CanCreateProjects = v
 }
 
+// GetClientReports returns the ClientReports field value
+func (o *WorkspacePortal) GetClientReports() WorkspacePortalClientReports {
+	if o == nil {
+		var ret WorkspacePortalClientReports
+		return ret
+	}
+
+	return o.ClientReports
+}
+
+// GetClientReportsOk returns a tuple with the ClientReports field value
+// and a boolean to check if the value has been set.
+func (o *WorkspacePortal) GetClientReportsOk() (*WorkspacePortalClientReports, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ClientReports, true
+}
+
+// SetClientReports sets field value
+func (o *WorkspacePortal) SetClientReports(v WorkspacePortalClientReports) {
+	o.ClientReports = v
+}
+
 // GetHref returns the Href field value
 func (o *WorkspacePortal) GetHref() string {
 	if o == nil {
@@ -150,6 +179,32 @@ func (o *WorkspacePortal) GetHrefOk() (*string, bool) {
 // SetHref sets field value
 func (o *WorkspacePortal) SetHref(v string) {
 	o.Href = v
+}
+
+// GetInvitedAt returns the InvitedAt field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *WorkspacePortal) GetInvitedAt() string {
+	if o == nil || o.InvitedAt.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.InvitedAt.Get()
+}
+
+// GetInvitedAtOk returns a tuple with the InvitedAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkspacePortal) GetInvitedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InvitedAt.Get(), o.InvitedAt.IsSet()
+}
+
+// SetInvitedAt sets field value
+func (o *WorkspacePortal) SetInvitedAt(v string) {
+	o.InvitedAt.Set(&v)
 }
 
 // GetLogo returns the Logo field value
@@ -239,7 +294,9 @@ func (o WorkspacePortal) ToMap() (map[string]interface{}, error) {
 	toSerialize["agencyName"] = o.AgencyName
 	toSerialize["agencySlug"] = o.AgencySlug
 	toSerialize["canCreateProjects"] = o.CanCreateProjects
+	toSerialize["clientReports"] = o.ClientReports
 	toSerialize["href"] = o.Href
+	toSerialize["invitedAt"] = o.InvitedAt.Get()
 	toSerialize["logo"] = o.Logo.Get()
 	toSerialize["organizationId"] = o.OrganizationId
 	toSerialize["role"] = o.Role
@@ -259,7 +316,9 @@ func (o *WorkspacePortal) UnmarshalJSON(data []byte) (err error) {
 		"agencyName",
 		"agencySlug",
 		"canCreateProjects",
+		"clientReports",
 		"href",
+		"invitedAt",
 		"logo",
 		"organizationId",
 		"role",
@@ -295,7 +354,9 @@ func (o *WorkspacePortal) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "agencyName")
 		delete(additionalProperties, "agencySlug")
 		delete(additionalProperties, "canCreateProjects")
+		delete(additionalProperties, "clientReports")
 		delete(additionalProperties, "href")
+		delete(additionalProperties, "invitedAt")
 		delete(additionalProperties, "logo")
 		delete(additionalProperties, "organizationId")
 		delete(additionalProperties, "role")

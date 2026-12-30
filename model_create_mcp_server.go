@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -30,6 +30,7 @@ type CreateMcpServer struct {
 	OauthClientId NullableString `json:"oauthClientId,omitempty"`
 	OauthClientSecret NullableString `json:"oauthClientSecret,omitempty"`
 	ProjectId NullableString `json:"projectId,omitempty" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
+	ServiceAgentId *string `json:"serviceAgentId,omitempty" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
 	Transport string `json:"transport"`
 	Url NullableCreateMcpServerUrl `json:"url,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -420,6 +421,38 @@ func (o *CreateMcpServer) UnsetProjectId() {
 	o.ProjectId.Unset()
 }
 
+// GetServiceAgentId returns the ServiceAgentId field value if set, zero value otherwise.
+func (o *CreateMcpServer) GetServiceAgentId() string {
+	if o == nil || IsNil(o.ServiceAgentId) {
+		var ret string
+		return ret
+	}
+	return *o.ServiceAgentId
+}
+
+// GetServiceAgentIdOk returns a tuple with the ServiceAgentId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateMcpServer) GetServiceAgentIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ServiceAgentId) {
+		return nil, false
+	}
+	return o.ServiceAgentId, true
+}
+
+// HasServiceAgentId returns a boolean if a field has been set.
+func (o *CreateMcpServer) HasServiceAgentId() bool {
+	if o != nil && !IsNil(o.ServiceAgentId) {
+		return true
+	}
+
+	return false
+}
+
+// SetServiceAgentId gets a reference to the given string and assigns it to the ServiceAgentId field.
+func (o *CreateMcpServer) SetServiceAgentId(v string) {
+	o.ServiceAgentId = &v
+}
+
 // GetTransport returns the Transport field value
 func (o *CreateMcpServer) GetTransport() string {
 	if o == nil {
@@ -524,6 +557,9 @@ func (o CreateMcpServer) ToMap() (map[string]interface{}, error) {
 	if o.ProjectId.IsSet() {
 		toSerialize["projectId"] = o.ProjectId.Get()
 	}
+	if !IsNil(o.ServiceAgentId) {
+		toSerialize["serviceAgentId"] = o.ServiceAgentId
+	}
 	toSerialize["transport"] = o.Transport
 	if o.Url.IsSet() {
 		toSerialize["url"] = o.Url.Get()
@@ -582,6 +618,7 @@ func (o *CreateMcpServer) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "oauthClientId")
 		delete(additionalProperties, "oauthClientSecret")
 		delete(additionalProperties, "projectId")
+		delete(additionalProperties, "serviceAgentId")
 		delete(additionalProperties, "transport")
 		delete(additionalProperties, "url")
 		o.AdditionalProperties = additionalProperties

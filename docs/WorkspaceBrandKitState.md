@@ -5,16 +5,16 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Draft** | [**NullableInitialProposalDetailResponseRevisionContentBrandKit**](InitialProposalDetailResponseRevisionContentBrandKit.md) |  |
-**PortalEnabled** | **bool** |  |
 **Published** | [**NullableInitialProposalDetailResponseRevisionContentBrandKit**](InitialProposalDetailResponseRevisionContentBrandKit.md) |  |
 **PublishedAt** | **NullableString** |  |
+**Reading** | [**NullableWorkspaceBrandKitStateReading**](WorkspaceBrandKitStateReading.md) |  |
 **Revision** | **int32** |  |
 
 ## Methods
 
 ### NewWorkspaceBrandKitState
 
-`func NewWorkspaceBrandKitState(draft NullableInitialProposalDetailResponseRevisionContentBrandKit, portalEnabled bool, published NullableInitialProposalDetailResponseRevisionContentBrandKit, publishedAt NullableString, revision int32, ) *WorkspaceBrandKitState`
+`func NewWorkspaceBrandKitState(draft NullableInitialProposalDetailResponseRevisionContentBrandKit, published NullableInitialProposalDetailResponseRevisionContentBrandKit, publishedAt NullableString, reading NullableWorkspaceBrandKitStateReading, revision int32, ) *WorkspaceBrandKitState`
 
 NewWorkspaceBrandKitState instantiates a new WorkspaceBrandKitState object
 This constructor sets required properties and applies declared defaults.
@@ -57,26 +57,6 @@ SetDraft sets Draft field to given value.
 `func (o *WorkspaceBrandKitState) UnsetDraft()`
 
 UnsetDraft ensures that no value is present for Draft, not even an explicit nil
-### GetPortalEnabled
-
-`func (o *WorkspaceBrandKitState) GetPortalEnabled() bool`
-
-GetPortalEnabled returns the PortalEnabled field if non-nil, zero value otherwise.
-
-### GetPortalEnabledOk
-
-`func (o *WorkspaceBrandKitState) GetPortalEnabledOk() (*bool, bool)`
-
-GetPortalEnabledOk returns a tuple with the PortalEnabled field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPortalEnabled
-
-`func (o *WorkspaceBrandKitState) SetPortalEnabled(v bool)`
-
-SetPortalEnabled sets PortalEnabled field to given value.
-
-
 ### GetPublished
 
 `func (o *WorkspaceBrandKitState) GetPublished() InitialProposalDetailResponseRevisionContentBrandKit`
@@ -137,6 +117,36 @@ SetPublishedAt sets PublishedAt field to given value.
 `func (o *WorkspaceBrandKitState) UnsetPublishedAt()`
 
 UnsetPublishedAt ensures that no value is present for PublishedAt, not even an explicit nil
+### GetReading
+
+`func (o *WorkspaceBrandKitState) GetReading() WorkspaceBrandKitStateReading`
+
+GetReading returns the Reading field if non-nil, zero value otherwise.
+
+### GetReadingOk
+
+`func (o *WorkspaceBrandKitState) GetReadingOk() (*WorkspaceBrandKitStateReading, bool)`
+
+GetReadingOk returns a tuple with the Reading field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReading
+
+`func (o *WorkspaceBrandKitState) SetReading(v WorkspaceBrandKitStateReading)`
+
+SetReading sets Reading field to given value.
+
+
+### SetReadingNil
+
+`func (o *WorkspaceBrandKitState) SetReadingNil(b bool)`
+
+ SetReadingNil sets the value for Reading to be an explicit nil
+
+### UnsetReading
+`func (o *WorkspaceBrandKitState) UnsetReading()`
+
+UnsetReading ensures that no value is present for Reading, not even an explicit nil
 ### GetRevision
 
 `func (o *WorkspaceBrandKitState) GetRevision() int32`

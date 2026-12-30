@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -24,7 +24,7 @@ type GrowthProjectSendingScheduleCampaignsInner struct {
 	Name string `json:"name"`
 	PlayId string `json:"playId"`
 	Rows []GrowthProjectSendingScheduleCampaignsInnerRowsInner `json:"rows"`
-	Schedule NullableCreateGrowthPlaySendingSchedule `json:"schedule"`
+	Schedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule `json:"schedule"`
 	Source string `json:"source"`
 	AdditionalProperties map[string]interface{}
 }
@@ -35,7 +35,7 @@ type _GrowthProjectSendingScheduleCampaignsInner GrowthProjectSendingScheduleCam
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthProjectSendingScheduleCampaignsInner(effective GrowthProjectSendingScheduleCampaignsInnerEffective, name string, playId string, rows []GrowthProjectSendingScheduleCampaignsInnerRowsInner, schedule NullableCreateGrowthPlaySendingSchedule, source string) *GrowthProjectSendingScheduleCampaignsInner {
+func NewGrowthProjectSendingScheduleCampaignsInner(effective GrowthProjectSendingScheduleCampaignsInnerEffective, name string, playId string, rows []GrowthProjectSendingScheduleCampaignsInnerRowsInner, schedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule, source string) *GrowthProjectSendingScheduleCampaignsInner {
 	this := GrowthProjectSendingScheduleCampaignsInner{}
 	this.Effective = effective
 	this.Name = name
@@ -151,10 +151,10 @@ func (o *GrowthProjectSendingScheduleCampaignsInner) SetRows(v []GrowthProjectSe
 }
 
 // GetSchedule returns the Schedule field value
-// If the value is explicit nil, the zero value for CreateGrowthPlaySendingSchedule will be returned
-func (o *GrowthProjectSendingScheduleCampaignsInner) GetSchedule() CreateGrowthPlaySendingSchedule {
+// If the value is explicit nil, the zero value for ClusterGrowthCampaignsCampaignsInnerSendingSchedule will be returned
+func (o *GrowthProjectSendingScheduleCampaignsInner) GetSchedule() ClusterGrowthCampaignsCampaignsInnerSendingSchedule {
 	if o == nil || o.Schedule.Get() == nil {
-		var ret CreateGrowthPlaySendingSchedule
+		var ret ClusterGrowthCampaignsCampaignsInnerSendingSchedule
 		return ret
 	}
 
@@ -164,7 +164,7 @@ func (o *GrowthProjectSendingScheduleCampaignsInner) GetSchedule() CreateGrowthP
 // GetScheduleOk returns a tuple with the Schedule field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GrowthProjectSendingScheduleCampaignsInner) GetScheduleOk() (*CreateGrowthPlaySendingSchedule, bool) {
+func (o *GrowthProjectSendingScheduleCampaignsInner) GetScheduleOk() (*ClusterGrowthCampaignsCampaignsInnerSendingSchedule, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -172,7 +172,7 @@ func (o *GrowthProjectSendingScheduleCampaignsInner) GetScheduleOk() (*CreateGro
 }
 
 // SetSchedule sets field value
-func (o *GrowthProjectSendingScheduleCampaignsInner) SetSchedule(v CreateGrowthPlaySendingSchedule) {
+func (o *GrowthProjectSendingScheduleCampaignsInner) SetSchedule(v ClusterGrowthCampaignsCampaignsInnerSendingSchedule) {
 	o.Schedule.Set(&v)
 }
 

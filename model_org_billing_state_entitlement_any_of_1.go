@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,8 +20,14 @@ var _ MappedNullable = &OrgBillingStateEntitlementAnyOf1{}
 
 // OrgBillingStateEntitlementAnyOf1 struct for OrgBillingStateEntitlementAnyOf1
 type OrgBillingStateEntitlementAnyOf1 struct {
+	Balance NullableOrgBillingStateEntitlementAnyOf1Balance `json:"balance"`
+	Card bool `json:"card"`
+	FreeCreditMicros int64 `json:"freeCreditMicros"`
+	FreeCreditOffered *bool `json:"freeCreditOffered,omitempty"`
 	Kind string `json:"kind"`
-	Subscription OrgBillingStateEntitlementAnyOf1Subscription `json:"subscription"`
+	OrgCapOnlyMillicents NullableFloat32 `json:"orgCapOnlyMillicents"`
+	Plan NullableOrgBillingStateEntitlementAnyOf1Plan `json:"plan"`
+	ProjectLimit int32 `json:"projectLimit"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,10 +37,15 @@ type _OrgBillingStateEntitlementAnyOf1 OrgBillingStateEntitlementAnyOf1
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrgBillingStateEntitlementAnyOf1(kind string, subscription OrgBillingStateEntitlementAnyOf1Subscription) *OrgBillingStateEntitlementAnyOf1 {
+func NewOrgBillingStateEntitlementAnyOf1(balance NullableOrgBillingStateEntitlementAnyOf1Balance, card bool, freeCreditMicros int64, kind string, orgCapOnlyMillicents NullableFloat32, plan NullableOrgBillingStateEntitlementAnyOf1Plan, projectLimit int32) *OrgBillingStateEntitlementAnyOf1 {
 	this := OrgBillingStateEntitlementAnyOf1{}
+	this.Balance = balance
+	this.Card = card
+	this.FreeCreditMicros = freeCreditMicros
 	this.Kind = kind
-	this.Subscription = subscription
+	this.OrgCapOnlyMillicents = orgCapOnlyMillicents
+	this.Plan = plan
+	this.ProjectLimit = projectLimit
 	return &this
 }
 
@@ -44,6 +55,112 @@ func NewOrgBillingStateEntitlementAnyOf1(kind string, subscription OrgBillingSta
 func NewOrgBillingStateEntitlementAnyOf1WithDefaults() *OrgBillingStateEntitlementAnyOf1 {
 	this := OrgBillingStateEntitlementAnyOf1{}
 	return &this
+}
+
+// GetBalance returns the Balance field value
+// If the value is explicit nil, the zero value for OrgBillingStateEntitlementAnyOf1Balance will be returned
+func (o *OrgBillingStateEntitlementAnyOf1) GetBalance() OrgBillingStateEntitlementAnyOf1Balance {
+	if o == nil || o.Balance.Get() == nil {
+		var ret OrgBillingStateEntitlementAnyOf1Balance
+		return ret
+	}
+
+	return *o.Balance.Get()
+}
+
+// GetBalanceOk returns a tuple with the Balance field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OrgBillingStateEntitlementAnyOf1) GetBalanceOk() (*OrgBillingStateEntitlementAnyOf1Balance, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Balance.Get(), o.Balance.IsSet()
+}
+
+// SetBalance sets field value
+func (o *OrgBillingStateEntitlementAnyOf1) SetBalance(v OrgBillingStateEntitlementAnyOf1Balance) {
+	o.Balance.Set(&v)
+}
+
+// GetCard returns the Card field value
+func (o *OrgBillingStateEntitlementAnyOf1) GetCard() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Card
+}
+
+// GetCardOk returns a tuple with the Card field value
+// and a boolean to check if the value has been set.
+func (o *OrgBillingStateEntitlementAnyOf1) GetCardOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Card, true
+}
+
+// SetCard sets field value
+func (o *OrgBillingStateEntitlementAnyOf1) SetCard(v bool) {
+	o.Card = v
+}
+
+// GetFreeCreditMicros returns the FreeCreditMicros field value
+func (o *OrgBillingStateEntitlementAnyOf1) GetFreeCreditMicros() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.FreeCreditMicros
+}
+
+// GetFreeCreditMicrosOk returns a tuple with the FreeCreditMicros field value
+// and a boolean to check if the value has been set.
+func (o *OrgBillingStateEntitlementAnyOf1) GetFreeCreditMicrosOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.FreeCreditMicros, true
+}
+
+// SetFreeCreditMicros sets field value
+func (o *OrgBillingStateEntitlementAnyOf1) SetFreeCreditMicros(v int64) {
+	o.FreeCreditMicros = v
+}
+
+// GetFreeCreditOffered returns the FreeCreditOffered field value if set, zero value otherwise.
+func (o *OrgBillingStateEntitlementAnyOf1) GetFreeCreditOffered() bool {
+	if o == nil || IsNil(o.FreeCreditOffered) {
+		var ret bool
+		return ret
+	}
+	return *o.FreeCreditOffered
+}
+
+// GetFreeCreditOfferedOk returns a tuple with the FreeCreditOffered field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgBillingStateEntitlementAnyOf1) GetFreeCreditOfferedOk() (*bool, bool) {
+	if o == nil || IsNil(o.FreeCreditOffered) {
+		return nil, false
+	}
+	return o.FreeCreditOffered, true
+}
+
+// HasFreeCreditOffered returns a boolean if a field has been set.
+func (o *OrgBillingStateEntitlementAnyOf1) HasFreeCreditOffered() bool {
+	if o != nil && !IsNil(o.FreeCreditOffered) {
+		return true
+	}
+
+	return false
+}
+
+// SetFreeCreditOffered gets a reference to the given bool and assigns it to the FreeCreditOffered field.
+func (o *OrgBillingStateEntitlementAnyOf1) SetFreeCreditOffered(v bool) {
+	o.FreeCreditOffered = &v
 }
 
 // GetKind returns the Kind field value
@@ -70,28 +187,80 @@ func (o *OrgBillingStateEntitlementAnyOf1) SetKind(v string) {
 	o.Kind = v
 }
 
-// GetSubscription returns the Subscription field value
-func (o *OrgBillingStateEntitlementAnyOf1) GetSubscription() OrgBillingStateEntitlementAnyOf1Subscription {
-	if o == nil {
-		var ret OrgBillingStateEntitlementAnyOf1Subscription
+// GetOrgCapOnlyMillicents returns the OrgCapOnlyMillicents field value
+// If the value is explicit nil, the zero value for float32 will be returned
+func (o *OrgBillingStateEntitlementAnyOf1) GetOrgCapOnlyMillicents() float32 {
+	if o == nil || o.OrgCapOnlyMillicents.Get() == nil {
+		var ret float32
 		return ret
 	}
 
-	return o.Subscription
+	return *o.OrgCapOnlyMillicents.Get()
 }
 
-// GetSubscriptionOk returns a tuple with the Subscription field value
+// GetOrgCapOnlyMillicentsOk returns a tuple with the OrgCapOnlyMillicents field value
 // and a boolean to check if the value has been set.
-func (o *OrgBillingStateEntitlementAnyOf1) GetSubscriptionOk() (*OrgBillingStateEntitlementAnyOf1Subscription, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OrgBillingStateEntitlementAnyOf1) GetOrgCapOnlyMillicentsOk() (*float32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Subscription, true
+	return o.OrgCapOnlyMillicents.Get(), o.OrgCapOnlyMillicents.IsSet()
 }
 
-// SetSubscription sets field value
-func (o *OrgBillingStateEntitlementAnyOf1) SetSubscription(v OrgBillingStateEntitlementAnyOf1Subscription) {
-	o.Subscription = v
+// SetOrgCapOnlyMillicents sets field value
+func (o *OrgBillingStateEntitlementAnyOf1) SetOrgCapOnlyMillicents(v float32) {
+	o.OrgCapOnlyMillicents.Set(&v)
+}
+
+// GetPlan returns the Plan field value
+// If the value is explicit nil, the zero value for OrgBillingStateEntitlementAnyOf1Plan will be returned
+func (o *OrgBillingStateEntitlementAnyOf1) GetPlan() OrgBillingStateEntitlementAnyOf1Plan {
+	if o == nil || o.Plan.Get() == nil {
+		var ret OrgBillingStateEntitlementAnyOf1Plan
+		return ret
+	}
+
+	return *o.Plan.Get()
+}
+
+// GetPlanOk returns a tuple with the Plan field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OrgBillingStateEntitlementAnyOf1) GetPlanOk() (*OrgBillingStateEntitlementAnyOf1Plan, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Plan.Get(), o.Plan.IsSet()
+}
+
+// SetPlan sets field value
+func (o *OrgBillingStateEntitlementAnyOf1) SetPlan(v OrgBillingStateEntitlementAnyOf1Plan) {
+	o.Plan.Set(&v)
+}
+
+// GetProjectLimit returns the ProjectLimit field value
+func (o *OrgBillingStateEntitlementAnyOf1) GetProjectLimit() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.ProjectLimit
+}
+
+// GetProjectLimitOk returns a tuple with the ProjectLimit field value
+// and a boolean to check if the value has been set.
+func (o *OrgBillingStateEntitlementAnyOf1) GetProjectLimitOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ProjectLimit, true
+}
+
+// SetProjectLimit sets field value
+func (o *OrgBillingStateEntitlementAnyOf1) SetProjectLimit(v int32) {
+	o.ProjectLimit = v
 }
 
 func (o OrgBillingStateEntitlementAnyOf1) MarshalJSON() ([]byte, error) {
@@ -104,8 +273,16 @@ func (o OrgBillingStateEntitlementAnyOf1) MarshalJSON() ([]byte, error) {
 
 func (o OrgBillingStateEntitlementAnyOf1) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["balance"] = o.Balance.Get()
+	toSerialize["card"] = o.Card
+	toSerialize["freeCreditMicros"] = o.FreeCreditMicros
+	if !IsNil(o.FreeCreditOffered) {
+		toSerialize["freeCreditOffered"] = o.FreeCreditOffered
+	}
 	toSerialize["kind"] = o.Kind
-	toSerialize["subscription"] = o.Subscription
+	toSerialize["orgCapOnlyMillicents"] = o.OrgCapOnlyMillicents.Get()
+	toSerialize["plan"] = o.Plan.Get()
+	toSerialize["projectLimit"] = o.ProjectLimit
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -119,8 +296,13 @@ func (o *OrgBillingStateEntitlementAnyOf1) UnmarshalJSON(data []byte) (err error
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"balance",
+		"card",
+		"freeCreditMicros",
 		"kind",
-		"subscription",
+		"orgCapOnlyMillicents",
+		"plan",
+		"projectLimit",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -150,8 +332,14 @@ func (o *OrgBillingStateEntitlementAnyOf1) UnmarshalJSON(data []byte) (err error
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "balance")
+		delete(additionalProperties, "card")
+		delete(additionalProperties, "freeCreditMicros")
+		delete(additionalProperties, "freeCreditOffered")
 		delete(additionalProperties, "kind")
-		delete(additionalProperties, "subscription")
+		delete(additionalProperties, "orgCapOnlyMillicents")
+		delete(additionalProperties, "plan")
+		delete(additionalProperties, "projectLimit")
 		o.AdditionalProperties = additionalProperties
 	}
 

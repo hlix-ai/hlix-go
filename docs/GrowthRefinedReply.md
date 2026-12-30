@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Body** | **string** |  |
-**Facts** | [**[]GrowthMessageFactsInner**](GrowthMessageFactsInner.md) |  |
+**Facts** | [**[]GrowthEmailScreenLeadsInnerEmailsInnerFactsInner**](GrowthEmailScreenLeadsInnerEmailsInnerFactsInner.md) |  |
 
 ## Methods
 
 ### NewGrowthRefinedReply
 
-`func NewGrowthRefinedReply(body string, facts []GrowthMessageFactsInner, ) *GrowthRefinedReply`
+`func NewGrowthRefinedReply(body string, facts []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner, ) *GrowthRefinedReply`
 
 NewGrowthRefinedReply instantiates a new GrowthRefinedReply object
 This constructor sets required properties and applies declared defaults.
@@ -46,20 +46,20 @@ SetBody sets Body field to given value.
 
 ### GetFacts
 
-`func (o *GrowthRefinedReply) GetFacts() []GrowthMessageFactsInner`
+`func (o *GrowthRefinedReply) GetFacts() []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner`
 
 GetFacts returns the Facts field if non-nil, zero value otherwise.
 
 ### GetFactsOk
 
-`func (o *GrowthRefinedReply) GetFactsOk() (*[]GrowthMessageFactsInner, bool)`
+`func (o *GrowthRefinedReply) GetFactsOk() (*[]GrowthEmailScreenLeadsInnerEmailsInnerFactsInner, bool)`
 
 GetFactsOk returns a tuple with the Facts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFacts
 
-`func (o *GrowthRefinedReply) SetFacts(v []GrowthMessageFactsInner)`
+`func (o *GrowthRefinedReply) SetFacts(v []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner)`
 
 SetFacts sets Facts field to given value.
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,6 +22,7 @@ var _ MappedNullable = &DesignDecision{}
 type DesignDecision struct {
 	Comment *string `json:"comment,omitempty"`
 	Decision string `json:"decision"`
+	Direction *string `json:"direction,omitempty"`
 	RevisionId string `json:"revisionId"`
 	AdditionalProperties map[string]interface{}
 }
@@ -103,6 +104,38 @@ func (o *DesignDecision) SetDecision(v string) {
 	o.Decision = v
 }
 
+// GetDirection returns the Direction field value if set, zero value otherwise.
+func (o *DesignDecision) GetDirection() string {
+	if o == nil || IsNil(o.Direction) {
+		var ret string
+		return ret
+	}
+	return *o.Direction
+}
+
+// GetDirectionOk returns a tuple with the Direction field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DesignDecision) GetDirectionOk() (*string, bool) {
+	if o == nil || IsNil(o.Direction) {
+		return nil, false
+	}
+	return o.Direction, true
+}
+
+// HasDirection returns a boolean if a field has been set.
+func (o *DesignDecision) HasDirection() bool {
+	if o != nil && !IsNil(o.Direction) {
+		return true
+	}
+
+	return false
+}
+
+// SetDirection gets a reference to the given string and assigns it to the Direction field.
+func (o *DesignDecision) SetDirection(v string) {
+	o.Direction = &v
+}
+
 // GetRevisionId returns the RevisionId field value
 func (o *DesignDecision) GetRevisionId() string {
 	if o == nil {
@@ -141,6 +174,9 @@ func (o DesignDecision) ToMap() (map[string]interface{}, error) {
 		toSerialize["comment"] = o.Comment
 	}
 	toSerialize["decision"] = o.Decision
+	if !IsNil(o.Direction) {
+		toSerialize["direction"] = o.Direction
+	}
 	toSerialize["revisionId"] = o.RevisionId
 
 	for key, value := range o.AdditionalProperties {
@@ -188,6 +224,7 @@ func (o *DesignDecision) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "comment")
 		delete(additionalProperties, "decision")
+		delete(additionalProperties, "direction")
 		delete(additionalProperties, "revisionId")
 		o.AdditionalProperties = additionalProperties
 	}

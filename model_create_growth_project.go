@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -25,6 +25,7 @@ type CreateGrowthProject struct {
 	ExcludeDe *bool `json:"excludeDe,omitempty"`
 	ExcludeEu *bool `json:"excludeEu,omitempty"`
 	Name *string `json:"name,omitempty"`
+	OperationId *string `json:"operationId,omitempty" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
 	Website *string `json:"website,omitempty" validate:"regexp=^https?:\\/\\/"`
 }
 
@@ -237,6 +238,38 @@ func (o *CreateGrowthProject) SetName(v string) {
 	o.Name = &v
 }
 
+// GetOperationId returns the OperationId field value if set, zero value otherwise.
+func (o *CreateGrowthProject) GetOperationId() string {
+	if o == nil || IsNil(o.OperationId) {
+		var ret string
+		return ret
+	}
+	return *o.OperationId
+}
+
+// GetOperationIdOk returns a tuple with the OperationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateGrowthProject) GetOperationIdOk() (*string, bool) {
+	if o == nil || IsNil(o.OperationId) {
+		return nil, false
+	}
+	return o.OperationId, true
+}
+
+// HasOperationId returns a boolean if a field has been set.
+func (o *CreateGrowthProject) HasOperationId() bool {
+	if o != nil && !IsNil(o.OperationId) {
+		return true
+	}
+
+	return false
+}
+
+// SetOperationId gets a reference to the given string and assigns it to the OperationId field.
+func (o *CreateGrowthProject) SetOperationId(v string) {
+	o.OperationId = &v
+}
+
 // GetWebsite returns the Website field value if set, zero value otherwise.
 func (o *CreateGrowthProject) GetWebsite() string {
 	if o == nil || IsNil(o.Website) {
@@ -296,6 +329,9 @@ func (o CreateGrowthProject) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.OperationId) {
+		toSerialize["operationId"] = o.OperationId
 	}
 	if !IsNil(o.Website) {
 		toSerialize["website"] = o.Website

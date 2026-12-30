@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -35,7 +35,9 @@ type CycleReviewEvidence struct {
 	HeadSha NullableString `json:"headSha"`
 	ObservedAt string `json:"observedAt"`
 	RepoId NullableString `json:"repoId"`
+	ReviewRequest *CycleReviewEvidenceReviewRequest `json:"reviewRequest,omitempty"`
 	Source string `json:"source"`
+	TestProof *CycleReviewEvidenceTestProof `json:"testProof,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -454,6 +456,38 @@ func (o *CycleReviewEvidence) SetRepoId(v string) {
 	o.RepoId.Set(&v)
 }
 
+// GetReviewRequest returns the ReviewRequest field value if set, zero value otherwise.
+func (o *CycleReviewEvidence) GetReviewRequest() CycleReviewEvidenceReviewRequest {
+	if o == nil || IsNil(o.ReviewRequest) {
+		var ret CycleReviewEvidenceReviewRequest
+		return ret
+	}
+	return *o.ReviewRequest
+}
+
+// GetReviewRequestOk returns a tuple with the ReviewRequest field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CycleReviewEvidence) GetReviewRequestOk() (*CycleReviewEvidenceReviewRequest, bool) {
+	if o == nil || IsNil(o.ReviewRequest) {
+		return nil, false
+	}
+	return o.ReviewRequest, true
+}
+
+// HasReviewRequest returns a boolean if a field has been set.
+func (o *CycleReviewEvidence) HasReviewRequest() bool {
+	if o != nil && !IsNil(o.ReviewRequest) {
+		return true
+	}
+
+	return false
+}
+
+// SetReviewRequest gets a reference to the given CycleReviewEvidenceReviewRequest and assigns it to the ReviewRequest field.
+func (o *CycleReviewEvidence) SetReviewRequest(v CycleReviewEvidenceReviewRequest) {
+	o.ReviewRequest = &v
+}
+
 // GetSource returns the Source field value
 func (o *CycleReviewEvidence) GetSource() string {
 	if o == nil {
@@ -476,6 +510,38 @@ func (o *CycleReviewEvidence) GetSourceOk() (*string, bool) {
 // SetSource sets field value
 func (o *CycleReviewEvidence) SetSource(v string) {
 	o.Source = v
+}
+
+// GetTestProof returns the TestProof field value if set, zero value otherwise.
+func (o *CycleReviewEvidence) GetTestProof() CycleReviewEvidenceTestProof {
+	if o == nil || IsNil(o.TestProof) {
+		var ret CycleReviewEvidenceTestProof
+		return ret
+	}
+	return *o.TestProof
+}
+
+// GetTestProofOk returns a tuple with the TestProof field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CycleReviewEvidence) GetTestProofOk() (*CycleReviewEvidenceTestProof, bool) {
+	if o == nil || IsNil(o.TestProof) {
+		return nil, false
+	}
+	return o.TestProof, true
+}
+
+// HasTestProof returns a boolean if a field has been set.
+func (o *CycleReviewEvidence) HasTestProof() bool {
+	if o != nil && !IsNil(o.TestProof) {
+		return true
+	}
+
+	return false
+}
+
+// SetTestProof gets a reference to the given CycleReviewEvidenceTestProof and assigns it to the TestProof field.
+func (o *CycleReviewEvidence) SetTestProof(v CycleReviewEvidenceTestProof) {
+	o.TestProof = &v
 }
 
 func (o CycleReviewEvidence) MarshalJSON() ([]byte, error) {
@@ -503,7 +569,13 @@ func (o CycleReviewEvidence) ToMap() (map[string]interface{}, error) {
 	toSerialize["headSha"] = o.HeadSha.Get()
 	toSerialize["observedAt"] = o.ObservedAt
 	toSerialize["repoId"] = o.RepoId.Get()
+	if !IsNil(o.ReviewRequest) {
+		toSerialize["reviewRequest"] = o.ReviewRequest
+	}
 	toSerialize["source"] = o.Source
+	if !IsNil(o.TestProof) {
+		toSerialize["testProof"] = o.TestProof
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -577,7 +649,9 @@ func (o *CycleReviewEvidence) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "headSha")
 		delete(additionalProperties, "observedAt")
 		delete(additionalProperties, "repoId")
+		delete(additionalProperties, "reviewRequest")
 		delete(additionalProperties, "source")
+		delete(additionalProperties, "testProof")
 		o.AdditionalProperties = additionalProperties
 	}
 

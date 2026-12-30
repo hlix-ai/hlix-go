@@ -4,16 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CostMicros** | **NullableInt64** | The price in micros of the usage (cost plus markup). In metered billing it is what the workspace is charged and what the meter is sent; in task billing the workspace pays per accepted task, so it is the price equivalent of the usage, not a charge. Requests on the workspace&#39;s own key or login are in no total. Null when a request has no price yet. |
-**ProjectId** | **string** |  |
-**ProjectName** | **string** |  |
+**CostMicros** | **int64** | The price in micros of the usage (cost plus markup). It is what the workspace is charged and what the meter is sent, in micros of Hlix Dollars (H$ 1 &#x3D; US$ 1). Requests on the workspace&#39;s own key or login are in no total. A request with no price yet adds nothing: totals.unpricedRuns counts them. |
+**ProjectId** | **NullableString** | Null on the one row of requests outside any project: Ask hlix, and the runs of deleted projects. |
+**ProjectName** | **NullableString** |  |
 **Runs** | **float32** |  |
+**UnpricedRuns** | **int32** |  |
 
 ## Methods
 
 ### NewWorkspaceUsageByProjectInner
 
-`func NewWorkspaceUsageByProjectInner(costMicros NullableInt64, projectId string, projectName string, runs float32, ) *WorkspaceUsageByProjectInner`
+`func NewWorkspaceUsageByProjectInner(costMicros int64, projectId NullableString, projectName NullableString, runs float32, unpricedRuns int32, ) *WorkspaceUsageByProjectInner`
 
 NewWorkspaceUsageByProjectInner instantiates a new WorkspaceUsageByProjectInner object
 This constructor sets required properties and applies declared defaults.
@@ -46,16 +47,6 @@ and a boolean to check if the value has been set.
 SetCostMicros sets CostMicros field to given value.
 
 
-### SetCostMicrosNil
-
-`func (o *WorkspaceUsageByProjectInner) SetCostMicrosNil(b bool)`
-
- SetCostMicrosNil sets the value for CostMicros to be an explicit nil
-
-### UnsetCostMicros
-`func (o *WorkspaceUsageByProjectInner) UnsetCostMicros()`
-
-UnsetCostMicros ensures that no value is present for CostMicros, not even an explicit nil
 ### GetProjectId
 
 `func (o *WorkspaceUsageByProjectInner) GetProjectId() string`
@@ -76,6 +67,16 @@ and a boolean to check if the value has been set.
 SetProjectId sets ProjectId field to given value.
 
 
+### SetProjectIdNil
+
+`func (o *WorkspaceUsageByProjectInner) SetProjectIdNil(b bool)`
+
+ SetProjectIdNil sets the value for ProjectId to be an explicit nil
+
+### UnsetProjectId
+`func (o *WorkspaceUsageByProjectInner) UnsetProjectId()`
+
+UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
 ### GetProjectName
 
 `func (o *WorkspaceUsageByProjectInner) GetProjectName() string`
@@ -96,6 +97,16 @@ and a boolean to check if the value has been set.
 SetProjectName sets ProjectName field to given value.
 
 
+### SetProjectNameNil
+
+`func (o *WorkspaceUsageByProjectInner) SetProjectNameNil(b bool)`
+
+ SetProjectNameNil sets the value for ProjectName to be an explicit nil
+
+### UnsetProjectName
+`func (o *WorkspaceUsageByProjectInner) UnsetProjectName()`
+
+UnsetProjectName ensures that no value is present for ProjectName, not even an explicit nil
 ### GetRuns
 
 `func (o *WorkspaceUsageByProjectInner) GetRuns() float32`
@@ -114,6 +125,26 @@ and a boolean to check if the value has been set.
 `func (o *WorkspaceUsageByProjectInner) SetRuns(v float32)`
 
 SetRuns sets Runs field to given value.
+
+
+### GetUnpricedRuns
+
+`func (o *WorkspaceUsageByProjectInner) GetUnpricedRuns() int32`
+
+GetUnpricedRuns returns the UnpricedRuns field if non-nil, zero value otherwise.
+
+### GetUnpricedRunsOk
+
+`func (o *WorkspaceUsageByProjectInner) GetUnpricedRunsOk() (*int32, bool)`
+
+GetUnpricedRunsOk returns a tuple with the UnpricedRuns field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUnpricedRuns
+
+`func (o *WorkspaceUsageByProjectInner) SetUnpricedRuns(v int32)`
+
+SetUnpricedRuns sets UnpricedRuns field to given value.
 
 
 

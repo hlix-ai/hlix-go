@@ -7,7 +7,7 @@ This model accepts at least one of the alternatives below. Required JSON propert
 | Alternative | Required JSON properties |
 | --- | --- |
 | [ClientBillableRateSnapshotAnyOf](ClientBillableRateSnapshotAnyOf.md) | `basis`, `capturedAt`, `note` |
-| [ClientBillableRateSnapshotAnyOf1](ClientBillableRateSnapshotAnyOf1.md) | `basis`, `capturedAt`, `costMicros`, `inputPricePerMTokensMicros`, `markupBps`, `modelIdentifier`, `outputPricePerMTokensMicros`, `tokensIn`, `tokensOut` |
+| [ClientBillableRateSnapshotAnyOf1](ClientBillableRateSnapshotAnyOf1.md) | `basis`, `capturedAt`, `inputPricePerMTokensMicros`, `modelIdentifier`, `outputPricePerMTokensMicros`, `tokensIn`, `tokensOut` |
 
 Construct a branch model and assign its pointer field below, or use a wrapping function when one is listed. Use `encoding/json` for JSON serialization.
 

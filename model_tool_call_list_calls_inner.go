@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -27,6 +27,7 @@ type ToolCallListCallsInner struct {
 	Error NullableToolCallError `json:"error"`
 	Funding string `json:"funding"`
 	Id string `json:"id"`
+	MediaCost NullableToolCallMediaCost `json:"mediaCost"`
 	ProjectId NullableString `json:"projectId"`
 	ProviderCostMicros NullableInt64 `json:"providerCostMicros"`
 	ReservedMicros int64 `json:"reservedMicros"`
@@ -44,7 +45,7 @@ type _ToolCallListCallsInner ToolCallListCallsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewToolCallListCallsInner(accountingOwner string, billedMicros NullableInt64, costStatus string, createdAt string, error_ NullableToolCallError, funding string, id string, projectId NullableString, providerCostMicros NullableInt64, reservedMicros int64, result interface{}, status string, toolId string, updatedAt string) *ToolCallListCallsInner {
+func NewToolCallListCallsInner(accountingOwner string, billedMicros NullableInt64, costStatus string, createdAt string, error_ NullableToolCallError, funding string, id string, mediaCost NullableToolCallMediaCost, projectId NullableString, providerCostMicros NullableInt64, reservedMicros int64, result interface{}, status string, toolId string, updatedAt string) *ToolCallListCallsInner {
 	this := ToolCallListCallsInner{}
 	this.AccountingOwner = accountingOwner
 	this.BilledMicros = billedMicros
@@ -53,6 +54,7 @@ func NewToolCallListCallsInner(accountingOwner string, billedMicros NullableInt6
 	this.Error = error_
 	this.Funding = funding
 	this.Id = id
+	this.MediaCost = mediaCost
 	this.ProjectId = projectId
 	this.ProviderCostMicros = providerCostMicros
 	this.ReservedMicros = reservedMicros
@@ -241,6 +243,32 @@ func (o *ToolCallListCallsInner) GetIdOk() (*string, bool) {
 // SetId sets field value
 func (o *ToolCallListCallsInner) SetId(v string) {
 	o.Id = v
+}
+
+// GetMediaCost returns the MediaCost field value
+// If the value is explicit nil, the zero value for ToolCallMediaCost will be returned
+func (o *ToolCallListCallsInner) GetMediaCost() ToolCallMediaCost {
+	if o == nil || o.MediaCost.Get() == nil {
+		var ret ToolCallMediaCost
+		return ret
+	}
+
+	return *o.MediaCost.Get()
+}
+
+// GetMediaCostOk returns a tuple with the MediaCost field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ToolCallListCallsInner) GetMediaCostOk() (*ToolCallMediaCost, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MediaCost.Get(), o.MediaCost.IsSet()
+}
+
+// SetMediaCost sets field value
+func (o *ToolCallListCallsInner) SetMediaCost(v ToolCallMediaCost) {
+	o.MediaCost.Set(&v)
 }
 
 // GetProjectId returns the ProjectId field value
@@ -466,6 +494,7 @@ func (o ToolCallListCallsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["error"] = o.Error.Get()
 	toSerialize["funding"] = o.Funding
 	toSerialize["id"] = o.Id
+	toSerialize["mediaCost"] = o.MediaCost.Get()
 	toSerialize["projectId"] = o.ProjectId.Get()
 	toSerialize["providerCostMicros"] = o.ProviderCostMicros.Get()
 	toSerialize["reservedMicros"] = o.ReservedMicros
@@ -498,6 +527,7 @@ func (o *ToolCallListCallsInner) UnmarshalJSON(data []byte) (err error) {
 		"error",
 		"funding",
 		"id",
+		"mediaCost",
 		"projectId",
 		"providerCostMicros",
 		"reservedMicros",
@@ -541,6 +571,7 @@ func (o *ToolCallListCallsInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "error")
 		delete(additionalProperties, "funding")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "mediaCost")
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "providerCostMicros")
 		delete(additionalProperties, "reservedMicros")

@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Coder** | Pointer to **NullableString** |  | [optional]
 **Effort** | Pointer to **NullableString** |  | [optional]
+**Fast** | Pointer to **NullableBool** |  | [optional]
 **Funding** | Pointer to [**NullableUpsertSettingsFunding**](UpsertSettingsFunding.md) |  | [optional]
 **MaxParallelCycles** | Pointer to **NullableInt32** |  | [optional]
 **Model** | Pointer to **NullableString** |  | [optional]
@@ -97,6 +98,41 @@ HasEffort returns a boolean if a field has been set.
 `func (o *UpsertSettings) UnsetEffort()`
 
 UnsetEffort ensures that no value is present for Effort, not even an explicit nil
+### GetFast
+
+`func (o *UpsertSettings) GetFast() bool`
+
+GetFast returns the Fast field if non-nil, zero value otherwise.
+
+### GetFastOk
+
+`func (o *UpsertSettings) GetFastOk() (*bool, bool)`
+
+GetFastOk returns a tuple with the Fast field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFast
+
+`func (o *UpsertSettings) SetFast(v bool)`
+
+SetFast sets Fast field to given value.
+
+### HasFast
+
+`func (o *UpsertSettings) HasFast() bool`
+
+HasFast returns a boolean if a field has been set.
+
+### SetFastNil
+
+`func (o *UpsertSettings) SetFastNil(b bool)`
+
+ SetFastNil sets the value for Fast to be an explicit nil
+
+### UnsetFast
+`func (o *UpsertSettings) UnsetFast()`
+
+UnsetFast ensures that no value is present for Fast, not even an explicit nil
 ### GetFunding
 
 `func (o *UpsertSettings) GetFunding() UpsertSettingsFunding`

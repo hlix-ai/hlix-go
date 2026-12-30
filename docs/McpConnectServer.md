@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Connection** | [**McpConnectServerConnection**](McpConnectServerConnection.md) |  |
 **CreatedAt** | **string** |  |
 **Description** | **NullableString** |  |
+**DisabledTools** | **[]string** |  |
 **Enabled** | **bool** |  |
 **Env** | **map[string]string** |  |
 **HasOauthClientSecret** | **bool** |  |
@@ -18,6 +19,8 @@ Name | Type | Description | Notes
 **OauthClientId** | **NullableString** |  |
 **OrganizationId** | **string** |  |
 **ProjectId** | **NullableString** |  |
+**ServiceAgentId** | **NullableString** |  |
+**Tools** | [**[]McpConnectServerToolsInner**](McpConnectServerToolsInner.md) |  |
 **Transport** | **string** |  |
 **UpdatedAt** | **string** |  |
 **Url** | **NullableString** |  |
@@ -26,7 +29,7 @@ Name | Type | Description | Notes
 
 ### NewMcpConnectServer
 
-`func NewMcpConnectServer(args []string, authentication string, command NullableString, connection McpConnectServerConnection, createdAt string, description NullableString, enabled bool, env map[string]string, hasOauthClientSecret bool, id string, name string, oauthClientId NullableString, organizationId string, projectId NullableString, transport string, updatedAt string, url NullableString, ) *McpConnectServer`
+`func NewMcpConnectServer(args []string, authentication string, command NullableString, connection McpConnectServerConnection, createdAt string, description NullableString, disabledTools []string, enabled bool, env map[string]string, hasOauthClientSecret bool, id string, name string, oauthClientId NullableString, organizationId string, projectId NullableString, serviceAgentId NullableString, tools []McpConnectServerToolsInner, transport string, updatedAt string, url NullableString, ) *McpConnectServer`
 
 NewMcpConnectServer instantiates a new McpConnectServer object
 This constructor sets required properties and applies declared defaults.
@@ -189,6 +192,26 @@ SetDescription sets Description field to given value.
 `func (o *McpConnectServer) UnsetDescription()`
 
 UnsetDescription ensures that no value is present for Description, not even an explicit nil
+### GetDisabledTools
+
+`func (o *McpConnectServer) GetDisabledTools() []string`
+
+GetDisabledTools returns the DisabledTools field if non-nil, zero value otherwise.
+
+### GetDisabledToolsOk
+
+`func (o *McpConnectServer) GetDisabledToolsOk() (*[]string, bool)`
+
+GetDisabledToolsOk returns a tuple with the DisabledTools field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisabledTools
+
+`func (o *McpConnectServer) SetDisabledTools(v []string)`
+
+SetDisabledTools sets DisabledTools field to given value.
+
+
 ### GetEnabled
 
 `func (o *McpConnectServer) GetEnabled() bool`
@@ -379,6 +402,56 @@ SetProjectId sets ProjectId field to given value.
 `func (o *McpConnectServer) UnsetProjectId()`
 
 UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
+### GetServiceAgentId
+
+`func (o *McpConnectServer) GetServiceAgentId() string`
+
+GetServiceAgentId returns the ServiceAgentId field if non-nil, zero value otherwise.
+
+### GetServiceAgentIdOk
+
+`func (o *McpConnectServer) GetServiceAgentIdOk() (*string, bool)`
+
+GetServiceAgentIdOk returns a tuple with the ServiceAgentId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceAgentId
+
+`func (o *McpConnectServer) SetServiceAgentId(v string)`
+
+SetServiceAgentId sets ServiceAgentId field to given value.
+
+
+### SetServiceAgentIdNil
+
+`func (o *McpConnectServer) SetServiceAgentIdNil(b bool)`
+
+ SetServiceAgentIdNil sets the value for ServiceAgentId to be an explicit nil
+
+### UnsetServiceAgentId
+`func (o *McpConnectServer) UnsetServiceAgentId()`
+
+UnsetServiceAgentId ensures that no value is present for ServiceAgentId, not even an explicit nil
+### GetTools
+
+`func (o *McpConnectServer) GetTools() []McpConnectServerToolsInner`
+
+GetTools returns the Tools field if non-nil, zero value otherwise.
+
+### GetToolsOk
+
+`func (o *McpConnectServer) GetToolsOk() (*[]McpConnectServerToolsInner, bool)`
+
+GetToolsOk returns a tuple with the Tools field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTools
+
+`func (o *McpConnectServer) SetTools(v []McpConnectServerToolsInner)`
+
+SetTools sets Tools field to given value.
+
+
 ### GetTransport
 
 `func (o *McpConnectServer) GetTransport() string`

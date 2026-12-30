@@ -5,14 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AgentId** | **NullableString** |  |
-**BillableCostMicros** | **NullableInt64** |  |
-**CostMicros** | **NullableInt64** |  |
 **CreatedAt** | **string** |  |
 **CurrentStage** | **NullableString** |  |
 **CycleId** | **NullableString** |  |
 **DeliveryEvidence** | Pointer to [**CycleDetailTasksInnerDeliveryEvidence**](CycleDetailTasksInnerDeliveryEvidence.md) |  | [optional]
 **Description** | **string** |  |
 **DoingSince** | **NullableString** |  |
+**DoneAt** | **NullableString** |  |
 **DoneWhen** | **NullableString** |  |
 **HeadSha** | **NullableString** |  |
 **Id** | **string** |  |
@@ -37,7 +36,7 @@ Name | Type | Description | Notes
 
 ### NewTask
 
-`func NewTask(agentId NullableString, billableCostMicros NullableInt64, costMicros NullableInt64, createdAt string, currentStage NullableString, cycleId NullableString, description string, doingSince NullableString, doneWhen NullableString, headSha NullableString, id string, implementationPlan NullableString, iteration int32, metadata interface{}, note NullableString, organizationId string, pipeline interface{}, projectId string, repoId NullableString, requirementsSummary NullableString, reviewFeedback NullableString, reviewRounds int32, sortOrder int32, source string, status string, title NullableString, updatedAt string, ) *Task`
+`func NewTask(agentId NullableString, createdAt string, currentStage NullableString, cycleId NullableString, description string, doingSince NullableString, doneAt NullableString, doneWhen NullableString, headSha NullableString, id string, implementationPlan NullableString, iteration int32, metadata interface{}, note NullableString, organizationId string, pipeline interface{}, projectId string, repoId NullableString, requirementsSummary NullableString, reviewFeedback NullableString, reviewRounds int32, sortOrder int32, source string, status string, title NullableString, updatedAt string, ) *Task`
 
 NewTask instantiates a new Task object
 This constructor sets required properties and applies declared defaults.
@@ -80,66 +79,6 @@ SetAgentId sets AgentId field to given value.
 `func (o *Task) UnsetAgentId()`
 
 UnsetAgentId ensures that no value is present for AgentId, not even an explicit nil
-### GetBillableCostMicros
-
-`func (o *Task) GetBillableCostMicros() int64`
-
-GetBillableCostMicros returns the BillableCostMicros field if non-nil, zero value otherwise.
-
-### GetBillableCostMicrosOk
-
-`func (o *Task) GetBillableCostMicrosOk() (*int64, bool)`
-
-GetBillableCostMicrosOk returns a tuple with the BillableCostMicros field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBillableCostMicros
-
-`func (o *Task) SetBillableCostMicros(v int64)`
-
-SetBillableCostMicros sets BillableCostMicros field to given value.
-
-
-### SetBillableCostMicrosNil
-
-`func (o *Task) SetBillableCostMicrosNil(b bool)`
-
- SetBillableCostMicrosNil sets the value for BillableCostMicros to be an explicit nil
-
-### UnsetBillableCostMicros
-`func (o *Task) UnsetBillableCostMicros()`
-
-UnsetBillableCostMicros ensures that no value is present for BillableCostMicros, not even an explicit nil
-### GetCostMicros
-
-`func (o *Task) GetCostMicros() int64`
-
-GetCostMicros returns the CostMicros field if non-nil, zero value otherwise.
-
-### GetCostMicrosOk
-
-`func (o *Task) GetCostMicrosOk() (*int64, bool)`
-
-GetCostMicrosOk returns a tuple with the CostMicros field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCostMicros
-
-`func (o *Task) SetCostMicros(v int64)`
-
-SetCostMicros sets CostMicros field to given value.
-
-
-### SetCostMicrosNil
-
-`func (o *Task) SetCostMicrosNil(b bool)`
-
- SetCostMicrosNil sets the value for CostMicros to be an explicit nil
-
-### UnsetCostMicros
-`func (o *Task) UnsetCostMicros()`
-
-UnsetCostMicros ensures that no value is present for CostMicros, not even an explicit nil
 ### GetCreatedAt
 
 `func (o *Task) GetCreatedAt() string`
@@ -295,6 +234,36 @@ SetDoingSince sets DoingSince field to given value.
 `func (o *Task) UnsetDoingSince()`
 
 UnsetDoingSince ensures that no value is present for DoingSince, not even an explicit nil
+### GetDoneAt
+
+`func (o *Task) GetDoneAt() string`
+
+GetDoneAt returns the DoneAt field if non-nil, zero value otherwise.
+
+### GetDoneAtOk
+
+`func (o *Task) GetDoneAtOk() (*string, bool)`
+
+GetDoneAtOk returns a tuple with the DoneAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDoneAt
+
+`func (o *Task) SetDoneAt(v string)`
+
+SetDoneAt sets DoneAt field to given value.
+
+
+### SetDoneAtNil
+
+`func (o *Task) SetDoneAtNil(b bool)`
+
+ SetDoneAtNil sets the value for DoneAt to be an explicit nil
+
+### UnsetDoneAt
+`func (o *Task) UnsetDoneAt()`
+
+UnsetDoneAt ensures that no value is present for DoneAt, not even an explicit nil
 ### GetDoneWhen
 
 `func (o *Task) GetDoneWhen() string`

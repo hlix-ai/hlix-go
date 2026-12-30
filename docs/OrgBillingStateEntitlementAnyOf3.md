@@ -5,14 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Kind** | **string** |  |
-**OrgCapOnlyMillicents** | **NullableFloat32** |  |
 **Reason** | **string** |  |
 
 ## Methods
 
 ### NewOrgBillingStateEntitlementAnyOf3
 
-`func NewOrgBillingStateEntitlementAnyOf3(kind string, orgCapOnlyMillicents NullableFloat32, reason string, ) *OrgBillingStateEntitlementAnyOf3`
+`func NewOrgBillingStateEntitlementAnyOf3(kind string, reason string, ) *OrgBillingStateEntitlementAnyOf3`
 
 NewOrgBillingStateEntitlementAnyOf3 instantiates a new OrgBillingStateEntitlementAnyOf3 object
 This constructor sets required properties and applies declared defaults.
@@ -45,36 +44,6 @@ and a boolean to check if the value has been set.
 SetKind sets Kind field to given value.
 
 
-### GetOrgCapOnlyMillicents
-
-`func (o *OrgBillingStateEntitlementAnyOf3) GetOrgCapOnlyMillicents() float32`
-
-GetOrgCapOnlyMillicents returns the OrgCapOnlyMillicents field if non-nil, zero value otherwise.
-
-### GetOrgCapOnlyMillicentsOk
-
-`func (o *OrgBillingStateEntitlementAnyOf3) GetOrgCapOnlyMillicentsOk() (*float32, bool)`
-
-GetOrgCapOnlyMillicentsOk returns a tuple with the OrgCapOnlyMillicents field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetOrgCapOnlyMillicents
-
-`func (o *OrgBillingStateEntitlementAnyOf3) SetOrgCapOnlyMillicents(v float32)`
-
-SetOrgCapOnlyMillicents sets OrgCapOnlyMillicents field to given value.
-
-
-### SetOrgCapOnlyMillicentsNil
-
-`func (o *OrgBillingStateEntitlementAnyOf3) SetOrgCapOnlyMillicentsNil(b bool)`
-
- SetOrgCapOnlyMillicentsNil sets the value for OrgCapOnlyMillicents to be an explicit nil
-
-### UnsetOrgCapOnlyMillicents
-`func (o *OrgBillingStateEntitlementAnyOf3) UnsetOrgCapOnlyMillicents()`
-
-UnsetOrgCapOnlyMillicents ensures that no value is present for OrgCapOnlyMillicents, not even an explicit nil
 ### GetReason
 
 `func (o *OrgBillingStateEntitlementAnyOf3) GetReason() string`

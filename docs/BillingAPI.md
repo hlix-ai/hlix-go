@@ -4,30 +4,184 @@ All URIs are relative to *https://server.hlix.ai*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**AcceptEnterpriseAgreement**](BillingAPI.md#acceptenterpriseagreement) | **Post** /v1/api/billing/agreements/{id}/checkout | Accept the monthly agreement for this workspace
+[**ChangeCycleSlots**](BillingAPI.md#changecycleslots) | **Post** /v1/api/billing/cycle-slots | Change the number of extra monthly Cloud cycle slots per project across this workspace
 [**ClaimBonusCredit**](BillingAPI.md#claimbonuscredit) | **Post** /v1/api/bonus-credits/{action}/claim | Claim the bonus credit for one action
 [**ClaimPromotionOffer**](BillingAPI.md#claimpromotionoffer) | **Post** /v1/api/promotions/claim | Claim an offer for the workspace
+[**ClaimWalletCampaign**](BillingAPI.md#claimwalletcampaign) | **Post** /v1/api/billing/wallet-campaigns/{id}/claim | Claim time-limited prepaid credit for this workspace
 [**CreateOrgBillingCheckout**](BillingAPI.md#createorgbillingcheckout) | **Post** /v1/api/billing/checkout | Open a hlix billing checkout billed to the workspace
 [**CreateOrgBillingPortal**](BillingAPI.md#createorgbillingportal) | **Post** /v1/api/billing/portal | Open the billing portal for the workspace
+[**CreateOrgBillingTopUp**](BillingAPI.md#createorgbillingtopup) | **Post** /v1/api/billing/top-up | Open a checkout that buys prepaid credit for the workspace
 [**GetCurrentPromotion**](BillingAPI.md#getcurrentpromotion) | **Get** /v1/api/promotions/current | Read the workspace&#39;s current promotion
+[**GetEnterpriseAgreement**](BillingAPI.md#getenterpriseagreement) | **Get** /v1/api/billing/agreements/{id} | Review the workspace&#39;s private monthly agreement
 [**GetMonthlySpendLimits**](BillingAPI.md#getmonthlyspendlimits) | **Get** /v1/api/usage/monthly-limits | Read Growth and Delivery limits and spending this UTC month
-[**GetOrgBilling**](BillingAPI.md#getorgbilling) | **Get** /v1/api/billing | Read the workspace&#39;s plan, meters, orders and entitlement
-[**GetOrgCredits**](BillingAPI.md#getorgcredits) | **Get** /v1/api/billing/credits | Read per-task prices and the remaining Hlix Dollars
-[**GetOrgExtraUsage**](BillingAPI.md#getorgextrausage) | **Get** /v1/api/billing/extra-usage | Read whether work may continue past the included usage
+[**GetOrgAutoRecharge**](BillingAPI.md#getorgautorecharge) | **Get** /v1/api/billing/auto-recharge | Read the workspace&#39;s auto recharge
+[**GetOrgBilling**](BillingAPI.md#getorgbilling) | **Get** /v1/api/billing | Read the workspace&#39;s plan, credit, meters, orders and entitlement
+[**GetOrgBillingTopUp**](BillingAPI.md#getorgbillingtopup) | **Get** /v1/api/billing/top-up | Read what a top-up may be
+[**GetOrgBillingTypicalTask**](BillingAPI.md#getorgbillingtypicaltask) | **Get** /v1/api/billing/typical-task | Read the usual cost of one finished task
 [**GetOwnPartnerPromotion**](BillingAPI.md#getownpartnerpromotion) | **Get** /v1/api/promotions/partner | Read this partner&#39;s referral counts and reward history
 [**GetPartnerPromotionOffer**](BillingAPI.md#getpartnerpromotionoffer) | **Get** /v1/api/promotions/partners/{slug} | Preview a public partner offer
-[**GetProjectExtraUsage**](BillingAPI.md#getprojectextrausage) | **Get** /v1/api/projects/{projectId}/extra-usage | Read a project&#39;s extra usage override and what it resolves to
-[**GetProjectTaskCharges**](BillingAPI.md#getprojecttaskcharges) | **Get** /v1/api/projects/{projectId}/task-charges | Read a project&#39;s accepted tasks, task price and review rounds
+[**GetWalletCampaign**](BillingAPI.md#getwalletcampaign) | **Get** /v1/api/billing/wallet-campaigns/{id} | Review promotional wallet credit and this workspace&#39;s claim status
 [**GetWorkspaceUsage**](BillingAPI.md#getworkspaceusage) | **Get** /v1/api/usage | Read workspace usage and entitlement
 [**ListBonusCredits**](BillingAPI.md#listbonuscredits) | **Get** /v1/api/bonus-credits | List the bonus credit actions and which are claimed
-[**ListOrgTaskCharges**](BillingAPI.md#listorgtaskcharges) | **Get** /v1/api/billing/task-charges | List the workspace&#39;s accepted tasks and their credits
+[**RefreshOrgBilling**](BillingAPI.md#refreshorgbilling) | **Post** /v1/api/billing/refresh | Refresh the workspace billing state after checkout
 [**RemoveWorkspaceUsageLimit**](BillingAPI.md#removeworkspaceusagelimit) | **Delete** /v1/api/usage/limit | Clear the workspace usage limit
 [**ResolvePromotionOffer**](BillingAPI.md#resolvepromotionoffer) | **Post** /v1/api/promotions/resolve | Preview a private invitation or public partner offer
-[**RevokePromotionAnalyticsConsent**](BillingAPI.md#revokepromotionanalyticsconsent) | **Post** /v1/api/promotions/analytics-consent | Withdraw stored promotion analytics permission
+[**RevokePromotionAnalyticsConsent**](BillingAPI.md#revokepromotionanalyticsconsent) | **Post** /v1/api/promotions/analytics-consent | Withdraw promotion analytics or advertising permission
 [**SetDeliveryMonthlyLimit**](BillingAPI.md#setdeliverymonthlylimit) | **Patch** /v1/api/usage/delivery-limit | Set or clear the monthly Delivery spending limit
-[**SetOrgExtraUsage**](BillingAPI.md#setorgextrausage) | **Put** /v1/api/billing/extra-usage | Allow or stop usage past the included credit for the workspace
-[**SetProjectExtraUsage**](BillingAPI.md#setprojectextrausage) | **Put** /v1/api/projects/{projectId}/extra-usage | Set a project&#39;s extra usage override
+[**SetOrgAutoRecharge**](BillingAPI.md#setorgautorecharge) | **Put** /v1/api/billing/auto-recharge | Turn auto recharge on or off and set its monthly limit
 [**SetWorkspaceUsageLimit**](BillingAPI.md#setworkspaceusagelimit) | **Put** /v1/api/usage/limit | Set the workspace usage limit
 
+
+
+## AcceptEnterpriseAgreement
+
+> BillingPortalSession AcceptEnterpriseAgreement(ctx, id).XOrganizationId(xOrganizationId).Execute()
+
+Accept the monthly agreement for this workspace
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BillingAPI.AcceptEnterpriseAgreement(ctx, id).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.AcceptEnterpriseAgreement``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AcceptEnterpriseAgreement`: BillingPortalSession
+	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.AcceptEnterpriseAgreement`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiAcceptEnterpriseAgreementRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**BillingPortalSession**](BillingPortalSession.md)
+
+### Authorization
+
+[sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ChangeCycleSlots
+
+> CycleSlotChangeResult ChangeCycleSlots(ctx).CycleSlotChange(cycleSlotChange).XOrganizationId(xOrganizationId).Execute()
+
+Change the number of extra monthly Cloud cycle slots per project across this workspace
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	var cycleSlotChange openapiclient.CycleSlotChange
+	if err := json.Unmarshal([]byte("{\"currentQuantity\":1,\"monthlyUnitCents\":2,\"plan\":\"pro\",\"quantity\":1,\"renewalQuantity\":1}"), &cycleSlotChange); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BillingAPI.ChangeCycleSlots(ctx).CycleSlotChange(cycleSlotChange).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.ChangeCycleSlots``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ChangeCycleSlots`: CycleSlotChangeResult
+	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.ChangeCycleSlots`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiChangeCycleSlotsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cycleSlotChange** | [**CycleSlotChange**](CycleSlotChange.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**CycleSlotChangeResult**](CycleSlotChangeResult.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## ClaimBonusCredit
@@ -180,6 +334,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ClaimWalletCampaign
+
+> WalletCampaignOffer ClaimWalletCampaign(ctx, id).XOrganizationId(xOrganizationId).Execute()
+
+Claim time-limited prepaid credit for this workspace
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BillingAPI.ClaimWalletCampaign(ctx, id).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.ClaimWalletCampaign``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ClaimWalletCampaign`: WalletCampaignOffer
+	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.ClaimWalletCampaign`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiClaimWalletCampaignRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**WalletCampaignOffer**](WalletCampaignOffer.md)
+
+### Authorization
+
+[sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CreateOrgBillingCheckout
 
 > BillingCheckoutSession CreateOrgBillingCheckout(ctx).BillingCheckout(billingCheckout).XOrganizationId(xOrganizationId).Execute()
@@ -324,6 +553,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateOrgBillingTopUp
+
+> BillingCheckoutSession CreateOrgBillingTopUp(ctx).BillingTopUp(billingTopUp).XOrganizationId(xOrganizationId).Execute()
+
+Open a checkout that buys prepaid credit for the workspace
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	var billingTopUp openapiclient.BillingTopUp
+	if err := json.Unmarshal([]byte("{}"), &billingTopUp); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BillingAPI.CreateOrgBillingTopUp(ctx).BillingTopUp(billingTopUp).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.CreateOrgBillingTopUp``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateOrgBillingTopUp`: BillingCheckoutSession
+	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.CreateOrgBillingTopUp`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiCreateOrgBillingTopUpRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **billingTopUp** | [**BillingTopUp**](BillingTopUp.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**BillingCheckoutSession**](BillingCheckoutSession.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetCurrentPromotion
 
 > PromotionCurrent GetCurrentPromotion(ctx).XOrganizationId(xOrganizationId).Execute()
@@ -382,6 +686,81 @@ Name | Type | Description  | Notes
 ### Authorization
 
 [apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetEnterpriseAgreement
+
+> EnterpriseAgreementTerms GetEnterpriseAgreement(ctx, id).XOrganizationId(xOrganizationId).Execute()
+
+Review the workspace's private monthly agreement
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	id := "id_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BillingAPI.GetEnterpriseAgreement(ctx, id).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.GetEnterpriseAgreement``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetEnterpriseAgreement`: EnterpriseAgreementTerms
+	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.GetEnterpriseAgreement`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetEnterpriseAgreementRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**EnterpriseAgreementTerms**](EnterpriseAgreementTerms.md)
+
+### Authorization
+
+[sessionCookie](../README.md#sessioncookie)
 
 ### HTTP request headers
 
@@ -462,11 +841,80 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetOrgAutoRecharge
+
+> AutoRecharge GetOrgAutoRecharge(ctx).XOrganizationId(xOrganizationId).Execute()
+
+Read the workspace's auto recharge
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BillingAPI.GetOrgAutoRecharge(ctx).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.GetOrgAutoRecharge``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetOrgAutoRecharge`: AutoRecharge
+	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.GetOrgAutoRecharge`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetOrgAutoRechargeRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**AutoRecharge**](AutoRecharge.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetOrgBilling
 
 > OrgBillingState GetOrgBilling(ctx).XOrganizationId(xOrganizationId).Execute()
 
-Read the workspace's plan, meters, orders and entitlement
+Read the workspace's plan, credit, meters, orders and entitlement
 
 ### Example
 
@@ -531,11 +979,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetOrgCredits
+## GetOrgBillingTopUp
 
-> CreditsState GetOrgCredits(ctx).XOrganizationId(xOrganizationId).Execute()
+> TopUpOffer GetOrgBillingTopUp(ctx).XOrganizationId(xOrganizationId).Execute()
 
-Read per-task prices and the remaining Hlix Dollars
+Read what a top-up may be
 
 ### Example
 
@@ -559,13 +1007,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BillingAPI.GetOrgCredits(ctx).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.BillingAPI.GetOrgBillingTopUp(ctx).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.GetOrgCredits``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.GetOrgBillingTopUp``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetOrgCredits`: CreditsState
-	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.GetOrgCredits`: %v\n", resp)
+	// response from `GetOrgBillingTopUp`: TopUpOffer
+	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.GetOrgBillingTopUp`: %v\n", resp)
 }
 ```
 
@@ -575,7 +1023,7 @@ func main() {
 
 ### Other Parameters
 
-Pass optional parameters through the `apiGetOrgCreditsRequest` request builder.
+Pass optional parameters through the `apiGetOrgBillingTopUpRequest` request builder.
 
 
 Name | Type | Description  | Notes
@@ -584,7 +1032,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreditsState**](CreditsState.md)
+[**TopUpOffer**](TopUpOffer.md)
 
 ### Authorization
 
@@ -600,11 +1048,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetOrgExtraUsage
+## GetOrgBillingTypicalTask
 
-> WorkspaceExtraUsage GetOrgExtraUsage(ctx).XOrganizationId(xOrganizationId).Execute()
+> TypicalTask GetOrgBillingTypicalTask(ctx).XOrganizationId(xOrganizationId).Execute()
 
-Read whether work may continue past the included usage
+Read the usual cost of one finished task
 
 ### Example
 
@@ -628,13 +1076,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BillingAPI.GetOrgExtraUsage(ctx).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.BillingAPI.GetOrgBillingTypicalTask(ctx).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.GetOrgExtraUsage``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.GetOrgBillingTypicalTask``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetOrgExtraUsage`: WorkspaceExtraUsage
-	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.GetOrgExtraUsage`: %v\n", resp)
+	// response from `GetOrgBillingTypicalTask`: TypicalTask
+	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.GetOrgBillingTypicalTask`: %v\n", resp)
 }
 ```
 
@@ -644,7 +1092,7 @@ func main() {
 
 ### Other Parameters
 
-Pass optional parameters through the `apiGetOrgExtraUsageRequest` request builder.
+Pass optional parameters through the `apiGetOrgBillingTypicalTaskRequest` request builder.
 
 
 Name | Type | Description  | Notes
@@ -653,7 +1101,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WorkspaceExtraUsage**](WorkspaceExtraUsage.md)
+[**TypicalTask**](TypicalTask.md)
 
 ### Authorization
 
@@ -811,86 +1259,11 @@ No authorization required
 [[Back to README]](../README.md)
 
 
-## GetProjectExtraUsage
+## GetWalletCampaign
 
-> ProjectExtraUsage GetProjectExtraUsage(ctx, projectId).XOrganizationId(xOrganizationId).Execute()
+> WalletCampaignOffer GetWalletCampaign(ctx, id).XOrganizationId(xOrganizationId).Execute()
 
-Read a project's extra usage override and what it resolves to
-
-### Example
-
-Replace example resource IDs and request values with your own before running.
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/hlix-ai/hlix-go"
-)
-
-func main() {
-	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
-		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
-	})
-	projectId := "projectId_example" // string |
-	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BillingAPI.GetProjectExtraUsage(ctx, projectId).XOrganizationId(xOrganizationId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.GetProjectExtraUsage``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetProjectExtraUsage`: ProjectExtraUsage
-	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.GetProjectExtraUsage`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**projectId** | **string** |  |
-
-### Other Parameters
-
-Pass optional parameters through the `apiGetProjectExtraUsageRequest` request builder.
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
-
-### Return type
-
-[**ProjectExtraUsage**](ProjectExtraUsage.md)
-
-### Authorization
-
-[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetProjectTaskCharges
-
-> ProjectTaskCharges GetProjectTaskCharges(ctx, projectId).XOrganizationId(xOrganizationId).Execute()
-
-Read a project's accepted tasks, task price and review rounds
+Review promotional wallet credit and this workspace's claim status
 
 ### Example
 
@@ -910,18 +1283,18 @@ func main() {
 	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
-	projectId := "projectId_example" // string |
+	id := "id_example" // string |
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BillingAPI.GetProjectTaskCharges(ctx, projectId).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.BillingAPI.GetWalletCampaign(ctx, id).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.GetProjectTaskCharges``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.GetWalletCampaign``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetProjectTaskCharges`: ProjectTaskCharges
-	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.GetProjectTaskCharges`: %v\n", resp)
+	// response from `GetWalletCampaign`: WalletCampaignOffer
+	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.GetWalletCampaign`: %v\n", resp)
 }
 ```
 
@@ -931,11 +1304,11 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**projectId** | **string** |  |
+**id** | **string** |  |
 
 ### Other Parameters
 
-Pass optional parameters through the `apiGetProjectTaskChargesRequest` request builder.
+Pass optional parameters through the `apiGetWalletCampaignRequest` request builder.
 
 
 Name | Type | Description  | Notes
@@ -945,11 +1318,11 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ProjectTaskCharges**](ProjectTaskCharges.md)
+[**WalletCampaignOffer**](WalletCampaignOffer.md)
 
 ### Authorization
 
-[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+[sessionCookie](../README.md#sessioncookie)
 
 ### HTTP request headers
 
@@ -963,7 +1336,7 @@ Name | Type | Description  | Notes
 
 ## GetWorkspaceUsage
 
-> WorkspaceUsage GetWorkspaceUsage(ctx).SinceDays(sinceDays).XOrganizationId(xOrganizationId).Execute()
+> WorkspaceUsage GetWorkspaceUsage(ctx).SinceDays(sinceDays).Period(period).XOrganizationId(xOrganizationId).Execute()
 
 Read workspace usage and entitlement
 
@@ -986,11 +1359,12 @@ func main() {
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
 	sinceDays := "sinceDays_example" // string | Usage window in days; defaults to 30. (optional)
+	period := "period_example" // string | Use `billing` for the wallet’s opening date or the internal plan’s UTC month start. Falls back to the requested day range when credit is unavailable. (optional)
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BillingAPI.GetWorkspaceUsage(ctx).SinceDays(sinceDays).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.BillingAPI.GetWorkspaceUsage(ctx).SinceDays(sinceDays).Period(period).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.GetWorkspaceUsage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1012,6 +1386,7 @@ Pass optional parameters through the `apiGetWorkspaceUsageRequest` request build
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **sinceDays** | **string** | Usage window in days; defaults to 30. |
+ **period** | **string** | Use &#x60;billing&#x60; for the wallet’s opening date or the internal plan’s UTC month start. Falls back to the requested day range when credit is unavailable. |
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
 
 ### Return type
@@ -1101,11 +1476,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ListOrgTaskCharges
+## RefreshOrgBilling
 
-> WorkspaceTaskCharges ListOrgTaskCharges(ctx).SinceDays(sinceDays).XOrganizationId(xOrganizationId).Execute()
+> BillingRefresh RefreshOrgBilling(ctx).XOrganizationId(xOrganizationId).Execute()
 
-List the workspace's accepted tasks and their credits
+Refresh the workspace billing state after checkout
 
 ### Example
 
@@ -1125,18 +1500,17 @@ func main() {
 	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
-	sinceDays := "sinceDays_example" // string | Window in days, default 30. (optional)
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BillingAPI.ListOrgTaskCharges(ctx).SinceDays(sinceDays).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.BillingAPI.RefreshOrgBilling(ctx).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.ListOrgTaskCharges``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.RefreshOrgBilling``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListOrgTaskCharges`: WorkspaceTaskCharges
-	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.ListOrgTaskCharges`: %v\n", resp)
+	// response from `RefreshOrgBilling`: BillingRefresh
+	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.RefreshOrgBilling`: %v\n", resp)
 }
 ```
 
@@ -1146,17 +1520,16 @@ func main() {
 
 ### Other Parameters
 
-Pass optional parameters through the `apiListOrgTaskChargesRequest` request builder.
+Pass optional parameters through the `apiRefreshOrgBillingRequest` request builder.
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **sinceDays** | **string** | Window in days, default 30. |
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
 
 ### Return type
 
-[**WorkspaceTaskCharges**](WorkspaceTaskCharges.md)
+[**BillingRefresh**](BillingRefresh.md)
 
 ### Authorization
 
@@ -1318,7 +1691,7 @@ No authorization required
 
 > PromotionConsentRevoked RevokePromotionAnalyticsConsent(ctx).PromotionAnalyticsConsent(promotionAnalyticsConsent).XOrganizationId(xOrganizationId).Execute()
 
-Withdraw stored promotion analytics permission
+Withdraw promotion analytics or advertising permission
 
 ### Example
 
@@ -1462,86 +1835,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## SetOrgExtraUsage
+## SetOrgAutoRecharge
 
-> WorkspaceExtraUsage SetOrgExtraUsage(ctx).SetExtraUsage(setExtraUsage).XOrganizationId(xOrganizationId).Execute()
+> AutoRecharge SetOrgAutoRecharge(ctx).SetAutoRecharge(setAutoRecharge).XOrganizationId(xOrganizationId).Execute()
 
-Allow or stop usage past the included credit for the workspace
-
-### Example
-
-Replace example resource IDs and request values with your own before running.
-
-```go
-package main
-
-import (
-	"encoding/json"
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/hlix-ai/hlix-go"
-)
-
-func main() {
-	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
-		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
-	})
-	var setExtraUsage openapiclient.SetExtraUsage
-	if err := json.Unmarshal([]byte("{\"allow\":true}"), &setExtraUsage); err != nil {
-		panic(err)
-	}
-	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BillingAPI.SetOrgExtraUsage(ctx).SetExtraUsage(setExtraUsage).XOrganizationId(xOrganizationId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.SetOrgExtraUsage``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `SetOrgExtraUsage`: WorkspaceExtraUsage
-	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.SetOrgExtraUsage`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Pass optional parameters through the `apiSetOrgExtraUsageRequest` request builder.
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **setExtraUsage** | [**SetExtraUsage**](SetExtraUsage.md) |  |
- **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
-
-### Return type
-
-[**WorkspaceExtraUsage**](WorkspaceExtraUsage.md)
-
-### Authorization
-
-[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## SetProjectExtraUsage
-
-> ProjectExtraUsage SetProjectExtraUsage(ctx, projectId).SetProjectExtraUsage(setProjectExtraUsage).XOrganizationId(xOrganizationId).Execute()
-
-Set a project's extra usage override
+Turn auto recharge on or off and set its monthly limit
 
 ### Example
 
@@ -1562,47 +1860,41 @@ func main() {
 	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
-	projectId := "projectId_example" // string |
-	var setProjectExtraUsage openapiclient.SetProjectExtraUsage
-	if err := json.Unmarshal([]byte("{\"mode\":\"inherit\"}"), &setProjectExtraUsage); err != nil {
+	var setAutoRecharge openapiclient.SetAutoRecharge
+	if err := json.Unmarshal([]byte("{\"enabled\":true,\"monthlyLimitMicros\":1}"), &setAutoRecharge); err != nil {
 		panic(err)
 	}
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BillingAPI.SetProjectExtraUsage(ctx, projectId).SetProjectExtraUsage(setProjectExtraUsage).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.BillingAPI.SetOrgAutoRecharge(ctx).SetAutoRecharge(setAutoRecharge).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.SetProjectExtraUsage``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BillingAPI.SetOrgAutoRecharge``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SetProjectExtraUsage`: ProjectExtraUsage
-	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.SetProjectExtraUsage`: %v\n", resp)
+	// response from `SetOrgAutoRecharge`: AutoRecharge
+	fmt.Fprintf(os.Stdout, "Response from `BillingAPI.SetOrgAutoRecharge`: %v\n", resp)
 }
 ```
 
 ### Path Parameters
 
 
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**projectId** | **string** |  |
 
 ### Other Parameters
 
-Pass optional parameters through the `apiSetProjectExtraUsageRequest` request builder.
+Pass optional parameters through the `apiSetOrgAutoRechargeRequest` request builder.
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-
- **setProjectExtraUsage** | [**SetProjectExtraUsage**](SetProjectExtraUsage.md) |  |
+ **setAutoRecharge** | [**SetAutoRecharge**](SetAutoRecharge.md) |  |
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
 
 ### Return type
 
-[**ProjectExtraUsage**](ProjectExtraUsage.md)
+[**AutoRecharge**](AutoRecharge.md)
 
 ### Authorization
 

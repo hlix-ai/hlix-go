@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -63,6 +63,8 @@ type APIClient struct {
 
 	AuditLogAPI *AuditLogAPIService
 
+	AutomationsAPI *AutomationsAPIService
+
 	BillingAPI *BillingAPIService
 
 	BrandKitAPI *BrandKitAPIService
@@ -83,6 +85,8 @@ type APIClient struct {
 
 	ClientPortalsAPI *ClientPortalsAPIService
 
+	ClustersAPI *ClustersAPIService
+
 	CoderAccountsAPI *CoderAccountsAPIService
 
 	CrmAPI *CrmAPIService
@@ -97,7 +101,11 @@ type APIClient struct {
 
 	EventsAPI *EventsAPIService
 
+	FeedbackAPI *FeedbackAPIService
+
 	FollowsAPI *FollowsAPIService
+
+	GithubAPI *GithubAPIService
 
 	GrowthAPI *GrowthAPIService
 
@@ -106,6 +114,8 @@ type APIClient struct {
 	ImportsAPI *ImportsAPIService
 
 	LinearAPI *LinearAPIService
+
+	LocalMirrorsAPI *LocalMirrorsAPIService
 
 	McpServersAPI *McpServersAPIService
 
@@ -119,15 +129,19 @@ type APIClient struct {
 
 	PacksAPI *PacksAPIService
 
+	PartnerAPI *PartnerAPIService
+
 	PluginsAPI *PluginsAPIService
 
 	PreviewsAPI *PreviewsAPIService
 
-	ProjectCallsAPI *ProjectCallsAPIService
-
 	ProjectsAPI *ProjectsAPIService
 
 	ProvidersAPI *ProvidersAPIService
+
+	PushDevicesAPI *PushDevicesAPIService
+
+	RemoteDevicesAPI *RemoteDevicesAPIService
 
 	ReportsAPI *ReportsAPIService
 
@@ -137,9 +151,13 @@ type APIClient struct {
 
 	TasksAPI *TasksAPIService
 
+	TimeAPI *TimeAPIService
+
 	ToolsAPI *ToolsAPIService
 
 	WebProvidersAPI *WebProvidersAPIService
+
+	WorkspaceJoinAPI *WorkspaceJoinAPIService
 
 	WorkspacesAPI *WorkspacesAPIService
 }
@@ -167,6 +185,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ApprovalsAPI = (*ApprovalsAPIService)(&c.common)
 	c.AttentionAPI = (*AttentionAPIService)(&c.common)
 	c.AuditLogAPI = (*AuditLogAPIService)(&c.common)
+	c.AutomationsAPI = (*AutomationsAPIService)(&c.common)
 	c.BillingAPI = (*BillingAPIService)(&c.common)
 	c.BrandKitAPI = (*BrandKitAPIService)(&c.common)
 	c.ChangesAPI = (*ChangesAPIService)(&c.common)
@@ -177,6 +196,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.ClientInvoicesAPI = (*ClientInvoicesAPIService)(&c.common)
 	c.ClientPortalAPI = (*ClientPortalAPIService)(&c.common)
 	c.ClientPortalsAPI = (*ClientPortalsAPIService)(&c.common)
+	c.ClustersAPI = (*ClustersAPIService)(&c.common)
 	c.CoderAccountsAPI = (*CoderAccountsAPIService)(&c.common)
 	c.CrmAPI = (*CrmAPIService)(&c.common)
 	c.CyclesAPI = (*CyclesAPIService)(&c.common)
@@ -184,28 +204,35 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.DeploymentsAPI = (*DeploymentsAPIService)(&c.common)
 	c.EnvironmentsAPI = (*EnvironmentsAPIService)(&c.common)
 	c.EventsAPI = (*EventsAPIService)(&c.common)
+	c.FeedbackAPI = (*FeedbackAPIService)(&c.common)
 	c.FollowsAPI = (*FollowsAPIService)(&c.common)
+	c.GithubAPI = (*GithubAPIService)(&c.common)
 	c.GrowthAPI = (*GrowthAPIService)(&c.common)
 	c.HostingAPI = (*HostingAPIService)(&c.common)
 	c.ImportsAPI = (*ImportsAPIService)(&c.common)
 	c.LinearAPI = (*LinearAPIService)(&c.common)
+	c.LocalMirrorsAPI = (*LocalMirrorsAPIService)(&c.common)
 	c.McpServersAPI = (*McpServersAPIService)(&c.common)
 	c.MemoriesAPI = (*MemoriesAPIService)(&c.common)
 	c.MentionsAPI = (*MentionsAPIService)(&c.common)
 	c.MobileProviderAPI = (*MobileProviderAPIService)(&c.common)
 	c.ModelConfigAPI = (*ModelConfigAPIService)(&c.common)
 	c.PacksAPI = (*PacksAPIService)(&c.common)
+	c.PartnerAPI = (*PartnerAPIService)(&c.common)
 	c.PluginsAPI = (*PluginsAPIService)(&c.common)
 	c.PreviewsAPI = (*PreviewsAPIService)(&c.common)
-	c.ProjectCallsAPI = (*ProjectCallsAPIService)(&c.common)
 	c.ProjectsAPI = (*ProjectsAPIService)(&c.common)
 	c.ProvidersAPI = (*ProvidersAPIService)(&c.common)
+	c.PushDevicesAPI = (*PushDevicesAPIService)(&c.common)
+	c.RemoteDevicesAPI = (*RemoteDevicesAPIService)(&c.common)
 	c.ReportsAPI = (*ReportsAPIService)(&c.common)
 	c.ReposAPI = (*ReposAPIService)(&c.common)
 	c.SecretsAPI = (*SecretsAPIService)(&c.common)
 	c.TasksAPI = (*TasksAPIService)(&c.common)
+	c.TimeAPI = (*TimeAPIService)(&c.common)
 	c.ToolsAPI = (*ToolsAPIService)(&c.common)
 	c.WebProvidersAPI = (*WebProvidersAPIService)(&c.common)
+	c.WorkspaceJoinAPI = (*WorkspaceJoinAPIService)(&c.common)
 	c.WorkspacesAPI = (*WorkspacesAPIService)(&c.common)
 
 	return c
@@ -555,6 +582,11 @@ func (c *APIClient) prepareRequest(
 		localVarRequest = localVarRequest.WithContext(ctx)
 
 		// Walk through any authentication.
+
+		// AccessToken Authentication
+		if auth, ok := ctx.Value(ContextAccessToken).(string); ok {
+			localVarRequest.Header.Add("Authorization", "Bearer "+auth)
+		}
 
 	}
 

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Code** | **string** |  |
 **Error** | **string** |  |
 **Repos** | Pointer to [**[]DeploymentRepoAmbiguousReposInner**](DeploymentRepoAmbiguousReposInner.md) |  | [optional]
 
@@ -11,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewDeploymentRepoAmbiguous
 
-`func NewDeploymentRepoAmbiguous(error_ string, ) *DeploymentRepoAmbiguous`
+`func NewDeploymentRepoAmbiguous(code string, error_ string, ) *DeploymentRepoAmbiguous`
 
 NewDeploymentRepoAmbiguous instantiates a new DeploymentRepoAmbiguous object
 This constructor sets required properties and applies declared defaults.
@@ -23,6 +24,26 @@ Its arguments change when the model's required properties change.
 
 NewDeploymentRepoAmbiguousWithDefaults instantiates a new DeploymentRepoAmbiguous object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetCode
+
+`func (o *DeploymentRepoAmbiguous) GetCode() string`
+
+GetCode returns the Code field if non-nil, zero value otherwise.
+
+### GetCodeOk
+
+`func (o *DeploymentRepoAmbiguous) GetCodeOk() (*string, bool)`
+
+GetCodeOk returns a tuple with the Code field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCode
+
+`func (o *DeploymentRepoAmbiguous) SetCode(v string)`
+
+SetCode sets Code field to given value.
+
 
 ### GetError
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,6 +22,7 @@ var _ MappedNullable = &ProjectDetectedCommands{}
 type ProjectDetectedCommands struct {
 	Apps []ProjectDetectedCommandsAppsInner `json:"apps,omitempty"`
 	Mobile *bool `json:"mobile,omitempty"`
+	MobileTargets []ProjectDetectedCommandsMobileTargetsInner `json:"mobileTargets,omitempty"`
 	PreviewCommand NullableString `json:"previewCommand"`
 	PreviewPort NullableInt32 `json:"previewPort"`
 	VerifyCommand NullableString `json:"verifyCommand"`
@@ -112,6 +113,38 @@ func (o *ProjectDetectedCommands) HasMobile() bool {
 // SetMobile gets a reference to the given bool and assigns it to the Mobile field.
 func (o *ProjectDetectedCommands) SetMobile(v bool) {
 	o.Mobile = &v
+}
+
+// GetMobileTargets returns the MobileTargets field value if set, zero value otherwise.
+func (o *ProjectDetectedCommands) GetMobileTargets() []ProjectDetectedCommandsMobileTargetsInner {
+	if o == nil || IsNil(o.MobileTargets) {
+		var ret []ProjectDetectedCommandsMobileTargetsInner
+		return ret
+	}
+	return o.MobileTargets
+}
+
+// GetMobileTargetsOk returns a tuple with the MobileTargets field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProjectDetectedCommands) GetMobileTargetsOk() ([]ProjectDetectedCommandsMobileTargetsInner, bool) {
+	if o == nil || IsNil(o.MobileTargets) {
+		return nil, false
+	}
+	return o.MobileTargets, true
+}
+
+// HasMobileTargets returns a boolean if a field has been set.
+func (o *ProjectDetectedCommands) HasMobileTargets() bool {
+	if o != nil && !IsNil(o.MobileTargets) {
+		return true
+	}
+
+	return false
+}
+
+// SetMobileTargets gets a reference to the given []ProjectDetectedCommandsMobileTargetsInner and assigns it to the MobileTargets field.
+func (o *ProjectDetectedCommands) SetMobileTargets(v []ProjectDetectedCommandsMobileTargetsInner) {
+	o.MobileTargets = v
 }
 
 // GetPreviewCommand returns the PreviewCommand field value
@@ -208,6 +241,9 @@ func (o ProjectDetectedCommands) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Mobile) {
 		toSerialize["mobile"] = o.Mobile
 	}
+	if !IsNil(o.MobileTargets) {
+		toSerialize["mobileTargets"] = o.MobileTargets
+	}
 	toSerialize["previewCommand"] = o.PreviewCommand.Get()
 	toSerialize["previewPort"] = o.PreviewPort.Get()
 	toSerialize["verifyCommand"] = o.VerifyCommand.Get()
@@ -258,6 +294,7 @@ func (o *ProjectDetectedCommands) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "apps")
 		delete(additionalProperties, "mobile")
+		delete(additionalProperties, "mobileTargets")
 		delete(additionalProperties, "previewCommand")
 		delete(additionalProperties, "previewPort")
 		delete(additionalProperties, "verifyCommand")

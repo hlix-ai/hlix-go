@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -31,7 +31,6 @@ type ManagedMailboxQuote struct {
 	QuoteId string `json:"quoteId" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
 	Recurring []ManagedMailboxOrderQuoteItemsInner `json:"recurring"`
 	UpfrontBilledMicros int64 `json:"upfrontBilledMicros"`
-	UpfrontCostMicros int64 `json:"upfrontCostMicros"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -41,7 +40,7 @@ type _ManagedMailboxQuote ManagedMailboxQuote
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedMailboxQuote(available bool, currency string, domains []ManagedMailboxOrderQuoteDomainsInner, expiresAt time.Time, items []ManagedMailboxOrderQuoteItemsInner, locked bool, observedAt time.Time, quoteId string, recurring []ManagedMailboxOrderQuoteItemsInner, upfrontBilledMicros int64, upfrontCostMicros int64) *ManagedMailboxQuote {
+func NewManagedMailboxQuote(available bool, currency string, domains []ManagedMailboxOrderQuoteDomainsInner, expiresAt time.Time, items []ManagedMailboxOrderQuoteItemsInner, locked bool, observedAt time.Time, quoteId string, recurring []ManagedMailboxOrderQuoteItemsInner, upfrontBilledMicros int64) *ManagedMailboxQuote {
 	this := ManagedMailboxQuote{}
 	this.Available = available
 	this.Currency = currency
@@ -53,7 +52,6 @@ func NewManagedMailboxQuote(available bool, currency string, domains []ManagedMa
 	this.QuoteId = quoteId
 	this.Recurring = recurring
 	this.UpfrontBilledMicros = upfrontBilledMicros
-	this.UpfrontCostMicros = upfrontCostMicros
 	return &this
 }
 
@@ -307,30 +305,6 @@ func (o *ManagedMailboxQuote) SetUpfrontBilledMicros(v int64) {
 	o.UpfrontBilledMicros = v
 }
 
-// GetUpfrontCostMicros returns the UpfrontCostMicros field value
-func (o *ManagedMailboxQuote) GetUpfrontCostMicros() int64 {
-	if o == nil {
-		var ret int64
-		return ret
-	}
-
-	return o.UpfrontCostMicros
-}
-
-// GetUpfrontCostMicrosOk returns a tuple with the UpfrontCostMicros field value
-// and a boolean to check if the value has been set.
-func (o *ManagedMailboxQuote) GetUpfrontCostMicrosOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.UpfrontCostMicros, true
-}
-
-// SetUpfrontCostMicros sets field value
-func (o *ManagedMailboxQuote) SetUpfrontCostMicros(v int64) {
-	o.UpfrontCostMicros = v
-}
-
 func (o ManagedMailboxQuote) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -351,7 +325,6 @@ func (o ManagedMailboxQuote) ToMap() (map[string]interface{}, error) {
 	toSerialize["quoteId"] = o.QuoteId
 	toSerialize["recurring"] = o.Recurring
 	toSerialize["upfrontBilledMicros"] = o.UpfrontBilledMicros
-	toSerialize["upfrontCostMicros"] = o.UpfrontCostMicros
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -375,7 +348,6 @@ func (o *ManagedMailboxQuote) UnmarshalJSON(data []byte) (err error) {
 		"quoteId",
 		"recurring",
 		"upfrontBilledMicros",
-		"upfrontCostMicros",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -415,7 +387,6 @@ func (o *ManagedMailboxQuote) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "quoteId")
 		delete(additionalProperties, "recurring")
 		delete(additionalProperties, "upfrontBilledMicros")
-		delete(additionalProperties, "upfrontCostMicros")
 		o.AdditionalProperties = additionalProperties
 	}
 

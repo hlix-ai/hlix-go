@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -29,14 +29,12 @@ type InitialProposalRevision struct {
 	CreatedAt time.Time `json:"createdAt"`
 	Error NullableString `json:"error"`
 	Id string `json:"id" validate:"regexp=^[A-Za-z0-9][A-Za-z0-9._:-]*$"`
-	InitialScopeCredits NullableInt32 `json:"initialScopeCredits"`
 	InputFingerprint string `json:"inputFingerprint" validate:"regexp=^[0-9a-f]{64}$"`
 	Instruction NullableString `json:"instruction"`
 	Kind string `json:"kind"`
 	OrganizationId string `json:"organizationId" validate:"regexp=^[A-Za-z0-9][A-Za-z0-9._:-]*$"`
 	ProjectId string `json:"projectId" validate:"regexp=^[A-Za-z0-9][A-Za-z0-9._:-]*$"`
 	ProposalId string `json:"proposalId" validate:"regexp=^[A-Za-z0-9][A-Za-z0-9._:-]*$"`
-	QuoteComplete bool `json:"quoteComplete"`
 	Revision int32 `json:"revision"`
 	Status string `json:"status"`
 	AdditionalProperties map[string]interface{}
@@ -48,7 +46,7 @@ type _InitialProposalRevision InitialProposalRevision
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInitialProposalRevision(baseRevisionId NullableString, completedAt NullableTime, content NullableInitialProposalDetailResponseRevisionContent, contentHash NullableString, createdAt time.Time, error_ NullableString, id string, initialScopeCredits NullableInt32, inputFingerprint string, instruction NullableString, kind string, organizationId string, projectId string, proposalId string, quoteComplete bool, revision int32, status string) *InitialProposalRevision {
+func NewInitialProposalRevision(baseRevisionId NullableString, completedAt NullableTime, content NullableInitialProposalDetailResponseRevisionContent, contentHash NullableString, createdAt time.Time, error_ NullableString, id string, inputFingerprint string, instruction NullableString, kind string, organizationId string, projectId string, proposalId string, revision int32, status string) *InitialProposalRevision {
 	this := InitialProposalRevision{}
 	this.BaseRevisionId = baseRevisionId
 	this.CompletedAt = completedAt
@@ -57,14 +55,12 @@ func NewInitialProposalRevision(baseRevisionId NullableString, completedAt Nulla
 	this.CreatedAt = createdAt
 	this.Error = error_
 	this.Id = id
-	this.InitialScopeCredits = initialScopeCredits
 	this.InputFingerprint = inputFingerprint
 	this.Instruction = instruction
 	this.Kind = kind
 	this.OrganizationId = organizationId
 	this.ProjectId = projectId
 	this.ProposalId = proposalId
-	this.QuoteComplete = quoteComplete
 	this.Revision = revision
 	this.Status = status
 	return &this
@@ -298,32 +294,6 @@ func (o *InitialProposalRevision) SetId(v string) {
 	o.Id = v
 }
 
-// GetInitialScopeCredits returns the InitialScopeCredits field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *InitialProposalRevision) GetInitialScopeCredits() int32 {
-	if o == nil || o.InitialScopeCredits.Get() == nil {
-		var ret int32
-		return ret
-	}
-
-	return *o.InitialScopeCredits.Get()
-}
-
-// GetInitialScopeCreditsOk returns a tuple with the InitialScopeCredits field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *InitialProposalRevision) GetInitialScopeCreditsOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.InitialScopeCredits.Get(), o.InitialScopeCredits.IsSet()
-}
-
-// SetInitialScopeCredits sets field value
-func (o *InitialProposalRevision) SetInitialScopeCredits(v int32) {
-	o.InitialScopeCredits.Set(&v)
-}
-
 // GetInputFingerprint returns the InputFingerprint field value
 func (o *InitialProposalRevision) GetInputFingerprint() string {
 	if o == nil {
@@ -470,30 +440,6 @@ func (o *InitialProposalRevision) SetProposalId(v string) {
 	o.ProposalId = v
 }
 
-// GetQuoteComplete returns the QuoteComplete field value
-func (o *InitialProposalRevision) GetQuoteComplete() bool {
-	if o == nil {
-		var ret bool
-		return ret
-	}
-
-	return o.QuoteComplete
-}
-
-// GetQuoteCompleteOk returns a tuple with the QuoteComplete field value
-// and a boolean to check if the value has been set.
-func (o *InitialProposalRevision) GetQuoteCompleteOk() (*bool, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.QuoteComplete, true
-}
-
-// SetQuoteComplete sets field value
-func (o *InitialProposalRevision) SetQuoteComplete(v bool) {
-	o.QuoteComplete = v
-}
-
 // GetRevision returns the Revision field value
 func (o *InitialProposalRevision) GetRevision() int32 {
 	if o == nil {
@@ -562,14 +508,12 @@ func (o InitialProposalRevision) ToMap() (map[string]interface{}, error) {
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["error"] = o.Error.Get()
 	toSerialize["id"] = o.Id
-	toSerialize["initialScopeCredits"] = o.InitialScopeCredits.Get()
 	toSerialize["inputFingerprint"] = o.InputFingerprint
 	toSerialize["instruction"] = o.Instruction.Get()
 	toSerialize["kind"] = o.Kind
 	toSerialize["organizationId"] = o.OrganizationId
 	toSerialize["projectId"] = o.ProjectId
 	toSerialize["proposalId"] = o.ProposalId
-	toSerialize["quoteComplete"] = o.QuoteComplete
 	toSerialize["revision"] = o.Revision
 	toSerialize["status"] = o.Status
 
@@ -592,14 +536,12 @@ func (o *InitialProposalRevision) UnmarshalJSON(data []byte) (err error) {
 		"createdAt",
 		"error",
 		"id",
-		"initialScopeCredits",
 		"inputFingerprint",
 		"instruction",
 		"kind",
 		"organizationId",
 		"projectId",
 		"proposalId",
-		"quoteComplete",
 		"revision",
 		"status",
 	}
@@ -639,14 +581,12 @@ func (o *InitialProposalRevision) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "error")
 		delete(additionalProperties, "id")
-		delete(additionalProperties, "initialScopeCredits")
 		delete(additionalProperties, "inputFingerprint")
 		delete(additionalProperties, "instruction")
 		delete(additionalProperties, "kind")
 		delete(additionalProperties, "organizationId")
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "proposalId")
-		delete(additionalProperties, "quoteComplete")
 		delete(additionalProperties, "revision")
 		delete(additionalProperties, "status")
 		o.AdditionalProperties = additionalProperties

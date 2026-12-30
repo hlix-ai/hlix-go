@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,6 +23,7 @@ type ProjectKnowledgeMemoriesInner struct {
 	Category string `json:"category"`
 	Confidence float32 `json:"confidence"`
 	CreatedAt string `json:"createdAt"`
+	Evidence []MemoryEvidenceInner `json:"evidence,omitempty"`
 	Id string `json:"id"`
 	Key string `json:"key"`
 	OrganizationId string `json:"organizationId"`
@@ -137,6 +138,38 @@ func (o *ProjectKnowledgeMemoriesInner) GetCreatedAtOk() (*string, bool) {
 // SetCreatedAt sets field value
 func (o *ProjectKnowledgeMemoriesInner) SetCreatedAt(v string) {
 	o.CreatedAt = v
+}
+
+// GetEvidence returns the Evidence field value if set, zero value otherwise.
+func (o *ProjectKnowledgeMemoriesInner) GetEvidence() []MemoryEvidenceInner {
+	if o == nil || IsNil(o.Evidence) {
+		var ret []MemoryEvidenceInner
+		return ret
+	}
+	return o.Evidence
+}
+
+// GetEvidenceOk returns a tuple with the Evidence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProjectKnowledgeMemoriesInner) GetEvidenceOk() ([]MemoryEvidenceInner, bool) {
+	if o == nil || IsNil(o.Evidence) {
+		return nil, false
+	}
+	return o.Evidence, true
+}
+
+// HasEvidence returns a boolean if a field has been set.
+func (o *ProjectKnowledgeMemoriesInner) HasEvidence() bool {
+	if o != nil && !IsNil(o.Evidence) {
+		return true
+	}
+
+	return false
+}
+
+// SetEvidence gets a reference to the given []MemoryEvidenceInner and assigns it to the Evidence field.
+func (o *ProjectKnowledgeMemoriesInner) SetEvidence(v []MemoryEvidenceInner) {
+	o.Evidence = v
 }
 
 // GetId returns the Id field value
@@ -400,6 +433,9 @@ func (o ProjectKnowledgeMemoriesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["category"] = o.Category
 	toSerialize["confidence"] = o.Confidence
 	toSerialize["createdAt"] = o.CreatedAt
+	if !IsNil(o.Evidence) {
+		toSerialize["evidence"] = o.Evidence
+	}
 	toSerialize["id"] = o.Id
 	toSerialize["key"] = o.Key
 	toSerialize["organizationId"] = o.OrganizationId
@@ -469,6 +505,7 @@ func (o *ProjectKnowledgeMemoriesInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "category")
 		delete(additionalProperties, "confidence")
 		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "evidence")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "key")
 		delete(additionalProperties, "organizationId")

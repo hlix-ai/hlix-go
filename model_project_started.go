@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,6 +20,7 @@ var _ MappedNullable = &ProjectStarted{}
 
 // ProjectStarted struct for ProjectStarted
 type ProjectStarted struct {
+	CycleId *string `json:"cycleId,omitempty"`
 	Started bool `json:"started"`
 	AdditionalProperties map[string]interface{}
 }
@@ -44,6 +45,38 @@ func NewProjectStartedWithDefaults() *ProjectStarted {
 	var started bool = true
 	this.Started = started
 	return &this
+}
+
+// GetCycleId returns the CycleId field value if set, zero value otherwise.
+func (o *ProjectStarted) GetCycleId() string {
+	if o == nil || IsNil(o.CycleId) {
+		var ret string
+		return ret
+	}
+	return *o.CycleId
+}
+
+// GetCycleIdOk returns a tuple with the CycleId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProjectStarted) GetCycleIdOk() (*string, bool) {
+	if o == nil || IsNil(o.CycleId) {
+		return nil, false
+	}
+	return o.CycleId, true
+}
+
+// HasCycleId returns a boolean if a field has been set.
+func (o *ProjectStarted) HasCycleId() bool {
+	if o != nil && !IsNil(o.CycleId) {
+		return true
+	}
+
+	return false
+}
+
+// SetCycleId gets a reference to the given string and assigns it to the CycleId field.
+func (o *ProjectStarted) SetCycleId(v string) {
+	o.CycleId = &v
 }
 
 // GetStarted returns the Started field value
@@ -80,6 +113,9 @@ func (o ProjectStarted) MarshalJSON() ([]byte, error) {
 
 func (o ProjectStarted) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CycleId) {
+		toSerialize["cycleId"] = o.CycleId
+	}
 	toSerialize["started"] = o.Started
 
 	for key, value := range o.AdditionalProperties {
@@ -124,6 +160,7 @@ func (o *ProjectStarted) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cycleId")
 		delete(additionalProperties, "started")
 		o.AdditionalProperties = additionalProperties
 	}

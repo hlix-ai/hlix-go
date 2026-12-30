@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,11 +20,13 @@ var _ MappedNullable = &WorkspaceUsageByProjectInner{}
 
 // WorkspaceUsageByProjectInner struct for WorkspaceUsageByProjectInner
 type WorkspaceUsageByProjectInner struct {
-	// The price in micros of the usage (cost plus markup). In metered billing it is what the workspace is charged and what the meter is sent; in task billing the workspace pays per accepted task, so it is the price equivalent of the usage, not a charge. Requests on the workspace's own key or login are in no total. Null when a request has no price yet.
-	CostMicros NullableInt64 `json:"costMicros"`
-	ProjectId string `json:"projectId"`
-	ProjectName string `json:"projectName"`
+	// The price in micros of the usage (cost plus markup). It is what the workspace is charged and what the meter is sent, in micros of Hlix Dollars (H$ 1 = US$ 1). Requests on the workspace's own key or login are in no total. A request with no price yet adds nothing: totals.unpricedRuns counts them.
+	CostMicros int64 `json:"costMicros"`
+	// Null on the one row of requests outside any project: Ask hlix, and the runs of deleted projects.
+	ProjectId NullableString `json:"projectId"`
+	ProjectName NullableString `json:"projectName"`
 	Runs float32 `json:"runs"`
+	UnpricedRuns int32 `json:"unpricedRuns"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -34,12 +36,13 @@ type _WorkspaceUsageByProjectInner WorkspaceUsageByProjectInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkspaceUsageByProjectInner(costMicros NullableInt64, projectId string, projectName string, runs float32) *WorkspaceUsageByProjectInner {
+func NewWorkspaceUsageByProjectInner(costMicros int64, projectId NullableString, projectName NullableString, runs float32, unpricedRuns int32) *WorkspaceUsageByProjectInner {
 	this := WorkspaceUsageByProjectInner{}
 	this.CostMicros = costMicros
 	this.ProjectId = projectId
 	this.ProjectName = projectName
 	this.Runs = runs
+	this.UnpricedRuns = unpricedRuns
 	return &this
 }
 
@@ -52,77 +55,79 @@ func NewWorkspaceUsageByProjectInnerWithDefaults() *WorkspaceUsageByProjectInner
 }
 
 // GetCostMicros returns the CostMicros field value
-// If the value is explicit nil, the zero value for int64 will be returned
 func (o *WorkspaceUsageByProjectInner) GetCostMicros() int64 {
-	if o == nil || o.CostMicros.Get() == nil {
+	if o == nil {
 		var ret int64
 		return ret
 	}
 
-	return *o.CostMicros.Get()
+	return o.CostMicros
 }
 
 // GetCostMicrosOk returns a tuple with the CostMicros field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WorkspaceUsageByProjectInner) GetCostMicrosOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.CostMicros.Get(), o.CostMicros.IsSet()
+	return &o.CostMicros, true
 }
 
 // SetCostMicros sets field value
 func (o *WorkspaceUsageByProjectInner) SetCostMicros(v int64) {
-	o.CostMicros.Set(&v)
+	o.CostMicros = v
 }
 
 // GetProjectId returns the ProjectId field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *WorkspaceUsageByProjectInner) GetProjectId() string {
-	if o == nil {
+	if o == nil || o.ProjectId.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ProjectId
+	return *o.ProjectId.Get()
 }
 
 // GetProjectIdOk returns a tuple with the ProjectId field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WorkspaceUsageByProjectInner) GetProjectIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ProjectId, true
+	return o.ProjectId.Get(), o.ProjectId.IsSet()
 }
 
 // SetProjectId sets field value
 func (o *WorkspaceUsageByProjectInner) SetProjectId(v string) {
-	o.ProjectId = v
+	o.ProjectId.Set(&v)
 }
 
 // GetProjectName returns the ProjectName field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *WorkspaceUsageByProjectInner) GetProjectName() string {
-	if o == nil {
+	if o == nil || o.ProjectName.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ProjectName
+	return *o.ProjectName.Get()
 }
 
 // GetProjectNameOk returns a tuple with the ProjectName field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WorkspaceUsageByProjectInner) GetProjectNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ProjectName, true
+	return o.ProjectName.Get(), o.ProjectName.IsSet()
 }
 
 // SetProjectName sets field value
 func (o *WorkspaceUsageByProjectInner) SetProjectName(v string) {
-	o.ProjectName = v
+	o.ProjectName.Set(&v)
 }
 
 // GetRuns returns the Runs field value
@@ -149,6 +154,30 @@ func (o *WorkspaceUsageByProjectInner) SetRuns(v float32) {
 	o.Runs = v
 }
 
+// GetUnpricedRuns returns the UnpricedRuns field value
+func (o *WorkspaceUsageByProjectInner) GetUnpricedRuns() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.UnpricedRuns
+}
+
+// GetUnpricedRunsOk returns a tuple with the UnpricedRuns field value
+// and a boolean to check if the value has been set.
+func (o *WorkspaceUsageByProjectInner) GetUnpricedRunsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.UnpricedRuns, true
+}
+
+// SetUnpricedRuns sets field value
+func (o *WorkspaceUsageByProjectInner) SetUnpricedRuns(v int32) {
+	o.UnpricedRuns = v
+}
+
 func (o WorkspaceUsageByProjectInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -159,10 +188,11 @@ func (o WorkspaceUsageByProjectInner) MarshalJSON() ([]byte, error) {
 
 func (o WorkspaceUsageByProjectInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["costMicros"] = o.CostMicros.Get()
-	toSerialize["projectId"] = o.ProjectId
-	toSerialize["projectName"] = o.ProjectName
+	toSerialize["costMicros"] = o.CostMicros
+	toSerialize["projectId"] = o.ProjectId.Get()
+	toSerialize["projectName"] = o.ProjectName.Get()
 	toSerialize["runs"] = o.Runs
+	toSerialize["unpricedRuns"] = o.UnpricedRuns
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -180,6 +210,7 @@ func (o *WorkspaceUsageByProjectInner) UnmarshalJSON(data []byte) (err error) {
 		"projectId",
 		"projectName",
 		"runs",
+		"unpricedRuns",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -213,6 +244,7 @@ func (o *WorkspaceUsageByProjectInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "projectName")
 		delete(additionalProperties, "runs")
+		delete(additionalProperties, "unpricedRuns")
 		o.AdditionalProperties = additionalProperties
 	}
 

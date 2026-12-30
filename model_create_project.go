@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,6 +22,12 @@ type CreateProject struct {
 	Attachments []AnalyzeMediaSourceAnyOf1 `json:"attachments,omitempty"`
 	Brief *string `json:"brief,omitempty"`
 	ClaudeMd *string `json:"claudeMd,omitempty"`
+	// Names of the clusters to attach when the project is created (a workspace cluster or a built-in one). Omitted: hlix picks from the repository once it has been read.
+	Clusters []string `json:"clusters,omitempty"`
+	// Who directs Cloud cycles. New projects default to `manual` with a separate branch and pull request per cycle. Choose `autopilot` to delegate planning, building and review and combine the selected cycles in one pull request.
+	DeliveryMode *string `json:"deliveryMode,omitempty"`
+	// Make two or three clickable design directions first and start nothing else until a person approves one. Defaults to false.
+	DesignFirst *bool `json:"designFirst,omitempty"`
 	GithubRepository *string `json:"githubRepository,omitempty" validate:"regexp=^[\\\\w.-]+\\/[\\\\w.-]+$"`
 	// Hold the first build until a person approves the plan. Defaults to false: hlix starts by itself.
 	InitialProposalRequired *bool `json:"initialProposalRequired,omitempty"`
@@ -31,6 +37,8 @@ type CreateProject struct {
 	Stack *string `json:"stack,omitempty"`
 	Tier *string `json:"tier,omitempty"`
 	UseWorkspaceBrand *bool `json:"useWorkspaceBrand,omitempty"`
+	// Who in the workspace can see this project (`workspace` for all workspace members; `private` for workspace owners and explicitly added members). Defaults to the workspace's default project visibility setting.
+	Visibility *string `json:"visibility,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -147,6 +155,102 @@ func (o *CreateProject) HasClaudeMd() bool {
 // SetClaudeMd gets a reference to the given string and assigns it to the ClaudeMd field.
 func (o *CreateProject) SetClaudeMd(v string) {
 	o.ClaudeMd = &v
+}
+
+// GetClusters returns the Clusters field value if set, zero value otherwise.
+func (o *CreateProject) GetClusters() []string {
+	if o == nil || IsNil(o.Clusters) {
+		var ret []string
+		return ret
+	}
+	return o.Clusters
+}
+
+// GetClustersOk returns a tuple with the Clusters field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProject) GetClustersOk() ([]string, bool) {
+	if o == nil || IsNil(o.Clusters) {
+		return nil, false
+	}
+	return o.Clusters, true
+}
+
+// HasClusters returns a boolean if a field has been set.
+func (o *CreateProject) HasClusters() bool {
+	if o != nil && !IsNil(o.Clusters) {
+		return true
+	}
+
+	return false
+}
+
+// SetClusters gets a reference to the given []string and assigns it to the Clusters field.
+func (o *CreateProject) SetClusters(v []string) {
+	o.Clusters = v
+}
+
+// GetDeliveryMode returns the DeliveryMode field value if set, zero value otherwise.
+func (o *CreateProject) GetDeliveryMode() string {
+	if o == nil || IsNil(o.DeliveryMode) {
+		var ret string
+		return ret
+	}
+	return *o.DeliveryMode
+}
+
+// GetDeliveryModeOk returns a tuple with the DeliveryMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProject) GetDeliveryModeOk() (*string, bool) {
+	if o == nil || IsNil(o.DeliveryMode) {
+		return nil, false
+	}
+	return o.DeliveryMode, true
+}
+
+// HasDeliveryMode returns a boolean if a field has been set.
+func (o *CreateProject) HasDeliveryMode() bool {
+	if o != nil && !IsNil(o.DeliveryMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeliveryMode gets a reference to the given string and assigns it to the DeliveryMode field.
+func (o *CreateProject) SetDeliveryMode(v string) {
+	o.DeliveryMode = &v
+}
+
+// GetDesignFirst returns the DesignFirst field value if set, zero value otherwise.
+func (o *CreateProject) GetDesignFirst() bool {
+	if o == nil || IsNil(o.DesignFirst) {
+		var ret bool
+		return ret
+	}
+	return *o.DesignFirst
+}
+
+// GetDesignFirstOk returns a tuple with the DesignFirst field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProject) GetDesignFirstOk() (*bool, bool) {
+	if o == nil || IsNil(o.DesignFirst) {
+		return nil, false
+	}
+	return o.DesignFirst, true
+}
+
+// HasDesignFirst returns a boolean if a field has been set.
+func (o *CreateProject) HasDesignFirst() bool {
+	if o != nil && !IsNil(o.DesignFirst) {
+		return true
+	}
+
+	return false
+}
+
+// SetDesignFirst gets a reference to the given bool and assigns it to the DesignFirst field.
+func (o *CreateProject) SetDesignFirst(v bool) {
+	o.DesignFirst = &v
 }
 
 // GetGithubRepository returns the GithubRepository field value if set, zero value otherwise.
@@ -405,6 +509,38 @@ func (o *CreateProject) SetUseWorkspaceBrand(v bool) {
 	o.UseWorkspaceBrand = &v
 }
 
+// GetVisibility returns the Visibility field value if set, zero value otherwise.
+func (o *CreateProject) GetVisibility() string {
+	if o == nil || IsNil(o.Visibility) {
+		var ret string
+		return ret
+	}
+	return *o.Visibility
+}
+
+// GetVisibilityOk returns a tuple with the Visibility field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateProject) GetVisibilityOk() (*string, bool) {
+	if o == nil || IsNil(o.Visibility) {
+		return nil, false
+	}
+	return o.Visibility, true
+}
+
+// HasVisibility returns a boolean if a field has been set.
+func (o *CreateProject) HasVisibility() bool {
+	if o != nil && !IsNil(o.Visibility) {
+		return true
+	}
+
+	return false
+}
+
+// SetVisibility gets a reference to the given string and assigns it to the Visibility field.
+func (o *CreateProject) SetVisibility(v string) {
+	o.Visibility = &v
+}
+
 func (o CreateProject) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -423,6 +559,15 @@ func (o CreateProject) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ClaudeMd) {
 		toSerialize["claudeMd"] = o.ClaudeMd
+	}
+	if !IsNil(o.Clusters) {
+		toSerialize["clusters"] = o.Clusters
+	}
+	if !IsNil(o.DeliveryMode) {
+		toSerialize["deliveryMode"] = o.DeliveryMode
+	}
+	if !IsNil(o.DesignFirst) {
+		toSerialize["designFirst"] = o.DesignFirst
 	}
 	if !IsNil(o.GithubRepository) {
 		toSerialize["githubRepository"] = o.GithubRepository
@@ -447,6 +592,9 @@ func (o CreateProject) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.UseWorkspaceBrand) {
 		toSerialize["useWorkspaceBrand"] = o.UseWorkspaceBrand
+	}
+	if !IsNil(o.Visibility) {
+		toSerialize["visibility"] = o.Visibility
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -473,6 +621,9 @@ func (o *CreateProject) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "attachments")
 		delete(additionalProperties, "brief")
 		delete(additionalProperties, "claudeMd")
+		delete(additionalProperties, "clusters")
+		delete(additionalProperties, "deliveryMode")
+		delete(additionalProperties, "designFirst")
 		delete(additionalProperties, "githubRepository")
 		delete(additionalProperties, "initialProposalRequired")
 		delete(additionalProperties, "name")
@@ -481,6 +632,7 @@ func (o *CreateProject) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "stack")
 		delete(additionalProperties, "tier")
 		delete(additionalProperties, "useWorkspaceBrand")
+		delete(additionalProperties, "visibility")
 		o.AdditionalProperties = additionalProperties
 	}
 

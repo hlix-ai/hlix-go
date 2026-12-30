@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Complete** | **bool** |  |
+**Estimate** | Pointer to [**NullableInitialProposalDetailResponseEstimate**](InitialProposalDetailResponseEstimate.md) |  | [optional]
 **ProjectId** | **string** |  |
 **Proposal** | [**InitialProposalDetailResponseProposal**](InitialProposalDetailResponseProposal.md) |  |
 **Revision** | [**NullableInitialProposalDetailResponseRevision**](InitialProposalDetailResponseRevision.md) |  |
@@ -46,6 +47,41 @@ and a boolean to check if the value has been set.
 SetComplete sets Complete field to given value.
 
 
+### GetEstimate
+
+`func (o *InitialProposalDetailResponse) GetEstimate() InitialProposalDetailResponseEstimate`
+
+GetEstimate returns the Estimate field if non-nil, zero value otherwise.
+
+### GetEstimateOk
+
+`func (o *InitialProposalDetailResponse) GetEstimateOk() (*InitialProposalDetailResponseEstimate, bool)`
+
+GetEstimateOk returns a tuple with the Estimate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEstimate
+
+`func (o *InitialProposalDetailResponse) SetEstimate(v InitialProposalDetailResponseEstimate)`
+
+SetEstimate sets Estimate field to given value.
+
+### HasEstimate
+
+`func (o *InitialProposalDetailResponse) HasEstimate() bool`
+
+HasEstimate returns a boolean if a field has been set.
+
+### SetEstimateNil
+
+`func (o *InitialProposalDetailResponse) SetEstimateNil(b bool)`
+
+ SetEstimateNil sets the value for Estimate to be an explicit nil
+
+### UnsetEstimate
+`func (o *InitialProposalDetailResponse) UnsetEstimate()`
+
+UnsetEstimate ensures that no value is present for Estimate, not even an explicit nil
 ### GetProjectId
 
 `func (o *InitialProposalDetailResponse) GetProjectId() string`

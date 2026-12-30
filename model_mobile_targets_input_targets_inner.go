@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,7 +21,7 @@ var _ MappedNullable = &MobileTargetsInputTargetsInner{}
 // MobileTargetsInputTargetsInner struct for MobileTargetsInputTargetsInner
 type MobileTargetsInputTargetsInner struct {
 	BuildCommand string `json:"buildCommand"`
-	BundleId string `json:"bundleId" validate:"regexp=^[A-Za-z0-9_-]+(?:\\\\.[A-Za-z0-9_-]+)+$"`
+	BundleId *string `json:"bundleId,omitempty" validate:"regexp=^[A-Za-z0-9_-]+(?:\\\\.[A-Za-z0-9_-]+)+$"`
 	E2eTarget *string `json:"e2eTarget,omitempty" validate:"regexp=^[a-zA-Z0-9_-]+$"`
 	Framework string `json:"framework"`
 	Id string `json:"id" validate:"regexp=^[a-z0-9][a-z0-9-]{0,63}$"`
@@ -40,10 +40,9 @@ type _MobileTargetsInputTargetsInner MobileTargetsInputTargetsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMobileTargetsInputTargetsInner(buildCommand string, bundleId string, framework string, id string, name string, outputPath string, path string, platform string, repoId string) *MobileTargetsInputTargetsInner {
+func NewMobileTargetsInputTargetsInner(buildCommand string, framework string, id string, name string, outputPath string, path string, platform string, repoId string) *MobileTargetsInputTargetsInner {
 	this := MobileTargetsInputTargetsInner{}
 	this.BuildCommand = buildCommand
-	this.BundleId = bundleId
 	this.Framework = framework
 	this.Id = id
 	this.Name = name
@@ -86,28 +85,36 @@ func (o *MobileTargetsInputTargetsInner) SetBuildCommand(v string) {
 	o.BuildCommand = v
 }
 
-// GetBundleId returns the BundleId field value
+// GetBundleId returns the BundleId field value if set, zero value otherwise.
 func (o *MobileTargetsInputTargetsInner) GetBundleId() string {
-	if o == nil {
+	if o == nil || IsNil(o.BundleId) {
 		var ret string
 		return ret
 	}
-
-	return o.BundleId
+	return *o.BundleId
 }
 
-// GetBundleIdOk returns a tuple with the BundleId field value
+// GetBundleIdOk returns a tuple with the BundleId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *MobileTargetsInputTargetsInner) GetBundleIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.BundleId) {
 		return nil, false
 	}
-	return &o.BundleId, true
+	return o.BundleId, true
 }
 
-// SetBundleId sets field value
+// HasBundleId returns a boolean if a field has been set.
+func (o *MobileTargetsInputTargetsInner) HasBundleId() bool {
+	if o != nil && !IsNil(o.BundleId) {
+		return true
+	}
+
+	return false
+}
+
+// SetBundleId gets a reference to the given string and assigns it to the BundleId field.
 func (o *MobileTargetsInputTargetsInner) SetBundleId(v string) {
-	o.BundleId = v
+	o.BundleId = &v
 }
 
 // GetE2eTarget returns the E2eTarget field value if set, zero value otherwise.
@@ -353,7 +360,9 @@ func (o MobileTargetsInputTargetsInner) MarshalJSON() ([]byte, error) {
 func (o MobileTargetsInputTargetsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["buildCommand"] = o.BuildCommand
-	toSerialize["bundleId"] = o.BundleId
+	if !IsNil(o.BundleId) {
+		toSerialize["bundleId"] = o.BundleId
+	}
 	if !IsNil(o.E2eTarget) {
 		toSerialize["e2eTarget"] = o.E2eTarget
 	}
@@ -381,7 +390,6 @@ func (o *MobileTargetsInputTargetsInner) UnmarshalJSON(data []byte) (err error) 
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"buildCommand",
-		"bundleId",
 		"framework",
 		"id",
 		"name",

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,7 +21,10 @@ var _ MappedNullable = &BillingCheckout{}
 
 // BillingCheckout struct for BillingCheckout
 type BillingCheckout struct {
+	// The buyer's yes to a plan change that charges the saved card at once. Without it such a change is refused with `confirm_charge`.
+	ConfirmCharge *bool `json:"confirmCharge,omitempty"`
 	Plan string `json:"plan"`
+	ReturnUrl *string `json:"returnUrl,omitempty"`
 	SuccessUrl *string `json:"successUrl,omitempty"`
 }
 
@@ -43,6 +46,38 @@ func NewBillingCheckout(plan string) *BillingCheckout {
 func NewBillingCheckoutWithDefaults() *BillingCheckout {
 	this := BillingCheckout{}
 	return &this
+}
+
+// GetConfirmCharge returns the ConfirmCharge field value if set, zero value otherwise.
+func (o *BillingCheckout) GetConfirmCharge() bool {
+	if o == nil || IsNil(o.ConfirmCharge) {
+		var ret bool
+		return ret
+	}
+	return *o.ConfirmCharge
+}
+
+// GetConfirmChargeOk returns a tuple with the ConfirmCharge field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BillingCheckout) GetConfirmChargeOk() (*bool, bool) {
+	if o == nil || IsNil(o.ConfirmCharge) {
+		return nil, false
+	}
+	return o.ConfirmCharge, true
+}
+
+// HasConfirmCharge returns a boolean if a field has been set.
+func (o *BillingCheckout) HasConfirmCharge() bool {
+	if o != nil && !IsNil(o.ConfirmCharge) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfirmCharge gets a reference to the given bool and assigns it to the ConfirmCharge field.
+func (o *BillingCheckout) SetConfirmCharge(v bool) {
+	o.ConfirmCharge = &v
 }
 
 // GetPlan returns the Plan field value
@@ -67,6 +102,38 @@ func (o *BillingCheckout) GetPlanOk() (*string, bool) {
 // SetPlan sets field value
 func (o *BillingCheckout) SetPlan(v string) {
 	o.Plan = v
+}
+
+// GetReturnUrl returns the ReturnUrl field value if set, zero value otherwise.
+func (o *BillingCheckout) GetReturnUrl() string {
+	if o == nil || IsNil(o.ReturnUrl) {
+		var ret string
+		return ret
+	}
+	return *o.ReturnUrl
+}
+
+// GetReturnUrlOk returns a tuple with the ReturnUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BillingCheckout) GetReturnUrlOk() (*string, bool) {
+	if o == nil || IsNil(o.ReturnUrl) {
+		return nil, false
+	}
+	return o.ReturnUrl, true
+}
+
+// HasReturnUrl returns a boolean if a field has been set.
+func (o *BillingCheckout) HasReturnUrl() bool {
+	if o != nil && !IsNil(o.ReturnUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetReturnUrl gets a reference to the given string and assigns it to the ReturnUrl field.
+func (o *BillingCheckout) SetReturnUrl(v string) {
+	o.ReturnUrl = &v
 }
 
 // GetSuccessUrl returns the SuccessUrl field value if set, zero value otherwise.
@@ -111,7 +178,13 @@ func (o BillingCheckout) MarshalJSON() ([]byte, error) {
 
 func (o BillingCheckout) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.ConfirmCharge) {
+		toSerialize["confirmCharge"] = o.ConfirmCharge
+	}
 	toSerialize["plan"] = o.Plan
+	if !IsNil(o.ReturnUrl) {
+		toSerialize["returnUrl"] = o.ReturnUrl
+	}
 	if !IsNil(o.SuccessUrl) {
 		toSerialize["successUrl"] = o.SuccessUrl
 	}

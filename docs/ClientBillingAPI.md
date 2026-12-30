@@ -95,7 +95,7 @@ Name | Type | Description  | Notes
 
 ## CreateClientBillable
 
-> ClientBillable CreateClientBillable(ctx).CreateBillable(createBillable).XOrganizationId(xOrganizationId).Execute()
+> SkippedAgentUsage CreateClientBillable(ctx).CreateBillable(createBillable).XOrganizationId(xOrganizationId).Execute()
 
 Record a billable
 
@@ -127,7 +127,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ClientBillingAPI.CreateClientBillable``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateClientBillable`: ClientBillable
+	// response from `CreateClientBillable`: SkippedAgentUsage
 	fmt.Fprintf(os.Stdout, "Response from `ClientBillingAPI.CreateClientBillable`: %v\n", resp)
 }
 ```
@@ -148,7 +148,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ClientBillable**](ClientBillable.md)
+[**SkippedAgentUsage**](SkippedAgentUsage.md)
 
 ### Authorization
 

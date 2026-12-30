@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,10 +20,12 @@ var _ MappedNullable = &ClientActivityItem{}
 
 // ClientActivityItem struct for ClientActivityItem
 type ClientActivityItem struct {
+	Actor ClientActivityItemActor `json:"actor"`
 	Detail NullableString `json:"detail"`
 	Id string `json:"id"`
+	Invoice *ClientActionItemInvoice `json:"invoice,omitempty"`
 	OccurredAt string `json:"occurredAt"`
-	ProjectId string `json:"projectId"`
+	ProjectId NullableString `json:"projectId"`
 	Source ClientActivityItemSource `json:"source"`
 	Title string `json:"title"`
 	Type string `json:"type"`
@@ -36,8 +38,9 @@ type _ClientActivityItem ClientActivityItem
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewClientActivityItem(detail NullableString, id string, occurredAt string, projectId string, source ClientActivityItemSource, title string, type_ string) *ClientActivityItem {
+func NewClientActivityItem(actor ClientActivityItemActor, detail NullableString, id string, occurredAt string, projectId NullableString, source ClientActivityItemSource, title string, type_ string) *ClientActivityItem {
 	this := ClientActivityItem{}
+	this.Actor = actor
 	this.Detail = detail
 	this.Id = id
 	this.OccurredAt = occurredAt
@@ -54,6 +57,30 @@ func NewClientActivityItem(detail NullableString, id string, occurredAt string, 
 func NewClientActivityItemWithDefaults() *ClientActivityItem {
 	this := ClientActivityItem{}
 	return &this
+}
+
+// GetActor returns the Actor field value
+func (o *ClientActivityItem) GetActor() ClientActivityItemActor {
+	if o == nil {
+		var ret ClientActivityItemActor
+		return ret
+	}
+
+	return o.Actor
+}
+
+// GetActorOk returns a tuple with the Actor field value
+// and a boolean to check if the value has been set.
+func (o *ClientActivityItem) GetActorOk() (*ClientActivityItemActor, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Actor, true
+}
+
+// SetActor sets field value
+func (o *ClientActivityItem) SetActor(v ClientActivityItemActor) {
+	o.Actor = v
 }
 
 // GetDetail returns the Detail field value
@@ -106,6 +133,38 @@ func (o *ClientActivityItem) SetId(v string) {
 	o.Id = v
 }
 
+// GetInvoice returns the Invoice field value if set, zero value otherwise.
+func (o *ClientActivityItem) GetInvoice() ClientActionItemInvoice {
+	if o == nil || IsNil(o.Invoice) {
+		var ret ClientActionItemInvoice
+		return ret
+	}
+	return *o.Invoice
+}
+
+// GetInvoiceOk returns a tuple with the Invoice field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientActivityItem) GetInvoiceOk() (*ClientActionItemInvoice, bool) {
+	if o == nil || IsNil(o.Invoice) {
+		return nil, false
+	}
+	return o.Invoice, true
+}
+
+// HasInvoice returns a boolean if a field has been set.
+func (o *ClientActivityItem) HasInvoice() bool {
+	if o != nil && !IsNil(o.Invoice) {
+		return true
+	}
+
+	return false
+}
+
+// SetInvoice gets a reference to the given ClientActionItemInvoice and assigns it to the Invoice field.
+func (o *ClientActivityItem) SetInvoice(v ClientActionItemInvoice) {
+	o.Invoice = &v
+}
+
 // GetOccurredAt returns the OccurredAt field value
 func (o *ClientActivityItem) GetOccurredAt() string {
 	if o == nil {
@@ -131,27 +190,29 @@ func (o *ClientActivityItem) SetOccurredAt(v string) {
 }
 
 // GetProjectId returns the ProjectId field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ClientActivityItem) GetProjectId() string {
-	if o == nil {
+	if o == nil || o.ProjectId.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ProjectId
+	return *o.ProjectId.Get()
 }
 
 // GetProjectIdOk returns a tuple with the ProjectId field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ClientActivityItem) GetProjectIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ProjectId, true
+	return o.ProjectId.Get(), o.ProjectId.IsSet()
 }
 
 // SetProjectId sets field value
 func (o *ClientActivityItem) SetProjectId(v string) {
-	o.ProjectId = v
+	o.ProjectId.Set(&v)
 }
 
 // GetSource returns the Source field value
@@ -236,10 +297,14 @@ func (o ClientActivityItem) MarshalJSON() ([]byte, error) {
 
 func (o ClientActivityItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["actor"] = o.Actor
 	toSerialize["detail"] = o.Detail.Get()
 	toSerialize["id"] = o.Id
+	if !IsNil(o.Invoice) {
+		toSerialize["invoice"] = o.Invoice
+	}
 	toSerialize["occurredAt"] = o.OccurredAt
-	toSerialize["projectId"] = o.ProjectId
+	toSerialize["projectId"] = o.ProjectId.Get()
 	toSerialize["source"] = o.Source
 	toSerialize["title"] = o.Title
 	toSerialize["type"] = o.Type
@@ -256,6 +321,7 @@ func (o *ClientActivityItem) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"actor",
 		"detail",
 		"id",
 		"occurredAt",
@@ -292,8 +358,10 @@ func (o *ClientActivityItem) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "actor")
 		delete(additionalProperties, "detail")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "invoice")
 		delete(additionalProperties, "occurredAt")
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "source")

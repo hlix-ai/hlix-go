@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Comment** | Pointer to **string** |  | [optional]
 **Decision** | **string** |  |
+**Direction** | Pointer to **string** |  | [optional]
 **RevisionId** | **string** |  |
 
 ## Methods
@@ -69,6 +70,31 @@ and a boolean to check if the value has been set.
 
 SetDecision sets Decision field to given value.
 
+
+### GetDirection
+
+`func (o *DesignDecision) GetDirection() string`
+
+GetDirection returns the Direction field if non-nil, zero value otherwise.
+
+### GetDirectionOk
+
+`func (o *DesignDecision) GetDirectionOk() (*string, bool)`
+
+GetDirectionOk returns a tuple with the Direction field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDirection
+
+`func (o *DesignDecision) SetDirection(v string)`
+
+SetDirection sets Direction field to given value.
+
+### HasDirection
+
+`func (o *DesignDecision) HasDirection() bool`
+
+HasDirection returns a boolean if a field has been set.
 
 ### GetRevisionId
 

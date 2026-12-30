@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**AcceptClientPortalInvitation**](ClientPortalsAPI.md#acceptclientportalinvitation) | **Post** /v1/api/portal-invitations/{token}/accept | Accept an email-bound client portal invitation
 [**CreateClientPortalIdea**](ClientPortalsAPI.md#createclientportalidea) | **Post** /v1/api/portal/projects | Create a planning project
 [**EnterWorkspaceClientPortal**](ClientPortalsAPI.md#enterworkspaceclientportal) | **Post** /v1/api/portals/{agencySlug}/session | Enter the agency portal using the signed-in verified email
+[**GetClientPortalBrandAsset**](ClientPortalsAPI.md#getclientportalbrandasset) | **Get** /v1/api/portals/assets/{organizationId}/{file} | Download an agency&#39;s uploaded logo or icon
 [**GetClientPortalIdentity**](ClientPortalsAPI.md#getclientportalidentity) | **Get** /v1/api/portals/{agencySlug}/identity | Read the published agency identity
 [**GetWorkspacePortalSettings**](ClientPortalsAPI.md#getworkspaceportalsettings) | **Get** /v1/api/client-portal/settings | Read default client permissions
 [**InitializePersonalWorkspace**](ClientPortalsAPI.md#initializepersonalworkspace) | **Post** /v1/api/me/workspace | Initialize your personal Hlix workspace
@@ -18,10 +19,11 @@ Method | HTTP request | Description
 [**RemoveWorkspacePortalClient**](ClientPortalsAPI.md#removeworkspaceportalclient) | **Delete** /v1/api/client-portal/members/{userId} | Remove a client&#39;s agency portal access
 [**RemoveWorkspacePortalCustomerAccess**](ClientPortalsAPI.md#removeworkspaceportalcustomeraccess) | **Delete** /v1/api/client-portal/members/{userId}/accounts/{clientAccountId} | Take one customer away from a client
 [**RemoveWorkspacePortalProjectAccess**](ClientPortalsAPI.md#removeworkspaceportalprojectaccess) | **Delete** /v1/api/client-portal/members/{userId}/projects/{projectId} | Remove one explicit portal project grant
+[**ResendWorkspacePortalInvitation**](ClientPortalsAPI.md#resendworkspaceportalinvitation) | **Post** /v1/api/client-portal/invitations/{invitationId}/resend | Send a pending client invitation again
 [**RestoreWorkspacePortalCustomerAccess**](ClientPortalsAPI.md#restoreworkspaceportalcustomeraccess) | **Put** /v1/api/client-portal/members/{userId}/accounts/{clientAccountId} | Give a client back one customer&#39;s access
 [**RevokeWorkspacePortalInvitation**](ClientPortalsAPI.md#revokeworkspaceportalinvitation) | **Delete** /v1/api/client-portal/invitations/{invitationId} | Revoke an unaccepted client invitation
 [**SetWorkspacePortalProjectAccess**](ClientPortalsAPI.md#setworkspaceportalprojectaccess) | **Put** /v1/api/client-portal/members/{userId}/projects/{projectId} | Grant one project, with messaging and project insights
-[**UpdateWorkspacePortalClient**](ClientPortalsAPI.md#updateworkspaceportalclient) | **Patch** /v1/api/client-portal/members/{userId} | Set or clear a client&#39;s permission override
+[**UpdateWorkspacePortalClient**](ClientPortalsAPI.md#updateworkspaceportalclient) | **Patch** /v1/api/client-portal/members/{userId} | Set a client&#39;s New project ideas permission
 [**UpdateWorkspacePortalSettings**](ClientPortalsAPI.md#updateworkspaceportalsettings) | **Patch** /v1/api/client-portal/settings | Update default client permissions
 
 
@@ -241,6 +243,82 @@ Signed-in user session; API keys are not accepted. Set `HLIX_SESSION_COOKIE` to 
 
 - **Content-Type**: Not defined
 - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetClientPortalBrandAsset
+
+> *os.File GetClientPortalBrandAsset(ctx, organizationId, file).Execute()
+
+Download an agency's uploaded logo or icon
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	organizationId := "organizationId_example" // string |
+	file := "file_example" // string |
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientPortalsAPI.GetClientPortalBrandAsset(ctx, organizationId, file).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientPortalsAPI.GetClientPortalBrandAsset``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetClientPortalBrandAsset`: *os.File
+	fmt.Fprintf(os.Stdout, "Response from `ClientPortalsAPI.GetClientPortalBrandAsset`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**organizationId** | **string** |  |
+**file** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetClientPortalBrandAssetRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+`*os.File`
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: image/png, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -1043,6 +1121,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ResendWorkspacePortalInvitation
+
+> WorkspacePortalInvitationResent ResendWorkspacePortalInvitation(ctx, invitationId).XOrganizationId(xOrganizationId).Execute()
+
+Send a pending client invitation again
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	invitationId := "invitationId_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClientPortalsAPI.ResendWorkspacePortalInvitation(ctx, invitationId).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClientPortalsAPI.ResendWorkspacePortalInvitation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ResendWorkspacePortalInvitation`: WorkspacePortalInvitationResent
+	fmt.Fprintf(os.Stdout, "Response from `ClientPortalsAPI.ResendWorkspacePortalInvitation`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**invitationId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiResendWorkspacePortalInvitationRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**WorkspacePortalInvitationResent**](WorkspacePortalInvitationResent.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## RestoreWorkspacePortalCustomerAccess
 
 > CustomerAccessRestored RestoreWorkspacePortalCustomerAccess(ctx, userId, clientAccountId).RestoreCustomerAccess(restoreCustomerAccess).XOrganizationId(xOrganizationId).Execute()
@@ -1290,7 +1443,7 @@ Name | Type | Description  | Notes
 
 > WorkspacePortalClientPermissions UpdateWorkspacePortalClient(ctx, userId).WorkspacePortalMember(workspacePortalMember).XOrganizationId(xOrganizationId).Execute()
 
-Set or clear a client's permission override
+Set a client's New project ideas permission
 
 ### Example
 

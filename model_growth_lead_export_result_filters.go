@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,11 +20,15 @@ var _ MappedNullable = &GrowthLeadExportResultFilters{}
 // GrowthLeadExportResultFilters struct for GrowthLeadExportResultFilters
 type GrowthLeadExportResultFilters struct {
 	BatchId *string `json:"batchId,omitempty"`
+	CompanyId *string `json:"companyId,omitempty" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
+	Country *string `json:"country,omitempty"`
 	LeadId *string `json:"leadId,omitempty" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
 	MinFit *int32 `json:"minFit,omitempty"`
 	PlayId *string `json:"playId,omitempty"`
 	Query *string `json:"query,omitempty"`
+	Size *string `json:"size,omitempty"`
 	Status *string `json:"status,omitempty"`
+	Title *string `json:"title,omitempty"`
 }
 
 // NewGrowthLeadExportResultFilters instantiates a new GrowthLeadExportResultFilters object
@@ -74,6 +78,70 @@ func (o *GrowthLeadExportResultFilters) HasBatchId() bool {
 // SetBatchId gets a reference to the given string and assigns it to the BatchId field.
 func (o *GrowthLeadExportResultFilters) SetBatchId(v string) {
 	o.BatchId = &v
+}
+
+// GetCompanyId returns the CompanyId field value if set, zero value otherwise.
+func (o *GrowthLeadExportResultFilters) GetCompanyId() string {
+	if o == nil || IsNil(o.CompanyId) {
+		var ret string
+		return ret
+	}
+	return *o.CompanyId
+}
+
+// GetCompanyIdOk returns a tuple with the CompanyId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GrowthLeadExportResultFilters) GetCompanyIdOk() (*string, bool) {
+	if o == nil || IsNil(o.CompanyId) {
+		return nil, false
+	}
+	return o.CompanyId, true
+}
+
+// HasCompanyId returns a boolean if a field has been set.
+func (o *GrowthLeadExportResultFilters) HasCompanyId() bool {
+	if o != nil && !IsNil(o.CompanyId) {
+		return true
+	}
+
+	return false
+}
+
+// SetCompanyId gets a reference to the given string and assigns it to the CompanyId field.
+func (o *GrowthLeadExportResultFilters) SetCompanyId(v string) {
+	o.CompanyId = &v
+}
+
+// GetCountry returns the Country field value if set, zero value otherwise.
+func (o *GrowthLeadExportResultFilters) GetCountry() string {
+	if o == nil || IsNil(o.Country) {
+		var ret string
+		return ret
+	}
+	return *o.Country
+}
+
+// GetCountryOk returns a tuple with the Country field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GrowthLeadExportResultFilters) GetCountryOk() (*string, bool) {
+	if o == nil || IsNil(o.Country) {
+		return nil, false
+	}
+	return o.Country, true
+}
+
+// HasCountry returns a boolean if a field has been set.
+func (o *GrowthLeadExportResultFilters) HasCountry() bool {
+	if o != nil && !IsNil(o.Country) {
+		return true
+	}
+
+	return false
+}
+
+// SetCountry gets a reference to the given string and assigns it to the Country field.
+func (o *GrowthLeadExportResultFilters) SetCountry(v string) {
+	o.Country = &v
 }
 
 // GetLeadId returns the LeadId field value if set, zero value otherwise.
@@ -204,6 +272,38 @@ func (o *GrowthLeadExportResultFilters) SetQuery(v string) {
 	o.Query = &v
 }
 
+// GetSize returns the Size field value if set, zero value otherwise.
+func (o *GrowthLeadExportResultFilters) GetSize() string {
+	if o == nil || IsNil(o.Size) {
+		var ret string
+		return ret
+	}
+	return *o.Size
+}
+
+// GetSizeOk returns a tuple with the Size field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GrowthLeadExportResultFilters) GetSizeOk() (*string, bool) {
+	if o == nil || IsNil(o.Size) {
+		return nil, false
+	}
+	return o.Size, true
+}
+
+// HasSize returns a boolean if a field has been set.
+func (o *GrowthLeadExportResultFilters) HasSize() bool {
+	if o != nil && !IsNil(o.Size) {
+		return true
+	}
+
+	return false
+}
+
+// SetSize gets a reference to the given string and assigns it to the Size field.
+func (o *GrowthLeadExportResultFilters) SetSize(v string) {
+	o.Size = &v
+}
+
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *GrowthLeadExportResultFilters) GetStatus() string {
 	if o == nil || IsNil(o.Status) {
@@ -236,6 +336,38 @@ func (o *GrowthLeadExportResultFilters) SetStatus(v string) {
 	o.Status = &v
 }
 
+// GetTitle returns the Title field value if set, zero value otherwise.
+func (o *GrowthLeadExportResultFilters) GetTitle() string {
+	if o == nil || IsNil(o.Title) {
+		var ret string
+		return ret
+	}
+	return *o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GrowthLeadExportResultFilters) GetTitleOk() (*string, bool) {
+	if o == nil || IsNil(o.Title) {
+		return nil, false
+	}
+	return o.Title, true
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *GrowthLeadExportResultFilters) HasTitle() bool {
+	if o != nil && !IsNil(o.Title) {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given string and assigns it to the Title field.
+func (o *GrowthLeadExportResultFilters) SetTitle(v string) {
+	o.Title = &v
+}
+
 func (o GrowthLeadExportResultFilters) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -249,6 +381,12 @@ func (o GrowthLeadExportResultFilters) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BatchId) {
 		toSerialize["batchId"] = o.BatchId
 	}
+	if !IsNil(o.CompanyId) {
+		toSerialize["companyId"] = o.CompanyId
+	}
+	if !IsNil(o.Country) {
+		toSerialize["country"] = o.Country
+	}
 	if !IsNil(o.LeadId) {
 		toSerialize["leadId"] = o.LeadId
 	}
@@ -261,8 +399,14 @@ func (o GrowthLeadExportResultFilters) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Query) {
 		toSerialize["query"] = o.Query
 	}
+	if !IsNil(o.Size) {
+		toSerialize["size"] = o.Size
+	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
+	}
+	if !IsNil(o.Title) {
+		toSerialize["title"] = o.Title
 	}
 	return toSerialize, nil
 }

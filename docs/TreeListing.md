@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Paths** | **[]string** |  |
 **Ref** | [**FileContentRef**](FileContentRef.md) |  |
 **RepoKey** | **string** |  |
+**Symlinks** | Pointer to **map[string]string** |  | [optional]
 **Tree** | **NullableString** |  |
 **Truncated** | **bool** |  |
 
@@ -112,6 +113,31 @@ and a boolean to check if the value has been set.
 
 SetRepoKey sets RepoKey field to given value.
 
+
+### GetSymlinks
+
+`func (o *TreeListing) GetSymlinks() map[string]string`
+
+GetSymlinks returns the Symlinks field if non-nil, zero value otherwise.
+
+### GetSymlinksOk
+
+`func (o *TreeListing) GetSymlinksOk() (*map[string]string, bool)`
+
+GetSymlinksOk returns a tuple with the Symlinks field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSymlinks
+
+`func (o *TreeListing) SetSymlinks(v map[string]string)`
+
+SetSymlinks sets Symlinks field to given value.
+
+### HasSymlinks
+
+`func (o *TreeListing) HasSymlinks() bool`
+
+HasSymlinks returns a boolean if a field has been set.
 
 ### GetTree
 

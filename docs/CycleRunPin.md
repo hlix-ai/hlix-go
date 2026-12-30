@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ClusterId** | Pointer to **string** |  | [optional]
 **Coder** | Pointer to **string** |  | [optional]
 **Effort** | Pointer to **string** |  | [optional]
 **Funding** | Pointer to [**CycleRunPinFunding**](CycleRunPinFunding.md) |  | [optional]
@@ -25,6 +26,31 @@ Its arguments change when the model's required properties change.
 
 NewCycleRunPinWithDefaults instantiates a new CycleRunPin object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetClusterId
+
+`func (o *CycleRunPin) GetClusterId() string`
+
+GetClusterId returns the ClusterId field if non-nil, zero value otherwise.
+
+### GetClusterIdOk
+
+`func (o *CycleRunPin) GetClusterIdOk() (*string, bool)`
+
+GetClusterIdOk returns a tuple with the ClusterId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterId
+
+`func (o *CycleRunPin) SetClusterId(v string)`
+
+SetClusterId sets ClusterId field to given value.
+
+### HasClusterId
+
+`func (o *CycleRunPin) HasClusterId() bool`
+
+HasClusterId returns a boolean if a field has been set.
 
 ### GetCoder
 

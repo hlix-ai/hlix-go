@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -24,7 +24,9 @@ type SynthesizeSpeech struct {
 	ProjectId *string `json:"projectId,omitempty"`
 	Speed *float32 `json:"speed,omitempty"`
 	Text string `json:"text"`
-	Voice string `json:"voice"`
+	// A short plain label for what this is, a few words, for example \"Athan audio\". Pass the same `topic` on every call that makes another version of the same thing (another voice, another model, another wording): they are kept together as versions of one request. Omit it for a one-off.
+	Topic *string `json:"topic,omitempty"`
+	Voice *string `json:"voice,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -34,10 +36,9 @@ type _SynthesizeSpeech SynthesizeSpeech
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSynthesizeSpeech(text string, voice string) *SynthesizeSpeech {
+func NewSynthesizeSpeech(text string) *SynthesizeSpeech {
 	this := SynthesizeSpeech{}
 	this.Text = text
-	this.Voice = voice
 	return &this
 }
 
@@ -169,28 +170,68 @@ func (o *SynthesizeSpeech) SetText(v string) {
 	o.Text = v
 }
 
-// GetVoice returns the Voice field value
-func (o *SynthesizeSpeech) GetVoice() string {
-	if o == nil {
+// GetTopic returns the Topic field value if set, zero value otherwise.
+func (o *SynthesizeSpeech) GetTopic() string {
+	if o == nil || IsNil(o.Topic) {
 		var ret string
 		return ret
 	}
-
-	return o.Voice
+	return *o.Topic
 }
 
-// GetVoiceOk returns a tuple with the Voice field value
+// GetTopicOk returns a tuple with the Topic field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SynthesizeSpeech) GetVoiceOk() (*string, bool) {
-	if o == nil {
+func (o *SynthesizeSpeech) GetTopicOk() (*string, bool) {
+	if o == nil || IsNil(o.Topic) {
 		return nil, false
 	}
-	return &o.Voice, true
+	return o.Topic, true
 }
 
-// SetVoice sets field value
+// HasTopic returns a boolean if a field has been set.
+func (o *SynthesizeSpeech) HasTopic() bool {
+	if o != nil && !IsNil(o.Topic) {
+		return true
+	}
+
+	return false
+}
+
+// SetTopic gets a reference to the given string and assigns it to the Topic field.
+func (o *SynthesizeSpeech) SetTopic(v string) {
+	o.Topic = &v
+}
+
+// GetVoice returns the Voice field value if set, zero value otherwise.
+func (o *SynthesizeSpeech) GetVoice() string {
+	if o == nil || IsNil(o.Voice) {
+		var ret string
+		return ret
+	}
+	return *o.Voice
+}
+
+// GetVoiceOk returns a tuple with the Voice field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SynthesizeSpeech) GetVoiceOk() (*string, bool) {
+	if o == nil || IsNil(o.Voice) {
+		return nil, false
+	}
+	return o.Voice, true
+}
+
+// HasVoice returns a boolean if a field has been set.
+func (o *SynthesizeSpeech) HasVoice() bool {
+	if o != nil && !IsNil(o.Voice) {
+		return true
+	}
+
+	return false
+}
+
+// SetVoice gets a reference to the given string and assigns it to the Voice field.
 func (o *SynthesizeSpeech) SetVoice(v string) {
-	o.Voice = v
+	o.Voice = &v
 }
 
 func (o SynthesizeSpeech) MarshalJSON() ([]byte, error) {
@@ -213,7 +254,12 @@ func (o SynthesizeSpeech) ToMap() (map[string]interface{}, error) {
 		toSerialize["speed"] = o.Speed
 	}
 	toSerialize["text"] = o.Text
-	toSerialize["voice"] = o.Voice
+	if !IsNil(o.Topic) {
+		toSerialize["topic"] = o.Topic
+	}
+	if !IsNil(o.Voice) {
+		toSerialize["voice"] = o.Voice
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -228,7 +274,6 @@ func (o *SynthesizeSpeech) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"text",
-		"voice",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -262,6 +307,7 @@ func (o *SynthesizeSpeech) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "speed")
 		delete(additionalProperties, "text")
+		delete(additionalProperties, "topic")
 		delete(additionalProperties, "voice")
 		o.AdditionalProperties = additionalProperties
 	}

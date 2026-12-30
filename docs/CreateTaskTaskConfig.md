@@ -5,7 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Agent** | Pointer to **string** |  | [optional]
+**Effort** | Pointer to **string** |  | [optional]
+**Fast** | Pointer to **bool** |  | [optional]
 **Funding** | Pointer to [**CreateTaskTaskConfigFunding**](CreateTaskTaskConfigFunding.md) |  | [optional]
+**Model** | Pointer to **string** |  | [optional]
 
 ## Methods
 
@@ -49,6 +52,56 @@ SetAgent sets Agent field to given value.
 
 HasAgent returns a boolean if a field has been set.
 
+### GetEffort
+
+`func (o *CreateTaskTaskConfig) GetEffort() string`
+
+GetEffort returns the Effort field if non-nil, zero value otherwise.
+
+### GetEffortOk
+
+`func (o *CreateTaskTaskConfig) GetEffortOk() (*string, bool)`
+
+GetEffortOk returns a tuple with the Effort field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEffort
+
+`func (o *CreateTaskTaskConfig) SetEffort(v string)`
+
+SetEffort sets Effort field to given value.
+
+### HasEffort
+
+`func (o *CreateTaskTaskConfig) HasEffort() bool`
+
+HasEffort returns a boolean if a field has been set.
+
+### GetFast
+
+`func (o *CreateTaskTaskConfig) GetFast() bool`
+
+GetFast returns the Fast field if non-nil, zero value otherwise.
+
+### GetFastOk
+
+`func (o *CreateTaskTaskConfig) GetFastOk() (*bool, bool)`
+
+GetFastOk returns a tuple with the Fast field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFast
+
+`func (o *CreateTaskTaskConfig) SetFast(v bool)`
+
+SetFast sets Fast field to given value.
+
+### HasFast
+
+`func (o *CreateTaskTaskConfig) HasFast() bool`
+
+HasFast returns a boolean if a field has been set.
+
 ### GetFunding
 
 `func (o *CreateTaskTaskConfig) GetFunding() CreateTaskTaskConfigFunding`
@@ -73,6 +126,31 @@ SetFunding sets Funding field to given value.
 `func (o *CreateTaskTaskConfig) HasFunding() bool`
 
 HasFunding returns a boolean if a field has been set.
+
+### GetModel
+
+`func (o *CreateTaskTaskConfig) GetModel() string`
+
+GetModel returns the Model field if non-nil, zero value otherwise.
+
+### GetModelOk
+
+`func (o *CreateTaskTaskConfig) GetModelOk() (*string, bool)`
+
+GetModelOk returns a tuple with the Model field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModel
+
+`func (o *CreateTaskTaskConfig) SetModel(v string)`
+
+SetModel sets Model field to given value.
+
+### HasModel
+
+`func (o *CreateTaskTaskConfig) HasModel() bool`
+
+HasModel returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

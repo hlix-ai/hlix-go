@@ -11,18 +11,25 @@ Method | HTTP request | Description
 [**CancelManagedMailboxHosting**](GrowthAPI.md#cancelmanagedmailboxhosting) | **Post** /v1/api/growth/managed-mailboxes/resources/{resourceId}/cancel-hosting | Block new cold sends immediately and request hosting cancellation
 [**CancelManagedMailboxWarmup**](GrowthAPI.md#cancelmanagedmailboxwarmup) | **Post** /v1/api/growth/managed-mailboxes/resources/{resourceId}/cancel-warmup | Cancel warmup separately from mailbox hosting
 [**CheckGrowthMailboxDns**](GrowthAPI.md#checkgrowthmailboxdns) | **Get** /v1/api/growth/mailboxes/{mailboxId}/dns | Check the mailbox domain&#39;s SPF, DKIM and DMARC records
+[**CheckGrowthMailboxesDns**](GrowthAPI.md#checkgrowthmailboxesdns) | **Get** /v1/api/growth/mailboxes/dns | Check the SPF, DKIM and DMARC records of every connected mailbox
 [**ClassifyGrowthMessage**](GrowthAPI.md#classifygrowthmessage) | **Patch** /v1/api/growth/messages/{messageId} | Sort a reply by hand
 [**CompareGrowthProviders**](GrowthAPI.md#comparegrowthproviders) | **Post** /v1/api/growth/chains/find_email/compare | Run two email finders on the same sample of the workspace&#39;s leads
 [**ConnectGrowthMailbox**](GrowthAPI.md#connectgrowthmailbox) | **Post** /v1/api/growth/mailboxes/connect | Start connecting a Google or Microsoft mailbox to send from
 [**ConnectGrowthSendkit**](GrowthAPI.md#connectgrowthsendkit) | **Post** /v1/api/growth/sendkit/connect | Verify and bind the deployment-configured SendKit workspace
 [**CreateGrowthPlay**](GrowthAPI.md#creategrowthplay) | **Post** /v1/api/growth/projects/{projectId}/plays | Create one campaign
 [**CreateGrowthProject**](GrowthAPI.md#creategrowthproject) | **Post** /v1/api/growth/projects | Create a growth project from a website and start its research run
+[**DeleteManagedMailboxDraft**](GrowthAPI.md#deletemanagedmailboxdraft) | **Delete** /v1/api/growth/managed-mailboxes/draft | Delete the unfinished domain and mailbox order
 [**DisconnectGrowthMailbox**](GrowthAPI.md#disconnectgrowthmailbox) | **Delete** /v1/api/growth/mailboxes/{mailboxId} | Disconnect a mailbox and revoke its access
 [**DownloadGrowthLeadExport**](GrowthAPI.md#downloadgrowthleadexport) | **Get** /v1/api/growth/projects/{projectId}/lead-exports/{exportId} | Download a project&#39;s lead CSV export
 [**ExportGrowthLeads**](GrowthAPI.md#exportgrowthleads) | **Post** /v1/api/growth/projects/{projectId}/leads/export | Export all matching leads to CSV
+[**ExportGrowthSent**](GrowthAPI.md#exportgrowthsent) | **Get** /v1/api/growth/projects/{projectId}/sent/export | Download everyone an email left for as CSV
+[**GetGrowthCampaignProgress**](GrowthAPI.md#getgrowthcampaignprogress) | **Get** /v1/api/growth/projects/{projectId}/plays/{playId}/progress | What a campaign did and what is next
+[**GetGrowthEmails**](GrowthAPI.md#getgrowthemails) | **Get** /v1/api/growth/projects/{projectId}/emails | A campaign&#39;s email sequence: instructions, the next emails and variant results
 [**GetGrowthEnrichPrice**](GrowthAPI.md#getgrowthenrichprice) | **Get** /v1/api/growth/enrich | Hlix Enrich price: what one email sent to a lead built on Hlix&#39;s data costs
+[**GetGrowthFoundCompanies**](GrowthAPI.md#getgrowthfoundcompanies) | **Get** /v1/api/growth/projects/{projectId}/plays/{playId}/found | The companies a campaign&#39;s newest search found, while it works
 [**GetGrowthIndexStats**](GrowthAPI.md#getgrowthindexstats) | **Get** /v1/api/growth/index | The size of Hlix&#39;s shared company index and how many of the workspace&#39;s companies it supplied
-[**GetGrowthOverview**](GrowthAPI.md#getgrowthoverview) | **Get** /v1/api/growth/projects/{projectId}/overview | A growth project&#39;s outreach, hot leads and spend per day, with its daily budget
+[**GetGrowthLeadSegments**](GrowthAPI.md#getgrowthleadsegments) | **Get** /v1/api/growth/projects/{projectId}/segments | Count the companies and people found, by country, size and role
+[**GetGrowthOverview**](GrowthAPI.md#getgrowthoverview) | **Get** /v1/api/growth/projects/{projectId}/overview | A growth project&#39;s outreach, replies, hot leads and spend, with what waits for a person
 [**GetGrowthProject**](GrowthAPI.md#getgrowthproject) | **Get** /v1/api/growth/projects/{projectId} | Show a growth project&#39;s brain, campaigns and last run
 [**GetGrowthSendingSchedule**](GrowthAPI.md#getgrowthsendingschedule) | **Get** /v1/api/growth/projects/{projectId}/sending-schedule | Resolve project and campaign sending schedules
 [**GetGrowthSendkitConnection**](GrowthAPI.md#getgrowthsendkitconnection) | **Get** /v1/api/growth/sendkit | Inspect the workspace&#39;s SendKit connection and mailbox inventory
@@ -31,19 +38,23 @@ Method | HTTP request | Description
 [**GetGrowthThread**](GrowthAPI.md#getgrowththread) | **Get** /v1/api/growth/leads/{leadId}/thread | Show a lead&#39;s whole email thread, drafts included
 [**GetManagedMailboxConfiguration**](GrowthAPI.md#getmanagedmailboxconfiguration) | **Get** /v1/api/growth/managed-mailboxes/configuration | Read managed mailbox configuration and commercial readiness
 [**GetManagedMailboxOrder**](GrowthAPI.md#getmanagedmailboxorder) | **Get** /v1/api/growth/managed-mailboxes/orders/{orderId} | Read a saved managed mailbox order
-[**ImportGrowthToolResult**](GrowthAPI.md#importgrowthtoolresult) | **Post** /v1/api/growth/projects/{projectId}/lead-lists/from-tool-call | Import the people a completed tool call returned
+[**GetManagedMailboxOverview**](GrowthAPI.md#getmanagedmailboxoverview) | **Get** /v1/api/growth/managed-mailboxes/overview | Read what was sent in the last 14 days, the sender names and the unfinished order
+[**GetManagedMailboxPrice**](GrowthAPI.md#getmanagedmailboxprice) | **Get** /v1/api/growth/managed-mailboxes/price | Read what one mailbox costs a month
 [**ImportManagedMailboxes**](GrowthAPI.md#importmanagedmailboxes) | **Post** /v1/api/growth/managed-mailboxes/import | Connect existing InboxKit domains and mailboxes without purchasing them again
 [**ListGrowthBatches**](GrowthAPI.md#listgrowthbatches) | **Get** /v1/api/growth/projects/{projectId}/batches | Research lists and their twelve-hour review deadlines
 [**ListGrowthChains**](GrowthAPI.md#listgrowthchains) | **Get** /v1/api/growth/chains | Each capability&#39;s data-provider order and how each provider did in the last 7 days
 [**ListGrowthCitableProjects**](GrowthAPI.md#listgrowthcitableprojects) | **Get** /v1/api/growth/citable-projects | List the finished delivery projects a growth brain may quote
+[**ListGrowthCompanies**](GrowthAPI.md#listgrowthcompanies) | **Get** /v1/api/growth/projects/{projectId}/companies | List the companies of the matching leads
 [**ListGrowthInbox**](GrowthAPI.md#listgrowthinbox) | **Get** /v1/api/growth/projects/{projectId}/inbox | List a growth project&#39;s email threads, one per lead
 [**ListGrowthLeads**](GrowthAPI.md#listgrowthleads) | **Get** /v1/api/growth/projects/{projectId}/leads | List a growth project&#39;s leads with their evidence and provenance
 [**ListGrowthMailboxes**](GrowthAPI.md#listgrowthmailboxes) | **Get** /v1/api/growth/mailboxes | List the workspace&#39;s sending mailboxes with their warm-up and today&#39;s sends
 [**ListGrowthProviders**](GrowthAPI.md#listgrowthproviders) | **Get** /v1/api/growth/providers | List growth data providers and the workspace&#39;s key state
+[**ListGrowthSent**](GrowthAPI.md#listgrowthsent) | **Get** /v1/api/growth/projects/{projectId}/sent | List everyone an email left for, newest first
 [**ListGrowthSuppressions**](GrowthAPI.md#listgrowthsuppressions) | **Get** /v1/api/growth/suppressions | List the do-not-contact list
 [**ListManagedMailboxOrders**](GrowthAPI.md#listmanagedmailboxorders) | **Get** /v1/api/growth/managed-mailboxes/orders | List managed mailbox orders
 [**ListManagedMailboxResources**](GrowthAPI.md#listmanagedmailboxresources) | **Get** /v1/api/growth/managed-mailboxes/resources | List managed domains and mailbox resources
 [**OrderManagedMailboxes**](GrowthAPI.md#ordermanagedmailboxes) | **Post** /v1/api/growth/managed-mailboxes/orders | Persist a managed mailbox order before provider dispatch
+[**PreviewGrowthEmails**](GrowthAPI.md#previewgrowthemails) | **Post** /v1/api/growth/projects/{projectId}/emails/preview | Write up to three leads&#39; emails with unsaved instructions, without storing or sending
 [**PreviewGrowthLeadExport**](GrowthAPI.md#previewgrowthleadexport) | **Post** /v1/api/growth/projects/{projectId}/leads/export/preview | What exporting the matching leads would cost, before exporting
 [**QuoteManagedMailboxes**](GrowthAPI.md#quotemanagedmailboxes) | **Post** /v1/api/growth/managed-mailboxes/quotes | Observe domain availability and recurring mailbox prices
 [**ReconcileManagedMailboxOrder**](GrowthAPI.md#reconcilemanagedmailboxorder) | **Post** /v1/api/growth/managed-mailboxes/orders/{orderId}/reconcile | Reconcile provider evidence without replaying uncertain purchases
@@ -55,11 +66,16 @@ Method | HTTP request | Description
 [**RerunGrowthProject**](GrowthAPI.md#rerungrowthproject) | **Post** /v1/api/growth/projects/{projectId}/runs | Run the website research again
 [**ResearchGrowthPlay**](GrowthAPI.md#researchgrowthplay) | **Post** /v1/api/growth/plays/{playId}/research | Find or resume leads for one campaign without repeating completed research
 [**ResolveGrowthMessage**](GrowthAPI.md#resolvegrowthmessage) | **Post** /v1/api/growth/messages/{messageId}/resolve | Record whether an email whose delivery was unknown went out
+[**RetryGrowthCampaign**](GrowthAPI.md#retrygrowthcampaign) | **Post** /v1/api/growth/plays/{playId}/retry | Write a campaign again after it could not be written
+[**RewriteGrowthEmails**](GrowthAPI.md#rewritegrowthemails) | **Post** /v1/api/growth/projects/{projectId}/emails/rewrite | Write the next few waiting emails again with today&#39;s instructions
 [**SaveGrowthProviderKey**](GrowthAPI.md#savegrowthproviderkey) | **Put** /v1/api/growth/providers/{provider}/key | Add or replace the workspace&#39;s own key for a growth provider
+[**SaveManagedMailboxDraft**](GrowthAPI.md#savemanagedmailboxdraft) | **Put** /v1/api/growth/managed-mailboxes/draft | Save the unfinished domain and mailbox order, without contact details
 [**SearchGrowthIndex**](GrowthAPI.md#searchgrowthindex) | **Get** /v1/api/growth/index/search | Search Hlix&#39;s shared index of companies and their people
 [**SendGrowthReply**](GrowthAPI.md#sendgrowthreply) | **Post** /v1/api/growth/leads/{leadId}/reply | Answer a lead in their thread from the mailbox that wrote to them
-[**SetGrowthAutopilot**](GrowthAPI.md#setgrowthautopilot) | **Put** /v1/api/growth/projects/{projectId}/autopilot | Turn the project&#39;s budget autopilot on or off
+[**SetGrowthAutopilot**](GrowthAPI.md#setgrowthautopilot) | **Put** /v1/api/growth/projects/{projectId}/autopilot | Turn the project&#39;s Smart limit on or off
+[**SetGrowthEmailInstructions**](GrowthAPI.md#setgrowthemailinstructions) | **Put** /v1/api/growth/projects/{projectId}/email-instructions | Set the project&#39;s default email instructions
 [**SetGrowthProjectBudget**](GrowthAPI.md#setgrowthprojectbudget) | **Put** /v1/api/growth/projects/{projectId}/daily-budget | Set or remove what all of a growth project&#39;s campaigns may spend per day
+[**StartGrowthCampaign**](GrowthAPI.md#startgrowthcampaign) | **Post** /v1/api/growth/projects/{projectId}/campaigns | Start a campaign from one sentence
 [**UpdateGrowthBrain**](GrowthAPI.md#updategrowthbrain) | **Put** /v1/api/growth/projects/{projectId}/brain | Replace the Company brain
 [**UpdateGrowthChain**](GrowthAPI.md#updategrowthchain) | **Put** /v1/api/growth/chains/{capability} | Set the order a capability tries its providers in, or go back to the default
 [**UpdateGrowthLead**](GrowthAPI.md#updategrowthlead) | **Patch** /v1/api/growth/leads/{leadId} | Disqualify a lead or return it to the queue
@@ -624,6 +640,75 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CheckGrowthMailboxesDns
+
+> GrowthMailboxDnsList CheckGrowthMailboxesDns(ctx).XOrganizationId(xOrganizationId).Execute()
+
+Check the SPF, DKIM and DMARC records of every connected mailbox
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.CheckGrowthMailboxesDns(ctx).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.CheckGrowthMailboxesDns``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CheckGrowthMailboxesDns`: GrowthMailboxDnsList
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.CheckGrowthMailboxesDns`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiCheckGrowthMailboxesDnsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**GrowthMailboxDnsList**](GrowthMailboxDnsList.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ClassifyGrowthMessage
 
 > GrowthClassification ClassifyGrowthMessage(ctx, messageId).ClassifyGrowthMessage(classifyGrowthMessage).XOrganizationId(xOrganizationId).Execute()
@@ -1080,6 +1165,79 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DeleteManagedMailboxDraft
+
+> ManagedMailboxDraftSaved DeleteManagedMailboxDraft(ctx).Writer(writer).Version(version).XOrganizationId(xOrganizationId).Execute()
+
+Delete the unfinished domain and mailbox order
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	writer := "writer_example" // string | The id of the browser tab that deletes.
+	version := "version_example" // string | draftVersion from the overview. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.DeleteManagedMailboxDraft(ctx).Writer(writer).Version(version).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.DeleteManagedMailboxDraft``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteManagedMailboxDraft`: ManagedMailboxDraftSaved
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.DeleteManagedMailboxDraft`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiDeleteManagedMailboxDraftRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **writer** | **string** | The id of the browser tab that deletes. |
+ **version** | **string** | draftVersion from the overview. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ManagedMailboxDraftSaved**](ManagedMailboxDraftSaved.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## DisconnectGrowthMailbox
 
 > GrowthMailboxDisconnected DisconnectGrowthMailbox(ctx, mailboxId).XOrganizationId(xOrganizationId).Execute()
@@ -1316,6 +1474,242 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ExportGrowthSent
+
+> *os.File ExportGrowthSent(ctx, projectId).PlayId(playId).State(state).Query(query).XOrganizationId(xOrganizationId).Execute()
+
+Download everyone an email left for as CSV
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	playId := "playId_example" // string | Only this campaign. (optional)
+	state := "state_example" // string | Only people in this state. (optional)
+	query := "query_example" // string | Part of a name, company or email address. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.ExportGrowthSent(ctx, projectId).PlayId(playId).State(state).Query(query).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.ExportGrowthSent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ExportGrowthSent`: *os.File
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.ExportGrowthSent`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiExportGrowthSentRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **playId** | **string** | Only this campaign. |
+ **state** | **string** | Only people in this state. |
+ **query** | **string** | Part of a name, company or email address. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+`*os.File`
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/csv, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGrowthCampaignProgress
+
+> GrowthCampaignProgress GetGrowthCampaignProgress(ctx, projectId, playId).XOrganizationId(xOrganizationId).Execute()
+
+What a campaign did and what is next
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	playId := "playId_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.GetGrowthCampaignProgress(ctx, projectId, playId).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.GetGrowthCampaignProgress``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGrowthCampaignProgress`: GrowthCampaignProgress
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.GetGrowthCampaignProgress`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+**playId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetGrowthCampaignProgressRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**GrowthCampaignProgress**](GrowthCampaignProgress.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGrowthEmails
+
+> GrowthEmailScreen GetGrowthEmails(ctx, projectId).PlayId(playId).XOrganizationId(xOrganizationId).Execute()
+
+A campaign's email sequence: instructions, the next emails and variant results
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	playId := "playId_example" // string | The campaign to show; the first one on the project's default instructions when left out. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.GetGrowthEmails(ctx, projectId).PlayId(playId).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.GetGrowthEmails``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGrowthEmails`: GrowthEmailScreen
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.GetGrowthEmails`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetGrowthEmailsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **playId** | **string** | The campaign to show; the first one on the project&#39;s default instructions when left out. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**GrowthEmailScreen**](GrowthEmailScreen.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetGrowthEnrichPrice
 
 > GrowthEnrich GetGrowthEnrichPrice(ctx).XOrganizationId(xOrganizationId).Execute()
@@ -1370,6 +1764,84 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GrowthEnrich**](GrowthEnrich.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGrowthFoundCompanies
+
+> GrowthFoundCompanies GetGrowthFoundCompanies(ctx, projectId, playId).XOrganizationId(xOrganizationId).Execute()
+
+The companies a campaign's newest search found, while it works
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	playId := "playId_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.GetGrowthFoundCompanies(ctx, projectId, playId).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.GetGrowthFoundCompanies``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGrowthFoundCompanies`: GrowthFoundCompanies
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.GetGrowthFoundCompanies`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+**playId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetGrowthFoundCompaniesRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**GrowthFoundCompanies**](GrowthFoundCompanies.md)
 
 ### Authorization
 
@@ -1454,11 +1926,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetGrowthOverview
+## GetGrowthLeadSegments
 
-> GrowthOverview GetGrowthOverview(ctx, projectId).Days(days).CampaignId(campaignId).XOrganizationId(xOrganizationId).Execute()
+> GrowthSegments GetGrowthLeadSegments(ctx, projectId).PlayId(playId).View(view).XOrganizationId(xOrganizationId).Execute()
 
-A growth project's outreach, hot leads and spend per day, with its daily budget
+Count the companies and people found, by country, size and role
 
 ### Example
 
@@ -1479,13 +1951,91 @@ func main() {
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
 	projectId := "projectId_example" // string |
-	days := "days_example" // string | 7 (default) or 30 UTC days ending today. (optional)
-	campaignId := "campaignId_example" // string | Only this campaign of the project. (optional)
+	playId := "playId_example" // string | Only this campaign's leads. (optional)
+	view := "view_example" // string | Count companies (default) or people. (optional)
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GrowthAPI.GetGrowthOverview(ctx, projectId).Days(days).CampaignId(campaignId).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.GrowthAPI.GetGrowthLeadSegments(ctx, projectId).PlayId(playId).View(view).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.GetGrowthLeadSegments``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGrowthLeadSegments`: GrowthSegments
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.GetGrowthLeadSegments`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetGrowthLeadSegmentsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **playId** | **string** | Only this campaign&#39;s leads. |
+ **view** | **string** | Count companies (default) or people. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**GrowthSegments**](GrowthSegments.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGrowthOverview
+
+> GrowthOverview GetGrowthOverview(ctx, projectId).Days(days).XOrganizationId(xOrganizationId).Execute()
+
+A growth project's outreach, replies, hot leads and spend, with what waits for a person
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	days := "days_example" // string | 7 (default) or 30 UTC days ending today, or all since the first campaign. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.GetGrowthOverview(ctx, projectId).Days(days).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.GetGrowthOverview``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1511,8 +2061,7 @@ Pass optional parameters through the `apiGetGrowthOverviewRequest` request build
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **days** | **string** | 7 (default) or 30 UTC days ending today. |
- **campaignId** | **string** | Only this campaign of the project. |
+ **days** | **string** | 7 (default) or 30 UTC days ending today, or all since the first campaign. |
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
 
 ### Return type
@@ -2115,11 +2664,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ImportGrowthToolResult
+## GetManagedMailboxOverview
 
-> GrowthToolResultImport ImportGrowthToolResult(ctx, projectId).ImportGrowthToolResult(importGrowthToolResult).XOrganizationId(xOrganizationId).Execute()
+> ManagedMailboxOverview GetManagedMailboxOverview(ctx).XOrganizationId(xOrganizationId).Execute()
 
-Import the people a completed tool call returned
+Read what was sent in the last 14 days, the sender names and the unfinished order
 
 ### Example
 
@@ -2129,7 +2678,6 @@ Replace example resource IDs and request values with your own before running.
 package main
 
 import (
-	"encoding/json"
 	"context"
 	"fmt"
 	"os"
@@ -2140,47 +2688,36 @@ func main() {
 	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
-	projectId := "projectId_example" // string |
-	var importGrowthToolResult openapiclient.ImportGrowthToolResult
-	if err := json.Unmarshal([]byte("{\"callId\":\"123e4567-e89b-42d3-a456-426614174000\"}"), &importGrowthToolResult); err != nil {
-		panic(err)
-	}
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GrowthAPI.ImportGrowthToolResult(ctx, projectId).ImportGrowthToolResult(importGrowthToolResult).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.GrowthAPI.GetManagedMailboxOverview(ctx).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.ImportGrowthToolResult``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.GetManagedMailboxOverview``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ImportGrowthToolResult`: GrowthToolResultImport
-	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.ImportGrowthToolResult`: %v\n", resp)
+	// response from `GetManagedMailboxOverview`: ManagedMailboxOverview
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.GetManagedMailboxOverview`: %v\n", resp)
 }
 ```
 
 ### Path Parameters
 
 
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**projectId** | **string** |  |
 
 ### Other Parameters
 
-Pass optional parameters through the `apiImportGrowthToolResultRequest` request builder.
+Pass optional parameters through the `apiGetManagedMailboxOverviewRequest` request builder.
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-
- **importGrowthToolResult** | [**ImportGrowthToolResult**](ImportGrowthToolResult.md) |  |
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
 
 ### Return type
 
-[**GrowthToolResultImport**](GrowthToolResultImport.md)
+[**ManagedMailboxOverview**](ManagedMailboxOverview.md)
 
 ### Authorization
 
@@ -2188,7 +2725,76 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetManagedMailboxPrice
+
+> ManagedMailboxMonthlyPrice GetManagedMailboxPrice(ctx).XOrganizationId(xOrganizationId).Execute()
+
+Read what one mailbox costs a month
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.GetManagedMailboxPrice(ctx).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.GetManagedMailboxPrice``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetManagedMailboxPrice`: ManagedMailboxMonthlyPrice
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.GetManagedMailboxPrice`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiGetManagedMailboxPriceRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ManagedMailboxMonthlyPrice**](ManagedMailboxMonthlyPrice.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2486,9 +3092,104 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListGrowthCompanies
+
+> GrowthCompanyPage ListGrowthCompanies(ctx, projectId).Query(query).PlayId(playId).BatchId(batchId).Status(status).MinFit(minFit).Country(country).Size(size).Title(title).Limit(limit).Offset(offset).XOrganizationId(xOrganizationId).Execute()
+
+List the companies of the matching leads
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	query := "query_example" // string | Search company, contact and evidence text; literal match, up to 200 characters. (optional)
+	playId := "playId_example" // string | Only this campaign's leads. (optional)
+	batchId := "batchId_example" // string | Only the leads of this research batch. (optional)
+	status := "status_example" // string | Only leads in this status. (optional)
+	minFit := "minFit_example" // string | Only leads whose fit score (0–100) is at least this. (optional)
+	country := "country_example" // string | Only companies in this country (two-letter code); `unknown` = no country on record. (optional)
+	size := "size_example" // string | Only companies of this size as stored; `unknown` = no size on record. (optional)
+	title := "title_example" // string | Only people with exactly this job title; `unknown` = no title on record. (optional)
+	limit := "limit_example" // string | Page size, 1–200; default 50. (optional)
+	offset := "offset_example" // string | How many companies to skip; default 0. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.ListGrowthCompanies(ctx, projectId).Query(query).PlayId(playId).BatchId(batchId).Status(status).MinFit(minFit).Country(country).Size(size).Title(title).Limit(limit).Offset(offset).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.ListGrowthCompanies``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListGrowthCompanies`: GrowthCompanyPage
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.ListGrowthCompanies`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiListGrowthCompaniesRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **query** | **string** | Search company, contact and evidence text; literal match, up to 200 characters. |
+ **playId** | **string** | Only this campaign&#39;s leads. |
+ **batchId** | **string** | Only the leads of this research batch. |
+ **status** | **string** | Only leads in this status. |
+ **minFit** | **string** | Only leads whose fit score (0–100) is at least this. |
+ **country** | **string** | Only companies in this country (two-letter code); &#x60;unknown&#x60; &#x3D; no country on record. |
+ **size** | **string** | Only companies of this size as stored; &#x60;unknown&#x60; &#x3D; no size on record. |
+ **title** | **string** | Only people with exactly this job title; &#x60;unknown&#x60; &#x3D; no title on record. |
+ **limit** | **string** | Page size, 1–200; default 50. |
+ **offset** | **string** | How many companies to skip; default 0. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**GrowthCompanyPage**](GrowthCompanyPage.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ListGrowthInbox
 
-> GrowthInboxPage ListGrowthInbox(ctx, projectId).Filter(filter).Limit(limit).Offset(offset).XOrganizationId(xOrganizationId).Execute()
+> GrowthInboxPage ListGrowthInbox(ctx, projectId).Filter(filter).PlayId(playId).Query(query).Limit(limit).Offset(offset).XOrganizationId(xOrganizationId).Execute()
 
 List a growth project's email threads, one per lead
 
@@ -2512,13 +3213,15 @@ func main() {
 	})
 	projectId := "projectId_example" // string |
 	filter := "filter_example" // string | Thread filter: `needs_reply` (unanswered replies), `hot` (unanswered interested replies), `replies` (all threads with a reply), `replied`, `sent` (no reply), `review` (drafts awaiting approval) or `unknown` (delivery needs confirmation). (optional)
+	playId := "playId_example" // string | Only the threads of this campaign. (optional)
+	query := "query_example" // string | Only people whose name, email, company or domain holds this text. (optional)
 	limit := "limit_example" // string | Page size, 1–100; default 50. (optional)
 	offset := "offset_example" // string | How many threads to skip; default 0. (optional)
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GrowthAPI.ListGrowthInbox(ctx, projectId).Filter(filter).Limit(limit).Offset(offset).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.GrowthAPI.ListGrowthInbox(ctx, projectId).Filter(filter).PlayId(playId).Query(query).Limit(limit).Offset(offset).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.ListGrowthInbox``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2545,6 +3248,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **filter** | **string** | Thread filter: &#x60;needs_reply&#x60; (unanswered replies), &#x60;hot&#x60; (unanswered interested replies), &#x60;replies&#x60; (all threads with a reply), &#x60;replied&#x60;, &#x60;sent&#x60; (no reply), &#x60;review&#x60; (drafts awaiting approval) or &#x60;unknown&#x60; (delivery needs confirmation). |
+ **playId** | **string** | Only the threads of this campaign. |
+ **query** | **string** | Only people whose name, email, company or domain holds this text. |
  **limit** | **string** | Page size, 1–100; default 50. |
  **offset** | **string** | How many threads to skip; default 0. |
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
@@ -2569,7 +3274,7 @@ Name | Type | Description  | Notes
 
 ## ListGrowthLeads
 
-> GrowthLeadPage ListGrowthLeads(ctx, projectId).Query(query).LeadId(leadId).PlayId(playId).BatchId(batchId).Status(status).MinFit(minFit).Limit(limit).Offset(offset).XOrganizationId(xOrganizationId).Execute()
+> GrowthLeadPage ListGrowthLeads(ctx, projectId).Query(query).LeadId(leadId).PlayId(playId).BatchId(batchId).Status(status).MinFit(minFit).Country(country).Size(size).Title(title).CompanyId(companyId).Limit(limit).Offset(offset).XOrganizationId(xOrganizationId).Execute()
 
 List a growth project's leads with their evidence and provenance
 
@@ -2598,13 +3303,17 @@ func main() {
 	batchId := "batchId_example" // string | Only leads from this research batch. (optional)
 	status := "status_example" // string | Only leads in this status: new, queued, contacted, replied, converted, disqualified or opted_out. (optional)
 	minFit := "minFit_example" // string | Only leads whose fit score (0–100) is at least this. (optional)
+	country := "country_example" // string | Only companies in this country (two-letter code); `unknown` = no country on record. (optional)
+	size := "size_example" // string | Only companies of this size as stored; `unknown` = no size on record. (optional)
+	title := "title_example" // string | Only people with exactly this job title; `unknown` = no title on record. (optional)
+	companyId := "companyId_example" // string | Only the people of this company. (optional)
 	limit := "limit_example" // string | Page size, 1–200; default 50. (optional)
 	offset := "offset_example" // string | How many leads to skip; default 0. (optional)
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GrowthAPI.ListGrowthLeads(ctx, projectId).Query(query).LeadId(leadId).PlayId(playId).BatchId(batchId).Status(status).MinFit(minFit).Limit(limit).Offset(offset).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.GrowthAPI.ListGrowthLeads(ctx, projectId).Query(query).LeadId(leadId).PlayId(playId).BatchId(batchId).Status(status).MinFit(minFit).Country(country).Size(size).Title(title).CompanyId(companyId).Limit(limit).Offset(offset).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.ListGrowthLeads``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2636,6 +3345,10 @@ Name | Type | Description  | Notes
  **batchId** | **string** | Only leads from this research batch. |
  **status** | **string** | Only leads in this status: new, queued, contacted, replied, converted, disqualified or opted_out. |
  **minFit** | **string** | Only leads whose fit score (0–100) is at least this. |
+ **country** | **string** | Only companies in this country (two-letter code); &#x60;unknown&#x60; &#x3D; no country on record. |
+ **size** | **string** | Only companies of this size as stored; &#x60;unknown&#x60; &#x3D; no size on record. |
+ **title** | **string** | Only people with exactly this job title; &#x60;unknown&#x60; &#x3D; no title on record. |
+ **companyId** | **string** | Only the people of this company. |
  **limit** | **string** | Page size, 1–200; default 50. |
  **offset** | **string** | How many leads to skip; default 0. |
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
@@ -2783,6 +3496,91 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**[]GrowthProvider**](GrowthProvider.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListGrowthSent
+
+> ClusterGrowthSent ListGrowthSent(ctx, projectId).PlayId(playId).State(state).Query(query).Cursor(cursor).Limit(limit).XOrganizationId(xOrganizationId).Execute()
+
+List everyone an email left for, newest first
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	playId := "playId_example" // string | Only this campaign. (optional)
+	state := "state_example" // string | no_reply, replied, interested, not_interested, out_of_office, asked_to_stop or failed. (optional)
+	query := "query_example" // string | Part of a name, company or email address. (optional)
+	cursor := "cursor_example" // string | The nextCursor of the page before. (optional)
+	limit := "limit_example" // string | Page size, 1–100; default 50. (optional)
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.ListGrowthSent(ctx, projectId).PlayId(playId).State(state).Query(query).Cursor(cursor).Limit(limit).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.ListGrowthSent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListGrowthSent`: ClusterGrowthSent
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.ListGrowthSent`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiListGrowthSentRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **playId** | **string** | Only this campaign. |
+ **state** | **string** | no_reply, replied, interested, not_interested, out_of_office, asked_to_stop or failed. |
+ **query** | **string** | Part of a name, company or email address. |
+ **cursor** | **string** | The nextCursor of the page before. |
+ **limit** | **string** | Page size, 1–100; default 50. |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ClusterGrowthSent**](ClusterGrowthSent.md)
 
 ### Authorization
 
@@ -3021,7 +3819,7 @@ Name | Type | Description  | Notes
 
 ## OrderManagedMailboxes
 
-> ManagedMailboxOrder OrderManagedMailboxes(ctx).ManagedMailboxOrderInput(managedMailboxOrderInput).XOrganizationId(xOrganizationId).Execute()
+> ManagedMailboxOrder OrderManagedMailboxes(ctx).ManagedMailboxOrderRequest(managedMailboxOrderRequest).XOrganizationId(xOrganizationId).Execute()
 
 Persist a managed mailbox order before provider dispatch
 
@@ -3044,15 +3842,15 @@ func main() {
 	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
 		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
 	})
-	var managedMailboxOrderInput openapiclient.ManagedMailboxOrderInput
-	if err := json.Unmarshal([]byte("{\"contact\":{\"addressLine1\":\"text\",\"city\":\"text\",\"country\":\"US\",\"email\":\"person@example.com\",\"firstName\":\"text\",\"lastName\":\"text\",\"postalCode\":\"text\",\"state\":\"text\"},\"idempotencyKey\":\"text\",\"quoteId\":\"123e4567-e89b-42d3-a456-426614174000\"}"), &managedMailboxOrderInput); err != nil {
+	var managedMailboxOrderRequest openapiclient.ManagedMailboxOrderRequest
+	if err := json.Unmarshal([]byte("{\"contact\":{\"addressLine1\":\"text\",\"city\":\"text\",\"country\":\"US\",\"email\":\"person@example.com\",\"firstName\":\"text\",\"lastName\":\"text\",\"postalCode\":\"text\",\"state\":\"text\"},\"idempotencyKey\":\"text\",\"quoteId\":\"123e4567-e89b-42d3-a456-426614174000\"}"), &managedMailboxOrderRequest); err != nil {
 		panic(err)
 	}
 	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GrowthAPI.OrderManagedMailboxes(ctx).ManagedMailboxOrderInput(managedMailboxOrderInput).XOrganizationId(xOrganizationId).Execute()
+	resp, r, err := apiClient.GrowthAPI.OrderManagedMailboxes(ctx).ManagedMailboxOrderRequest(managedMailboxOrderRequest).XOrganizationId(xOrganizationId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.OrderManagedMailboxes``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3073,12 +3871,93 @@ Pass optional parameters through the `apiOrderManagedMailboxesRequest` request b
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **managedMailboxOrderInput** | [**ManagedMailboxOrderInput**](ManagedMailboxOrderInput.md) |  |
+ **managedMailboxOrderRequest** | [**ManagedMailboxOrderRequest**](ManagedMailboxOrderRequest.md) |  |
  **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
 
 ### Return type
 
 [**ManagedMailboxOrder**](ManagedMailboxOrder.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## PreviewGrowthEmails
+
+> GrowthEmailPreview PreviewGrowthEmails(ctx, projectId).PreviewGrowthEmails(previewGrowthEmails).XOrganizationId(xOrganizationId).Execute()
+
+Write up to three leads' emails with unsaved instructions, without storing or sending
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	var previewGrowthEmails openapiclient.PreviewGrowthEmails
+	if err := json.Unmarshal([]byte("{\"instructions\":\"text\",\"leadIds\":[\"text\"],\"playId\":\"text\",\"scope\":\"project\"}"), &previewGrowthEmails); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.PreviewGrowthEmails(ctx, projectId).PreviewGrowthEmails(previewGrowthEmails).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.PreviewGrowthEmails``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PreviewGrowthEmails`: GrowthEmailPreview
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.PreviewGrowthEmails`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiPreviewGrowthEmailsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **previewGrowthEmails** | [**PreviewGrowthEmails**](PreviewGrowthEmails.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**GrowthEmailPreview**](GrowthEmailPreview.md)
 
 ### Authorization
 
@@ -3955,6 +4834,162 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## RetryGrowthCampaign
+
+> GrowthPlay RetryGrowthCampaign(ctx, playId).XOrganizationId(xOrganizationId).Execute()
+
+Write a campaign again after it could not be written
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	playId := "playId_example" // string |
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.RetryGrowthCampaign(ctx, playId).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.RetryGrowthCampaign``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RetryGrowthCampaign`: GrowthPlay
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.RetryGrowthCampaign`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**playId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiRetryGrowthCampaignRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**GrowthPlay**](GrowthPlay.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RewriteGrowthEmails
+
+> GrowthEmailRewrite RewriteGrowthEmails(ctx, projectId).RewriteGrowthEmails(rewriteGrowthEmails).XOrganizationId(xOrganizationId).Execute()
+
+Write the next few waiting emails again with today's instructions
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	var rewriteGrowthEmails openapiclient.RewriteGrowthEmails
+	if err := json.Unmarshal([]byte("{\"playId\":\"text\",\"press\":\"123e4567-e89b-42d3-a456-426614174000\"}"), &rewriteGrowthEmails); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.RewriteGrowthEmails(ctx, projectId).RewriteGrowthEmails(rewriteGrowthEmails).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.RewriteGrowthEmails``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RewriteGrowthEmails`: GrowthEmailRewrite
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.RewriteGrowthEmails`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiRewriteGrowthEmailsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **rewriteGrowthEmails** | [**RewriteGrowthEmails**](RewriteGrowthEmails.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**GrowthEmailRewrite**](GrowthEmailRewrite.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## SaveGrowthProviderKey
 
 > GrowthProvider SaveGrowthProviderKey(ctx, provider).SaveGrowthProviderKey(saveGrowthProviderKey).XOrganizationId(xOrganizationId).Execute()
@@ -4021,6 +5056,81 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GrowthProvider**](GrowthProvider.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## SaveManagedMailboxDraft
+
+> ManagedMailboxDraftSaved SaveManagedMailboxDraft(ctx).ManagedMailboxDraftSave(managedMailboxDraftSave).XOrganizationId(xOrganizationId).Execute()
+
+Save the unfinished domain and mailbox order, without contact details
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	var managedMailboxDraftSave openapiclient.ManagedMailboxDraftSave
+	if err := json.Unmarshal([]byte("{\"domains\":[{\"mailboxes\":[{\"firstName\":\"text\",\"lastName\":\"text\",\"username\":\"text\"}],\"name\":\"text\"}],\"step\":\"domains\",\"version\":1,\"warmup\":true,\"writer\":\"123e4567-e89b-42d3-a456-426614174000\"}"), &managedMailboxDraftSave); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.SaveManagedMailboxDraft(ctx).ManagedMailboxDraftSave(managedMailboxDraftSave).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.SaveManagedMailboxDraft``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SaveManagedMailboxDraft`: ManagedMailboxDraftSaved
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.SaveManagedMailboxDraft`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Pass optional parameters through the `apiSaveManagedMailboxDraftRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **managedMailboxDraftSave** | [**ManagedMailboxDraftSave**](ManagedMailboxDraftSave.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**ManagedMailboxDraftSaved**](ManagedMailboxDraftSaved.md)
 
 ### Authorization
 
@@ -4204,7 +5314,7 @@ Name | Type | Description  | Notes
 
 > GrowthAutopilot SetGrowthAutopilot(ctx, projectId).UpdateGrowthAutopilot(updateGrowthAutopilot).XOrganizationId(xOrganizationId).Execute()
 
-Turn the project's budget autopilot on or off
+Turn the project's Smart limit on or off
 
 ### Example
 
@@ -4266,6 +5376,87 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GrowthAutopilot**](GrowthAutopilot.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## SetGrowthEmailInstructions
+
+> GrowthEmailInstructions SetGrowthEmailInstructions(ctx, projectId).SaveGrowthEmailInstructions(saveGrowthEmailInstructions).XOrganizationId(xOrganizationId).Execute()
+
+Set the project's default email instructions
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	var saveGrowthEmailInstructions openapiclient.SaveGrowthEmailInstructions
+	if err := json.Unmarshal([]byte("{\"instructions\":\"text\"}"), &saveGrowthEmailInstructions); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.SetGrowthEmailInstructions(ctx, projectId).SaveGrowthEmailInstructions(saveGrowthEmailInstructions).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.SetGrowthEmailInstructions``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `SetGrowthEmailInstructions`: GrowthEmailInstructions
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.SetGrowthEmailInstructions`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiSetGrowthEmailInstructionsRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **saveGrowthEmailInstructions** | [**SaveGrowthEmailInstructions**](SaveGrowthEmailInstructions.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**GrowthEmailInstructions**](GrowthEmailInstructions.md)
 
 ### Authorization
 
@@ -4347,6 +5538,87 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GrowthProjectBudget**](GrowthProjectBudget.md)
+
+### Authorization
+
+[apiKey](../README.md#apikey), [sessionCookie](../README.md#sessioncookie)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## StartGrowthCampaign
+
+> GrowthPlay StartGrowthCampaign(ctx, projectId).StartGrowthCampaign(startGrowthCampaign).XOrganizationId(xOrganizationId).Execute()
+
+Start a campaign from one sentence
+
+### Example
+
+Replace example resource IDs and request values with your own before running.
+
+```go
+package main
+
+import (
+	"encoding/json"
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/hlix-ai/hlix-go"
+)
+
+func main() {
+	ctx := context.WithValue(context.Background(), openapiclient.ContextAPIKeys, map[string]openapiclient.APIKey{
+		"apiKey": {Key: os.Getenv("HLIX_API_KEY")},
+	})
+	projectId := "projectId_example" // string |
+	var startGrowthCampaign openapiclient.StartGrowthCampaign
+	if err := json.Unmarshal([]byte("{\"brief\":\"text\",\"operationId\":\"textxxxx\"}"), &startGrowthCampaign); err != nil {
+		panic(err)
+	}
+	xOrganizationId := os.Getenv("HLIX_WORKSPACE_ID") // string | The workspace (organization) to act in. Omitted, the session's active organization is used. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GrowthAPI.StartGrowthCampaign(ctx, projectId).StartGrowthCampaign(startGrowthCampaign).XOrganizationId(xOrganizationId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GrowthAPI.StartGrowthCampaign``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `StartGrowthCampaign`: GrowthPlay
+	fmt.Fprintf(os.Stdout, "Response from `GrowthAPI.StartGrowthCampaign`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**projectId** | **string** |  |
+
+### Other Parameters
+
+Pass optional parameters through the `apiStartGrowthCampaignRequest` request builder.
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **startGrowthCampaign** | [**StartGrowthCampaign**](StartGrowthCampaign.md) |  |
+ **xOrganizationId** | **string** | The workspace (organization) to act in. Omitted, the session&#39;s active organization is used. |
+
+### Return type
+
+[**GrowthPlay**](GrowthPlay.md)
 
 ### Authorization
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,7 +20,10 @@ var _ MappedNullable = &CreateTaskTaskConfig{}
 // CreateTaskTaskConfig struct for CreateTaskTaskConfig
 type CreateTaskTaskConfig struct {
 	Agent *string `json:"agent,omitempty"`
+	Effort *string `json:"effort,omitempty"`
+	Fast *bool `json:"fast,omitempty"`
 	Funding *CreateTaskTaskConfigFunding `json:"funding,omitempty"`
+	Model *string `json:"model,omitempty"`
 }
 
 // NewCreateTaskTaskConfig instantiates a new CreateTaskTaskConfig object
@@ -72,6 +75,70 @@ func (o *CreateTaskTaskConfig) SetAgent(v string) {
 	o.Agent = &v
 }
 
+// GetEffort returns the Effort field value if set, zero value otherwise.
+func (o *CreateTaskTaskConfig) GetEffort() string {
+	if o == nil || IsNil(o.Effort) {
+		var ret string
+		return ret
+	}
+	return *o.Effort
+}
+
+// GetEffortOk returns a tuple with the Effort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTaskTaskConfig) GetEffortOk() (*string, bool) {
+	if o == nil || IsNil(o.Effort) {
+		return nil, false
+	}
+	return o.Effort, true
+}
+
+// HasEffort returns a boolean if a field has been set.
+func (o *CreateTaskTaskConfig) HasEffort() bool {
+	if o != nil && !IsNil(o.Effort) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffort gets a reference to the given string and assigns it to the Effort field.
+func (o *CreateTaskTaskConfig) SetEffort(v string) {
+	o.Effort = &v
+}
+
+// GetFast returns the Fast field value if set, zero value otherwise.
+func (o *CreateTaskTaskConfig) GetFast() bool {
+	if o == nil || IsNil(o.Fast) {
+		var ret bool
+		return ret
+	}
+	return *o.Fast
+}
+
+// GetFastOk returns a tuple with the Fast field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTaskTaskConfig) GetFastOk() (*bool, bool) {
+	if o == nil || IsNil(o.Fast) {
+		return nil, false
+	}
+	return o.Fast, true
+}
+
+// HasFast returns a boolean if a field has been set.
+func (o *CreateTaskTaskConfig) HasFast() bool {
+	if o != nil && !IsNil(o.Fast) {
+		return true
+	}
+
+	return false
+}
+
+// SetFast gets a reference to the given bool and assigns it to the Fast field.
+func (o *CreateTaskTaskConfig) SetFast(v bool) {
+	o.Fast = &v
+}
+
 // GetFunding returns the Funding field value if set, zero value otherwise.
 func (o *CreateTaskTaskConfig) GetFunding() CreateTaskTaskConfigFunding {
 	if o == nil || IsNil(o.Funding) {
@@ -104,6 +171,38 @@ func (o *CreateTaskTaskConfig) SetFunding(v CreateTaskTaskConfigFunding) {
 	o.Funding = &v
 }
 
+// GetModel returns the Model field value if set, zero value otherwise.
+func (o *CreateTaskTaskConfig) GetModel() string {
+	if o == nil || IsNil(o.Model) {
+		var ret string
+		return ret
+	}
+	return *o.Model
+}
+
+// GetModelOk returns a tuple with the Model field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTaskTaskConfig) GetModelOk() (*string, bool) {
+	if o == nil || IsNil(o.Model) {
+		return nil, false
+	}
+	return o.Model, true
+}
+
+// HasModel returns a boolean if a field has been set.
+func (o *CreateTaskTaskConfig) HasModel() bool {
+	if o != nil && !IsNil(o.Model) {
+		return true
+	}
+
+	return false
+}
+
+// SetModel gets a reference to the given string and assigns it to the Model field.
+func (o *CreateTaskTaskConfig) SetModel(v string) {
+	o.Model = &v
+}
+
 func (o CreateTaskTaskConfig) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -117,8 +216,17 @@ func (o CreateTaskTaskConfig) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Agent) {
 		toSerialize["agent"] = o.Agent
 	}
+	if !IsNil(o.Effort) {
+		toSerialize["effort"] = o.Effort
+	}
+	if !IsNil(o.Fast) {
+		toSerialize["fast"] = o.Fast
+	}
 	if !IsNil(o.Funding) {
 		toSerialize["funding"] = o.Funding
+	}
+	if !IsNil(o.Model) {
+		toSerialize["model"] = o.Model
 	}
 	return toSerialize, nil
 }

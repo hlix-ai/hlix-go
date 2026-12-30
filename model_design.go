@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,6 +20,7 @@ var _ MappedNullable = &Design{}
 
 // Design struct for Design
 type Design struct {
+	ContextMarkedAt NullableString `json:"contextMarkedAt,omitempty"`
 	CreatedAt string `json:"createdAt"`
 	CycleId NullableString `json:"cycleId"`
 	Id string `json:"id"`
@@ -57,6 +58,48 @@ func NewDesign(createdAt string, cycleId NullableString, id string, intent strin
 func NewDesignWithDefaults() *Design {
 	this := Design{}
 	return &this
+}
+
+// GetContextMarkedAt returns the ContextMarkedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Design) GetContextMarkedAt() string {
+	if o == nil || IsNil(o.ContextMarkedAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ContextMarkedAt.Get()
+}
+
+// GetContextMarkedAtOk returns a tuple with the ContextMarkedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Design) GetContextMarkedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ContextMarkedAt.Get(), o.ContextMarkedAt.IsSet()
+}
+
+// HasContextMarkedAt returns a boolean if a field has been set.
+func (o *Design) HasContextMarkedAt() bool {
+	if o != nil && o.ContextMarkedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetContextMarkedAt gets a reference to the given NullableString and assigns it to the ContextMarkedAt field.
+func (o *Design) SetContextMarkedAt(v string) {
+	o.ContextMarkedAt.Set(&v)
+}
+// SetContextMarkedAtNil sets the value for ContextMarkedAt to be an explicit nil
+func (o *Design) SetContextMarkedAtNil() {
+	o.ContextMarkedAt.Set(nil)
+}
+
+// UnsetContextMarkedAt ensures that no value is present for ContextMarkedAt, not even an explicit nil
+func (o *Design) UnsetContextMarkedAt() {
+	o.ContextMarkedAt.Unset()
 }
 
 // GetCreatedAt returns the CreatedAt field value
@@ -297,6 +340,9 @@ func (o Design) MarshalJSON() ([]byte, error) {
 
 func (o Design) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.ContextMarkedAt.IsSet() {
+		toSerialize["contextMarkedAt"] = o.ContextMarkedAt.Get()
+	}
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["cycleId"] = o.CycleId.Get()
 	toSerialize["id"] = o.Id
@@ -358,6 +404,7 @@ func (o *Design) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "contextMarkedAt")
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "cycleId")
 		delete(additionalProperties, "id")

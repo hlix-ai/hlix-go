@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,8 +22,9 @@ var _ MappedNullable = &CrmClientRecordProjectsInner{}
 type CrmClientRecordProjectsInner struct {
 	ArchivedAt NullableString `json:"archivedAt"`
 	CreatedAt string `json:"createdAt"`
+	DeliversCycles bool `json:"deliversCycles"`
+	HasCampaigns bool `json:"hasCampaigns"`
 	Id string `json:"id"`
-	Kind string `json:"kind"`
 	Name string `json:"name"`
 	AdditionalProperties map[string]interface{}
 }
@@ -34,12 +35,13 @@ type _CrmClientRecordProjectsInner CrmClientRecordProjectsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCrmClientRecordProjectsInner(archivedAt NullableString, createdAt string, id string, kind string, name string) *CrmClientRecordProjectsInner {
+func NewCrmClientRecordProjectsInner(archivedAt NullableString, createdAt string, deliversCycles bool, hasCampaigns bool, id string, name string) *CrmClientRecordProjectsInner {
 	this := CrmClientRecordProjectsInner{}
 	this.ArchivedAt = archivedAt
 	this.CreatedAt = createdAt
+	this.DeliversCycles = deliversCycles
+	this.HasCampaigns = hasCampaigns
 	this.Id = id
-	this.Kind = kind
 	this.Name = name
 	return &this
 }
@@ -102,6 +104,54 @@ func (o *CrmClientRecordProjectsInner) SetCreatedAt(v string) {
 	o.CreatedAt = v
 }
 
+// GetDeliversCycles returns the DeliversCycles field value
+func (o *CrmClientRecordProjectsInner) GetDeliversCycles() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.DeliversCycles
+}
+
+// GetDeliversCyclesOk returns a tuple with the DeliversCycles field value
+// and a boolean to check if the value has been set.
+func (o *CrmClientRecordProjectsInner) GetDeliversCyclesOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.DeliversCycles, true
+}
+
+// SetDeliversCycles sets field value
+func (o *CrmClientRecordProjectsInner) SetDeliversCycles(v bool) {
+	o.DeliversCycles = v
+}
+
+// GetHasCampaigns returns the HasCampaigns field value
+func (o *CrmClientRecordProjectsInner) GetHasCampaigns() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.HasCampaigns
+}
+
+// GetHasCampaignsOk returns a tuple with the HasCampaigns field value
+// and a boolean to check if the value has been set.
+func (o *CrmClientRecordProjectsInner) GetHasCampaignsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.HasCampaigns, true
+}
+
+// SetHasCampaigns sets field value
+func (o *CrmClientRecordProjectsInner) SetHasCampaigns(v bool) {
+	o.HasCampaigns = v
+}
+
 // GetId returns the Id field value
 func (o *CrmClientRecordProjectsInner) GetId() string {
 	if o == nil {
@@ -124,30 +174,6 @@ func (o *CrmClientRecordProjectsInner) GetIdOk() (*string, bool) {
 // SetId sets field value
 func (o *CrmClientRecordProjectsInner) SetId(v string) {
 	o.Id = v
-}
-
-// GetKind returns the Kind field value
-func (o *CrmClientRecordProjectsInner) GetKind() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Kind
-}
-
-// GetKindOk returns a tuple with the Kind field value
-// and a boolean to check if the value has been set.
-func (o *CrmClientRecordProjectsInner) GetKindOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Kind, true
-}
-
-// SetKind sets field value
-func (o *CrmClientRecordProjectsInner) SetKind(v string) {
-	o.Kind = v
 }
 
 // GetName returns the Name field value
@@ -186,8 +212,9 @@ func (o CrmClientRecordProjectsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["archivedAt"] = o.ArchivedAt.Get()
 	toSerialize["createdAt"] = o.CreatedAt
+	toSerialize["deliversCycles"] = o.DeliversCycles
+	toSerialize["hasCampaigns"] = o.HasCampaigns
 	toSerialize["id"] = o.Id
-	toSerialize["kind"] = o.Kind
 	toSerialize["name"] = o.Name
 
 	for key, value := range o.AdditionalProperties {
@@ -204,8 +231,9 @@ func (o *CrmClientRecordProjectsInner) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"archivedAt",
 		"createdAt",
+		"deliversCycles",
+		"hasCampaigns",
 		"id",
-		"kind",
 		"name",
 	}
 
@@ -238,8 +266,9 @@ func (o *CrmClientRecordProjectsInner) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "archivedAt")
 		delete(additionalProperties, "createdAt")
+		delete(additionalProperties, "deliversCycles")
+		delete(additionalProperties, "hasCampaigns")
 		delete(additionalProperties, "id")
-		delete(additionalProperties, "kind")
 		delete(additionalProperties, "name")
 		o.AdditionalProperties = additionalProperties
 	}

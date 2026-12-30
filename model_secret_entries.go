@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,6 +21,7 @@ var _ MappedNullable = &SecretEntries{}
 // SecretEntries struct for SecretEntries
 type SecretEntries struct {
 	Entries []SecretEntriesEntriesInner `json:"entries"`
+	Notices []SecretEntriesNoticesInner `json:"notices"`
 	Warnings []string `json:"warnings"`
 	AdditionalProperties map[string]interface{}
 }
@@ -31,9 +32,10 @@ type _SecretEntries SecretEntries
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSecretEntries(entries []SecretEntriesEntriesInner, warnings []string) *SecretEntries {
+func NewSecretEntries(entries []SecretEntriesEntriesInner, notices []SecretEntriesNoticesInner, warnings []string) *SecretEntries {
 	this := SecretEntries{}
 	this.Entries = entries
+	this.Notices = notices
 	this.Warnings = warnings
 	return &this
 }
@@ -68,6 +70,30 @@ func (o *SecretEntries) GetEntriesOk() ([]SecretEntriesEntriesInner, bool) {
 // SetEntries sets field value
 func (o *SecretEntries) SetEntries(v []SecretEntriesEntriesInner) {
 	o.Entries = v
+}
+
+// GetNotices returns the Notices field value
+func (o *SecretEntries) GetNotices() []SecretEntriesNoticesInner {
+	if o == nil {
+		var ret []SecretEntriesNoticesInner
+		return ret
+	}
+
+	return o.Notices
+}
+
+// GetNoticesOk returns a tuple with the Notices field value
+// and a boolean to check if the value has been set.
+func (o *SecretEntries) GetNoticesOk() ([]SecretEntriesNoticesInner, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Notices, true
+}
+
+// SetNotices sets field value
+func (o *SecretEntries) SetNotices(v []SecretEntriesNoticesInner) {
+	o.Notices = v
 }
 
 // GetWarnings returns the Warnings field value
@@ -105,6 +131,7 @@ func (o SecretEntries) MarshalJSON() ([]byte, error) {
 func (o SecretEntries) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["entries"] = o.Entries
+	toSerialize["notices"] = o.Notices
 	toSerialize["warnings"] = o.Warnings
 
 	for key, value := range o.AdditionalProperties {
@@ -120,6 +147,7 @@ func (o *SecretEntries) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"entries",
+		"notices",
 		"warnings",
 	}
 
@@ -151,6 +179,7 @@ func (o *SecretEntries) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "entries")
+		delete(additionalProperties, "notices")
 		delete(additionalProperties, "warnings")
 		o.AdditionalProperties = additionalProperties
 	}

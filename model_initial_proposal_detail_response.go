@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,6 +21,7 @@ var _ MappedNullable = &InitialProposalDetailResponse{}
 // InitialProposalDetailResponse struct for InitialProposalDetailResponse
 type InitialProposalDetailResponse struct {
 	Complete bool `json:"complete"`
+	Estimate NullableInitialProposalDetailResponseEstimate `json:"estimate,omitempty"`
 	ProjectId string `json:"projectId"`
 	Proposal InitialProposalDetailResponseProposal `json:"proposal"`
 	Revision NullableInitialProposalDetailResponseRevision `json:"revision"`
@@ -72,6 +73,48 @@ func (o *InitialProposalDetailResponse) GetCompleteOk() (*bool, bool) {
 // SetComplete sets field value
 func (o *InitialProposalDetailResponse) SetComplete(v bool) {
 	o.Complete = v
+}
+
+// GetEstimate returns the Estimate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *InitialProposalDetailResponse) GetEstimate() InitialProposalDetailResponseEstimate {
+	if o == nil || IsNil(o.Estimate.Get()) {
+		var ret InitialProposalDetailResponseEstimate
+		return ret
+	}
+	return *o.Estimate.Get()
+}
+
+// GetEstimateOk returns a tuple with the Estimate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *InitialProposalDetailResponse) GetEstimateOk() (*InitialProposalDetailResponseEstimate, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Estimate.Get(), o.Estimate.IsSet()
+}
+
+// HasEstimate returns a boolean if a field has been set.
+func (o *InitialProposalDetailResponse) HasEstimate() bool {
+	if o != nil && o.Estimate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEstimate gets a reference to the given NullableInitialProposalDetailResponseEstimate and assigns it to the Estimate field.
+func (o *InitialProposalDetailResponse) SetEstimate(v InitialProposalDetailResponseEstimate) {
+	o.Estimate.Set(&v)
+}
+// SetEstimateNil sets the value for Estimate to be an explicit nil
+func (o *InitialProposalDetailResponse) SetEstimateNil() {
+	o.Estimate.Set(nil)
+}
+
+// UnsetEstimate ensures that no value is present for Estimate, not even an explicit nil
+func (o *InitialProposalDetailResponse) UnsetEstimate() {
+	o.Estimate.Unset()
 }
 
 // GetProjectId returns the ProjectId field value
@@ -159,6 +202,9 @@ func (o InitialProposalDetailResponse) MarshalJSON() ([]byte, error) {
 func (o InitialProposalDetailResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["complete"] = o.Complete
+	if o.Estimate.IsSet() {
+		toSerialize["estimate"] = o.Estimate.Get()
+	}
 	toSerialize["projectId"] = o.ProjectId
 	toSerialize["proposal"] = o.Proposal
 	toSerialize["revision"] = o.Revision.Get()
@@ -209,6 +255,7 @@ func (o *InitialProposalDetailResponse) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "complete")
+		delete(additionalProperties, "estimate")
 		delete(additionalProperties, "projectId")
 		delete(additionalProperties, "proposal")
 		delete(additionalProperties, "revision")

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,15 +23,20 @@ type Cycle struct {
 	AssignedUserId NullableString `json:"assignedUserId"`
 	BaseRef NullableString `json:"baseRef"`
 	BranchSlug NullableString `json:"branchSlug"`
+	ClusterId NullableString `json:"clusterId"`
 	CreatedAt string `json:"createdAt"`
 	CreatedByRunId NullableString `json:"createdByRunId"`
 	DependsOn []string `json:"dependsOn"`
 	Description string `json:"description"`
+	DeviceId NullableString `json:"deviceId"`
+	DeviceName NullableString `json:"deviceName"`
 	E2eVideoUrl NullableString `json:"e2eVideoUrl"`
 	Handling NullableString `json:"handling"`
 	Id string `json:"id"`
 	Kind string `json:"kind"`
 	LinearIssueIdentifier NullableString `json:"linearIssueIdentifier"`
+	LocalActivity NullableString `json:"localActivity"`
+	LocalActivityAt NullableString `json:"localActivityAt"`
 	OrganizationId string `json:"organizationId"`
 	OriginCycleId NullableString `json:"originCycleId"`
 	OutcomeSummary NullableString `json:"outcomeSummary"`
@@ -47,13 +52,17 @@ type Cycle struct {
 	Role NullableString `json:"role"`
 	RunPin NullableCycleRunPin `json:"runPin"`
 	Source NullableString `json:"source"`
+	Stage NullableString `json:"stage"`
+	StageColumn NullableString `json:"stageColumn"`
 	StageHistory []CycleStageHistoryInner `json:"stageHistory"`
 	Status string `json:"status"`
+	Takeover NullableCycleTakeover `json:"takeover"`
 	TargetBranch NullableString `json:"targetBranch"`
 	TaskTimeoutMinutes int32 `json:"taskTimeoutMinutes"`
 	Title string `json:"title"`
 	TotalCostMicros NullableInt64 `json:"totalCostMicros"`
 	UpdatedAt string `json:"updatedAt"`
+	UserDriven bool `json:"userDriven"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -63,20 +72,25 @@ type _Cycle Cycle
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCycle(assignedUserId NullableString, baseRef NullableString, branchSlug NullableString, createdAt string, createdByRunId NullableString, dependsOn []string, description string, e2eVideoUrl NullableString, handling NullableString, id string, kind string, linearIssueIdentifier NullableString, organizationId string, originCycleId NullableString, outcomeSummary NullableString, prUrl NullableString, previewBranch NullableString, priority int32, projectId string, refinedReqs NullableString, replannedThroughRun NullableInt32, repoId NullableString, requestedByUserId NullableString, revision int32, role NullableString, runPin NullableCycleRunPin, source NullableString, stageHistory []CycleStageHistoryInner, status string, targetBranch NullableString, taskTimeoutMinutes int32, title string, totalCostMicros NullableInt64, updatedAt string) *Cycle {
+func NewCycle(assignedUserId NullableString, baseRef NullableString, branchSlug NullableString, clusterId NullableString, createdAt string, createdByRunId NullableString, dependsOn []string, description string, deviceId NullableString, deviceName NullableString, e2eVideoUrl NullableString, handling NullableString, id string, kind string, linearIssueIdentifier NullableString, localActivity NullableString, localActivityAt NullableString, organizationId string, originCycleId NullableString, outcomeSummary NullableString, prUrl NullableString, previewBranch NullableString, priority int32, projectId string, refinedReqs NullableString, replannedThroughRun NullableInt32, repoId NullableString, requestedByUserId NullableString, revision int32, role NullableString, runPin NullableCycleRunPin, source NullableString, stage NullableString, stageColumn NullableString, stageHistory []CycleStageHistoryInner, status string, takeover NullableCycleTakeover, targetBranch NullableString, taskTimeoutMinutes int32, title string, totalCostMicros NullableInt64, updatedAt string, userDriven bool) *Cycle {
 	this := Cycle{}
 	this.AssignedUserId = assignedUserId
 	this.BaseRef = baseRef
 	this.BranchSlug = branchSlug
+	this.ClusterId = clusterId
 	this.CreatedAt = createdAt
 	this.CreatedByRunId = createdByRunId
 	this.DependsOn = dependsOn
 	this.Description = description
+	this.DeviceId = deviceId
+	this.DeviceName = deviceName
 	this.E2eVideoUrl = e2eVideoUrl
 	this.Handling = handling
 	this.Id = id
 	this.Kind = kind
 	this.LinearIssueIdentifier = linearIssueIdentifier
+	this.LocalActivity = localActivity
+	this.LocalActivityAt = localActivityAt
 	this.OrganizationId = organizationId
 	this.OriginCycleId = originCycleId
 	this.OutcomeSummary = outcomeSummary
@@ -92,13 +106,17 @@ func NewCycle(assignedUserId NullableString, baseRef NullableString, branchSlug 
 	this.Role = role
 	this.RunPin = runPin
 	this.Source = source
+	this.Stage = stage
+	this.StageColumn = stageColumn
 	this.StageHistory = stageHistory
 	this.Status = status
+	this.Takeover = takeover
 	this.TargetBranch = targetBranch
 	this.TaskTimeoutMinutes = taskTimeoutMinutes
 	this.Title = title
 	this.TotalCostMicros = totalCostMicros
 	this.UpdatedAt = updatedAt
+	this.UserDriven = userDriven
 	return &this
 }
 
@@ -186,6 +204,32 @@ func (o *Cycle) GetBranchSlugOk() (*string, bool) {
 // SetBranchSlug sets field value
 func (o *Cycle) SetBranchSlug(v string) {
 	o.BranchSlug.Set(&v)
+}
+
+// GetClusterId returns the ClusterId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Cycle) GetClusterId() string {
+	if o == nil || o.ClusterId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.ClusterId.Get()
+}
+
+// GetClusterIdOk returns a tuple with the ClusterId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Cycle) GetClusterIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ClusterId.Get(), o.ClusterId.IsSet()
+}
+
+// SetClusterId sets field value
+func (o *Cycle) SetClusterId(v string) {
+	o.ClusterId.Set(&v)
 }
 
 // GetCreatedAt returns the CreatedAt field value
@@ -284,6 +328,58 @@ func (o *Cycle) GetDescriptionOk() (*string, bool) {
 // SetDescription sets field value
 func (o *Cycle) SetDescription(v string) {
 	o.Description = v
+}
+
+// GetDeviceId returns the DeviceId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Cycle) GetDeviceId() string {
+	if o == nil || o.DeviceId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.DeviceId.Get()
+}
+
+// GetDeviceIdOk returns a tuple with the DeviceId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Cycle) GetDeviceIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DeviceId.Get(), o.DeviceId.IsSet()
+}
+
+// SetDeviceId sets field value
+func (o *Cycle) SetDeviceId(v string) {
+	o.DeviceId.Set(&v)
+}
+
+// GetDeviceName returns the DeviceName field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Cycle) GetDeviceName() string {
+	if o == nil || o.DeviceName.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.DeviceName.Get()
+}
+
+// GetDeviceNameOk returns a tuple with the DeviceName field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Cycle) GetDeviceNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DeviceName.Get(), o.DeviceName.IsSet()
+}
+
+// SetDeviceName sets field value
+func (o *Cycle) SetDeviceName(v string) {
+	o.DeviceName.Set(&v)
 }
 
 // GetE2eVideoUrl returns the E2eVideoUrl field value
@@ -410,6 +506,58 @@ func (o *Cycle) GetLinearIssueIdentifierOk() (*string, bool) {
 // SetLinearIssueIdentifier sets field value
 func (o *Cycle) SetLinearIssueIdentifier(v string) {
 	o.LinearIssueIdentifier.Set(&v)
+}
+
+// GetLocalActivity returns the LocalActivity field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Cycle) GetLocalActivity() string {
+	if o == nil || o.LocalActivity.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.LocalActivity.Get()
+}
+
+// GetLocalActivityOk returns a tuple with the LocalActivity field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Cycle) GetLocalActivityOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocalActivity.Get(), o.LocalActivity.IsSet()
+}
+
+// SetLocalActivity sets field value
+func (o *Cycle) SetLocalActivity(v string) {
+	o.LocalActivity.Set(&v)
+}
+
+// GetLocalActivityAt returns the LocalActivityAt field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Cycle) GetLocalActivityAt() string {
+	if o == nil || o.LocalActivityAt.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.LocalActivityAt.Get()
+}
+
+// GetLocalActivityAtOk returns a tuple with the LocalActivityAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Cycle) GetLocalActivityAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LocalActivityAt.Get(), o.LocalActivityAt.IsSet()
+}
+
+// SetLocalActivityAt sets field value
+func (o *Cycle) SetLocalActivityAt(v string) {
+	o.LocalActivityAt.Set(&v)
 }
 
 // GetOrganizationId returns the OrganizationId field value
@@ -794,6 +942,58 @@ func (o *Cycle) SetSource(v string) {
 	o.Source.Set(&v)
 }
 
+// GetStage returns the Stage field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Cycle) GetStage() string {
+	if o == nil || o.Stage.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Stage.Get()
+}
+
+// GetStageOk returns a tuple with the Stage field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Cycle) GetStageOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Stage.Get(), o.Stage.IsSet()
+}
+
+// SetStage sets field value
+func (o *Cycle) SetStage(v string) {
+	o.Stage.Set(&v)
+}
+
+// GetStageColumn returns the StageColumn field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *Cycle) GetStageColumn() string {
+	if o == nil || o.StageColumn.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.StageColumn.Get()
+}
+
+// GetStageColumnOk returns a tuple with the StageColumn field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Cycle) GetStageColumnOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StageColumn.Get(), o.StageColumn.IsSet()
+}
+
+// SetStageColumn sets field value
+func (o *Cycle) SetStageColumn(v string) {
+	o.StageColumn.Set(&v)
+}
+
 // GetStageHistory returns the StageHistory field value
 func (o *Cycle) GetStageHistory() []CycleStageHistoryInner {
 	if o == nil {
@@ -840,6 +1040,32 @@ func (o *Cycle) GetStatusOk() (*string, bool) {
 // SetStatus sets field value
 func (o *Cycle) SetStatus(v string) {
 	o.Status = v
+}
+
+// GetTakeover returns the Takeover field value
+// If the value is explicit nil, the zero value for CycleTakeover will be returned
+func (o *Cycle) GetTakeover() CycleTakeover {
+	if o == nil || o.Takeover.Get() == nil {
+		var ret CycleTakeover
+		return ret
+	}
+
+	return *o.Takeover.Get()
+}
+
+// GetTakeoverOk returns a tuple with the Takeover field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Cycle) GetTakeoverOk() (*CycleTakeover, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Takeover.Get(), o.Takeover.IsSet()
+}
+
+// SetTakeover sets field value
+func (o *Cycle) SetTakeover(v CycleTakeover) {
+	o.Takeover.Set(&v)
 }
 
 // GetTargetBranch returns the TargetBranch field value
@@ -966,6 +1192,30 @@ func (o *Cycle) SetUpdatedAt(v string) {
 	o.UpdatedAt = v
 }
 
+// GetUserDriven returns the UserDriven field value
+func (o *Cycle) GetUserDriven() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.UserDriven
+}
+
+// GetUserDrivenOk returns a tuple with the UserDriven field value
+// and a boolean to check if the value has been set.
+func (o *Cycle) GetUserDrivenOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.UserDriven, true
+}
+
+// SetUserDriven sets field value
+func (o *Cycle) SetUserDriven(v bool) {
+	o.UserDriven = v
+}
+
 func (o Cycle) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -979,15 +1229,20 @@ func (o Cycle) ToMap() (map[string]interface{}, error) {
 	toSerialize["assignedUserId"] = o.AssignedUserId.Get()
 	toSerialize["baseRef"] = o.BaseRef.Get()
 	toSerialize["branchSlug"] = o.BranchSlug.Get()
+	toSerialize["clusterId"] = o.ClusterId.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["createdByRunId"] = o.CreatedByRunId.Get()
 	toSerialize["dependsOn"] = o.DependsOn
 	toSerialize["description"] = o.Description
+	toSerialize["deviceId"] = o.DeviceId.Get()
+	toSerialize["deviceName"] = o.DeviceName.Get()
 	toSerialize["e2eVideoUrl"] = o.E2eVideoUrl.Get()
 	toSerialize["handling"] = o.Handling.Get()
 	toSerialize["id"] = o.Id
 	toSerialize["kind"] = o.Kind
 	toSerialize["linearIssueIdentifier"] = o.LinearIssueIdentifier.Get()
+	toSerialize["localActivity"] = o.LocalActivity.Get()
+	toSerialize["localActivityAt"] = o.LocalActivityAt.Get()
 	toSerialize["organizationId"] = o.OrganizationId
 	toSerialize["originCycleId"] = o.OriginCycleId.Get()
 	toSerialize["outcomeSummary"] = o.OutcomeSummary.Get()
@@ -1003,13 +1258,17 @@ func (o Cycle) ToMap() (map[string]interface{}, error) {
 	toSerialize["role"] = o.Role.Get()
 	toSerialize["runPin"] = o.RunPin.Get()
 	toSerialize["source"] = o.Source.Get()
+	toSerialize["stage"] = o.Stage.Get()
+	toSerialize["stageColumn"] = o.StageColumn.Get()
 	toSerialize["stageHistory"] = o.StageHistory
 	toSerialize["status"] = o.Status
+	toSerialize["takeover"] = o.Takeover.Get()
 	toSerialize["targetBranch"] = o.TargetBranch.Get()
 	toSerialize["taskTimeoutMinutes"] = o.TaskTimeoutMinutes
 	toSerialize["title"] = o.Title
 	toSerialize["totalCostMicros"] = o.TotalCostMicros.Get()
 	toSerialize["updatedAt"] = o.UpdatedAt
+	toSerialize["userDriven"] = o.UserDriven
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1026,15 +1285,20 @@ func (o *Cycle) UnmarshalJSON(data []byte) (err error) {
 		"assignedUserId",
 		"baseRef",
 		"branchSlug",
+		"clusterId",
 		"createdAt",
 		"createdByRunId",
 		"dependsOn",
 		"description",
+		"deviceId",
+		"deviceName",
 		"e2eVideoUrl",
 		"handling",
 		"id",
 		"kind",
 		"linearIssueIdentifier",
+		"localActivity",
+		"localActivityAt",
 		"organizationId",
 		"originCycleId",
 		"outcomeSummary",
@@ -1050,13 +1314,17 @@ func (o *Cycle) UnmarshalJSON(data []byte) (err error) {
 		"role",
 		"runPin",
 		"source",
+		"stage",
+		"stageColumn",
 		"stageHistory",
 		"status",
+		"takeover",
 		"targetBranch",
 		"taskTimeoutMinutes",
 		"title",
 		"totalCostMicros",
 		"updatedAt",
+		"userDriven",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -1089,15 +1357,20 @@ func (o *Cycle) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "assignedUserId")
 		delete(additionalProperties, "baseRef")
 		delete(additionalProperties, "branchSlug")
+		delete(additionalProperties, "clusterId")
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "createdByRunId")
 		delete(additionalProperties, "dependsOn")
 		delete(additionalProperties, "description")
+		delete(additionalProperties, "deviceId")
+		delete(additionalProperties, "deviceName")
 		delete(additionalProperties, "e2eVideoUrl")
 		delete(additionalProperties, "handling")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "kind")
 		delete(additionalProperties, "linearIssueIdentifier")
+		delete(additionalProperties, "localActivity")
+		delete(additionalProperties, "localActivityAt")
 		delete(additionalProperties, "organizationId")
 		delete(additionalProperties, "originCycleId")
 		delete(additionalProperties, "outcomeSummary")
@@ -1113,13 +1386,17 @@ func (o *Cycle) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "role")
 		delete(additionalProperties, "runPin")
 		delete(additionalProperties, "source")
+		delete(additionalProperties, "stage")
+		delete(additionalProperties, "stageColumn")
 		delete(additionalProperties, "stageHistory")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "takeover")
 		delete(additionalProperties, "targetBranch")
 		delete(additionalProperties, "taskTimeoutMinutes")
 		delete(additionalProperties, "title")
 		delete(additionalProperties, "totalCostMicros")
 		delete(additionalProperties, "updatedAt")
+		delete(additionalProperties, "userDriven")
 		o.AdditionalProperties = additionalProperties
 	}
 

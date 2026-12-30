@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,9 +20,9 @@ var _ MappedNullable = &OrgBillingStateEntitlementAnyOf2{}
 
 // OrgBillingStateEntitlementAnyOf2 struct for OrgBillingStateEntitlementAnyOf2
 type OrgBillingStateEntitlementAnyOf2 struct {
-	Credit OrgBillingStateEntitlementAnyOf2Credit `json:"credit"`
 	Kind string `json:"kind"`
 	OrgCapOnlyMillicents NullableFloat32 `json:"orgCapOnlyMillicents"`
+	Reason string `json:"reason"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,11 +32,11 @@ type _OrgBillingStateEntitlementAnyOf2 OrgBillingStateEntitlementAnyOf2
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrgBillingStateEntitlementAnyOf2(credit OrgBillingStateEntitlementAnyOf2Credit, kind string, orgCapOnlyMillicents NullableFloat32) *OrgBillingStateEntitlementAnyOf2 {
+func NewOrgBillingStateEntitlementAnyOf2(kind string, orgCapOnlyMillicents NullableFloat32, reason string) *OrgBillingStateEntitlementAnyOf2 {
 	this := OrgBillingStateEntitlementAnyOf2{}
-	this.Credit = credit
 	this.Kind = kind
 	this.OrgCapOnlyMillicents = orgCapOnlyMillicents
+	this.Reason = reason
 	return &this
 }
 
@@ -46,30 +46,6 @@ func NewOrgBillingStateEntitlementAnyOf2(credit OrgBillingStateEntitlementAnyOf2
 func NewOrgBillingStateEntitlementAnyOf2WithDefaults() *OrgBillingStateEntitlementAnyOf2 {
 	this := OrgBillingStateEntitlementAnyOf2{}
 	return &this
-}
-
-// GetCredit returns the Credit field value
-func (o *OrgBillingStateEntitlementAnyOf2) GetCredit() OrgBillingStateEntitlementAnyOf2Credit {
-	if o == nil {
-		var ret OrgBillingStateEntitlementAnyOf2Credit
-		return ret
-	}
-
-	return o.Credit
-}
-
-// GetCreditOk returns a tuple with the Credit field value
-// and a boolean to check if the value has been set.
-func (o *OrgBillingStateEntitlementAnyOf2) GetCreditOk() (*OrgBillingStateEntitlementAnyOf2Credit, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Credit, true
-}
-
-// SetCredit sets field value
-func (o *OrgBillingStateEntitlementAnyOf2) SetCredit(v OrgBillingStateEntitlementAnyOf2Credit) {
-	o.Credit = v
 }
 
 // GetKind returns the Kind field value
@@ -122,6 +98,30 @@ func (o *OrgBillingStateEntitlementAnyOf2) SetOrgCapOnlyMillicents(v float32) {
 	o.OrgCapOnlyMillicents.Set(&v)
 }
 
+// GetReason returns the Reason field value
+func (o *OrgBillingStateEntitlementAnyOf2) GetReason() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Reason
+}
+
+// GetReasonOk returns a tuple with the Reason field value
+// and a boolean to check if the value has been set.
+func (o *OrgBillingStateEntitlementAnyOf2) GetReasonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Reason, true
+}
+
+// SetReason sets field value
+func (o *OrgBillingStateEntitlementAnyOf2) SetReason(v string) {
+	o.Reason = v
+}
+
 func (o OrgBillingStateEntitlementAnyOf2) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -132,9 +132,9 @@ func (o OrgBillingStateEntitlementAnyOf2) MarshalJSON() ([]byte, error) {
 
 func (o OrgBillingStateEntitlementAnyOf2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["credit"] = o.Credit
 	toSerialize["kind"] = o.Kind
 	toSerialize["orgCapOnlyMillicents"] = o.OrgCapOnlyMillicents.Get()
+	toSerialize["reason"] = o.Reason
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -148,9 +148,9 @@ func (o *OrgBillingStateEntitlementAnyOf2) UnmarshalJSON(data []byte) (err error
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"credit",
 		"kind",
 		"orgCapOnlyMillicents",
+		"reason",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -180,9 +180,9 @@ func (o *OrgBillingStateEntitlementAnyOf2) UnmarshalJSON(data []byte) (err error
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "credit")
 		delete(additionalProperties, "kind")
 		delete(additionalProperties, "orgCapOnlyMillicents")
+		delete(additionalProperties, "reason")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -23,12 +23,14 @@ type UpdateMcpServer struct {
 	Authentication *string `json:"authentication,omitempty"`
 	Command NullableString `json:"command,omitempty"`
 	Description NullableString `json:"description,omitempty"`
+	DisabledTools []string `json:"disabledTools,omitempty"`
 	Enabled *bool `json:"enabled,omitempty"`
 	Env map[string]string `json:"env,omitempty"`
 	Name *string `json:"name,omitempty"`
 	OauthClientId NullableString `json:"oauthClientId,omitempty"`
 	OauthClientSecret NullableString `json:"oauthClientSecret,omitempty"`
 	ProjectId NullableString `json:"projectId,omitempty" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
+	ServiceAgentId *string `json:"serviceAgentId,omitempty" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"`
 	Transport *string `json:"transport,omitempty"`
 	Url NullableCreateMcpServerUrl `json:"url,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -200,6 +202,38 @@ func (o *UpdateMcpServer) SetDescriptionNil() {
 // UnsetDescription ensures that no value is present for Description, not even an explicit nil
 func (o *UpdateMcpServer) UnsetDescription() {
 	o.Description.Unset()
+}
+
+// GetDisabledTools returns the DisabledTools field value if set, zero value otherwise.
+func (o *UpdateMcpServer) GetDisabledTools() []string {
+	if o == nil || IsNil(o.DisabledTools) {
+		var ret []string
+		return ret
+	}
+	return o.DisabledTools
+}
+
+// GetDisabledToolsOk returns a tuple with the DisabledTools field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateMcpServer) GetDisabledToolsOk() ([]string, bool) {
+	if o == nil || IsNil(o.DisabledTools) {
+		return nil, false
+	}
+	return o.DisabledTools, true
+}
+
+// HasDisabledTools returns a boolean if a field has been set.
+func (o *UpdateMcpServer) HasDisabledTools() bool {
+	if o != nil && !IsNil(o.DisabledTools) {
+		return true
+	}
+
+	return false
+}
+
+// SetDisabledTools gets a reference to the given []string and assigns it to the DisabledTools field.
+func (o *UpdateMcpServer) SetDisabledTools(v []string) {
+	o.DisabledTools = v
 }
 
 // GetEnabled returns the Enabled field value if set, zero value otherwise.
@@ -425,6 +459,38 @@ func (o *UpdateMcpServer) UnsetProjectId() {
 	o.ProjectId.Unset()
 }
 
+// GetServiceAgentId returns the ServiceAgentId field value if set, zero value otherwise.
+func (o *UpdateMcpServer) GetServiceAgentId() string {
+	if o == nil || IsNil(o.ServiceAgentId) {
+		var ret string
+		return ret
+	}
+	return *o.ServiceAgentId
+}
+
+// GetServiceAgentIdOk returns a tuple with the ServiceAgentId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateMcpServer) GetServiceAgentIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ServiceAgentId) {
+		return nil, false
+	}
+	return o.ServiceAgentId, true
+}
+
+// HasServiceAgentId returns a boolean if a field has been set.
+func (o *UpdateMcpServer) HasServiceAgentId() bool {
+	if o != nil && !IsNil(o.ServiceAgentId) {
+		return true
+	}
+
+	return false
+}
+
+// SetServiceAgentId gets a reference to the given string and assigns it to the ServiceAgentId field.
+func (o *UpdateMcpServer) SetServiceAgentId(v string) {
+	o.ServiceAgentId = &v
+}
+
 // GetTransport returns the Transport field value if set, zero value otherwise.
 func (o *UpdateMcpServer) GetTransport() string {
 	if o == nil || IsNil(o.Transport) {
@@ -521,6 +587,9 @@ func (o UpdateMcpServer) ToMap() (map[string]interface{}, error) {
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()
 	}
+	if !IsNil(o.DisabledTools) {
+		toSerialize["disabledTools"] = o.DisabledTools
+	}
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
 	}
@@ -538,6 +607,9 @@ func (o UpdateMcpServer) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ProjectId.IsSet() {
 		toSerialize["projectId"] = o.ProjectId.Get()
+	}
+	if !IsNil(o.ServiceAgentId) {
+		toSerialize["serviceAgentId"] = o.ServiceAgentId
 	}
 	if !IsNil(o.Transport) {
 		toSerialize["transport"] = o.Transport
@@ -571,12 +643,14 @@ func (o *UpdateMcpServer) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "authentication")
 		delete(additionalProperties, "command")
 		delete(additionalProperties, "description")
+		delete(additionalProperties, "disabledTools")
 		delete(additionalProperties, "enabled")
 		delete(additionalProperties, "env")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "oauthClientId")
 		delete(additionalProperties, "oauthClientSecret")
 		delete(additionalProperties, "projectId")
+		delete(additionalProperties, "serviceAgentId")
 		delete(additionalProperties, "transport")
 		delete(additionalProperties, "url")
 		o.AdditionalProperties = additionalProperties

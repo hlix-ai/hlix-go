@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Default** | **string** |  |
-**Models** | [**[]HlixCodeModelsModelsInner**](HlixCodeModelsModelsInner.md) |  |
+**Models** | [**[]ClockifyWorkspacesResponseWorkspacesInner**](ClockifyWorkspacesResponseWorkspacesInner.md) |  |
 
 ## Methods
 
 ### NewHlixCodeModels
 
-`func NewHlixCodeModels(default_ string, models []HlixCodeModelsModelsInner, ) *HlixCodeModels`
+`func NewHlixCodeModels(default_ string, models []ClockifyWorkspacesResponseWorkspacesInner, ) *HlixCodeModels`
 
 NewHlixCodeModels instantiates a new HlixCodeModels object
 This constructor sets required properties and applies declared defaults.
@@ -46,20 +46,20 @@ SetDefault sets Default field to given value.
 
 ### GetModels
 
-`func (o *HlixCodeModels) GetModels() []HlixCodeModelsModelsInner`
+`func (o *HlixCodeModels) GetModels() []ClockifyWorkspacesResponseWorkspacesInner`
 
 GetModels returns the Models field if non-nil, zero value otherwise.
 
 ### GetModelsOk
 
-`func (o *HlixCodeModels) GetModelsOk() (*[]HlixCodeModelsModelsInner, bool)`
+`func (o *HlixCodeModels) GetModelsOk() (*[]ClockifyWorkspacesResponseWorkspacesInner, bool)`
 
 GetModelsOk returns a tuple with the Models field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModels
 
-`func (o *HlixCodeModels) SetModels(v []HlixCodeModelsModelsInner)`
+`func (o *HlixCodeModels) SetModels(v []ClockifyWorkspacesResponseWorkspacesInner)`
 
 SetModels sets Models field to given value.
 

@@ -4,15 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Kind** | **NullableString** |  |
 **Name** | **string** |  |
 **ProjectId** | **string** |  |
+**ProjectStatus** | **NullableString** |  |
 **Status** | **NullableString** |  |
 
 ## Methods
 
 ### NewFollowedTarget
 
-`func NewFollowedTarget(name string, projectId string, status NullableString, ) *FollowedTarget`
+`func NewFollowedTarget(kind NullableString, name string, projectId string, projectStatus NullableString, status NullableString, ) *FollowedTarget`
 
 NewFollowedTarget instantiates a new FollowedTarget object
 This constructor sets required properties and applies declared defaults.
@@ -25,6 +27,36 @@ Its arguments change when the model's required properties change.
 NewFollowedTargetWithDefaults instantiates a new FollowedTarget object
 This constructor applies declared defaults. It does not ensure required properties are set.
 
+### GetKind
+
+`func (o *FollowedTarget) GetKind() string`
+
+GetKind returns the Kind field if non-nil, zero value otherwise.
+
+### GetKindOk
+
+`func (o *FollowedTarget) GetKindOk() (*string, bool)`
+
+GetKindOk returns a tuple with the Kind field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKind
+
+`func (o *FollowedTarget) SetKind(v string)`
+
+SetKind sets Kind field to given value.
+
+
+### SetKindNil
+
+`func (o *FollowedTarget) SetKindNil(b bool)`
+
+ SetKindNil sets the value for Kind to be an explicit nil
+
+### UnsetKind
+`func (o *FollowedTarget) UnsetKind()`
+
+UnsetKind ensures that no value is present for Kind, not even an explicit nil
 ### GetName
 
 `func (o *FollowedTarget) GetName() string`
@@ -65,6 +97,36 @@ and a boolean to check if the value has been set.
 SetProjectId sets ProjectId field to given value.
 
 
+### GetProjectStatus
+
+`func (o *FollowedTarget) GetProjectStatus() string`
+
+GetProjectStatus returns the ProjectStatus field if non-nil, zero value otherwise.
+
+### GetProjectStatusOk
+
+`func (o *FollowedTarget) GetProjectStatusOk() (*string, bool)`
+
+GetProjectStatusOk returns a tuple with the ProjectStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProjectStatus
+
+`func (o *FollowedTarget) SetProjectStatus(v string)`
+
+SetProjectStatus sets ProjectStatus field to given value.
+
+
+### SetProjectStatusNil
+
+`func (o *FollowedTarget) SetProjectStatusNil(b bool)`
+
+ SetProjectStatusNil sets the value for ProjectStatus to be an explicit nil
+
+### UnsetProjectStatus
+`func (o *FollowedTarget) UnsetProjectStatus()`
+
+UnsetProjectStatus ensures that no value is present for ProjectStatus, not even an explicit nil
 ### GetStatus
 
 `func (o *FollowedTarget) GetStatus() string`

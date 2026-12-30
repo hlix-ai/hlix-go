@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Message** | **string** |  |
 **MessageId** | Pointer to **string** |  | [optional]
 **Mode** | Pointer to **string** |  | [optional]
+**Spoken** | Pointer to **string** |  | [optional]
 
 ## Methods
 
@@ -193,6 +194,31 @@ SetMode sets Mode field to given value.
 `func (o *ConversationSend) HasMode() bool`
 
 HasMode returns a boolean if a field has been set.
+
+### GetSpoken
+
+`func (o *ConversationSend) GetSpoken() string`
+
+GetSpoken returns the Spoken field if non-nil, zero value otherwise.
+
+### GetSpokenOk
+
+`func (o *ConversationSend) GetSpokenOk() (*string, bool)`
+
+GetSpokenOk returns a tuple with the Spoken field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSpoken
+
+`func (o *ConversationSend) SetSpoken(v string)`
+
+SetSpoken sets Spoken field to given value.
+
+### HasSpoken
+
+`func (o *ConversationSend) HasSpoken() bool`
+
+HasSpoken returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

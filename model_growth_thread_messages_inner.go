@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -30,8 +30,7 @@ type GrowthThreadMessagesInner struct {
 	DeliveryUnknown bool `json:"deliveryUnknown"`
 	Direction string `json:"direction"`
 	DueAt NullableString `json:"dueAt"`
-	Error NullableString `json:"error"`
-	Facts []GrowthMessageFactsInner `json:"facts"`
+	Facts []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner `json:"facts"`
 	FromEmail NullableString `json:"fromEmail"`
 	HeldReason NullableString `json:"heldReason"`
 	Id string `json:"id"`
@@ -39,12 +38,16 @@ type GrowthThreadMessagesInner struct {
 	LeadId NullableString `json:"leadId"`
 	MailboxId NullableString `json:"mailboxId"`
 	OrganizationId string `json:"organizationId"`
+	Problems []GrowthMessageProblemsInner `json:"problems"`
 	ProviderMessageId NullableString `json:"providerMessageId"`
+	SenderAddress NullableString `json:"senderAddress,omitempty"`
 	SentAt NullableString `json:"sentAt"`
 	Status string `json:"status"`
 	Step NullableInt32 `json:"step"`
 	Subject NullableString `json:"subject"`
 	ThreadRef NullableString `json:"threadRef"`
+	Variant NullableString `json:"variant"`
+	WrittenWith NullableString `json:"writtenWith"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -54,7 +57,7 @@ type _GrowthThreadMessagesInner GrowthThreadMessagesInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthThreadMessagesInner(approvedAt NullableString, approvedByUserId NullableString, body string, chargeMicros NullableInt64, claimedAt NullableString, classification NullableString, createdAt string, deliveryUnknown bool, direction string, dueAt NullableString, error_ NullableString, facts []GrowthMessageFactsInner, fromEmail NullableString, heldReason NullableString, id string, internetMessageId NullableString, leadId NullableString, mailboxId NullableString, organizationId string, providerMessageId NullableString, sentAt NullableString, status string, step NullableInt32, subject NullableString, threadRef NullableString) *GrowthThreadMessagesInner {
+func NewGrowthThreadMessagesInner(approvedAt NullableString, approvedByUserId NullableString, body string, chargeMicros NullableInt64, claimedAt NullableString, classification NullableString, createdAt string, deliveryUnknown bool, direction string, dueAt NullableString, facts []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner, fromEmail NullableString, heldReason NullableString, id string, internetMessageId NullableString, leadId NullableString, mailboxId NullableString, organizationId string, problems []GrowthMessageProblemsInner, providerMessageId NullableString, sentAt NullableString, status string, step NullableInt32, subject NullableString, threadRef NullableString, variant NullableString, writtenWith NullableString) *GrowthThreadMessagesInner {
 	this := GrowthThreadMessagesInner{}
 	this.ApprovedAt = approvedAt
 	this.ApprovedByUserId = approvedByUserId
@@ -66,7 +69,6 @@ func NewGrowthThreadMessagesInner(approvedAt NullableString, approvedByUserId Nu
 	this.DeliveryUnknown = deliveryUnknown
 	this.Direction = direction
 	this.DueAt = dueAt
-	this.Error = error_
 	this.Facts = facts
 	this.FromEmail = fromEmail
 	this.HeldReason = heldReason
@@ -75,12 +77,15 @@ func NewGrowthThreadMessagesInner(approvedAt NullableString, approvedByUserId Nu
 	this.LeadId = leadId
 	this.MailboxId = mailboxId
 	this.OrganizationId = organizationId
+	this.Problems = problems
 	this.ProviderMessageId = providerMessageId
 	this.SentAt = sentAt
 	this.Status = status
 	this.Step = step
 	this.Subject = subject
 	this.ThreadRef = threadRef
+	this.Variant = variant
+	this.WrittenWith = writtenWith
 	return &this
 }
 
@@ -344,36 +349,10 @@ func (o *GrowthThreadMessagesInner) SetDueAt(v string) {
 	o.DueAt.Set(&v)
 }
 
-// GetError returns the Error field value
-// If the value is explicit nil, the zero value for string will be returned
-func (o *GrowthThreadMessagesInner) GetError() string {
-	if o == nil || o.Error.Get() == nil {
-		var ret string
-		return ret
-	}
-
-	return *o.Error.Get()
-}
-
-// GetErrorOk returns a tuple with the Error field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GrowthThreadMessagesInner) GetErrorOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Error.Get(), o.Error.IsSet()
-}
-
-// SetError sets field value
-func (o *GrowthThreadMessagesInner) SetError(v string) {
-	o.Error.Set(&v)
-}
-
 // GetFacts returns the Facts field value
-func (o *GrowthThreadMessagesInner) GetFacts() []GrowthMessageFactsInner {
+func (o *GrowthThreadMessagesInner) GetFacts() []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner {
 	if o == nil {
-		var ret []GrowthMessageFactsInner
+		var ret []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner
 		return ret
 	}
 
@@ -382,7 +361,7 @@ func (o *GrowthThreadMessagesInner) GetFacts() []GrowthMessageFactsInner {
 
 // GetFactsOk returns a tuple with the Facts field value
 // and a boolean to check if the value has been set.
-func (o *GrowthThreadMessagesInner) GetFactsOk() ([]GrowthMessageFactsInner, bool) {
+func (o *GrowthThreadMessagesInner) GetFactsOk() ([]GrowthEmailScreenLeadsInnerEmailsInnerFactsInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -390,7 +369,7 @@ func (o *GrowthThreadMessagesInner) GetFactsOk() ([]GrowthMessageFactsInner, boo
 }
 
 // SetFacts sets field value
-func (o *GrowthThreadMessagesInner) SetFacts(v []GrowthMessageFactsInner) {
+func (o *GrowthThreadMessagesInner) SetFacts(v []GrowthEmailScreenLeadsInnerEmailsInnerFactsInner) {
 	o.Facts = v
 }
 
@@ -572,6 +551,30 @@ func (o *GrowthThreadMessagesInner) SetOrganizationId(v string) {
 	o.OrganizationId = v
 }
 
+// GetProblems returns the Problems field value
+func (o *GrowthThreadMessagesInner) GetProblems() []GrowthMessageProblemsInner {
+	if o == nil {
+		var ret []GrowthMessageProblemsInner
+		return ret
+	}
+
+	return o.Problems
+}
+
+// GetProblemsOk returns a tuple with the Problems field value
+// and a boolean to check if the value has been set.
+func (o *GrowthThreadMessagesInner) GetProblemsOk() ([]GrowthMessageProblemsInner, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Problems, true
+}
+
+// SetProblems sets field value
+func (o *GrowthThreadMessagesInner) SetProblems(v []GrowthMessageProblemsInner) {
+	o.Problems = v
+}
+
 // GetProviderMessageId returns the ProviderMessageId field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *GrowthThreadMessagesInner) GetProviderMessageId() string {
@@ -596,6 +599,48 @@ func (o *GrowthThreadMessagesInner) GetProviderMessageIdOk() (*string, bool) {
 // SetProviderMessageId sets field value
 func (o *GrowthThreadMessagesInner) SetProviderMessageId(v string) {
 	o.ProviderMessageId.Set(&v)
+}
+
+// GetSenderAddress returns the SenderAddress field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GrowthThreadMessagesInner) GetSenderAddress() string {
+	if o == nil || IsNil(o.SenderAddress.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SenderAddress.Get()
+}
+
+// GetSenderAddressOk returns a tuple with the SenderAddress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GrowthThreadMessagesInner) GetSenderAddressOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SenderAddress.Get(), o.SenderAddress.IsSet()
+}
+
+// HasSenderAddress returns a boolean if a field has been set.
+func (o *GrowthThreadMessagesInner) HasSenderAddress() bool {
+	if o != nil && o.SenderAddress.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSenderAddress gets a reference to the given NullableString and assigns it to the SenderAddress field.
+func (o *GrowthThreadMessagesInner) SetSenderAddress(v string) {
+	o.SenderAddress.Set(&v)
+}
+// SetSenderAddressNil sets the value for SenderAddress to be an explicit nil
+func (o *GrowthThreadMessagesInner) SetSenderAddressNil() {
+	o.SenderAddress.Set(nil)
+}
+
+// UnsetSenderAddress ensures that no value is present for SenderAddress, not even an explicit nil
+func (o *GrowthThreadMessagesInner) UnsetSenderAddress() {
+	o.SenderAddress.Unset()
 }
 
 // GetSentAt returns the SentAt field value
@@ -726,6 +771,58 @@ func (o *GrowthThreadMessagesInner) SetThreadRef(v string) {
 	o.ThreadRef.Set(&v)
 }
 
+// GetVariant returns the Variant field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *GrowthThreadMessagesInner) GetVariant() string {
+	if o == nil || o.Variant.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Variant.Get()
+}
+
+// GetVariantOk returns a tuple with the Variant field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GrowthThreadMessagesInner) GetVariantOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Variant.Get(), o.Variant.IsSet()
+}
+
+// SetVariant sets field value
+func (o *GrowthThreadMessagesInner) SetVariant(v string) {
+	o.Variant.Set(&v)
+}
+
+// GetWrittenWith returns the WrittenWith field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *GrowthThreadMessagesInner) GetWrittenWith() string {
+	if o == nil || o.WrittenWith.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.WrittenWith.Get()
+}
+
+// GetWrittenWithOk returns a tuple with the WrittenWith field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GrowthThreadMessagesInner) GetWrittenWithOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WrittenWith.Get(), o.WrittenWith.IsSet()
+}
+
+// SetWrittenWith sets field value
+func (o *GrowthThreadMessagesInner) SetWrittenWith(v string) {
+	o.WrittenWith.Set(&v)
+}
+
 func (o GrowthThreadMessagesInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -746,7 +843,6 @@ func (o GrowthThreadMessagesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["deliveryUnknown"] = o.DeliveryUnknown
 	toSerialize["direction"] = o.Direction
 	toSerialize["dueAt"] = o.DueAt.Get()
-	toSerialize["error"] = o.Error.Get()
 	toSerialize["facts"] = o.Facts
 	toSerialize["fromEmail"] = o.FromEmail.Get()
 	toSerialize["heldReason"] = o.HeldReason.Get()
@@ -755,12 +851,18 @@ func (o GrowthThreadMessagesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["leadId"] = o.LeadId.Get()
 	toSerialize["mailboxId"] = o.MailboxId.Get()
 	toSerialize["organizationId"] = o.OrganizationId
+	toSerialize["problems"] = o.Problems
 	toSerialize["providerMessageId"] = o.ProviderMessageId.Get()
+	if o.SenderAddress.IsSet() {
+		toSerialize["senderAddress"] = o.SenderAddress.Get()
+	}
 	toSerialize["sentAt"] = o.SentAt.Get()
 	toSerialize["status"] = o.Status
 	toSerialize["step"] = o.Step.Get()
 	toSerialize["subject"] = o.Subject.Get()
 	toSerialize["threadRef"] = o.ThreadRef.Get()
+	toSerialize["variant"] = o.Variant.Get()
+	toSerialize["writtenWith"] = o.WrittenWith.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -784,7 +886,6 @@ func (o *GrowthThreadMessagesInner) UnmarshalJSON(data []byte) (err error) {
 		"deliveryUnknown",
 		"direction",
 		"dueAt",
-		"error",
 		"facts",
 		"fromEmail",
 		"heldReason",
@@ -793,12 +894,15 @@ func (o *GrowthThreadMessagesInner) UnmarshalJSON(data []byte) (err error) {
 		"leadId",
 		"mailboxId",
 		"organizationId",
+		"problems",
 		"providerMessageId",
 		"sentAt",
 		"status",
 		"step",
 		"subject",
 		"threadRef",
+		"variant",
+		"writtenWith",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -838,7 +942,6 @@ func (o *GrowthThreadMessagesInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "deliveryUnknown")
 		delete(additionalProperties, "direction")
 		delete(additionalProperties, "dueAt")
-		delete(additionalProperties, "error")
 		delete(additionalProperties, "facts")
 		delete(additionalProperties, "fromEmail")
 		delete(additionalProperties, "heldReason")
@@ -847,12 +950,16 @@ func (o *GrowthThreadMessagesInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "leadId")
 		delete(additionalProperties, "mailboxId")
 		delete(additionalProperties, "organizationId")
+		delete(additionalProperties, "problems")
 		delete(additionalProperties, "providerMessageId")
+		delete(additionalProperties, "senderAddress")
 		delete(additionalProperties, "sentAt")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "step")
 		delete(additionalProperties, "subject")
 		delete(additionalProperties, "threadRef")
+		delete(additionalProperties, "variant")
+		delete(additionalProperties, "writtenWith")
 		o.AdditionalProperties = additionalProperties
 	}
 

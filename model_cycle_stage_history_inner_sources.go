@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -22,10 +22,8 @@ var _ MappedNullable = &CycleStageHistoryInnerSources{}
 type CycleStageHistoryInnerSources struct {
 	Complexity string `json:"complexity"`
 	Direct *bool `json:"direct,omitempty"`
-	FixOfTaskId *string `json:"fixOfTaskId,omitempty"`
 	Provenance string `json:"provenance"`
 	Quick *bool `json:"quick,omitempty"`
-	RequestKind *string `json:"requestKind,omitempty"`
 	Risk string `json:"risk"`
 	AdditionalProperties map[string]interface{}
 }
@@ -108,38 +106,6 @@ func (o *CycleStageHistoryInnerSources) SetDirect(v bool) {
 	o.Direct = &v
 }
 
-// GetFixOfTaskId returns the FixOfTaskId field value if set, zero value otherwise.
-func (o *CycleStageHistoryInnerSources) GetFixOfTaskId() string {
-	if o == nil || IsNil(o.FixOfTaskId) {
-		var ret string
-		return ret
-	}
-	return *o.FixOfTaskId
-}
-
-// GetFixOfTaskIdOk returns a tuple with the FixOfTaskId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CycleStageHistoryInnerSources) GetFixOfTaskIdOk() (*string, bool) {
-	if o == nil || IsNil(o.FixOfTaskId) {
-		return nil, false
-	}
-	return o.FixOfTaskId, true
-}
-
-// HasFixOfTaskId returns a boolean if a field has been set.
-func (o *CycleStageHistoryInnerSources) HasFixOfTaskId() bool {
-	if o != nil && !IsNil(o.FixOfTaskId) {
-		return true
-	}
-
-	return false
-}
-
-// SetFixOfTaskId gets a reference to the given string and assigns it to the FixOfTaskId field.
-func (o *CycleStageHistoryInnerSources) SetFixOfTaskId(v string) {
-	o.FixOfTaskId = &v
-}
-
 // GetProvenance returns the Provenance field value
 func (o *CycleStageHistoryInnerSources) GetProvenance() string {
 	if o == nil {
@@ -196,38 +162,6 @@ func (o *CycleStageHistoryInnerSources) SetQuick(v bool) {
 	o.Quick = &v
 }
 
-// GetRequestKind returns the RequestKind field value if set, zero value otherwise.
-func (o *CycleStageHistoryInnerSources) GetRequestKind() string {
-	if o == nil || IsNil(o.RequestKind) {
-		var ret string
-		return ret
-	}
-	return *o.RequestKind
-}
-
-// GetRequestKindOk returns a tuple with the RequestKind field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CycleStageHistoryInnerSources) GetRequestKindOk() (*string, bool) {
-	if o == nil || IsNil(o.RequestKind) {
-		return nil, false
-	}
-	return o.RequestKind, true
-}
-
-// HasRequestKind returns a boolean if a field has been set.
-func (o *CycleStageHistoryInnerSources) HasRequestKind() bool {
-	if o != nil && !IsNil(o.RequestKind) {
-		return true
-	}
-
-	return false
-}
-
-// SetRequestKind gets a reference to the given string and assigns it to the RequestKind field.
-func (o *CycleStageHistoryInnerSources) SetRequestKind(v string) {
-	o.RequestKind = &v
-}
-
 // GetRisk returns the Risk field value
 func (o *CycleStageHistoryInnerSources) GetRisk() string {
 	if o == nil {
@@ -266,15 +200,9 @@ func (o CycleStageHistoryInnerSources) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Direct) {
 		toSerialize["direct"] = o.Direct
 	}
-	if !IsNil(o.FixOfTaskId) {
-		toSerialize["fixOfTaskId"] = o.FixOfTaskId
-	}
 	toSerialize["provenance"] = o.Provenance
 	if !IsNil(o.Quick) {
 		toSerialize["quick"] = o.Quick
-	}
-	if !IsNil(o.RequestKind) {
-		toSerialize["requestKind"] = o.RequestKind
 	}
 	toSerialize["risk"] = o.Risk
 
@@ -324,10 +252,8 @@ func (o *CycleStageHistoryInnerSources) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "complexity")
 		delete(additionalProperties, "direct")
-		delete(additionalProperties, "fixOfTaskId")
 		delete(additionalProperties, "provenance")
 		delete(additionalProperties, "quick")
-		delete(additionalProperties, "requestKind")
 		delete(additionalProperties, "risk")
 		o.AdditionalProperties = additionalProperties
 	}

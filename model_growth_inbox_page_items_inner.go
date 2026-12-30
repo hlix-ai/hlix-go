@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,6 +20,7 @@ var _ MappedNullable = &GrowthInboxPageItemsInner{}
 
 // GrowthInboxPageItemsInner struct for GrowthInboxPageItemsInner
 type GrowthInboxPageItemsInner struct {
+	CampaignName string `json:"campaignName"`
 	Classification NullableString `json:"classification"`
 	CompanyName NullableString `json:"companyName"`
 	Domain string `json:"domain"`
@@ -47,8 +48,9 @@ type _GrowthInboxPageItemsInner GrowthInboxPageItemsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthInboxPageItemsInner(classification NullableString, companyName NullableString, domain string, drafts int32, email NullableString, fullName string, lastActivityAt string, lastInboundAt NullableString, lastInboundId NullableString, lastSentAt NullableString, lastSubject NullableString, leadId string, leadStatus string, needsReply bool, playId string, replySnippet NullableString, snippet string, unknown int32) *GrowthInboxPageItemsInner {
+func NewGrowthInboxPageItemsInner(campaignName string, classification NullableString, companyName NullableString, domain string, drafts int32, email NullableString, fullName string, lastActivityAt string, lastInboundAt NullableString, lastInboundId NullableString, lastSentAt NullableString, lastSubject NullableString, leadId string, leadStatus string, needsReply bool, playId string, replySnippet NullableString, snippet string, unknown int32) *GrowthInboxPageItemsInner {
 	this := GrowthInboxPageItemsInner{}
+	this.CampaignName = campaignName
 	this.Classification = classification
 	this.CompanyName = companyName
 	this.Domain = domain
@@ -76,6 +78,30 @@ func NewGrowthInboxPageItemsInner(classification NullableString, companyName Nul
 func NewGrowthInboxPageItemsInnerWithDefaults() *GrowthInboxPageItemsInner {
 	this := GrowthInboxPageItemsInner{}
 	return &this
+}
+
+// GetCampaignName returns the CampaignName field value
+func (o *GrowthInboxPageItemsInner) GetCampaignName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CampaignName
+}
+
+// GetCampaignNameOk returns a tuple with the CampaignName field value
+// and a boolean to check if the value has been set.
+func (o *GrowthInboxPageItemsInner) GetCampaignNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CampaignName, true
+}
+
+// SetCampaignName sets field value
+func (o *GrowthInboxPageItemsInner) SetCampaignName(v string) {
+	o.CampaignName = v
 }
 
 // GetClassification returns the Classification field value
@@ -536,6 +562,7 @@ func (o GrowthInboxPageItemsInner) MarshalJSON() ([]byte, error) {
 
 func (o GrowthInboxPageItemsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["campaignName"] = o.CampaignName
 	toSerialize["classification"] = o.Classification.Get()
 	toSerialize["companyName"] = o.CompanyName.Get()
 	toSerialize["domain"] = o.Domain
@@ -567,6 +594,7 @@ func (o *GrowthInboxPageItemsInner) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"campaignName",
 		"classification",
 		"companyName",
 		"domain",
@@ -614,6 +642,7 @@ func (o *GrowthInboxPageItemsInner) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "campaignName")
 		delete(additionalProperties, "classification")
 		delete(additionalProperties, "companyName")
 		delete(additionalProperties, "domain")

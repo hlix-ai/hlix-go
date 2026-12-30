@@ -5,16 +5,20 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AgentId** | **NullableString** |  |
-**BillableCostMicros** | **NullableInt64** |  |
-**CostMicros** | **NullableInt64** |  |
+**Cost** | Pointer to [**CycleDetailCost**](CycleDetailCost.md) |  | [optional]
 **CreatedAt** | **string** |  |
 **CurrentStage** | **NullableString** |  |
 **CycleId** | **NullableString** |  |
+**CycleKind** | Pointer to **string** |  | [optional]
 **DeliveryEvidence** | Pointer to [**CycleDetailTasksInnerDeliveryEvidence**](CycleDetailTasksInnerDeliveryEvidence.md) |  | [optional]
 **DependsOn** | **[]string** |  |
 **Description** | **string** |  |
 **DoingSince** | **NullableString** |  |
+**DoneAt** | **NullableString** |  |
 **DoneWhen** | **NullableString** |  |
+**EstimateMicros** | Pointer to **int64** |  | [optional]
+**EstimateSamples** | Pointer to **int32** |  | [optional]
+**EstimateSource** | Pointer to **string** |  | [optional]
 **HeadSha** | **NullableString** |  |
 **Id** | **string** |  |
 **ImplementationPlan** | **NullableString** |  |
@@ -28,6 +32,7 @@ Name | Type | Description | Notes
 **RequirementsSummary** | **NullableString** |  |
 **ReviewFeedback** | **NullableString** |  |
 **ReviewRounds** | **int32** |  |
+**Running** | Pointer to [**CycleDetailTasksInnerRunning**](CycleDetailTasksInnerRunning.md) |  | [optional]
 **SortOrder** | **int32** |  |
 **Source** | **string** |  |
 **Status** | **string** |  |
@@ -38,7 +43,7 @@ Name | Type | Description | Notes
 
 ### NewCycleDetailTasksInner
 
-`func NewCycleDetailTasksInner(agentId NullableString, billableCostMicros NullableInt64, costMicros NullableInt64, createdAt string, currentStage NullableString, cycleId NullableString, dependsOn []string, description string, doingSince NullableString, doneWhen NullableString, headSha NullableString, id string, implementationPlan NullableString, iteration int32, metadata interface{}, note NullableString, organizationId string, pipeline interface{}, projectId string, repoId NullableString, requirementsSummary NullableString, reviewFeedback NullableString, reviewRounds int32, sortOrder int32, source string, status string, title NullableString, updatedAt string, ) *CycleDetailTasksInner`
+`func NewCycleDetailTasksInner(agentId NullableString, createdAt string, currentStage NullableString, cycleId NullableString, dependsOn []string, description string, doingSince NullableString, doneAt NullableString, doneWhen NullableString, headSha NullableString, id string, implementationPlan NullableString, iteration int32, metadata interface{}, note NullableString, organizationId string, pipeline interface{}, projectId string, repoId NullableString, requirementsSummary NullableString, reviewFeedback NullableString, reviewRounds int32, sortOrder int32, source string, status string, title NullableString, updatedAt string, ) *CycleDetailTasksInner`
 
 NewCycleDetailTasksInner instantiates a new CycleDetailTasksInner object
 This constructor sets required properties and applies declared defaults.
@@ -81,66 +86,31 @@ SetAgentId sets AgentId field to given value.
 `func (o *CycleDetailTasksInner) UnsetAgentId()`
 
 UnsetAgentId ensures that no value is present for AgentId, not even an explicit nil
-### GetBillableCostMicros
+### GetCost
 
-`func (o *CycleDetailTasksInner) GetBillableCostMicros() int64`
+`func (o *CycleDetailTasksInner) GetCost() CycleDetailCost`
 
-GetBillableCostMicros returns the BillableCostMicros field if non-nil, zero value otherwise.
+GetCost returns the Cost field if non-nil, zero value otherwise.
 
-### GetBillableCostMicrosOk
+### GetCostOk
 
-`func (o *CycleDetailTasksInner) GetBillableCostMicrosOk() (*int64, bool)`
+`func (o *CycleDetailTasksInner) GetCostOk() (*CycleDetailCost, bool)`
 
-GetBillableCostMicrosOk returns a tuple with the BillableCostMicros field if it's non-nil, zero value otherwise
+GetCostOk returns a tuple with the Cost field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetBillableCostMicros
+### SetCost
 
-`func (o *CycleDetailTasksInner) SetBillableCostMicros(v int64)`
+`func (o *CycleDetailTasksInner) SetCost(v CycleDetailCost)`
 
-SetBillableCostMicros sets BillableCostMicros field to given value.
+SetCost sets Cost field to given value.
 
+### HasCost
 
-### SetBillableCostMicrosNil
+`func (o *CycleDetailTasksInner) HasCost() bool`
 
-`func (o *CycleDetailTasksInner) SetBillableCostMicrosNil(b bool)`
+HasCost returns a boolean if a field has been set.
 
- SetBillableCostMicrosNil sets the value for BillableCostMicros to be an explicit nil
-
-### UnsetBillableCostMicros
-`func (o *CycleDetailTasksInner) UnsetBillableCostMicros()`
-
-UnsetBillableCostMicros ensures that no value is present for BillableCostMicros, not even an explicit nil
-### GetCostMicros
-
-`func (o *CycleDetailTasksInner) GetCostMicros() int64`
-
-GetCostMicros returns the CostMicros field if non-nil, zero value otherwise.
-
-### GetCostMicrosOk
-
-`func (o *CycleDetailTasksInner) GetCostMicrosOk() (*int64, bool)`
-
-GetCostMicrosOk returns a tuple with the CostMicros field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCostMicros
-
-`func (o *CycleDetailTasksInner) SetCostMicros(v int64)`
-
-SetCostMicros sets CostMicros field to given value.
-
-
-### SetCostMicrosNil
-
-`func (o *CycleDetailTasksInner) SetCostMicrosNil(b bool)`
-
- SetCostMicrosNil sets the value for CostMicros to be an explicit nil
-
-### UnsetCostMicros
-`func (o *CycleDetailTasksInner) UnsetCostMicros()`
-
-UnsetCostMicros ensures that no value is present for CostMicros, not even an explicit nil
 ### GetCreatedAt
 
 `func (o *CycleDetailTasksInner) GetCreatedAt() string`
@@ -221,6 +191,31 @@ SetCycleId sets CycleId field to given value.
 `func (o *CycleDetailTasksInner) UnsetCycleId()`
 
 UnsetCycleId ensures that no value is present for CycleId, not even an explicit nil
+### GetCycleKind
+
+`func (o *CycleDetailTasksInner) GetCycleKind() string`
+
+GetCycleKind returns the CycleKind field if non-nil, zero value otherwise.
+
+### GetCycleKindOk
+
+`func (o *CycleDetailTasksInner) GetCycleKindOk() (*string, bool)`
+
+GetCycleKindOk returns a tuple with the CycleKind field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCycleKind
+
+`func (o *CycleDetailTasksInner) SetCycleKind(v string)`
+
+SetCycleKind sets CycleKind field to given value.
+
+### HasCycleKind
+
+`func (o *CycleDetailTasksInner) HasCycleKind() bool`
+
+HasCycleKind returns a boolean if a field has been set.
+
 ### GetDeliveryEvidence
 
 `func (o *CycleDetailTasksInner) GetDeliveryEvidence() CycleDetailTasksInnerDeliveryEvidence`
@@ -316,6 +311,36 @@ SetDoingSince sets DoingSince field to given value.
 `func (o *CycleDetailTasksInner) UnsetDoingSince()`
 
 UnsetDoingSince ensures that no value is present for DoingSince, not even an explicit nil
+### GetDoneAt
+
+`func (o *CycleDetailTasksInner) GetDoneAt() string`
+
+GetDoneAt returns the DoneAt field if non-nil, zero value otherwise.
+
+### GetDoneAtOk
+
+`func (o *CycleDetailTasksInner) GetDoneAtOk() (*string, bool)`
+
+GetDoneAtOk returns a tuple with the DoneAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDoneAt
+
+`func (o *CycleDetailTasksInner) SetDoneAt(v string)`
+
+SetDoneAt sets DoneAt field to given value.
+
+
+### SetDoneAtNil
+
+`func (o *CycleDetailTasksInner) SetDoneAtNil(b bool)`
+
+ SetDoneAtNil sets the value for DoneAt to be an explicit nil
+
+### UnsetDoneAt
+`func (o *CycleDetailTasksInner) UnsetDoneAt()`
+
+UnsetDoneAt ensures that no value is present for DoneAt, not even an explicit nil
 ### GetDoneWhen
 
 `func (o *CycleDetailTasksInner) GetDoneWhen() string`
@@ -346,6 +371,81 @@ SetDoneWhen sets DoneWhen field to given value.
 `func (o *CycleDetailTasksInner) UnsetDoneWhen()`
 
 UnsetDoneWhen ensures that no value is present for DoneWhen, not even an explicit nil
+### GetEstimateMicros
+
+`func (o *CycleDetailTasksInner) GetEstimateMicros() int64`
+
+GetEstimateMicros returns the EstimateMicros field if non-nil, zero value otherwise.
+
+### GetEstimateMicrosOk
+
+`func (o *CycleDetailTasksInner) GetEstimateMicrosOk() (*int64, bool)`
+
+GetEstimateMicrosOk returns a tuple with the EstimateMicros field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEstimateMicros
+
+`func (o *CycleDetailTasksInner) SetEstimateMicros(v int64)`
+
+SetEstimateMicros sets EstimateMicros field to given value.
+
+### HasEstimateMicros
+
+`func (o *CycleDetailTasksInner) HasEstimateMicros() bool`
+
+HasEstimateMicros returns a boolean if a field has been set.
+
+### GetEstimateSamples
+
+`func (o *CycleDetailTasksInner) GetEstimateSamples() int32`
+
+GetEstimateSamples returns the EstimateSamples field if non-nil, zero value otherwise.
+
+### GetEstimateSamplesOk
+
+`func (o *CycleDetailTasksInner) GetEstimateSamplesOk() (*int32, bool)`
+
+GetEstimateSamplesOk returns a tuple with the EstimateSamples field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEstimateSamples
+
+`func (o *CycleDetailTasksInner) SetEstimateSamples(v int32)`
+
+SetEstimateSamples sets EstimateSamples field to given value.
+
+### HasEstimateSamples
+
+`func (o *CycleDetailTasksInner) HasEstimateSamples() bool`
+
+HasEstimateSamples returns a boolean if a field has been set.
+
+### GetEstimateSource
+
+`func (o *CycleDetailTasksInner) GetEstimateSource() string`
+
+GetEstimateSource returns the EstimateSource field if non-nil, zero value otherwise.
+
+### GetEstimateSourceOk
+
+`func (o *CycleDetailTasksInner) GetEstimateSourceOk() (*string, bool)`
+
+GetEstimateSourceOk returns a tuple with the EstimateSource field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEstimateSource
+
+`func (o *CycleDetailTasksInner) SetEstimateSource(v string)`
+
+SetEstimateSource sets EstimateSource field to given value.
+
+### HasEstimateSource
+
+`func (o *CycleDetailTasksInner) HasEstimateSource() bool`
+
+HasEstimateSource returns a boolean if a field has been set.
+
 ### GetHeadSha
 
 `func (o *CycleDetailTasksInner) GetHeadSha() string`
@@ -685,6 +785,31 @@ and a boolean to check if the value has been set.
 
 SetReviewRounds sets ReviewRounds field to given value.
 
+
+### GetRunning
+
+`func (o *CycleDetailTasksInner) GetRunning() CycleDetailTasksInnerRunning`
+
+GetRunning returns the Running field if non-nil, zero value otherwise.
+
+### GetRunningOk
+
+`func (o *CycleDetailTasksInner) GetRunningOk() (*CycleDetailTasksInnerRunning, bool)`
+
+GetRunningOk returns a tuple with the Running field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRunning
+
+`func (o *CycleDetailTasksInner) SetRunning(v CycleDetailTasksInnerRunning)`
+
+SetRunning sets Running field to given value.
+
+### HasRunning
+
+`func (o *CycleDetailTasksInner) HasRunning() bool`
+
+HasRunning returns a boolean if a field has been set.
 
 ### GetSortOrder
 

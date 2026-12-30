@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,10 +20,17 @@ var _ MappedNullable = &ModelCatalogModelsInner{}
 
 // ModelCatalogModelsInner struct for ModelCatalogModelsInner
 type ModelCatalogModelsInner struct {
+	AliasTarget *string `json:"aliasTarget,omitempty"`
+	Capabilities *ModelCatalogModelsInnerCapabilities `json:"capabilities,omitempty"`
 	ContextWindow float32 `json:"contextWindow"`
 	Created float32 `json:"created"`
+	Fit *ModelCatalogModelsInnerFit `json:"fit,omitempty"`
 	Identifier string `json:"identifier"`
+	IntelligenceIndex *float32 `json:"intelligenceIndex,omitempty"`
+	Makes []string `json:"makes,omitempty"`
+	Media *ModelCatalogModelsInnerMedia `json:"media,omitempty"`
 	Name string `json:"name"`
+	Recommended *bool `json:"recommended,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -48,6 +55,70 @@ func NewModelCatalogModelsInner(contextWindow float32, created float32, identifi
 func NewModelCatalogModelsInnerWithDefaults() *ModelCatalogModelsInner {
 	this := ModelCatalogModelsInner{}
 	return &this
+}
+
+// GetAliasTarget returns the AliasTarget field value if set, zero value otherwise.
+func (o *ModelCatalogModelsInner) GetAliasTarget() string {
+	if o == nil || IsNil(o.AliasTarget) {
+		var ret string
+		return ret
+	}
+	return *o.AliasTarget
+}
+
+// GetAliasTargetOk returns a tuple with the AliasTarget field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelCatalogModelsInner) GetAliasTargetOk() (*string, bool) {
+	if o == nil || IsNil(o.AliasTarget) {
+		return nil, false
+	}
+	return o.AliasTarget, true
+}
+
+// HasAliasTarget returns a boolean if a field has been set.
+func (o *ModelCatalogModelsInner) HasAliasTarget() bool {
+	if o != nil && !IsNil(o.AliasTarget) {
+		return true
+	}
+
+	return false
+}
+
+// SetAliasTarget gets a reference to the given string and assigns it to the AliasTarget field.
+func (o *ModelCatalogModelsInner) SetAliasTarget(v string) {
+	o.AliasTarget = &v
+}
+
+// GetCapabilities returns the Capabilities field value if set, zero value otherwise.
+func (o *ModelCatalogModelsInner) GetCapabilities() ModelCatalogModelsInnerCapabilities {
+	if o == nil || IsNil(o.Capabilities) {
+		var ret ModelCatalogModelsInnerCapabilities
+		return ret
+	}
+	return *o.Capabilities
+}
+
+// GetCapabilitiesOk returns a tuple with the Capabilities field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelCatalogModelsInner) GetCapabilitiesOk() (*ModelCatalogModelsInnerCapabilities, bool) {
+	if o == nil || IsNil(o.Capabilities) {
+		return nil, false
+	}
+	return o.Capabilities, true
+}
+
+// HasCapabilities returns a boolean if a field has been set.
+func (o *ModelCatalogModelsInner) HasCapabilities() bool {
+	if o != nil && !IsNil(o.Capabilities) {
+		return true
+	}
+
+	return false
+}
+
+// SetCapabilities gets a reference to the given ModelCatalogModelsInnerCapabilities and assigns it to the Capabilities field.
+func (o *ModelCatalogModelsInner) SetCapabilities(v ModelCatalogModelsInnerCapabilities) {
+	o.Capabilities = &v
 }
 
 // GetContextWindow returns the ContextWindow field value
@@ -98,6 +169,38 @@ func (o *ModelCatalogModelsInner) SetCreated(v float32) {
 	o.Created = v
 }
 
+// GetFit returns the Fit field value if set, zero value otherwise.
+func (o *ModelCatalogModelsInner) GetFit() ModelCatalogModelsInnerFit {
+	if o == nil || IsNil(o.Fit) {
+		var ret ModelCatalogModelsInnerFit
+		return ret
+	}
+	return *o.Fit
+}
+
+// GetFitOk returns a tuple with the Fit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelCatalogModelsInner) GetFitOk() (*ModelCatalogModelsInnerFit, bool) {
+	if o == nil || IsNil(o.Fit) {
+		return nil, false
+	}
+	return o.Fit, true
+}
+
+// HasFit returns a boolean if a field has been set.
+func (o *ModelCatalogModelsInner) HasFit() bool {
+	if o != nil && !IsNil(o.Fit) {
+		return true
+	}
+
+	return false
+}
+
+// SetFit gets a reference to the given ModelCatalogModelsInnerFit and assigns it to the Fit field.
+func (o *ModelCatalogModelsInner) SetFit(v ModelCatalogModelsInnerFit) {
+	o.Fit = &v
+}
+
 // GetIdentifier returns the Identifier field value
 func (o *ModelCatalogModelsInner) GetIdentifier() string {
 	if o == nil {
@@ -120,6 +223,102 @@ func (o *ModelCatalogModelsInner) GetIdentifierOk() (*string, bool) {
 // SetIdentifier sets field value
 func (o *ModelCatalogModelsInner) SetIdentifier(v string) {
 	o.Identifier = v
+}
+
+// GetIntelligenceIndex returns the IntelligenceIndex field value if set, zero value otherwise.
+func (o *ModelCatalogModelsInner) GetIntelligenceIndex() float32 {
+	if o == nil || IsNil(o.IntelligenceIndex) {
+		var ret float32
+		return ret
+	}
+	return *o.IntelligenceIndex
+}
+
+// GetIntelligenceIndexOk returns a tuple with the IntelligenceIndex field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelCatalogModelsInner) GetIntelligenceIndexOk() (*float32, bool) {
+	if o == nil || IsNil(o.IntelligenceIndex) {
+		return nil, false
+	}
+	return o.IntelligenceIndex, true
+}
+
+// HasIntelligenceIndex returns a boolean if a field has been set.
+func (o *ModelCatalogModelsInner) HasIntelligenceIndex() bool {
+	if o != nil && !IsNil(o.IntelligenceIndex) {
+		return true
+	}
+
+	return false
+}
+
+// SetIntelligenceIndex gets a reference to the given float32 and assigns it to the IntelligenceIndex field.
+func (o *ModelCatalogModelsInner) SetIntelligenceIndex(v float32) {
+	o.IntelligenceIndex = &v
+}
+
+// GetMakes returns the Makes field value if set, zero value otherwise.
+func (o *ModelCatalogModelsInner) GetMakes() []string {
+	if o == nil || IsNil(o.Makes) {
+		var ret []string
+		return ret
+	}
+	return o.Makes
+}
+
+// GetMakesOk returns a tuple with the Makes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelCatalogModelsInner) GetMakesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Makes) {
+		return nil, false
+	}
+	return o.Makes, true
+}
+
+// HasMakes returns a boolean if a field has been set.
+func (o *ModelCatalogModelsInner) HasMakes() bool {
+	if o != nil && !IsNil(o.Makes) {
+		return true
+	}
+
+	return false
+}
+
+// SetMakes gets a reference to the given []string and assigns it to the Makes field.
+func (o *ModelCatalogModelsInner) SetMakes(v []string) {
+	o.Makes = v
+}
+
+// GetMedia returns the Media field value if set, zero value otherwise.
+func (o *ModelCatalogModelsInner) GetMedia() ModelCatalogModelsInnerMedia {
+	if o == nil || IsNil(o.Media) {
+		var ret ModelCatalogModelsInnerMedia
+		return ret
+	}
+	return *o.Media
+}
+
+// GetMediaOk returns a tuple with the Media field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelCatalogModelsInner) GetMediaOk() (*ModelCatalogModelsInnerMedia, bool) {
+	if o == nil || IsNil(o.Media) {
+		return nil, false
+	}
+	return o.Media, true
+}
+
+// HasMedia returns a boolean if a field has been set.
+func (o *ModelCatalogModelsInner) HasMedia() bool {
+	if o != nil && !IsNil(o.Media) {
+		return true
+	}
+
+	return false
+}
+
+// SetMedia gets a reference to the given ModelCatalogModelsInnerMedia and assigns it to the Media field.
+func (o *ModelCatalogModelsInner) SetMedia(v ModelCatalogModelsInnerMedia) {
+	o.Media = &v
 }
 
 // GetName returns the Name field value
@@ -146,6 +345,38 @@ func (o *ModelCatalogModelsInner) SetName(v string) {
 	o.Name = v
 }
 
+// GetRecommended returns the Recommended field value if set, zero value otherwise.
+func (o *ModelCatalogModelsInner) GetRecommended() bool {
+	if o == nil || IsNil(o.Recommended) {
+		var ret bool
+		return ret
+	}
+	return *o.Recommended
+}
+
+// GetRecommendedOk returns a tuple with the Recommended field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelCatalogModelsInner) GetRecommendedOk() (*bool, bool) {
+	if o == nil || IsNil(o.Recommended) {
+		return nil, false
+	}
+	return o.Recommended, true
+}
+
+// HasRecommended returns a boolean if a field has been set.
+func (o *ModelCatalogModelsInner) HasRecommended() bool {
+	if o != nil && !IsNil(o.Recommended) {
+		return true
+	}
+
+	return false
+}
+
+// SetRecommended gets a reference to the given bool and assigns it to the Recommended field.
+func (o *ModelCatalogModelsInner) SetRecommended(v bool) {
+	o.Recommended = &v
+}
+
 func (o ModelCatalogModelsInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -156,10 +387,31 @@ func (o ModelCatalogModelsInner) MarshalJSON() ([]byte, error) {
 
 func (o ModelCatalogModelsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AliasTarget) {
+		toSerialize["aliasTarget"] = o.AliasTarget
+	}
+	if !IsNil(o.Capabilities) {
+		toSerialize["capabilities"] = o.Capabilities
+	}
 	toSerialize["contextWindow"] = o.ContextWindow
 	toSerialize["created"] = o.Created
+	if !IsNil(o.Fit) {
+		toSerialize["fit"] = o.Fit
+	}
 	toSerialize["identifier"] = o.Identifier
+	if !IsNil(o.IntelligenceIndex) {
+		toSerialize["intelligenceIndex"] = o.IntelligenceIndex
+	}
+	if !IsNil(o.Makes) {
+		toSerialize["makes"] = o.Makes
+	}
+	if !IsNil(o.Media) {
+		toSerialize["media"] = o.Media
+	}
 	toSerialize["name"] = o.Name
+	if !IsNil(o.Recommended) {
+		toSerialize["recommended"] = o.Recommended
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -206,10 +458,17 @@ func (o *ModelCatalogModelsInner) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "aliasTarget")
+		delete(additionalProperties, "capabilities")
 		delete(additionalProperties, "contextWindow")
 		delete(additionalProperties, "created")
+		delete(additionalProperties, "fit")
 		delete(additionalProperties, "identifier")
+		delete(additionalProperties, "intelligenceIndex")
+		delete(additionalProperties, "makes")
+		delete(additionalProperties, "media")
 		delete(additionalProperties, "name")
+		delete(additionalProperties, "recommended")
 		o.AdditionalProperties = additionalProperties
 	}
 

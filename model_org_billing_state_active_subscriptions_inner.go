@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -25,6 +25,7 @@ type OrgBillingStateActiveSubscriptionsInner struct {
 	Currency string `json:"currency"`
 	CurrentPeriodEnd NullableString `json:"currentPeriodEnd"`
 	Id string `json:"id"`
+	NextPlanSlug *string `json:"nextPlanSlug,omitempty"`
 	PlanSlug NullableString `json:"planSlug"`
 	Product OrgBillingStateActiveSubscriptionsInnerProduct `json:"product"`
 	RecurringInterval NullableString `json:"recurringInterval"`
@@ -184,6 +185,38 @@ func (o *OrgBillingStateActiveSubscriptionsInner) SetId(v string) {
 	o.Id = v
 }
 
+// GetNextPlanSlug returns the NextPlanSlug field value if set, zero value otherwise.
+func (o *OrgBillingStateActiveSubscriptionsInner) GetNextPlanSlug() string {
+	if o == nil || IsNil(o.NextPlanSlug) {
+		var ret string
+		return ret
+	}
+	return *o.NextPlanSlug
+}
+
+// GetNextPlanSlugOk returns a tuple with the NextPlanSlug field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgBillingStateActiveSubscriptionsInner) GetNextPlanSlugOk() (*string, bool) {
+	if o == nil || IsNil(o.NextPlanSlug) {
+		return nil, false
+	}
+	return o.NextPlanSlug, true
+}
+
+// HasNextPlanSlug returns a boolean if a field has been set.
+func (o *OrgBillingStateActiveSubscriptionsInner) HasNextPlanSlug() bool {
+	if o != nil && !IsNil(o.NextPlanSlug) {
+		return true
+	}
+
+	return false
+}
+
+// SetNextPlanSlug gets a reference to the given string and assigns it to the NextPlanSlug field.
+func (o *OrgBillingStateActiveSubscriptionsInner) SetNextPlanSlug(v string) {
+	o.NextPlanSlug = &v
+}
+
 // GetPlanSlug returns the PlanSlug field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *OrgBillingStateActiveSubscriptionsInner) GetPlanSlug() string {
@@ -299,6 +332,9 @@ func (o OrgBillingStateActiveSubscriptionsInner) ToMap() (map[string]interface{}
 	toSerialize["currency"] = o.Currency
 	toSerialize["currentPeriodEnd"] = o.CurrentPeriodEnd.Get()
 	toSerialize["id"] = o.Id
+	if !IsNil(o.NextPlanSlug) {
+		toSerialize["nextPlanSlug"] = o.NextPlanSlug
+	}
 	toSerialize["planSlug"] = o.PlanSlug.Get()
 	toSerialize["product"] = o.Product
 	toSerialize["recurringInterval"] = o.RecurringInterval.Get()
@@ -359,6 +395,7 @@ func (o *OrgBillingStateActiveSubscriptionsInner) UnmarshalJSON(data []byte) (er
 		delete(additionalProperties, "currency")
 		delete(additionalProperties, "currentPeriodEnd")
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "nextPlanSlug")
 		delete(additionalProperties, "planSlug")
 		delete(additionalProperties, "product")
 		delete(additionalProperties, "recurringInterval")

@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,6 +20,7 @@ var _ MappedNullable = &DeploymentRepoAmbiguous{}
 
 // DeploymentRepoAmbiguous struct for DeploymentRepoAmbiguous
 type DeploymentRepoAmbiguous struct {
+	Code string `json:"code"`
 	Error string `json:"error"`
 	Repos []DeploymentRepoAmbiguousReposInner `json:"repos,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -31,8 +32,9 @@ type _DeploymentRepoAmbiguous DeploymentRepoAmbiguous
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDeploymentRepoAmbiguous(error_ string) *DeploymentRepoAmbiguous {
+func NewDeploymentRepoAmbiguous(code string, error_ string) *DeploymentRepoAmbiguous {
 	this := DeploymentRepoAmbiguous{}
+	this.Code = code
 	this.Error = error_
 	return &this
 }
@@ -43,6 +45,30 @@ func NewDeploymentRepoAmbiguous(error_ string) *DeploymentRepoAmbiguous {
 func NewDeploymentRepoAmbiguousWithDefaults() *DeploymentRepoAmbiguous {
 	this := DeploymentRepoAmbiguous{}
 	return &this
+}
+
+// GetCode returns the Code field value
+func (o *DeploymentRepoAmbiguous) GetCode() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Code
+}
+
+// GetCodeOk returns a tuple with the Code field value
+// and a boolean to check if the value has been set.
+func (o *DeploymentRepoAmbiguous) GetCodeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Code, true
+}
+
+// SetCode sets field value
+func (o *DeploymentRepoAmbiguous) SetCode(v string) {
+	o.Code = v
 }
 
 // GetError returns the Error field value
@@ -111,6 +137,7 @@ func (o DeploymentRepoAmbiguous) MarshalJSON() ([]byte, error) {
 
 func (o DeploymentRepoAmbiguous) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["code"] = o.Code
 	toSerialize["error"] = o.Error
 	if !IsNil(o.Repos) {
 		toSerialize["repos"] = o.Repos
@@ -128,6 +155,7 @@ func (o *DeploymentRepoAmbiguous) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"code",
 		"error",
 	}
 
@@ -158,6 +186,7 @@ func (o *DeploymentRepoAmbiguous) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
 		delete(additionalProperties, "error")
 		delete(additionalProperties, "repos")
 		o.AdditionalProperties = additionalProperties

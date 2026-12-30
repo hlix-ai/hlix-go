@@ -4,14 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Company** | [**GrowthLeadPageItemsInnerCompany**](GrowthLeadPageItemsInnerCompany.md) |  |
+**Company** | [**ClusterGrowthLeadsItemsInnerCompany**](ClusterGrowthLeadsItemsInnerCompany.md) |  |
 **CreatedAt** | **string** |  |
-**Evidence** | [**[]GrowthLeadPageItemsInnerEvidenceInner**](GrowthLeadPageItemsInnerEvidenceInner.md) |  |
+**Evidence** | [**[]ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner**](ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner.md) |  |
 **FitScore** | **NullableInt32** |  |
 **Id** | **string** |  |
-**Person** | [**GrowthLeadPageItemsInnerPerson**](GrowthLeadPageItemsInnerPerson.md) |  |
+**Person** | [**ClusterGrowthLeadsItemsInnerPerson**](ClusterGrowthLeadsItemsInnerPerson.md) |  |
 **PlayId** | **string** |  |
-**Provenance** | [**GrowthLeadPageItemsInnerProvenance**](GrowthLeadPageItemsInnerProvenance.md) |  |
+**Provenance** | [**ClusterGrowthLeadsItemsInnerProvenance**](ClusterGrowthLeadsItemsInnerProvenance.md) |  |
+**State** | **string** |  |
 **Status** | **string** |  |
 **UpdatedAt** | **string** |  |
 
@@ -19,7 +20,7 @@ Name | Type | Description | Notes
 
 ### NewGrowthLeadPageItemsInner
 
-`func NewGrowthLeadPageItemsInner(company GrowthLeadPageItemsInnerCompany, createdAt string, evidence []GrowthLeadPageItemsInnerEvidenceInner, fitScore NullableInt32, id string, person GrowthLeadPageItemsInnerPerson, playId string, provenance GrowthLeadPageItemsInnerProvenance, status string, updatedAt string, ) *GrowthLeadPageItemsInner`
+`func NewGrowthLeadPageItemsInner(company ClusterGrowthLeadsItemsInnerCompany, createdAt string, evidence []ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner, fitScore NullableInt32, id string, person ClusterGrowthLeadsItemsInnerPerson, playId string, provenance ClusterGrowthLeadsItemsInnerProvenance, state string, status string, updatedAt string, ) *GrowthLeadPageItemsInner`
 
 NewGrowthLeadPageItemsInner instantiates a new GrowthLeadPageItemsInner object
 This constructor sets required properties and applies declared defaults.
@@ -34,20 +35,20 @@ This constructor applies declared defaults. It does not ensure required properti
 
 ### GetCompany
 
-`func (o *GrowthLeadPageItemsInner) GetCompany() GrowthLeadPageItemsInnerCompany`
+`func (o *GrowthLeadPageItemsInner) GetCompany() ClusterGrowthLeadsItemsInnerCompany`
 
 GetCompany returns the Company field if non-nil, zero value otherwise.
 
 ### GetCompanyOk
 
-`func (o *GrowthLeadPageItemsInner) GetCompanyOk() (*GrowthLeadPageItemsInnerCompany, bool)`
+`func (o *GrowthLeadPageItemsInner) GetCompanyOk() (*ClusterGrowthLeadsItemsInnerCompany, bool)`
 
 GetCompanyOk returns a tuple with the Company field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCompany
 
-`func (o *GrowthLeadPageItemsInner) SetCompany(v GrowthLeadPageItemsInnerCompany)`
+`func (o *GrowthLeadPageItemsInner) SetCompany(v ClusterGrowthLeadsItemsInnerCompany)`
 
 SetCompany sets Company field to given value.
 
@@ -74,20 +75,20 @@ SetCreatedAt sets CreatedAt field to given value.
 
 ### GetEvidence
 
-`func (o *GrowthLeadPageItemsInner) GetEvidence() []GrowthLeadPageItemsInnerEvidenceInner`
+`func (o *GrowthLeadPageItemsInner) GetEvidence() []ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner`
 
 GetEvidence returns the Evidence field if non-nil, zero value otherwise.
 
 ### GetEvidenceOk
 
-`func (o *GrowthLeadPageItemsInner) GetEvidenceOk() (*[]GrowthLeadPageItemsInnerEvidenceInner, bool)`
+`func (o *GrowthLeadPageItemsInner) GetEvidenceOk() (*[]ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner, bool)`
 
 GetEvidenceOk returns a tuple with the Evidence field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEvidence
 
-`func (o *GrowthLeadPageItemsInner) SetEvidence(v []GrowthLeadPageItemsInnerEvidenceInner)`
+`func (o *GrowthLeadPageItemsInner) SetEvidence(v []ClusterGrowthCampaignsCampaignsInnerReachSampleEvidenceInner)`
 
 SetEvidence sets Evidence field to given value.
 
@@ -144,20 +145,20 @@ SetId sets Id field to given value.
 
 ### GetPerson
 
-`func (o *GrowthLeadPageItemsInner) GetPerson() GrowthLeadPageItemsInnerPerson`
+`func (o *GrowthLeadPageItemsInner) GetPerson() ClusterGrowthLeadsItemsInnerPerson`
 
 GetPerson returns the Person field if non-nil, zero value otherwise.
 
 ### GetPersonOk
 
-`func (o *GrowthLeadPageItemsInner) GetPersonOk() (*GrowthLeadPageItemsInnerPerson, bool)`
+`func (o *GrowthLeadPageItemsInner) GetPersonOk() (*ClusterGrowthLeadsItemsInnerPerson, bool)`
 
 GetPersonOk returns a tuple with the Person field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPerson
 
-`func (o *GrowthLeadPageItemsInner) SetPerson(v GrowthLeadPageItemsInnerPerson)`
+`func (o *GrowthLeadPageItemsInner) SetPerson(v ClusterGrowthLeadsItemsInnerPerson)`
 
 SetPerson sets Person field to given value.
 
@@ -184,22 +185,42 @@ SetPlayId sets PlayId field to given value.
 
 ### GetProvenance
 
-`func (o *GrowthLeadPageItemsInner) GetProvenance() GrowthLeadPageItemsInnerProvenance`
+`func (o *GrowthLeadPageItemsInner) GetProvenance() ClusterGrowthLeadsItemsInnerProvenance`
 
 GetProvenance returns the Provenance field if non-nil, zero value otherwise.
 
 ### GetProvenanceOk
 
-`func (o *GrowthLeadPageItemsInner) GetProvenanceOk() (*GrowthLeadPageItemsInnerProvenance, bool)`
+`func (o *GrowthLeadPageItemsInner) GetProvenanceOk() (*ClusterGrowthLeadsItemsInnerProvenance, bool)`
 
 GetProvenanceOk returns a tuple with the Provenance field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProvenance
 
-`func (o *GrowthLeadPageItemsInner) SetProvenance(v GrowthLeadPageItemsInnerProvenance)`
+`func (o *GrowthLeadPageItemsInner) SetProvenance(v ClusterGrowthLeadsItemsInnerProvenance)`
 
 SetProvenance sets Provenance field to given value.
+
+
+### GetState
+
+`func (o *GrowthLeadPageItemsInner) GetState() string`
+
+GetState returns the State field if non-nil, zero value otherwise.
+
+### GetStateOk
+
+`func (o *GrowthLeadPageItemsInner) GetStateOk() (*string, bool)`
+
+GetStateOk returns a tuple with the State field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetState
+
+`func (o *GrowthLeadPageItemsInner) SetState(v string)`
+
+SetState sets State field to given value.
 
 
 ### GetStatus

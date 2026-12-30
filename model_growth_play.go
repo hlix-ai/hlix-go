@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -26,11 +26,14 @@ type GrowthPlay struct {
 	Confidence NullableFloat32 `json:"confidence"`
 	CreatedAt string `json:"createdAt"`
 	Currency string `json:"currency"`
+	CycleId NullableString `json:"cycleId"`
 	DailyBudgetMicros int64 `json:"dailyBudgetMicros"`
+	EmailInstructions NullableString `json:"emailInstructions"`
+	EmailVariants []ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner `json:"emailVariants"`
 	ExampleClients []string `json:"exampleClients"`
 	ExcludeDe bool `json:"excludeDe"`
 	ExcludeEu bool `json:"excludeEu"`
-	FirstEmail NullableGrowthPlayFirstEmail `json:"firstEmail"`
+	FirstEmail NullableClusterGrowthCampaignsCampaignsInnerFirstEmail `json:"firstEmail"`
 	FitLabel NullableString `json:"fitLabel"`
 	GdprAckAt NullableString `json:"gdprAckAt"`
 	GdprAckByUserId NullableString `json:"gdprAckByUserId"`
@@ -44,12 +47,12 @@ type GrowthPlay struct {
 	PositiveCriteria []string `json:"positiveCriteria"`
 	ProjectId string `json:"projectId"`
 	ReviewFirstN int32 `json:"reviewFirstN"`
-	SendingSchedule NullableCreateGrowthPlaySendingSchedule `json:"sendingSchedule"`
-	Sequence NullableCreateGrowthPlaySequence `json:"sequence"`
+	SendingSchedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule `json:"sendingSchedule"`
+	Sequence NullableClusterGrowthCampaignsCampaignsInnerSequence `json:"sequence"`
 	Status string `json:"status"`
 	UpdatedAt string `json:"updatedAt"`
 	Who map[string]interface{} `json:"who"`
-	WhyNow NullableGrowthPlayWhyNow `json:"whyNow"`
+	WhyNow NullableClusterGrowthCampaignsCampaignsInnerWhyNow `json:"whyNow"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -59,7 +62,7 @@ type _GrowthPlay GrowthPlay
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGrowthPlay(angle NullableString, autoSendReplies bool, budgetPinned bool, confidence NullableFloat32, createdAt string, currency string, dailyBudgetMicros int64, exampleClients []string, excludeDe bool, excludeEu bool, firstEmail NullableGrowthPlayFirstEmail, fitLabel NullableString, gdprAckAt NullableString, gdprAckByUserId NullableString, id string, keywords []string, language string, lastLeadPassAt NullableString, name string, negativeCriteria []string, organizationId string, positiveCriteria []string, projectId string, reviewFirstN int32, sendingSchedule NullableCreateGrowthPlaySendingSchedule, sequence NullableCreateGrowthPlaySequence, status string, updatedAt string, who map[string]interface{}, whyNow NullableGrowthPlayWhyNow) *GrowthPlay {
+func NewGrowthPlay(angle NullableString, autoSendReplies bool, budgetPinned bool, confidence NullableFloat32, createdAt string, currency string, cycleId NullableString, dailyBudgetMicros int64, emailInstructions NullableString, emailVariants []ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner, exampleClients []string, excludeDe bool, excludeEu bool, firstEmail NullableClusterGrowthCampaignsCampaignsInnerFirstEmail, fitLabel NullableString, gdprAckAt NullableString, gdprAckByUserId NullableString, id string, keywords []string, language string, lastLeadPassAt NullableString, name string, negativeCriteria []string, organizationId string, positiveCriteria []string, projectId string, reviewFirstN int32, sendingSchedule NullableClusterGrowthCampaignsCampaignsInnerSendingSchedule, sequence NullableClusterGrowthCampaignsCampaignsInnerSequence, status string, updatedAt string, who map[string]interface{}, whyNow NullableClusterGrowthCampaignsCampaignsInnerWhyNow) *GrowthPlay {
 	this := GrowthPlay{}
 	this.Angle = angle
 	this.AutoSendReplies = autoSendReplies
@@ -67,7 +70,10 @@ func NewGrowthPlay(angle NullableString, autoSendReplies bool, budgetPinned bool
 	this.Confidence = confidence
 	this.CreatedAt = createdAt
 	this.Currency = currency
+	this.CycleId = cycleId
 	this.DailyBudgetMicros = dailyBudgetMicros
+	this.EmailInstructions = emailInstructions
+	this.EmailVariants = emailVariants
 	this.ExampleClients = exampleClients
 	this.ExcludeDe = excludeDe
 	this.ExcludeEu = excludeEu
@@ -250,6 +256,32 @@ func (o *GrowthPlay) SetCurrency(v string) {
 	o.Currency = v
 }
 
+// GetCycleId returns the CycleId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *GrowthPlay) GetCycleId() string {
+	if o == nil || o.CycleId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.CycleId.Get()
+}
+
+// GetCycleIdOk returns a tuple with the CycleId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GrowthPlay) GetCycleIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CycleId.Get(), o.CycleId.IsSet()
+}
+
+// SetCycleId sets field value
+func (o *GrowthPlay) SetCycleId(v string) {
+	o.CycleId.Set(&v)
+}
+
 // GetDailyBudgetMicros returns the DailyBudgetMicros field value
 func (o *GrowthPlay) GetDailyBudgetMicros() int64 {
 	if o == nil {
@@ -272,6 +304,58 @@ func (o *GrowthPlay) GetDailyBudgetMicrosOk() (*int64, bool) {
 // SetDailyBudgetMicros sets field value
 func (o *GrowthPlay) SetDailyBudgetMicros(v int64) {
 	o.DailyBudgetMicros = v
+}
+
+// GetEmailInstructions returns the EmailInstructions field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *GrowthPlay) GetEmailInstructions() string {
+	if o == nil || o.EmailInstructions.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.EmailInstructions.Get()
+}
+
+// GetEmailInstructionsOk returns a tuple with the EmailInstructions field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GrowthPlay) GetEmailInstructionsOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EmailInstructions.Get(), o.EmailInstructions.IsSet()
+}
+
+// SetEmailInstructions sets field value
+func (o *GrowthPlay) SetEmailInstructions(v string) {
+	o.EmailInstructions.Set(&v)
+}
+
+// GetEmailVariants returns the EmailVariants field value
+// If the value is explicit nil, the zero value for []ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner will be returned
+func (o *GrowthPlay) GetEmailVariants() []ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner {
+	if o == nil {
+		var ret []ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner
+		return ret
+	}
+
+	return o.EmailVariants
+}
+
+// GetEmailVariantsOk returns a tuple with the EmailVariants field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GrowthPlay) GetEmailVariantsOk() ([]ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner, bool) {
+	if o == nil || IsNil(o.EmailVariants) {
+		return nil, false
+	}
+	return o.EmailVariants, true
+}
+
+// SetEmailVariants sets field value
+func (o *GrowthPlay) SetEmailVariants(v []ClusterGrowthCampaignsCampaignsInnerEmailVariantsInner) {
+	o.EmailVariants = v
 }
 
 // GetExampleClients returns the ExampleClients field value
@@ -347,10 +431,10 @@ func (o *GrowthPlay) SetExcludeEu(v bool) {
 }
 
 // GetFirstEmail returns the FirstEmail field value
-// If the value is explicit nil, the zero value for GrowthPlayFirstEmail will be returned
-func (o *GrowthPlay) GetFirstEmail() GrowthPlayFirstEmail {
+// If the value is explicit nil, the zero value for ClusterGrowthCampaignsCampaignsInnerFirstEmail will be returned
+func (o *GrowthPlay) GetFirstEmail() ClusterGrowthCampaignsCampaignsInnerFirstEmail {
 	if o == nil || o.FirstEmail.Get() == nil {
-		var ret GrowthPlayFirstEmail
+		var ret ClusterGrowthCampaignsCampaignsInnerFirstEmail
 		return ret
 	}
 
@@ -360,7 +444,7 @@ func (o *GrowthPlay) GetFirstEmail() GrowthPlayFirstEmail {
 // GetFirstEmailOk returns a tuple with the FirstEmail field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GrowthPlay) GetFirstEmailOk() (*GrowthPlayFirstEmail, bool) {
+func (o *GrowthPlay) GetFirstEmailOk() (*ClusterGrowthCampaignsCampaignsInnerFirstEmail, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -368,7 +452,7 @@ func (o *GrowthPlay) GetFirstEmailOk() (*GrowthPlayFirstEmail, bool) {
 }
 
 // SetFirstEmail sets field value
-func (o *GrowthPlay) SetFirstEmail(v GrowthPlayFirstEmail) {
+func (o *GrowthPlay) SetFirstEmail(v ClusterGrowthCampaignsCampaignsInnerFirstEmail) {
 	o.FirstEmail.Set(&v)
 }
 
@@ -693,10 +777,10 @@ func (o *GrowthPlay) SetReviewFirstN(v int32) {
 }
 
 // GetSendingSchedule returns the SendingSchedule field value
-// If the value is explicit nil, the zero value for CreateGrowthPlaySendingSchedule will be returned
-func (o *GrowthPlay) GetSendingSchedule() CreateGrowthPlaySendingSchedule {
+// If the value is explicit nil, the zero value for ClusterGrowthCampaignsCampaignsInnerSendingSchedule will be returned
+func (o *GrowthPlay) GetSendingSchedule() ClusterGrowthCampaignsCampaignsInnerSendingSchedule {
 	if o == nil || o.SendingSchedule.Get() == nil {
-		var ret CreateGrowthPlaySendingSchedule
+		var ret ClusterGrowthCampaignsCampaignsInnerSendingSchedule
 		return ret
 	}
 
@@ -706,7 +790,7 @@ func (o *GrowthPlay) GetSendingSchedule() CreateGrowthPlaySendingSchedule {
 // GetSendingScheduleOk returns a tuple with the SendingSchedule field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GrowthPlay) GetSendingScheduleOk() (*CreateGrowthPlaySendingSchedule, bool) {
+func (o *GrowthPlay) GetSendingScheduleOk() (*ClusterGrowthCampaignsCampaignsInnerSendingSchedule, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -714,15 +798,15 @@ func (o *GrowthPlay) GetSendingScheduleOk() (*CreateGrowthPlaySendingSchedule, b
 }
 
 // SetSendingSchedule sets field value
-func (o *GrowthPlay) SetSendingSchedule(v CreateGrowthPlaySendingSchedule) {
+func (o *GrowthPlay) SetSendingSchedule(v ClusterGrowthCampaignsCampaignsInnerSendingSchedule) {
 	o.SendingSchedule.Set(&v)
 }
 
 // GetSequence returns the Sequence field value
-// If the value is explicit nil, the zero value for CreateGrowthPlaySequence will be returned
-func (o *GrowthPlay) GetSequence() CreateGrowthPlaySequence {
+// If the value is explicit nil, the zero value for ClusterGrowthCampaignsCampaignsInnerSequence will be returned
+func (o *GrowthPlay) GetSequence() ClusterGrowthCampaignsCampaignsInnerSequence {
 	if o == nil || o.Sequence.Get() == nil {
-		var ret CreateGrowthPlaySequence
+		var ret ClusterGrowthCampaignsCampaignsInnerSequence
 		return ret
 	}
 
@@ -732,7 +816,7 @@ func (o *GrowthPlay) GetSequence() CreateGrowthPlaySequence {
 // GetSequenceOk returns a tuple with the Sequence field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GrowthPlay) GetSequenceOk() (*CreateGrowthPlaySequence, bool) {
+func (o *GrowthPlay) GetSequenceOk() (*ClusterGrowthCampaignsCampaignsInnerSequence, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -740,7 +824,7 @@ func (o *GrowthPlay) GetSequenceOk() (*CreateGrowthPlaySequence, bool) {
 }
 
 // SetSequence sets field value
-func (o *GrowthPlay) SetSequence(v CreateGrowthPlaySequence) {
+func (o *GrowthPlay) SetSequence(v ClusterGrowthCampaignsCampaignsInnerSequence) {
 	o.Sequence.Set(&v)
 }
 
@@ -817,10 +901,10 @@ func (o *GrowthPlay) SetWho(v map[string]interface{}) {
 }
 
 // GetWhyNow returns the WhyNow field value
-// If the value is explicit nil, the zero value for GrowthPlayWhyNow will be returned
-func (o *GrowthPlay) GetWhyNow() GrowthPlayWhyNow {
+// If the value is explicit nil, the zero value for ClusterGrowthCampaignsCampaignsInnerWhyNow will be returned
+func (o *GrowthPlay) GetWhyNow() ClusterGrowthCampaignsCampaignsInnerWhyNow {
 	if o == nil || o.WhyNow.Get() == nil {
-		var ret GrowthPlayWhyNow
+		var ret ClusterGrowthCampaignsCampaignsInnerWhyNow
 		return ret
 	}
 
@@ -830,7 +914,7 @@ func (o *GrowthPlay) GetWhyNow() GrowthPlayWhyNow {
 // GetWhyNowOk returns a tuple with the WhyNow field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GrowthPlay) GetWhyNowOk() (*GrowthPlayWhyNow, bool) {
+func (o *GrowthPlay) GetWhyNowOk() (*ClusterGrowthCampaignsCampaignsInnerWhyNow, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -838,7 +922,7 @@ func (o *GrowthPlay) GetWhyNowOk() (*GrowthPlayWhyNow, bool) {
 }
 
 // SetWhyNow sets field value
-func (o *GrowthPlay) SetWhyNow(v GrowthPlayWhyNow) {
+func (o *GrowthPlay) SetWhyNow(v ClusterGrowthCampaignsCampaignsInnerWhyNow) {
 	o.WhyNow.Set(&v)
 }
 
@@ -858,7 +942,12 @@ func (o GrowthPlay) ToMap() (map[string]interface{}, error) {
 	toSerialize["confidence"] = o.Confidence.Get()
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["currency"] = o.Currency
+	toSerialize["cycleId"] = o.CycleId.Get()
 	toSerialize["dailyBudgetMicros"] = o.DailyBudgetMicros
+	toSerialize["emailInstructions"] = o.EmailInstructions.Get()
+	if o.EmailVariants != nil {
+		toSerialize["emailVariants"] = o.EmailVariants
+	}
 	toSerialize["exampleClients"] = o.ExampleClients
 	toSerialize["excludeDe"] = o.ExcludeDe
 	toSerialize["excludeEu"] = o.ExcludeEu
@@ -901,7 +990,10 @@ func (o *GrowthPlay) UnmarshalJSON(data []byte) (err error) {
 		"confidence",
 		"createdAt",
 		"currency",
+		"cycleId",
 		"dailyBudgetMicros",
+		"emailInstructions",
+		"emailVariants",
 		"exampleClients",
 		"excludeDe",
 		"excludeEu",
@@ -960,7 +1052,10 @@ func (o *GrowthPlay) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "confidence")
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "currency")
+		delete(additionalProperties, "cycleId")
 		delete(additionalProperties, "dailyBudgetMicros")
+		delete(additionalProperties, "emailInstructions")
+		delete(additionalProperties, "emailVariants")
 		delete(additionalProperties, "exampleClients")
 		delete(additionalProperties, "excludeDe")
 		delete(additionalProperties, "excludeEu")

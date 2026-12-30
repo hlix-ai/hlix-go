@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **ProjectId** | Pointer to **string** |  | [optional]
 **Prompt** | **string** |  |
 **Resolution** | Pointer to **string** |  | [optional]
+**Topic** | Pointer to **string** | A short plain label for what this is, a few words, for example \&quot;Athan audio\&quot;. Pass the same &#x60;topic&#x60; on every call that makes another version of the same thing (another voice, another model, another wording): they are kept together as versions of one request. Omit it for a one-off. | [optional]
 **UseWorkspaceBrand** | Pointer to **bool** |  | [optional]
 
 ## Methods
@@ -147,6 +148,31 @@ SetResolution sets Resolution field to given value.
 `func (o *GenerateImages) HasResolution() bool`
 
 HasResolution returns a boolean if a field has been set.
+
+### GetTopic
+
+`func (o *GenerateImages) GetTopic() string`
+
+GetTopic returns the Topic field if non-nil, zero value otherwise.
+
+### GetTopicOk
+
+`func (o *GenerateImages) GetTopicOk() (*string, bool)`
+
+GetTopicOk returns a tuple with the Topic field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTopic
+
+`func (o *GenerateImages) SetTopic(v string)`
+
+SetTopic sets Topic field to given value.
+
+### HasTopic
+
+`func (o *GenerateImages) HasTopic() bool`
+
+HasTopic returns a boolean if a field has been set.
 
 ### GetUseWorkspaceBrand
 

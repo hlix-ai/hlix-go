@@ -4,15 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CostMicros** | **NullableInt64** | The price in micros of the usage (cost plus markup). In metered billing it is what the workspace is charged and what the meter is sent; in task billing the workspace pays per accepted task, so it is the price equivalent of the usage, not a charge. Requests on the workspace&#39;s own key or login are in no total. Null when a request has no price yet. |
+**CostMicros** | **int64** | The price in micros of the usage (cost plus markup). It is what the workspace is charged and what the meter is sent, in micros of Hlix Dollars (H$ 1 &#x3D; US$ 1). Requests on the workspace&#39;s own key or login are in no total. A request with no price yet adds nothing: totals.unpricedRuns counts them. |
 **Model** | **string** |  |
 **Runs** | **float32** |  |
+**UnpricedRuns** | **int32** |  |
 
 ## Methods
 
 ### NewWorkspaceUsageByModelInner
 
-`func NewWorkspaceUsageByModelInner(costMicros NullableInt64, model string, runs float32, ) *WorkspaceUsageByModelInner`
+`func NewWorkspaceUsageByModelInner(costMicros int64, model string, runs float32, unpricedRuns int32, ) *WorkspaceUsageByModelInner`
 
 NewWorkspaceUsageByModelInner instantiates a new WorkspaceUsageByModelInner object
 This constructor sets required properties and applies declared defaults.
@@ -45,16 +46,6 @@ and a boolean to check if the value has been set.
 SetCostMicros sets CostMicros field to given value.
 
 
-### SetCostMicrosNil
-
-`func (o *WorkspaceUsageByModelInner) SetCostMicrosNil(b bool)`
-
- SetCostMicrosNil sets the value for CostMicros to be an explicit nil
-
-### UnsetCostMicros
-`func (o *WorkspaceUsageByModelInner) UnsetCostMicros()`
-
-UnsetCostMicros ensures that no value is present for CostMicros, not even an explicit nil
 ### GetModel
 
 `func (o *WorkspaceUsageByModelInner) GetModel() string`
@@ -93,6 +84,26 @@ and a boolean to check if the value has been set.
 `func (o *WorkspaceUsageByModelInner) SetRuns(v float32)`
 
 SetRuns sets Runs field to given value.
+
+
+### GetUnpricedRuns
+
+`func (o *WorkspaceUsageByModelInner) GetUnpricedRuns() int32`
+
+GetUnpricedRuns returns the UnpricedRuns field if non-nil, zero value otherwise.
+
+### GetUnpricedRunsOk
+
+`func (o *WorkspaceUsageByModelInner) GetUnpricedRunsOk() (*int32, bool)`
+
+GetUnpricedRunsOk returns a tuple with the UnpricedRuns field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUnpricedRuns
+
+`func (o *WorkspaceUsageByModelInner) SetUnpricedRuns(v int32)`
+
+SetUnpricedRuns sets UnpricedRuns field to given value.
 
 
 

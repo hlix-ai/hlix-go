@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ControlledBy** | [**NullableDesktopControlledBy**](DesktopControlledBy.md) |  |
+**CycleId** | **NullableString** |  |
 **CycleTitle** | **NullableString** |  |
 **HasReplay** | **bool** |  |
 **HasScreenshot** | **bool** |  |
@@ -21,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewDesktopsDesktopsInner
 
-`func NewDesktopsDesktopsInner(controlledBy NullableDesktopControlledBy, cycleTitle NullableString, hasReplay bool, hasScreenshot bool, id string, kind string, lastActivityAt NullableTime, presence string, role NullableString, startedAt NullableTime, taskId NullableString, title NullableString, ) *DesktopsDesktopsInner`
+`func NewDesktopsDesktopsInner(controlledBy NullableDesktopControlledBy, cycleId NullableString, cycleTitle NullableString, hasReplay bool, hasScreenshot bool, id string, kind string, lastActivityAt NullableTime, presence string, role NullableString, startedAt NullableTime, taskId NullableString, title NullableString, ) *DesktopsDesktopsInner`
 
 NewDesktopsDesktopsInner instantiates a new DesktopsDesktopsInner object
 This constructor sets required properties and applies declared defaults.
@@ -64,6 +65,36 @@ SetControlledBy sets ControlledBy field to given value.
 `func (o *DesktopsDesktopsInner) UnsetControlledBy()`
 
 UnsetControlledBy ensures that no value is present for ControlledBy, not even an explicit nil
+### GetCycleId
+
+`func (o *DesktopsDesktopsInner) GetCycleId() string`
+
+GetCycleId returns the CycleId field if non-nil, zero value otherwise.
+
+### GetCycleIdOk
+
+`func (o *DesktopsDesktopsInner) GetCycleIdOk() (*string, bool)`
+
+GetCycleIdOk returns a tuple with the CycleId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCycleId
+
+`func (o *DesktopsDesktopsInner) SetCycleId(v string)`
+
+SetCycleId sets CycleId field to given value.
+
+
+### SetCycleIdNil
+
+`func (o *DesktopsDesktopsInner) SetCycleIdNil(b bool)`
+
+ SetCycleIdNil sets the value for CycleId to be an explicit nil
+
+### UnsetCycleId
+`func (o *DesktopsDesktopsInner) UnsetCycleId()`
+
+UnsetCycleId ensures that no value is present for CycleId, not even an explicit nil
 ### GetCycleTitle
 
 `func (o *DesktopsDesktopsInner) GetCycleTitle() string`

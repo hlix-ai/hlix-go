@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -24,6 +24,7 @@ type TreeListing struct {
 	Paths []string `json:"paths"`
 	Ref FileContentRef `json:"ref"`
 	RepoKey string `json:"repoKey"`
+	Symlinks map[string]string `json:"symlinks,omitempty"`
 	Tree NullableString `json:"tree"`
 	Truncated bool `json:"truncated"`
 	AdditionalProperties map[string]interface{}
@@ -157,6 +158,38 @@ func (o *TreeListing) SetRepoKey(v string) {
 	o.RepoKey = v
 }
 
+// GetSymlinks returns the Symlinks field value if set, zero value otherwise.
+func (o *TreeListing) GetSymlinks() map[string]string {
+	if o == nil || IsNil(o.Symlinks) {
+		var ret map[string]string
+		return ret
+	}
+	return o.Symlinks
+}
+
+// GetSymlinksOk returns a tuple with the Symlinks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TreeListing) GetSymlinksOk() (map[string]string, bool) {
+	if o == nil || IsNil(o.Symlinks) {
+		return map[string]string{}, false
+	}
+	return o.Symlinks, true
+}
+
+// HasSymlinks returns a boolean if a field has been set.
+func (o *TreeListing) HasSymlinks() bool {
+	if o != nil && !IsNil(o.Symlinks) {
+		return true
+	}
+
+	return false
+}
+
+// SetSymlinks gets a reference to the given map[string]string and assigns it to the Symlinks field.
+func (o *TreeListing) SetSymlinks(v map[string]string) {
+	o.Symlinks = v
+}
+
 // GetTree returns the Tree field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *TreeListing) GetTree() string {
@@ -223,6 +256,9 @@ func (o TreeListing) ToMap() (map[string]interface{}, error) {
 	toSerialize["paths"] = o.Paths
 	toSerialize["ref"] = o.Ref
 	toSerialize["repoKey"] = o.RepoKey
+	if !IsNil(o.Symlinks) {
+		toSerialize["symlinks"] = o.Symlinks
+	}
 	toSerialize["tree"] = o.Tree.Get()
 	toSerialize["truncated"] = o.Truncated
 
@@ -276,6 +312,7 @@ func (o *TreeListing) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "paths")
 		delete(additionalProperties, "ref")
 		delete(additionalProperties, "repoKey")
+		delete(additionalProperties, "symlinks")
 		delete(additionalProperties, "tree")
 		delete(additionalProperties, "truncated")
 		o.AdditionalProperties = additionalProperties

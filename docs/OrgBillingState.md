@@ -6,17 +6,17 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ActiveMeters** | [**[]OrgBillingStateActiveMetersInner**](OrgBillingStateActiveMetersInner.md) |  |
 **ActiveSubscriptions** | [**[]OrgBillingStateActiveSubscriptionsInner**](OrgBillingStateActiveSubscriptionsInner.md) |  |
-**BillingMode** | **string** |  |
 **Configured** | **bool** |  |
-**Credits** | [**NullableOrgBillingStateCredits**](OrgBillingStateCredits.md) |  |
+**Credit** | [**NullableOrgBillingStateCredit**](OrgBillingStateCredit.md) |  |
 **Entitlement** | [**OrgBillingStateEntitlement**](OrgBillingStateEntitlement.md) |  |
 **Orders** | [**[]OrgBillingStateOrdersInner**](OrgBillingStateOrdersInner.md) |  |
+**PlanStarts** | [**OrgBillingStatePlanStarts**](OrgBillingStatePlanStarts.md) |  |
 
 ## Methods
 
 ### NewOrgBillingState
 
-`func NewOrgBillingState(activeMeters []OrgBillingStateActiveMetersInner, activeSubscriptions []OrgBillingStateActiveSubscriptionsInner, billingMode string, configured bool, credits NullableOrgBillingStateCredits, entitlement OrgBillingStateEntitlement, orders []OrgBillingStateOrdersInner, ) *OrgBillingState`
+`func NewOrgBillingState(activeMeters []OrgBillingStateActiveMetersInner, activeSubscriptions []OrgBillingStateActiveSubscriptionsInner, configured bool, credit NullableOrgBillingStateCredit, entitlement OrgBillingStateEntitlement, orders []OrgBillingStateOrdersInner, planStarts OrgBillingStatePlanStarts, ) *OrgBillingState`
 
 NewOrgBillingState instantiates a new OrgBillingState object
 This constructor sets required properties and applies declared defaults.
@@ -69,26 +69,6 @@ and a boolean to check if the value has been set.
 SetActiveSubscriptions sets ActiveSubscriptions field to given value.
 
 
-### GetBillingMode
-
-`func (o *OrgBillingState) GetBillingMode() string`
-
-GetBillingMode returns the BillingMode field if non-nil, zero value otherwise.
-
-### GetBillingModeOk
-
-`func (o *OrgBillingState) GetBillingModeOk() (*string, bool)`
-
-GetBillingModeOk returns a tuple with the BillingMode field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetBillingMode
-
-`func (o *OrgBillingState) SetBillingMode(v string)`
-
-SetBillingMode sets BillingMode field to given value.
-
-
 ### GetConfigured
 
 `func (o *OrgBillingState) GetConfigured() bool`
@@ -109,36 +89,36 @@ and a boolean to check if the value has been set.
 SetConfigured sets Configured field to given value.
 
 
-### GetCredits
+### GetCredit
 
-`func (o *OrgBillingState) GetCredits() OrgBillingStateCredits`
+`func (o *OrgBillingState) GetCredit() OrgBillingStateCredit`
 
-GetCredits returns the Credits field if non-nil, zero value otherwise.
+GetCredit returns the Credit field if non-nil, zero value otherwise.
 
-### GetCreditsOk
+### GetCreditOk
 
-`func (o *OrgBillingState) GetCreditsOk() (*OrgBillingStateCredits, bool)`
+`func (o *OrgBillingState) GetCreditOk() (*OrgBillingStateCredit, bool)`
 
-GetCreditsOk returns a tuple with the Credits field if it's non-nil, zero value otherwise
+GetCreditOk returns a tuple with the Credit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetCredits
+### SetCredit
 
-`func (o *OrgBillingState) SetCredits(v OrgBillingStateCredits)`
+`func (o *OrgBillingState) SetCredit(v OrgBillingStateCredit)`
 
-SetCredits sets Credits field to given value.
+SetCredit sets Credit field to given value.
 
 
-### SetCreditsNil
+### SetCreditNil
 
-`func (o *OrgBillingState) SetCreditsNil(b bool)`
+`func (o *OrgBillingState) SetCreditNil(b bool)`
 
- SetCreditsNil sets the value for Credits to be an explicit nil
+ SetCreditNil sets the value for Credit to be an explicit nil
 
-### UnsetCredits
-`func (o *OrgBillingState) UnsetCredits()`
+### UnsetCredit
+`func (o *OrgBillingState) UnsetCredit()`
 
-UnsetCredits ensures that no value is present for Credits, not even an explicit nil
+UnsetCredit ensures that no value is present for Credit, not even an explicit nil
 ### GetEntitlement
 
 `func (o *OrgBillingState) GetEntitlement() OrgBillingStateEntitlement`
@@ -177,6 +157,26 @@ and a boolean to check if the value has been set.
 `func (o *OrgBillingState) SetOrders(v []OrgBillingStateOrdersInner)`
 
 SetOrders sets Orders field to given value.
+
+
+### GetPlanStarts
+
+`func (o *OrgBillingState) GetPlanStarts() OrgBillingStatePlanStarts`
+
+GetPlanStarts returns the PlanStarts field if non-nil, zero value otherwise.
+
+### GetPlanStartsOk
+
+`func (o *OrgBillingState) GetPlanStartsOk() (*OrgBillingStatePlanStarts, bool)`
+
+GetPlanStartsOk returns a tuple with the PlanStarts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPlanStarts
+
+`func (o *OrgBillingState) SetPlanStarts(v OrgBillingStatePlanStarts)`
+
+SetPlanStarts sets PlanStarts field to given value.
 
 
 

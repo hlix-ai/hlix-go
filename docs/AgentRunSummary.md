@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **CostMicros** | **NullableInt64** |  |
 **CredentialKind** | **NullableString** |  |
 **FundingMode** | **NullableString** |  |
+**FundingNote** | **NullableString** |  |
 **Id** | **string** |  |
 **Model** | **string** |  |
 **PromptKey** | **NullableString** |  |
@@ -26,7 +27,7 @@ Name | Type | Description | Notes
 
 ### NewAgentRunSummary
 
-`func NewAgentRunSummary(accountingSource NullableString, agentKind string, billedTo NullableString, coderAccountId NullableString, completedAt NullableString, costMicros NullableInt64, credentialKind NullableString, fundingMode NullableString, id string, model string, promptKey NullableString, startedAt string, status string, taskId NullableString, tokensIn NullableInt32, tokensOut NullableInt32, usageCompleteness NullableString, ) *AgentRunSummary`
+`func NewAgentRunSummary(accountingSource NullableString, agentKind string, billedTo NullableString, coderAccountId NullableString, completedAt NullableString, costMicros NullableInt64, credentialKind NullableString, fundingMode NullableString, fundingNote NullableString, id string, model string, promptKey NullableString, startedAt string, status string, taskId NullableString, tokensIn NullableInt32, tokensOut NullableInt32, usageCompleteness NullableString, ) *AgentRunSummary`
 
 NewAgentRunSummary instantiates a new AgentRunSummary object
 This constructor sets required properties and applies declared defaults.
@@ -269,6 +270,36 @@ SetFundingMode sets FundingMode field to given value.
 `func (o *AgentRunSummary) UnsetFundingMode()`
 
 UnsetFundingMode ensures that no value is present for FundingMode, not even an explicit nil
+### GetFundingNote
+
+`func (o *AgentRunSummary) GetFundingNote() string`
+
+GetFundingNote returns the FundingNote field if non-nil, zero value otherwise.
+
+### GetFundingNoteOk
+
+`func (o *AgentRunSummary) GetFundingNoteOk() (*string, bool)`
+
+GetFundingNoteOk returns a tuple with the FundingNote field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFundingNote
+
+`func (o *AgentRunSummary) SetFundingNote(v string)`
+
+SetFundingNote sets FundingNote field to given value.
+
+
+### SetFundingNoteNil
+
+`func (o *AgentRunSummary) SetFundingNoteNil(b bool)`
+
+ SetFundingNoteNil sets the value for FundingNote to be an explicit nil
+
+### UnsetFundingNote
+`func (o *AgentRunSummary) UnsetFundingNote()`
+
+UnsetFundingNote ensures that no value is present for FundingNote, not even an explicit nil
 ### GetId
 
 `func (o *AgentRunSummary) GetId() string`

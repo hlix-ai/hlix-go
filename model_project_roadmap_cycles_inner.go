@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -21,6 +21,8 @@ var _ MappedNullable = &ProjectRoadmapCyclesInner{}
 // ProjectRoadmapCyclesInner struct for ProjectRoadmapCyclesInner
 type ProjectRoadmapCyclesInner struct {
 	Agents []ProjectRoadmapCyclesInnerAgentsInner `json:"agents,omitempty"`
+	AutopilotStopped bool `json:"autopilotStopped"`
+	Campaign bool `json:"campaign"`
 	CostMicros NullableInt64 `json:"costMicros"`
 	CycleId NullableString `json:"cycleId"`
 	DisplayId *string `json:"displayId,omitempty"`
@@ -28,12 +30,14 @@ type ProjectRoadmapCyclesInner struct {
 	Handling NullableString `json:"handling"`
 	LinearIssueIdentifier NullableString `json:"linearIssueIdentifier"`
 	LinearIssueUrl NullableString `json:"linearIssueUrl"`
+	Local bool `json:"local"`
 	Order int32 `json:"order"`
 	Owner NullableDesktopControlledBy `json:"owner,omitempty"`
 	Quick bool `json:"quick"`
 	RequestedByUserId NullableString `json:"requestedByUserId"`
 	Setup bool `json:"setup"`
 	Source NullableString `json:"source"`
+	Stage string `json:"stage"`
 	Status string `json:"status"`
 	TaskDone int32 `json:"taskDone"`
 	TaskTotal int32 `json:"taskTotal"`
@@ -47,18 +51,22 @@ type _ProjectRoadmapCyclesInner ProjectRoadmapCyclesInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewProjectRoadmapCyclesInner(costMicros NullableInt64, cycleId NullableString, handling NullableString, linearIssueIdentifier NullableString, linearIssueUrl NullableString, order int32, quick bool, requestedByUserId NullableString, setup bool, source NullableString, status string, taskDone int32, taskTotal int32, title string) *ProjectRoadmapCyclesInner {
+func NewProjectRoadmapCyclesInner(autopilotStopped bool, campaign bool, costMicros NullableInt64, cycleId NullableString, handling NullableString, linearIssueIdentifier NullableString, linearIssueUrl NullableString, local bool, order int32, quick bool, requestedByUserId NullableString, setup bool, source NullableString, stage string, status string, taskDone int32, taskTotal int32, title string) *ProjectRoadmapCyclesInner {
 	this := ProjectRoadmapCyclesInner{}
+	this.AutopilotStopped = autopilotStopped
+	this.Campaign = campaign
 	this.CostMicros = costMicros
 	this.CycleId = cycleId
 	this.Handling = handling
 	this.LinearIssueIdentifier = linearIssueIdentifier
 	this.LinearIssueUrl = linearIssueUrl
+	this.Local = local
 	this.Order = order
 	this.Quick = quick
 	this.RequestedByUserId = requestedByUserId
 	this.Setup = setup
 	this.Source = source
+	this.Stage = stage
 	this.Status = status
 	this.TaskDone = taskDone
 	this.TaskTotal = taskTotal
@@ -104,6 +112,54 @@ func (o *ProjectRoadmapCyclesInner) HasAgents() bool {
 // SetAgents gets a reference to the given []ProjectRoadmapCyclesInnerAgentsInner and assigns it to the Agents field.
 func (o *ProjectRoadmapCyclesInner) SetAgents(v []ProjectRoadmapCyclesInnerAgentsInner) {
 	o.Agents = v
+}
+
+// GetAutopilotStopped returns the AutopilotStopped field value
+func (o *ProjectRoadmapCyclesInner) GetAutopilotStopped() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.AutopilotStopped
+}
+
+// GetAutopilotStoppedOk returns a tuple with the AutopilotStopped field value
+// and a boolean to check if the value has been set.
+func (o *ProjectRoadmapCyclesInner) GetAutopilotStoppedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AutopilotStopped, true
+}
+
+// SetAutopilotStopped sets field value
+func (o *ProjectRoadmapCyclesInner) SetAutopilotStopped(v bool) {
+	o.AutopilotStopped = v
+}
+
+// GetCampaign returns the Campaign field value
+func (o *ProjectRoadmapCyclesInner) GetCampaign() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Campaign
+}
+
+// GetCampaignOk returns a tuple with the Campaign field value
+// and a boolean to check if the value has been set.
+func (o *ProjectRoadmapCyclesInner) GetCampaignOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Campaign, true
+}
+
+// SetCampaign sets field value
+func (o *ProjectRoadmapCyclesInner) SetCampaign(v bool) {
+	o.Campaign = v
 }
 
 // GetCostMicros returns the CostMicros field value
@@ -310,6 +366,30 @@ func (o *ProjectRoadmapCyclesInner) SetLinearIssueUrl(v string) {
 	o.LinearIssueUrl.Set(&v)
 }
 
+// GetLocal returns the Local field value
+func (o *ProjectRoadmapCyclesInner) GetLocal() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Local
+}
+
+// GetLocalOk returns a tuple with the Local field value
+// and a boolean to check if the value has been set.
+func (o *ProjectRoadmapCyclesInner) GetLocalOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Local, true
+}
+
+// SetLocal sets field value
+func (o *ProjectRoadmapCyclesInner) SetLocal(v bool) {
+	o.Local = v
+}
+
 // GetOrder returns the Order field value
 func (o *ProjectRoadmapCyclesInner) GetOrder() int32 {
 	if o == nil {
@@ -476,6 +556,30 @@ func (o *ProjectRoadmapCyclesInner) SetSource(v string) {
 	o.Source.Set(&v)
 }
 
+// GetStage returns the Stage field value
+func (o *ProjectRoadmapCyclesInner) GetStage() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Stage
+}
+
+// GetStageOk returns a tuple with the Stage field value
+// and a boolean to check if the value has been set.
+func (o *ProjectRoadmapCyclesInner) GetStageOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Stage, true
+}
+
+// SetStage sets field value
+func (o *ProjectRoadmapCyclesInner) SetStage(v string) {
+	o.Stage = v
+}
+
 // GetStatus returns the Status field value
 func (o *ProjectRoadmapCyclesInner) GetStatus() string {
 	if o == nil {
@@ -585,6 +689,8 @@ func (o ProjectRoadmapCyclesInner) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Agents) {
 		toSerialize["agents"] = o.Agents
 	}
+	toSerialize["autopilotStopped"] = o.AutopilotStopped
+	toSerialize["campaign"] = o.Campaign
 	toSerialize["costMicros"] = o.CostMicros.Get()
 	toSerialize["cycleId"] = o.CycleId.Get()
 	if !IsNil(o.DisplayId) {
@@ -596,6 +702,7 @@ func (o ProjectRoadmapCyclesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["handling"] = o.Handling.Get()
 	toSerialize["linearIssueIdentifier"] = o.LinearIssueIdentifier.Get()
 	toSerialize["linearIssueUrl"] = o.LinearIssueUrl.Get()
+	toSerialize["local"] = o.Local
 	toSerialize["order"] = o.Order
 	if o.Owner.IsSet() {
 		toSerialize["owner"] = o.Owner.Get()
@@ -604,6 +711,7 @@ func (o ProjectRoadmapCyclesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["requestedByUserId"] = o.RequestedByUserId.Get()
 	toSerialize["setup"] = o.Setup
 	toSerialize["source"] = o.Source.Get()
+	toSerialize["stage"] = o.Stage
 	toSerialize["status"] = o.Status
 	toSerialize["taskDone"] = o.TaskDone
 	toSerialize["taskTotal"] = o.TaskTotal
@@ -621,16 +729,20 @@ func (o *ProjectRoadmapCyclesInner) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"autopilotStopped",
+		"campaign",
 		"costMicros",
 		"cycleId",
 		"handling",
 		"linearIssueIdentifier",
 		"linearIssueUrl",
+		"local",
 		"order",
 		"quick",
 		"requestedByUserId",
 		"setup",
 		"source",
+		"stage",
 		"status",
 		"taskDone",
 		"taskTotal",
@@ -665,6 +777,8 @@ func (o *ProjectRoadmapCyclesInner) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "agents")
+		delete(additionalProperties, "autopilotStopped")
+		delete(additionalProperties, "campaign")
 		delete(additionalProperties, "costMicros")
 		delete(additionalProperties, "cycleId")
 		delete(additionalProperties, "displayId")
@@ -672,12 +786,14 @@ func (o *ProjectRoadmapCyclesInner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "handling")
 		delete(additionalProperties, "linearIssueIdentifier")
 		delete(additionalProperties, "linearIssueUrl")
+		delete(additionalProperties, "local")
 		delete(additionalProperties, "order")
 		delete(additionalProperties, "owner")
 		delete(additionalProperties, "quick")
 		delete(additionalProperties, "requestedByUserId")
 		delete(additionalProperties, "setup")
 		delete(additionalProperties, "source")
+		delete(additionalProperties, "stage")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "taskDone")
 		delete(additionalProperties, "taskTotal")

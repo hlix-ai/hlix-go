@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Detail** | Pointer to **string** |  | [optional]
 **Ok** | **bool** |  |
 **Status** | **float32** |  |
 
@@ -24,31 +23,6 @@ Its arguments change when the model's required properties change.
 
 NewCoderAccountProbeWithDefaults instantiates a new CoderAccountProbe object
 This constructor applies declared defaults. It does not ensure required properties are set.
-
-### GetDetail
-
-`func (o *CoderAccountProbe) GetDetail() string`
-
-GetDetail returns the Detail field if non-nil, zero value otherwise.
-
-### GetDetailOk
-
-`func (o *CoderAccountProbe) GetDetailOk() (*string, bool)`
-
-GetDetailOk returns a tuple with the Detail field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDetail
-
-`func (o *CoderAccountProbe) SetDetail(v string)`
-
-SetDetail sets Detail field to given value.
-
-### HasDetail
-
-`func (o *CoderAccountProbe) HasDetail() bool`
-
-HasDetail returns a boolean if a field has been set.
 
 ### GetOk
 

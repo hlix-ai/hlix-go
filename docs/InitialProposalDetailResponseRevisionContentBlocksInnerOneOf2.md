@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Nodes** | [**[]InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2NodesInner**](InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2NodesInner.md) |  |
 **Summary** | **string** |  |
 **Title** | **string** |  |
+**Walkthrough** | Pointer to [**[]ClientRequestDetailCurrentPlanPlanWalkthroughInner**](ClientRequestDetailCurrentPlanPlanWalkthroughInner.md) |  | [optional]
 
 ## Methods
 
@@ -147,6 +148,31 @@ and a boolean to check if the value has been set.
 
 SetTitle sets Title field to given value.
 
+
+### GetWalkthrough
+
+`func (o *InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2) GetWalkthrough() []ClientRequestDetailCurrentPlanPlanWalkthroughInner`
+
+GetWalkthrough returns the Walkthrough field if non-nil, zero value otherwise.
+
+### GetWalkthroughOk
+
+`func (o *InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2) GetWalkthroughOk() (*[]ClientRequestDetailCurrentPlanPlanWalkthroughInner, bool)`
+
+GetWalkthroughOk returns a tuple with the Walkthrough field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWalkthrough
+
+`func (o *InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2) SetWalkthrough(v []ClientRequestDetailCurrentPlanPlanWalkthroughInner)`
+
+SetWalkthrough sets Walkthrough field to given value.
+
+### HasWalkthrough
+
+`func (o *InitialProposalDetailResponseRevisionContentBlocksInnerOneOf2) HasWalkthrough() bool`
+
+HasWalkthrough returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

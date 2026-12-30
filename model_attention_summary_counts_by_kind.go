@@ -1,7 +1,7 @@
 /*
 hlix API
 
-The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client integrations.
+The Hlix API for projects, agent teams, and delivery workflows.  Protected operations are tenant-scoped. Authenticate with an API key in the `x-api-key` header, or with a browser session established at `/v1/api/auth/_*`. Select a Workspace with `X-Organization-Id`. Always send this header in automation; browser sessions can fall back to their active Workspace. Client portal requests use `X-Client-Portal` for the agency Workspace ID and require a verified user session. API keys cannot authenticate portal access. Clients can access only their explicitly granted projects. Discovery and personal-workspace bootstrap need authentication but no active organization.  Each operation documents its request, response, and expected errors. Clients should also handle unexpected server errors and non-JSON responses.  Use the operations listed in this reference for client applications.
 
 API version: 1.0.0
 */
@@ -20,12 +20,20 @@ var _ MappedNullable = &AttentionSummaryCountsByKind{}
 // AttentionSummaryCountsByKind struct for AttentionSummaryCountsByKind
 type AttentionSummaryCountsByKind struct {
 	AlertsBroken *int32 `json:"alerts.broken,omitempty"`
+	BudgetPaused *int32 `json:"budget.paused,omitempty"`
 	DeliveryUnknown *int32 `json:"delivery.unknown,omitempty"`
+	DesignPending *int32 `json:"design.pending,omitempty"`
 	MentionUnread *int32 `json:"mention.unread,omitempty"`
+	MergePending *int32 `json:"merge.pending,omitempty"`
+	PlanPending *int32 `json:"plan.pending,omitempty"`
+	PreviewPublicLinkRequested *int32 `json:"preview.public_link_requested,omitempty"`
 	ReplyInterested *int32 `json:"reply.interested,omitempty"`
 	RequestPending *int32 `json:"request.pending,omitempty"`
 	ReviewUnresolved *int32 `json:"review.unresolved,omitempty"`
+	SecretsVaultRefused *int32 `json:"secrets.vault_refused,omitempty"`
 	SecretsVaultUnreachable *int32 `json:"secrets.vault_unreachable,omitempty"`
+	SecretsVaultUnreadable *int32 `json:"secrets.vault_unreadable,omitempty"`
+	SetupFailed *int32 `json:"setup.failed,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -80,6 +88,38 @@ func (o *AttentionSummaryCountsByKind) SetAlertsBroken(v int32) {
 	o.AlertsBroken = &v
 }
 
+// GetBudgetPaused returns the BudgetPaused field value if set, zero value otherwise.
+func (o *AttentionSummaryCountsByKind) GetBudgetPaused() int32 {
+	if o == nil || IsNil(o.BudgetPaused) {
+		var ret int32
+		return ret
+	}
+	return *o.BudgetPaused
+}
+
+// GetBudgetPausedOk returns a tuple with the BudgetPaused field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AttentionSummaryCountsByKind) GetBudgetPausedOk() (*int32, bool) {
+	if o == nil || IsNil(o.BudgetPaused) {
+		return nil, false
+	}
+	return o.BudgetPaused, true
+}
+
+// HasBudgetPaused returns a boolean if a field has been set.
+func (o *AttentionSummaryCountsByKind) HasBudgetPaused() bool {
+	if o != nil && !IsNil(o.BudgetPaused) {
+		return true
+	}
+
+	return false
+}
+
+// SetBudgetPaused gets a reference to the given int32 and assigns it to the BudgetPaused field.
+func (o *AttentionSummaryCountsByKind) SetBudgetPaused(v int32) {
+	o.BudgetPaused = &v
+}
+
 // GetDeliveryUnknown returns the DeliveryUnknown field value if set, zero value otherwise.
 func (o *AttentionSummaryCountsByKind) GetDeliveryUnknown() int32 {
 	if o == nil || IsNil(o.DeliveryUnknown) {
@@ -112,6 +152,38 @@ func (o *AttentionSummaryCountsByKind) SetDeliveryUnknown(v int32) {
 	o.DeliveryUnknown = &v
 }
 
+// GetDesignPending returns the DesignPending field value if set, zero value otherwise.
+func (o *AttentionSummaryCountsByKind) GetDesignPending() int32 {
+	if o == nil || IsNil(o.DesignPending) {
+		var ret int32
+		return ret
+	}
+	return *o.DesignPending
+}
+
+// GetDesignPendingOk returns a tuple with the DesignPending field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AttentionSummaryCountsByKind) GetDesignPendingOk() (*int32, bool) {
+	if o == nil || IsNil(o.DesignPending) {
+		return nil, false
+	}
+	return o.DesignPending, true
+}
+
+// HasDesignPending returns a boolean if a field has been set.
+func (o *AttentionSummaryCountsByKind) HasDesignPending() bool {
+	if o != nil && !IsNil(o.DesignPending) {
+		return true
+	}
+
+	return false
+}
+
+// SetDesignPending gets a reference to the given int32 and assigns it to the DesignPending field.
+func (o *AttentionSummaryCountsByKind) SetDesignPending(v int32) {
+	o.DesignPending = &v
+}
+
 // GetMentionUnread returns the MentionUnread field value if set, zero value otherwise.
 func (o *AttentionSummaryCountsByKind) GetMentionUnread() int32 {
 	if o == nil || IsNil(o.MentionUnread) {
@@ -142,6 +214,102 @@ func (o *AttentionSummaryCountsByKind) HasMentionUnread() bool {
 // SetMentionUnread gets a reference to the given int32 and assigns it to the MentionUnread field.
 func (o *AttentionSummaryCountsByKind) SetMentionUnread(v int32) {
 	o.MentionUnread = &v
+}
+
+// GetMergePending returns the MergePending field value if set, zero value otherwise.
+func (o *AttentionSummaryCountsByKind) GetMergePending() int32 {
+	if o == nil || IsNil(o.MergePending) {
+		var ret int32
+		return ret
+	}
+	return *o.MergePending
+}
+
+// GetMergePendingOk returns a tuple with the MergePending field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AttentionSummaryCountsByKind) GetMergePendingOk() (*int32, bool) {
+	if o == nil || IsNil(o.MergePending) {
+		return nil, false
+	}
+	return o.MergePending, true
+}
+
+// HasMergePending returns a boolean if a field has been set.
+func (o *AttentionSummaryCountsByKind) HasMergePending() bool {
+	if o != nil && !IsNil(o.MergePending) {
+		return true
+	}
+
+	return false
+}
+
+// SetMergePending gets a reference to the given int32 and assigns it to the MergePending field.
+func (o *AttentionSummaryCountsByKind) SetMergePending(v int32) {
+	o.MergePending = &v
+}
+
+// GetPlanPending returns the PlanPending field value if set, zero value otherwise.
+func (o *AttentionSummaryCountsByKind) GetPlanPending() int32 {
+	if o == nil || IsNil(o.PlanPending) {
+		var ret int32
+		return ret
+	}
+	return *o.PlanPending
+}
+
+// GetPlanPendingOk returns a tuple with the PlanPending field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AttentionSummaryCountsByKind) GetPlanPendingOk() (*int32, bool) {
+	if o == nil || IsNil(o.PlanPending) {
+		return nil, false
+	}
+	return o.PlanPending, true
+}
+
+// HasPlanPending returns a boolean if a field has been set.
+func (o *AttentionSummaryCountsByKind) HasPlanPending() bool {
+	if o != nil && !IsNil(o.PlanPending) {
+		return true
+	}
+
+	return false
+}
+
+// SetPlanPending gets a reference to the given int32 and assigns it to the PlanPending field.
+func (o *AttentionSummaryCountsByKind) SetPlanPending(v int32) {
+	o.PlanPending = &v
+}
+
+// GetPreviewPublicLinkRequested returns the PreviewPublicLinkRequested field value if set, zero value otherwise.
+func (o *AttentionSummaryCountsByKind) GetPreviewPublicLinkRequested() int32 {
+	if o == nil || IsNil(o.PreviewPublicLinkRequested) {
+		var ret int32
+		return ret
+	}
+	return *o.PreviewPublicLinkRequested
+}
+
+// GetPreviewPublicLinkRequestedOk returns a tuple with the PreviewPublicLinkRequested field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AttentionSummaryCountsByKind) GetPreviewPublicLinkRequestedOk() (*int32, bool) {
+	if o == nil || IsNil(o.PreviewPublicLinkRequested) {
+		return nil, false
+	}
+	return o.PreviewPublicLinkRequested, true
+}
+
+// HasPreviewPublicLinkRequested returns a boolean if a field has been set.
+func (o *AttentionSummaryCountsByKind) HasPreviewPublicLinkRequested() bool {
+	if o != nil && !IsNil(o.PreviewPublicLinkRequested) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviewPublicLinkRequested gets a reference to the given int32 and assigns it to the PreviewPublicLinkRequested field.
+func (o *AttentionSummaryCountsByKind) SetPreviewPublicLinkRequested(v int32) {
+	o.PreviewPublicLinkRequested = &v
 }
 
 // GetReplyInterested returns the ReplyInterested field value if set, zero value otherwise.
@@ -240,6 +408,38 @@ func (o *AttentionSummaryCountsByKind) SetReviewUnresolved(v int32) {
 	o.ReviewUnresolved = &v
 }
 
+// GetSecretsVaultRefused returns the SecretsVaultRefused field value if set, zero value otherwise.
+func (o *AttentionSummaryCountsByKind) GetSecretsVaultRefused() int32 {
+	if o == nil || IsNil(o.SecretsVaultRefused) {
+		var ret int32
+		return ret
+	}
+	return *o.SecretsVaultRefused
+}
+
+// GetSecretsVaultRefusedOk returns a tuple with the SecretsVaultRefused field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AttentionSummaryCountsByKind) GetSecretsVaultRefusedOk() (*int32, bool) {
+	if o == nil || IsNil(o.SecretsVaultRefused) {
+		return nil, false
+	}
+	return o.SecretsVaultRefused, true
+}
+
+// HasSecretsVaultRefused returns a boolean if a field has been set.
+func (o *AttentionSummaryCountsByKind) HasSecretsVaultRefused() bool {
+	if o != nil && !IsNil(o.SecretsVaultRefused) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretsVaultRefused gets a reference to the given int32 and assigns it to the SecretsVaultRefused field.
+func (o *AttentionSummaryCountsByKind) SetSecretsVaultRefused(v int32) {
+	o.SecretsVaultRefused = &v
+}
+
 // GetSecretsVaultUnreachable returns the SecretsVaultUnreachable field value if set, zero value otherwise.
 func (o *AttentionSummaryCountsByKind) GetSecretsVaultUnreachable() int32 {
 	if o == nil || IsNil(o.SecretsVaultUnreachable) {
@@ -272,6 +472,70 @@ func (o *AttentionSummaryCountsByKind) SetSecretsVaultUnreachable(v int32) {
 	o.SecretsVaultUnreachable = &v
 }
 
+// GetSecretsVaultUnreadable returns the SecretsVaultUnreadable field value if set, zero value otherwise.
+func (o *AttentionSummaryCountsByKind) GetSecretsVaultUnreadable() int32 {
+	if o == nil || IsNil(o.SecretsVaultUnreadable) {
+		var ret int32
+		return ret
+	}
+	return *o.SecretsVaultUnreadable
+}
+
+// GetSecretsVaultUnreadableOk returns a tuple with the SecretsVaultUnreadable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AttentionSummaryCountsByKind) GetSecretsVaultUnreadableOk() (*int32, bool) {
+	if o == nil || IsNil(o.SecretsVaultUnreadable) {
+		return nil, false
+	}
+	return o.SecretsVaultUnreadable, true
+}
+
+// HasSecretsVaultUnreadable returns a boolean if a field has been set.
+func (o *AttentionSummaryCountsByKind) HasSecretsVaultUnreadable() bool {
+	if o != nil && !IsNil(o.SecretsVaultUnreadable) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretsVaultUnreadable gets a reference to the given int32 and assigns it to the SecretsVaultUnreadable field.
+func (o *AttentionSummaryCountsByKind) SetSecretsVaultUnreadable(v int32) {
+	o.SecretsVaultUnreadable = &v
+}
+
+// GetSetupFailed returns the SetupFailed field value if set, zero value otherwise.
+func (o *AttentionSummaryCountsByKind) GetSetupFailed() int32 {
+	if o == nil || IsNil(o.SetupFailed) {
+		var ret int32
+		return ret
+	}
+	return *o.SetupFailed
+}
+
+// GetSetupFailedOk returns a tuple with the SetupFailed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AttentionSummaryCountsByKind) GetSetupFailedOk() (*int32, bool) {
+	if o == nil || IsNil(o.SetupFailed) {
+		return nil, false
+	}
+	return o.SetupFailed, true
+}
+
+// HasSetupFailed returns a boolean if a field has been set.
+func (o *AttentionSummaryCountsByKind) HasSetupFailed() bool {
+	if o != nil && !IsNil(o.SetupFailed) {
+		return true
+	}
+
+	return false
+}
+
+// SetSetupFailed gets a reference to the given int32 and assigns it to the SetupFailed field.
+func (o *AttentionSummaryCountsByKind) SetSetupFailed(v int32) {
+	o.SetupFailed = &v
+}
+
 func (o AttentionSummaryCountsByKind) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -285,11 +549,26 @@ func (o AttentionSummaryCountsByKind) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AlertsBroken) {
 		toSerialize["alerts.broken"] = o.AlertsBroken
 	}
+	if !IsNil(o.BudgetPaused) {
+		toSerialize["budget.paused"] = o.BudgetPaused
+	}
 	if !IsNil(o.DeliveryUnknown) {
 		toSerialize["delivery.unknown"] = o.DeliveryUnknown
 	}
+	if !IsNil(o.DesignPending) {
+		toSerialize["design.pending"] = o.DesignPending
+	}
 	if !IsNil(o.MentionUnread) {
 		toSerialize["mention.unread"] = o.MentionUnread
+	}
+	if !IsNil(o.MergePending) {
+		toSerialize["merge.pending"] = o.MergePending
+	}
+	if !IsNil(o.PlanPending) {
+		toSerialize["plan.pending"] = o.PlanPending
+	}
+	if !IsNil(o.PreviewPublicLinkRequested) {
+		toSerialize["preview.public_link_requested"] = o.PreviewPublicLinkRequested
 	}
 	if !IsNil(o.ReplyInterested) {
 		toSerialize["reply.interested"] = o.ReplyInterested
@@ -300,8 +579,17 @@ func (o AttentionSummaryCountsByKind) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ReviewUnresolved) {
 		toSerialize["review.unresolved"] = o.ReviewUnresolved
 	}
+	if !IsNil(o.SecretsVaultRefused) {
+		toSerialize["secrets.vault_refused"] = o.SecretsVaultRefused
+	}
 	if !IsNil(o.SecretsVaultUnreachable) {
 		toSerialize["secrets.vault_unreachable"] = o.SecretsVaultUnreachable
+	}
+	if !IsNil(o.SecretsVaultUnreadable) {
+		toSerialize["secrets.vault_unreadable"] = o.SecretsVaultUnreadable
+	}
+	if !IsNil(o.SetupFailed) {
+		toSerialize["setup.failed"] = o.SetupFailed
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -326,12 +614,20 @@ func (o *AttentionSummaryCountsByKind) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "alerts.broken")
+		delete(additionalProperties, "budget.paused")
 		delete(additionalProperties, "delivery.unknown")
+		delete(additionalProperties, "design.pending")
 		delete(additionalProperties, "mention.unread")
+		delete(additionalProperties, "merge.pending")
+		delete(additionalProperties, "plan.pending")
+		delete(additionalProperties, "preview.public_link_requested")
 		delete(additionalProperties, "reply.interested")
 		delete(additionalProperties, "request.pending")
 		delete(additionalProperties, "review.unresolved")
+		delete(additionalProperties, "secrets.vault_refused")
 		delete(additionalProperties, "secrets.vault_unreachable")
+		delete(additionalProperties, "secrets.vault_unreadable")
+		delete(additionalProperties, "setup.failed")
 		o.AdditionalProperties = additionalProperties
 	}
 

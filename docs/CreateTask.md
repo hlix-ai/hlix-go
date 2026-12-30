@@ -4,6 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Attachments** | Pointer to [**[]AnalyzeMediaSourceAnyOf1**](AnalyzeMediaSourceAnyOf1.md) |  | [optional]
+**ClusterId** | Pointer to **string** | The cluster this work runs under: a &#x60;clusterId&#x60; of the project&#39;s clusters that delivers cycles. Without it hlix picks one. | [optional]
 **Description** | **string** |  |
 **DoneWhen** | Pointer to **string** |  | [optional]
 **ProjectId** | **string** |  |
@@ -26,6 +28,56 @@ Its arguments change when the model's required properties change.
 
 NewCreateTaskWithDefaults instantiates a new CreateTask object
 This constructor applies declared defaults. It does not ensure required properties are set.
+
+### GetAttachments
+
+`func (o *CreateTask) GetAttachments() []AnalyzeMediaSourceAnyOf1`
+
+GetAttachments returns the Attachments field if non-nil, zero value otherwise.
+
+### GetAttachmentsOk
+
+`func (o *CreateTask) GetAttachmentsOk() (*[]AnalyzeMediaSourceAnyOf1, bool)`
+
+GetAttachmentsOk returns a tuple with the Attachments field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAttachments
+
+`func (o *CreateTask) SetAttachments(v []AnalyzeMediaSourceAnyOf1)`
+
+SetAttachments sets Attachments field to given value.
+
+### HasAttachments
+
+`func (o *CreateTask) HasAttachments() bool`
+
+HasAttachments returns a boolean if a field has been set.
+
+### GetClusterId
+
+`func (o *CreateTask) GetClusterId() string`
+
+GetClusterId returns the ClusterId field if non-nil, zero value otherwise.
+
+### GetClusterIdOk
+
+`func (o *CreateTask) GetClusterIdOk() (*string, bool)`
+
+GetClusterIdOk returns a tuple with the ClusterId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterId
+
+`func (o *CreateTask) SetClusterId(v string)`
+
+SetClusterId sets ClusterId field to given value.
+
+### HasClusterId
+
+`func (o *CreateTask) HasClusterId() bool`
+
+HasClusterId returns a boolean if a field has been set.
 
 ### GetDescription
 
